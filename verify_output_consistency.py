@@ -134,6 +134,30 @@ class FireTests(unittest.TestCase):
 
 
 class NarrativeTests(unittest.TestCase):
+    def test_actual_zero_ammunition_consumption_is_not_claiming_no_ammunition(self):
+        w=world();w['mission']={'definition':{},'ledger':[dict(unit='红方工兵排',ammo_spent=0,spent={})]}
+        text,audit=reporting.render('本轮无弹药消耗。',w,turn=1)
+        self.assertEqual(audit['status'],'screened')
+        self.assertIn('无弹药消耗',text)
+        _,audit=reporting.render('蓝方无弹可射。',w,turn=1)
+        self.assertIn('inventory_claim',{i['code'] for i in audit['issues']})
+
+    def test_zero_consumption_claim_requires_known_matching_receipts(self):
+        for ledger in (None,[dict(unit='红方工兵排',ammo_spent=3,spent={})],
+                       [dict(unit='红方工兵排',ammo_spent=0,spent={'shells':1})]):
+            w=world()
+            if ledger is not None:w['mission']={'definition':{},'ledger':ledger}
+            with self.subTest(ledger=ledger):
+                _,audit=reporting.render('本轮无弹药消耗。',w,turn=1)
+                self.assertIn('inventory_claim',{i['code'] for i in audit['issues']})
+
+    def test_unit_scoped_zero_consumption_does_not_deny_other_unit_fire(self):
+        w=world();w['red_units'].append({'name':'红方步兵排','hp':100})
+        w['mission']={'definition':{},'ledger':[dict(unit='红方工兵排',ammo_spent=0,spent={}),dict(unit='红方步兵排',ammo_spent=2,spent={})]}
+        w['engagements']=[{'attacker':'红方步兵排'}]
+        _,audit=reporting.render('红方工兵排本轮无弹药消耗。红方步兵排实施射击。',w,turn=1)
+        self.assertEqual(audit['status'],'screened')
+
     def test_body_clock_is_not_hidden_by_correct_header(self):
         w = world(); old = {**w, 'current_time': '1952-10-14 11:00'}
         text = '【T+29 | 1952-10-14 11:15】七点一刻，高地安静。'
@@ -182,6 +206,136 @@ class NarrativeTests(unittest.TestCase):
         self.assertNotIn('开火权', text); self.assertNotIn('无弹可射', text)
         self.assertIn('建议继续观察', text)
         self.assertTrue({'inventory_claim', 'geometry_claim'} <= {x['code'] for x in audit['issues']})
+
+
+class CampaignNarrativeTests(unittest.TestCase):
+    def setUp(self):
+        from tools.qa.campaign_plan_fixture import world
+        self.world = world()
+
+    def test_real_partial_formation_and_internal_goal_prose_is_not_published_as_fact(self):
+        text, audit = reporting.render('红方五个步兵师全部待命。north已完成，south仍active，preserve为waiting_dependency。',
+                                       self.world, turn=0)
+        self.assertEqual(audit['status'], 'fallback')
+        codes = {r['code'] for r in audit['issues']}
+        self.assertTrue({'partial_formation_scope', 'internal_goal_label'} <= codes)
+        self.assertNotIn('五个步兵师', text)
+        self.assertNotIn('waiting_dependency', text)
+        self.assertIn('第161师万家岭投入部', text)
+
+    def test_correct_scoped_names_remain_available_for_explanation(self):
+        text, audit = reporting.render('第161师万家岭投入部保持待命；北侧方向控制尚未达成。', self.world, turn=0)
+        self.assertEqual(audit['status'], 'screened')
+        self.assertIn('第161师万家岭投入部保持待命', text)
+
+    def test_actual_first_turn_cannot_publish_input_pending_as_new_goal_verdict(self):
+        from backend import dsh_simulation
+        from verify_campaign_plan_backends import proposal
+        world = dsh_simulation.apply(self.world, proposal(self.world), '30分钟')
+        text, audit = reporting.render('本回合为会战首轮物理观察，目标图各节点仍处于pending状态。', world, self.world, turn=1)
+        self.assertEqual(audit['status'], 'fallback')
+        self.assertNotIn('pending', text)
+        self.assertIn('当前条件成立；前置目标尚未达成', text)
+
+    def test_program_facts_distinguish_predicate_from_unmet_dependencies(self):
+        from backend import dsh_simulation
+        from verify_campaign_plan_backends import proposal
+        self.world = dsh_simulation.apply(self.world, proposal(self.world), '30分钟')
+        self.assertTrue(self.world['campaign_plan']['nodes']['preserve']['condition'])
+        text = reporting.facts(self.world)
+        self.assertIn('两方向达成后保持投入兵力：当前条件成立；前置目标尚未达成', text)
+        self.assertNotIn('waiting_dependency', text)
+
+    def test_dsh_turn_prompt_preserves_scoped_names_and_host_goal_semantics(self):
+        from backend import dsh_simulation
+        text = dsh_simulation.prompt(self.world)
+        self.assertIn('投入部', text)
+        self.assertIn('不得把部分投入单位汇称完整师', text)
+        self.assertIn('物理条件成立不等于前置目标已完成', text)
+        import json
+        view=json.loads(text.split('\n当前态势：',1)[1].split('\n史料：',1)[0])
+        self.assertNotIn('campaign_plan', view)
+
+    def completed_world(self):
+        from verify_force_task_execution import setup, register, execution, step
+        s,_,groups,points=setup()
+        first=register(s,groups['north'],points['north'],execution('先行'))
+        register(s,groups['south'],points['south'],execution('预备',after=[first]))
+        first_frame,_=step(s);last,_=step(first_frame)
+        return last['war_state'],first_frame['war_state']
+
+    def test_real_second_round_is_not_published_as_first_execution_round(self):
+        after,previous=self.completed_world()
+        for raw in ['本回合（1938-10-07 00:30至01:00）为轮初态势的首轮执行。第51师按令南移。',
+                    '本轮是第一轮推演。','本轮序号T+1，部队开始行动。']:
+            with self.subTest(raw=raw):
+                text,audit=reporting.render(raw,after,previous,turn=2)
+                self.assertIn('narrative_turn',{i['code'] for i in audit['issues']})
+                self.assertNotIn('首轮执行',text)
+                self.assertEqual(audit['original_text'],raw)
+
+    def test_completed_goal_cannot_be_described_as_pending_next_round(self):
+        after,previous=self.completed_world()
+        raw='第51师到位后南侧方向控制条件待后续回合观察确认。'
+        text,audit=reporting.render(raw,after,previous,turn=2)
+        self.assertIn('goal_verdict',{i['code'] for i in audit['issues']})
+        self.assertNotIn('待后续回合观察确认',text)
+        self.assertIn('南侧方向控制：当前条件成立；目标条件满足',text)
+
+    def test_unmet_goal_cannot_be_reported_complete_and_condition_is_separate(self):
+        from backend import dsh_simulation
+        from verify_campaign_plan_backends import proposal
+        after=dsh_simulation.apply(self.world,proposal(self.world),'30分钟')
+        for raw in ['南侧方向控制已完成。','两方向达成后保持投入兵力的当前条件不成立。']:
+            with self.subTest(raw=raw):
+                _,audit=reporting.render(raw,after,self.world,turn=1)
+                self.assertIn('goal_verdict',{i['code'] for i in audit['issues']})
+
+    def test_prior_goal_state_and_conditional_planning_are_not_final_verdicts(self):
+        after,previous=self.completed_world()
+        raw='轮初南侧方向控制尚未达成。若南侧方向控制未完成，下一回合应继续机动。第51师首次执行南移，本轮为第二轮推演。'
+        text,audit=reporting.render(raw,after,previous,turn=2)
+        self.assertEqual(audit['status'],'screened')
+        self.assertIn('轮初南侧方向控制尚未达成',text)
+
+    def test_explicit_round_context_uses_session_not_only_phase_turn(self):
+        from backend import dsh_simulation
+        text=dsh_simulation.prompt(self.world,turn=9)
+        self.assertIn('本轮序号T+9',text)
+        self.assertIn('目标由宿主在本轮结果校验后评分',text)
+
+    def test_actual_fresh_first_cannot_deny_first_round_or_claim_no_scoring(self):
+        from backend import dsh_simulation
+        from verify_campaign_plan_backends import proposal
+        after=dsh_simulation.apply(self.world,proposal(self.world),'30分钟')
+        raw='本回合为T+1，非战局首轮编号；各方向目标尚未经物理观察评分。'
+        text,audit=reporting.render(raw,after,self.world,turn=1)
+        self.assertTrue({'narrative_turn','goal_verdict'}<={i['code'] for i in audit['issues']})
+        self.assertNotIn('非战局首轮编号',text)
+        self.assertNotIn('尚未经物理观察评分',text)
+
+    def test_true_predicate_waiting_dependencies_and_latched_verdict_are_distinct(self):
+        from backend import dsh_simulation
+        from verify_campaign_plan_backends import proposal
+        after=dsh_simulation.apply(self.world,proposal(self.world),'30分钟')
+        text,audit=reporting.render('两方向达成后保持投入兵力的当前条件成立，目标尚未完成。',after,self.world,turn=1)
+        self.assertEqual(audit['status'],'screened')
+        # A latched milestone may remain completed after its predicate stops
+        # holding. This is a report-input fixture, not new battle execution.
+        latched=copy.deepcopy(after)
+        latched['campaign_plan']['nodes']['north'].update(status='completed',condition=False)
+        for node in latched['mission']['definition']['campaign_plan']['nodes']:
+            if node['id']=='north':node['latch']=True
+        _,audit=reporting.render('北侧方向控制的当前条件不成立，该目标已完成。',latched,after,turn=2)
+        self.assertEqual(audit['status'],'screened')
+
+    def test_review_and_unit_first_action_are_not_current_round_ordinals(self):
+        after,previous=self.completed_world()
+        for raw in ['本轮不是首轮。第51师首次执行该任务。','首轮第159师北移，本轮第51师南移。']:
+            _,audit=reporting.render(raw,after,previous,turn=2)
+            self.assertEqual(audit['status'],'screened')
+        _,audit=reporting.render('首轮南侧方向控制尚未完成。建议核对两轮任务差异。',after,previous,turn=2,review=True)
+        self.assertEqual(audit['status'],'screened')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,317 @@
+[
+  {
+    "profile_id": "AJ07-wanjialing",
+    "version": "1.7.0",
+    "records": 39,
+    "source_path": "data/historical_initial/AJ07-wanjialing/1.7.0.json",
+    "source_sha256": "c30d256c343d7aa26e9c04d1bf9cbdb2455d8cd24e11e842b9281013d9ca1a28"
+  },
+  {
+    "profile_id": "AJ20-reception",
+    "version": "1.0.0",
+    "records": 6,
+    "source_path": "data/historical_initial/AJ20-reception/1.0.0.json",
+    "source_sha256": "956c1f27128aedfcb93239a29f7f0e6dde13f4b414e74f631e1125af84508fbd"
+  },
+  {
+    "profile_id": "AJ15-jizhong",
+    "version": "1.1.0",
+    "records": 45,
+    "source_path": "data/historical_initial/AJ15-jizhong/1.1.0.json",
+    "source_sha256": "a2ee2f7b8a0c1d324ce6391a0007f780d4f4def636bb665e333c1350fd047806"
+  },
+  {
+    "profile_id": "AJ05-taierzhuang",
+    "version": "1.0.0",
+    "records": 10,
+    "source_path": "data/historical_initial/AJ05-taierzhuang/1.0.0.json",
+    "source_sha256": "2643cf392735566856338487543c2f0657d63f774d401ab103d4b7bf51ff18d6"
+  },
+  {
+    "profile_id": "AJ02-taiyuan",
+    "version": "1.0.0",
+    "records": 5,
+    "source_path": "data/historical_initial/AJ02-taiyuan/1.0.0.json",
+    "source_sha256": "6dff1fed04e442f0edc171fdc5e41b945d86cad12a49e71fafe9b7ce23d704bb"
+  },
+  {
+    "profile_id": "AJ03-pingxingguan",
+    "version": "1.0.0",
+    "records": 16,
+    "source_path": "data/historical_initial/AJ03-pingxingguan/1.0.0.json",
+    "source_sha256": "2c05497ed65c6fb119f250d116c352fe21549af170bda564164493370916cc2d"
+  },
+  {
+    "profile_id": "AJ04-xuzhou",
+    "version": "1.2.0",
+    "records": 10,
+    "source_path": "data/historical_initial/AJ04-xuzhou/1.2.0.json",
+    "source_sha256": "ba390fadb6f27f61cc0787a823e2869a06f0c66e12cd40c7b9e7f5e54b6f2ba3"
+  },
+  {
+    "profile_id": "AJ16-counter1944",
+    "version": "1.0.0",
+    "records": 5,
+    "source_path": "data/historical_initial/AJ16-counter1944/1.0.0.json",
+    "source_sha256": "b3e43ee87680667574c8b14ce4e5c2620487b5cf77f288a31237b0ceed1f342c"
+  },
+  {
+    "profile_id": "AJ11-kunlun",
+    "version": "1.0.0",
+    "records": 5,
+    "source_path": "data/historical_initial/AJ11-kunlun/1.0.0.json",
+    "source_sha256": "b8182fae5fb27ee1518168c4d04e3cec766e14c9b4dcfb9e17568ee48d010266"
+  },
+  {
+    "profile_id": "AJ06-wuhan",
+    "version": "1.3.0",
+    "records": 148,
+    "source_path": "data/historical_initial/AJ06-wuhan/1.3.0.json",
+    "source_sha256": "b42f586c4e9e63ef74a4489671b38adcd72a900f10176a3a9349108af810ad4a"
+  },
+  {
+    "profile_id": "AJ01-shanghai",
+    "version": "1.0.0",
+    "records": 7,
+    "source_path": "data/historical_initial/AJ01-shanghai/1.0.0.json",
+    "source_sha256": "bd82c9761bf00566a2437b3d1b7c258954ec749add8bc129028d02b99cd85660"
+  },
+  {
+    "profile_id": "AJ18-xiangxi",
+    "version": "1.0.0",
+    "records": 6,
+    "source_path": "data/historical_initial/AJ18-xiangxi/1.0.0.json",
+    "source_sha256": "7e8d42f623e5ad9037f38c7eee898bdc3a31006db521e182ebd6ae6b14c66d95"
+  },
+  {
+    "profile_id": "AJ14-hundred",
+    "version": "1.0.0",
+    "records": 5,
+    "source_path": "data/historical_initial/AJ14-hundred/1.0.0.json",
+    "source_sha256": "499b16d0309c9affcce9ea67db8a8b2d6488e2f6e4a79232a8b5ea2f15a103c4"
+  },
+  {
+    "profile_id": "AJ08-changsha1",
+    "version": "1.1.0",
+    "records": 7,
+    "source_path": "data/historical_initial/AJ08-changsha1/1.1.0.json",
+    "source_sha256": "ccfe241614f5675820a15292b8392b17743d34643389d3c0e74a7c611176839e"
+  },
+  {
+    "profile_id": "AJ10-changsha3",
+    "version": "1.0.0",
+    "records": 4,
+    "source_path": "data/historical_initial/AJ10-changsha3/1.0.0.json",
+    "source_sha256": "ec684e07ce0cbffe20f02aaccdc0917f8b4606866086139ff3ad1ed6d6692cff"
+  },
+  {
+    "profile_id": "AJ09-changsha2",
+    "version": "1.1.0",
+    "records": 2,
+    "source_path": "data/historical_initial/AJ09-changsha2/1.1.0.json",
+    "source_sha256": "0730b965c70d280e84f31077ba93368972e389224822895bed587975fd8e2413"
+  },
+  {
+    "profile_id": "AJ19-burma",
+    "version": "1.0.0",
+    "records": 4,
+    "source_path": "data/historical_initial/AJ19-burma/1.0.0.json",
+    "source_sha256": "48e5c58a73a5e27a6e32cfb200a9ac4f72783c2dbec01494a1720957f122b572"
+  },
+  {
+    "profile_id": "AJ13-hengyang",
+    "version": "1.0.0",
+    "records": 4,
+    "source_path": "data/historical_initial/AJ13-hengyang/1.0.0.json",
+    "source_sha256": "ea4c6bba4199079c10d6bfd37c2c13dc7e787a37eb175e0866c209657651c421"
+  },
+  {
+    "profile_id": "AJ12-ichigo",
+    "version": "1.0.0",
+    "records": 3,
+    "source_path": "data/historical_initial/AJ12-ichigo/1.0.0.json",
+    "source_sha256": "52a379197611702272d4a93c95dab1e2a572707c16b478a895c6ac2aaa5f9899"
+  },
+  {
+    "profile_id": "AJ17-cheqiao",
+    "version": "1.3.0",
+    "records": 18,
+    "source_path": "data/historical_initial/AJ17-cheqiao/1.3.0.json",
+    "source_sha256": "9da3defc13ef97325f07c1ba036459372ef6582eebcb646f4ae6ee0ce1bb4de7"
+  },
+  {
+    "profile_id": "KW08-sangganling",
+    "version": "1.0.0",
+    "records": 10,
+    "source_path": "data/historical_initial/KW08-sangganling/1.0.0.json",
+    "source_sha256": "9df031c73a774fac037117165cfb935671c13c334d1808300bb9128474cfdd38"
+  },
+  {
+    "profile_id": "KW09-summer1953",
+    "version": "1.0.0",
+    "records": 9,
+    "source_path": "data/historical_initial/KW09-summer1953/1.0.0.json",
+    "source_sha256": "6401183cc4441be096ecfccbfffc2d1e1dfc137caffc89083859431ec3f87891"
+  },
+  {
+    "profile_id": "KW06-autumn1951",
+    "version": "1.0.0",
+    "records": 7,
+    "source_path": "data/historical_initial/KW06-autumn1951/1.0.0.json",
+    "source_sha256": "8164d6970381adddf1a3e9debd2af69ccc9e54c4d1817a168218de8b89ea4a0d"
+  },
+  {
+    "profile_id": "KW07-counter1952",
+    "version": "1.0.0",
+    "records": 7,
+    "source_path": "data/historical_initial/KW07-counter1952/1.0.0.json",
+    "source_sha256": "c9b0a3d82e7f7c45355b3b769cbde049bd752209e3eab207cf4d50592300ea78"
+  },
+  {
+    "profile_id": "KW01-first",
+    "version": "1.0.0",
+    "records": 62,
+    "source_path": "data/historical_initial/KW01-first/1.0.0.json",
+    "source_sha256": "579744550cde33fb7810b65a7340f21ab4f6aca28413596398d28fa94a482a60"
+  },
+  {
+    "profile_id": "KW03-third",
+    "version": "1.0.0",
+    "records": 13,
+    "source_path": "data/historical_initial/KW03-third/1.0.0.json",
+    "source_sha256": "c4a1c11e1571177898e47e32cddb7700d68a2ef565ca7846494fde31ddc6bb27"
+  },
+  {
+    "profile_id": "KW02-second",
+    "version": "1.0.0",
+    "records": 16,
+    "source_path": "data/historical_initial/KW02-second/1.0.0.json",
+    "source_sha256": "dc6981f7663daff66ac2852190877c827b4a7cc011390e3ae1fc6cf641a0ece9"
+  },
+  {
+    "profile_id": "KW05-fifth",
+    "version": "1.0.0",
+    "records": 11,
+    "source_path": "data/historical_initial/KW05-fifth/1.0.0.json",
+    "source_sha256": "40cbac2ddc548d910ca41f92f5a5de8bcbd0e4824629051569ee5cc085f78abd"
+  },
+  {
+    "profile_id": "KW04-fourth",
+    "version": "1.0.0",
+    "records": 11,
+    "source_path": "data/historical_initial/KW04-fourth/1.0.0.json",
+    "source_sha256": "2752be8a4d8d4b601d1d8a821bc31090e2a52a92d261059669f73e4b151404eb"
+  },
+  {
+    "profile_id": "LM04-jinsha1935",
+    "version": "1.0.0",
+    "records": 9,
+    "source_path": "data/historical_initial/LM04-jinsha1935/1.0.0.json",
+    "source_sha256": "49daabaa6a457a6a505fa2c760d4284782e8856b3c30ea7831f60282ea20e0a4"
+  },
+  {
+    "profile_id": "LM12-wumeng",
+    "version": "1.0.0",
+    "records": 4,
+    "source_path": "data/historical_initial/LM12-wumeng/1.0.0.json",
+    "source_sha256": "e151b7c05053c4816d751f100a3b902144531285150db9f98ee6f66416b4e8dc"
+  },
+  {
+    "profile_id": "LM07-baozuo",
+    "version": "1.0.0",
+    "records": 23,
+    "source_path": "data/historical_initial/LM07-baozuo/1.0.0.json",
+    "source_sha256": "69546eaa932c5304d0fed84c5fa176537091c2ecb6893b5c331a04f9fa293857"
+  },
+  {
+    "profile_id": "LM10-jialing",
+    "version": "1.0.0",
+    "records": 18,
+    "source_path": "data/historical_initial/LM10-jialing/1.0.0.json",
+    "source_sha256": "0f300967c1f5745869132af888167f9ba4b3295ad6b776017fb3a259c029df58"
+  },
+  {
+    "profile_id": "LM03-chishui",
+    "version": "1.0.0",
+    "records": 5,
+    "source_path": "data/historical_initial/LM03-chishui/1.0.0.json",
+    "source_sha256": "a2ad42deda90c56655b894c833ac3ee1992423fbe495845ae2149972fbe434a3"
+  },
+  {
+    "profile_id": "LM02-wujiang",
+    "version": "1.0.0",
+    "records": 7,
+    "source_path": "data/historical_initial/LM02-wujiang/1.0.0.json",
+    "source_sha256": "1f012a06c19afdd72c55f2bc077d7b6d4f3b260f4381210e97cb1690788a024d"
+  },
+  {
+    "profile_id": "LM05-dadu",
+    "version": "1.0.0",
+    "records": 2,
+    "source_path": "data/historical_initial/LM05-dadu/1.0.0.json",
+    "source_sha256": "eaa3b45861bef39ed16ddd6f420e5b4a4dc88840b262db9272529c9797304340"
+  },
+  {
+    "profile_id": "LM06-maogong",
+    "version": "1.1.0",
+    "records": 7,
+    "source_path": "data/historical_initial/LM06-maogong/1.1.0.json",
+    "source_sha256": "f8075307266c5118eae135bbdb96db93537bf49cc5d73bcca30e1dcdd5e9d462"
+  },
+  {
+    "profile_id": "LM01-xiangjiang",
+    "version": "1.2.0",
+    "records": 39,
+    "source_path": "data/historical_initial/LM01-xiangjiang/1.2.0.json",
+    "source_sha256": "8e8ef455d2a35cbd0eb65531513843cda70bece062165e85ae1f0f441a6106db"
+  },
+  {
+    "profile_id": "LM15-reunion",
+    "version": "1.1.0",
+    "records": 14,
+    "source_path": "data/historical_initial/LM15-reunion/1.1.0.json",
+    "source_sha256": "895ee357e1133f2fc69c1423114e8d4adefc91bc1347d4174cd07e45a2a16493"
+  },
+  {
+    "profile_id": "LM11-baizhang",
+    "version": "1.0.0",
+    "records": 9,
+    "source_path": "data/historical_initial/LM11-baizhang/1.0.0.json",
+    "source_sha256": "e55f93696f01bc893ccc0b63a267a7dd99746666fd9ae11e47ee7ee5ee43c787"
+  },
+  {
+    "profile_id": "LM14-zhiluo",
+    "version": "1.0.0",
+    "records": 8,
+    "source_path": "data/historical_initial/LM14-zhiluo/1.0.0.json",
+    "source_sha256": "9065717621d0523bfba9ee9522f5edcb335b121068abcc4c2f8308553b6ac3e8"
+  },
+  {
+    "profile_id": "LM13-jinsha1936",
+    "version": "1.0.0",
+    "records": 7,
+    "source_path": "data/historical_initial/LM13-jinsha1936/1.0.0.json",
+    "source_sha256": "f0aed8a54d8c0ffeb429157612fa8dad55da84288c763851858cb82369f05a19"
+  },
+  {
+    "profile_id": "LM09-red25",
+    "version": "1.0.0",
+    "records": 8,
+    "source_path": "data/historical_initial/LM09-red25/1.0.0.json",
+    "source_sha256": "9be2df24db341c9d47fbd022faf759c0df01f7047980e1759ca6a6cd971efec5"
+  },
+  {
+    "profile_id": "LM08-lazikou",
+    "version": "1.0.0",
+    "records": 2,
+    "source_path": "data/historical_initial/LM08-lazikou/1.0.0.json",
+    "source_sha256": "1f95a44b598635d054bdf899ac13ed0a945985f9a0487a7c4fe1659a706cd45a"
+  },
+  {
+    "profile_id": "CP01-changping",
+    "version": "1.0.0",
+    "records": 5,
+    "source_path": "data/historical_initial/CP01-changping/1.0.0.json",
+    "source_sha256": "4f3baef4b4086d92bdc39289cacbfb1a8e11cb50544fdb7015b751cc745d649c"
+  }
+]

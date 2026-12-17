@@ -12,6 +12,7 @@ except ImportError:
     st = None  # 无 Streamlit 运行时（如 FastAPI 后端）降级为静默捕获
 from global_land_mask import globe  # 🌟 核心：引入地球海陆面具
 
+from . import notice_buffer
 from .config import to_float, is_naval
 from .state import get_unit_field, normalize_state_units
 from .anchors import node_metadata
@@ -25,7 +26,10 @@ GEO_NOTICES = []
 
 def _notify(level, message, icon=None):
     """UI 提示单点：Streamlit 在就弹 Streamlit，不在就进 GEO_NOTICES。"""
-    if st is not None:
+    target = notice_buffer.current_or(None)
+    if target is not None:
+        target.append({"level": level, "message": message})
+    elif st is not None:
         if level == "toast":
             st.toast(message, icon=icon)
         elif level == "error":
@@ -73,12 +77,15 @@ def is_water_precise(lat, lng):
     返回 True 表示判定为水域。
     """
     lat_f, lng_f = to_float(lat), to_float(lng)
-    if lat_f is None or lng_f is None:
+    if lat_f is None or lng_f is None or abs(lat_f) > 90 or abs(lng_f) > 180:
         return False
 
     # 1. 宏观波段：如果判定在大洋深处，瞬间放行，节省算力
-    if not globe.is_land(lat_f, lng_f):
-        return True
+    try:
+        if not globe.is_land(lat_f, lng_f):
+            return True
+    except Exception:
+        return False
 
     # 2. 微观波段：如果靠近海岸线或宏观雷达误判为陆地，启动 SRTM 高程微雕复判
     if elevation_data:
@@ -100,9 +107,13 @@ def is_water_precise(lat, lng):
 def get_coordinate_errors(state):
     """扫描地图，如果有海军在陆地上，返回具体的错误信息列表 (SRTM 升级版)"""
     errors = []
+    if not isinstance(state, dict):
+        return errors
 
     for team in UNIT_TEAMS:
-        for unit in state.get(team, []):
+        for unit in (state.get(team) or []):
+            if not isinstance(unit, dict):
+                continue
             unit_type = get_unit_field(unit, 'type', '类型', '兵种', 'unit_type', 'class')
 
             if is_naval(unit_type):
@@ -129,7 +140,12 @@ def force_into_water(lat, lng, max_radius_deg=0.2, step_deg=0.005):
       2. 传入字符串/None 坐标时会抛出 TypeError 而不是安全返回。
     """
     lat_f, lng_f = to_float(lat), to_float(lng)
-    if lat_f is None or lng_f is None:
+    max_radius_deg, step_deg = to_float(max_radius_deg), to_float(step_deg)
+    # 越界输入保留给上层校验，不能通过经度折返或纬度截断悄悄改变原坐标。
+    # 步长须能在整个区间内推进，否则外层循环可能永远无法结束。
+    if (lat_f is None or lng_f is None or abs(lat_f) > 90 or abs(lng_f) > 180
+            or max_radius_deg is None or step_deg is None or max_radius_deg <= 0
+            or step_deg < math.ulp(max_radius_deg)):
         return lat, lng
 
     # 1. 启动高精雷达探测，如果已经在水里，安全放行
@@ -143,7 +159,7 @@ def force_into_water(lat, lng, max_radius_deg=0.2, step_deg=0.005):
         for angle in angles:
             rad = math.radians(angle)
             test_lat = lat_f + radius * math.cos(rad)
-            test_lng = lat_f + radius * math.sin(rad)
+            test_lng = lng_f + radius * math.sin(rad)
 
             test_lat = max(-90, min(90, test_lat))
             test_lng = ((test_lng + 180) % 360) - 180

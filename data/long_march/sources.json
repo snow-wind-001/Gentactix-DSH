@@ -7,7 +7,7 @@
       "url": "https://www.dswxyjy.org.cn/n1/2016/0906/c396983-28695103.html",
       "evidence_type": "研究者综述",
       "supports": "四路红军、起讫范围与战略目的演变",
-      "accessed": "2026-10-22",
+      "accessed": "2026-11-01",
       "original_archive_examined": false
     },
     "S02": {
@@ -19,13 +19,23 @@
       "accessed": "2026-10-22",
       "original_archive_examined": false
     },
+    "S_MAOGONG_1935": {
+      "title": "中国共产党大事记·1935年",
+      "publisher": "中国共产党新闻网资料中心",
+      "url": "https://cpc.people.com.cn/GB/64162/64164/4415983.html",
+      "evidence_type": "公开党史编年",
+      "supports": "1935 年 6 月达维先头会师与懋功主力到达的不同日期",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false,
+      "caveat": "编年提供日期和涉及对象，逐单位到达时刻、人数与阵位仍待查原始记录。"
+    },
     "S03": {
       "title": "英勇的湘江之战",
       "publisher": "南京党史网／学习时报",
       "url": "http://dsb.nanjing.gov.cn/xxcb/201609/t20160902_2084419.html",
       "evidence_type": "战史回顾",
       "supports": "11月25日命令、三处阻击、12月1日渡江；文内兵力口径另列",
-      "accessed": "2026-10-22",
+      "accessed": "2026-11-01",
       "original_archive_examined": false
     },
     "S04": {
@@ -34,7 +44,7 @@
       "url": "https://www.news.cn/20260910/0900c8a9ce564a8f9c39c5a22efd4f57/c.html",
       "evidence_type": "采访报道与战史回顾",
       "supports": "湘江主要战场、后卫战及损失叙述",
-      "accessed": "2026-10-22",
+      "accessed": "2026-11-01",
       "original_archive_examined": false
     },
     "S05": {
@@ -43,7 +53,7 @@
       "url": "https://www.xinhuanet.com/politics/2019-07/10/c_1124736075.htm",
       "evidence_type": "采访报道，转述1935年红星报",
       "supports": "分渡口行动、回龙场8人遇难、江界河水位变迁",
-      "accessed": "2026-10-22",
+      "accessed": "2026-11-01",
       "original_archive_examined": false
     },
     "S06": {
@@ -147,11 +157,12 @@
     },
     "S17": {
       "title": "百丈关的红色追寻：长征精神依旧滋润着的这片红色热土",
-      "publisher": "国防部／解放军报",
-      "url": "https://www.mod.gov.cn/gfbw/gfjy_index/16296109.html",
+      "publisher": "国防部转载《解放军报》，邓玉平，2024-03-23",
+      "url": "http://www.mod.gov.cn/gfbw/gfjy_index/16296109.html",
       "evidence_type": "采访与亲历者回忆转述",
-      "supports": "百丈关地形、15团对80团回忆及分队伤亡不可外推",
-      "accessed": "2026-10-22",
+      "supports": "百丈关地形、参战规模回顾及秦忠所述交通队规模、牺牲与负伤分项",
+      "caveat": "秦忠所述为个人回忆中的分队个案。未核原始名册和统计时段。",
+      "accessed": "2026-11-25",
       "original_archive_examined": false
     },
     "S18": {
@@ -242,7 +253,7 @@
       "url": "https://www.qstheory.cn/books/2019-07/31/c_1119408590_12.htm",
       "evidence_type": "正式党史著作公开章节",
       "supports": "土城日期、遵义后领导分工、两河口至俄界决策及左右路军编组；按章内记载使用，非原始电报影印",
-      "accessed": "2026-10-22",
+      "accessed": "2026-11-01",
       "original_archive_examined": false
     },
     "S27": {
@@ -263,6 +274,492 @@
       "evidence_type": "遗址说明",
       "supports": "腊子口遗址身份及9月16日表述；没有给出战时桥头或工事经纬度，不作精确定位证据",
       "accessed": "2026-10-22",
+      "original_archive_examined": false
+    },
+    "S29": {
+      "title": "红军长征过广西",
+      "publisher": "中共广西壮族自治区委员会党史研究室／中央党史和文献研究院",
+      "url": "https://www.dswxyjy.org.cn/n1/2026/0702/c244516-40752274.html",
+      "evidence_type": "省级党史研究机构公开战史回顾",
+      "supports": "新圩首日与后续增援、光华铺43师及接替时段、不同建制伤亡范围",
+      "accessed": "2026-11-01",
+      "original_archive_examined": false
+    },
+    "S30": {
+      "title": "湘江战役：鲜血与生命写就的英雄史诗（2）",
+      "publisher": "中国共产党新闻网；转述回忆录和《兴安县志》",
+      "url": "https://cpc.people.com.cn/GB/67481/68751/68760/4873839.html",
+      "evidence_type": "公开回顾与回忆/地方志转引；原件未阅",
+      "supports": "4师10/11/12团任务区分、红10团400余伤亡；接替和姓名异文保留",
+      "accessed": "2026-11-01",
+      "original_archive_examined": false
+    },
+    "S31": {
+      "title": "以铁血担当践行对党绝对忠诚的政治品格——湘江战役的故事",
+      "publisher": "福建省水利厅机关党委",
+      "url": "https://slt.fj.gov.cn/ztzl/dsxxjy/dsrrj/202108/t20210830_5677522.htm",
+      "evidence_type": "机关党史学习文章，非原始战斗报告",
+      "supports": "光华铺红10团与桂第15军43师的参战关系",
+      "accessed": "2026-11-01",
+      "original_archive_examined": false
+    },
+    "S32": {
+      "title": "刘亚楼：渡乌江（星火燎原撷英）",
+      "publisher": "中国军网—解放军报，2021-01-18",
+      "url": "https://www.81.cn/js_208592/jdt_208593/9969294.html",
+      "evidence_type": "公开发表回忆文章，非已核原始战斗命令",
+      "supports": "江界河夜渡5人及轻机枪、2日约9时与3日9时记述、首批3筏与中流前损失范围",
+      "accessed": "2026-11-01",
+      "original_archive_examined": false,
+      "caveat": "毛正华与S05毛振华写法并存；侦察宽度/流速为回忆所述估计，不是水文测绘。五人不是军委纵队，首批筏非全部兵力；同文不同频道转载不作为独立印证。",
+      "access_note": "本次核读检索返回的同文正文；原地址打开出现重定向循环，另两频道正文打开超时。检索正文可核相关节，但不声称本次查阅原始纸质版本。",
+      "alternate_urls": [
+        "https://www.81.cn/wh_208594/9969260.html",
+        "https://www.81.cn/yd_208600/9969594.html"
+      ]
+    },
+    "JL2016": {
+      "title": "第十三章　强渡嘉陵江，红四方面军开始长征",
+      "publisher": "人民网党史频道，2016-08-18",
+      "url": "http://dangshi.people.com.cn/n1/2016/0818/c406330-28647251.html",
+      "evidence_type": "公开军史叙述，非原始档案",
+      "supports": "第263团先遣、总部教导营、川军江防营与剑门关局部序列",
+      "accessed": "2026-10-29",
+      "original_archive_examined": false,
+      "caveat": "书籍叙述节选，非原始战报。人物细节、午夜表述和具体敌营身份未经档案互证。"
+    },
+    "JL2021": {
+      "title": "宽大正面上的多路突破——解析红军强渡嘉陵江战役",
+      "publisher": "中国军网，2021-10-17",
+      "url": "https://www.81.cn/2022zt/2021-10/17/content_10204931.htm",
+      "evidence_type": "公开军史叙述，非原始档案",
+      "supports": "第263团先遣与全团不同渡江阶段；宽正面三路渡江",
+      "accessed": "2026-10-29",
+      "original_archive_examined": false,
+      "caveat": "公开军事分析；50多只船及两小时为该叙述范围，不能推导全部船数、单船容量或每个渡点吞吐量。"
+    },
+    "JL2025": {
+      "title": "强渡嘉陵江",
+      "publisher": "中国共产党新闻网，张征鸿，2025-03-22",
+      "url": "https://cpc.people.com.cn/n1/2025/0322/c443712-40444339.html",
+      "evidence_type": "公开军史叙述，非原始档案",
+      "supports": "三路渡点、后续梯队、剑门关第93师与第91师一团",
+      "accessed": "2026-10-29",
+      "original_archive_examined": false,
+      "caveat": "公开军史回顾；不证明各部开局实到或逐小时命令，3套浮桥构件不等于3座已通行浮桥。"
+    },
+    "JLCNR2016": {
+      "title": "解读长征(34)：嘉陵江天险当年就这样被红军攻破",
+      "url": "https://wcm1.cnr.cn/pub/en_US/js2014/ycdj/20160918/t20160918_523142442.html",
+      "publisher": "央广军事，姜廷玉，2016-09-18",
+      "evidence_type": "公开军史分析",
+      "supports": "塔子山夜9时许及教导营，发起时段异文",
+      "accessed": "2026-10-29",
+      "original_archive_examined": false,
+      "caveat": "用于28日夜9时许与午夜的异文；本页田颂尧第25军与其他来源第29军不同，未据此改变建制。船桥数字与水文不作实测参数。"
+    },
+    "LM15_XH2016": {
+      "title": "三军大会师——红军长征三大主力会师全纪录",
+      "publisher": "新华社／中央网信办转载，2016-08-22",
+      "url": "https://www.cac.gov.cn/2016-08/22/c_1119432029.htm",
+      "evidence_type": "公开史料或地名参考，未亲核原始档案",
+      "supports": "LM15分地点、分日期会师身份与过程；仅逐项引用，不自动填初态数值",
+      "accessed": "2026-11-03",
+      "original_archive_examined": false,
+      "caveat": "公开报道及采访，未亲核原始电报；会合日期与庆祝、后续兴隆镇事件分开，文中其他阶段总数不作为本地兵额。"
+    },
+    "LM15_PLA2026": {
+      "title": "红旗漫卷六盘山",
+      "publisher": "解放军报／人民网转载，2026-11-01",
+      "url": "https://cpc.people.com.cn/n1/2026/1101/c443712-40825293.html",
+      "evidence_type": "公开史料或地名参考，未亲核原始档案",
+      "supports": "LM15分地点、分日期会师身份与过程；仅逐项引用，不自动填初态数值",
+      "accessed": "2026-11-03",
+      "original_archive_examined": false,
+      "caveat": "报道转述博物馆电报及接应史事，未亲核电报原件；22日将台堡与23日兴隆镇不同，慰问物资不等于逐单位开局库存。"
+    },
+    "LM15_GM2020": {
+      "title": "三军会宁大会师，《光芒》2020年第1期第22—23页",
+      "publisher": "甘肃省延安精神研究会／中国甘肃网",
+      "url": "https://www.gscn.com.cn/doc/003/006/910/00300691032_348ae422.pdf",
+      "evidence_type": "公开史料或地名参考，未亲核原始档案",
+      "supports": "LM15分地点、分日期会师身份与过程；仅逐项引用，不自动填初态数值",
+      "accessed": "2026-11-03",
+      "original_archive_examined": false,
+      "caveat": "已核PDF第23页图像与文字，非原始档案；7—8日先头会合地点与静宁县志办叙述存在异文，不合并为精确部署。仅采用逐项定位内容。"
+    },
+    "LM15_JN2017": {
+      "title": "红军长征过静宁",
+      "publisher": "静宁县县志办，网页标注2017-12-26",
+      "url": "https://www.gsjn.gov.cn/zjjn/jnfz/art/2022/art_f50ab4aff934446c8967070a69859278.html",
+      "evidence_type": "公开史料或地名参考，未亲核原始档案",
+      "supports": "LM15分地点、分日期会师身份与过程；仅逐项引用，不自动填初态数值",
+      "accessed": "2026-11-03",
+      "original_archive_examined": false,
+      "caveat": "地方史志公开叙述，7—8日会合地点及接应对象与其他记述有异文；保留，不据此强定钟点或用会战总数补人数。"
+    },
+    "LM15_GEOJT": {
+      "title": "将台堡镇现代地名参考",
+      "publisher": "维基百科地名页，2026-11-03核读",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B0%86%E5%8F%B0%E5%A0%A1%E9%95%87",
+      "evidence_type": "公开史料或地名参考，未亲核原始档案",
+      "supports": "LM15分地点、分日期会师身份与过程；仅逐项引用，不自动填初态数值",
+      "accessed": "2026-11-03",
+      "original_archive_examined": false,
+      "caveat": "仅采用现代镇位置35.81754,105.83963作粗定位，不混用高德坐标、不作为1936年部队实测或纪念碑精确位置。"
+    },
+    "XJ_OCT8_SH2026": {
+      "title": "伟大的出发 永远的长征⑥：中共中央和中央红军主力集结于都（一）",
+      "publisher": "上海党史网，来源党史镜报，2026-10-13",
+      "url": "https://www.ccphistory.org.cn/shds/dsxx/content/064b44dc-971a-4c00-a790-895b669edfbc.html",
+      "evidence_type": "官方公开统计重排表（非档案原件影印）",
+      "supports": "1934-10-08各列现有、拟补充和含计划小计；不证实11月实力或空间部署",
+      "accessed": "2026-11-04",
+      "original_archive_examined": false,
+      "caveat": "限1934-10-08的表列对象；不是1934年11月湘江开局人数，不证明拟补充已入队或部队空间到场，不向师团摊配，不作为战斗减员。公开重排表已核读，原件影印、单位注记与统计是否覆盖全部附属人员仍待复核。 图像：https://cms.odb.sh.cn/shds/upload/16d48e93-9a6e-477d-bfaa-ec68bcdff85d.jpg；SHA-256=6d39f46a072ed9b0f0eeea3bf753391d9308797499665424134a7575cd2efa94"
+    },
+    "XJ_RED34_2022": {
+      "title": "湘江战役34师幸存的3位开国将军",
+      "publisher": "中国共产党新闻网，2022-11-08",
+      "url": "https://cpc.people.com.cn/n1/2022/1108/c443712-32561457.html",
+      "evidence_type": "公开回顾／研究参与者书评，非档案原页",
+      "supports": "具名单位、任务与减员统计口径；不证明完整部署",
+      "accessed": "2026-11-04",
+      "original_archive_examined": false,
+      "caveat": "公开回顾可核身份、上级和接防命令；突围日期与其他记述有待复核，不采作强制定时结局。原HTML按GB18030核读，非UTF-8乱码提取。"
+    },
+    "XJ_PLA2026": {
+      "title": "湘江战役重要研究成果报告",
+      "publisher": "褚银，解放军报2026-01-29第12版",
+      "url": "https://rmt-static-publish.81.cn/file/20260129/5b2fb5208e44186f0e61997f8a3bc52b.pdf",
+      "evidence_type": "公开回顾／研究参与者书评，非档案原页",
+      "supports": "具名单位、任务与减员统计口径；不证明完整部署",
+      "accessed": "2026-11-04",
+      "original_archive_examined": false,
+      "caveat": "研究参与者介绍资料选编，非已阅全书或原始档案；可考部分损失、出发至战役后减员及阵亡不可混用。PDF原页已核看。"
+    },
+    "LM_GZ_MEETINGS": {
+      "title": "红军长征中党中央在贵州召开的5次重要会议",
+      "publisher": "贵州省机关事务管理局公开转载",
+      "url": "https://jgsw.guizhou.gov.cn/ztzlx/dsxx/202103/t20210329_67602494.html",
+      "evidence_type": "公开党史回顾",
+      "supports": "猴场会议跨日记载及报告制度、遵义会议组织决定、2月5日常委分工",
+      "caveat": "按相应会议小节使用。报道中的总结性判断与会议决定的文字分列。",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "LM_ZUNYI_PROVENANCE": {
+      "title": "我所经历的“遵义政治局扩大会议传达提纲”认定过程及对相关问题的辨析",
+      "publisher": "中央党史和文献研究院网站",
+      "url": "https://www.dswxyjy.org.cn/n1/2025/0613/c427167-40500001.html",
+      "evidence_type": "文献考辨并引录手稿",
+      "supports": "陈云提纲所记组织决定，手稿认定及形成时间的异议",
+      "caveat": "网页为手稿引录和认定过程回顾，仍有成稿时间、地点和用途的不同看法。",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "LM_YN_ZHAXI": {
+      "title": "中共云南地方党史20件大事",
+      "publisher": "中共云南省委党史研究室",
+      "url": "https://www.ynds.yn.gov.cn/html/2016/dangshiyanjiu_0819/147.html",
+      "evidence_type": "地方党史综述",
+      "supports": "2月5日常委再分工、2月8日大河滩会议通过决议",
+      "caveat": "采用网页所列事件层次和日期，不推定小时。",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "LM_RED25_HEJIA": {
+      "title": "何氏祠与红二十五军长征",
+      "publisher": "中共信阳市委组织部",
+      "url": "https://www.hnxydj.gov.cn/s/dangneiwenhua/hongqisong/2019-10-25/4760.html",
+      "evidence_type": "纪念场所回顾",
+      "supports": "何家冲预备会议与出发宣言、11月16日出发；概述式合记9月15日抵达和会师",
+      "caveat": "回顾材料用于出发与场所。永坪段压缩了到达与会合，须与逐日来源对读。",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "LM_RED25_CHEN": {
+      "title": "我在西北经历的三次红军大会师",
+      "publisher": "中央党史和文献研究院网站刊载陈鹤桥回忆",
+      "url": "https://www.dswxyjy.org.cn/n/2014/0121/c244516-24182609.html",
+      "evidence_type": "亲历者回忆",
+      "supports": "从何家冲出发日期及永坪9月15日至18日连续记载",
+      "caveat": "亲历者事后回忆，按其日期标注会议、会师及庆祝各事项，不能据此补入钟点。",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "WUXH2016": {
+      "title": "乌蒙山回旋战：绝境之中闯生路",
+      "publisher": "新华社，潘泽庆、李兵峰、马艺，2016-10-07",
+      "url": "https://www.xinhuanet.com/politics/2016-10/07/c_1119669243.htm",
+      "evidence_type": "公开战史回顾",
+      "supports": "撤出毕节、野马川会议与3月4日、6日、8日的日级叙述",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "WULPS": {
+      "title": "《六盘水市大事记》第49页",
+      "publisher": "六盘水市档案馆公开电子版",
+      "url": "https://dag.gzlps.gov.cn/ztzl/cqjd/202106/P020210624541937450441.pdf",
+      "evidence_type": "地方大事记",
+      "supports": "盘县地域内3月28日和29日的分项记录、3月30日盘县会议",
+      "caveat": "第49页为书内页码。采用地方年表的事件日期，未经会议原件校读。",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "WUMCT2021": {
+      "title": "会议审时势，决策明方向",
+      "publisher": "文化和旅游部党史专题，2021-09-29",
+      "url": "https://zhuanti.mct.gov.cn/history_detail/773.html",
+      "evidence_type": "专题展陈叙述",
+      "supports": "分别叙述3月28日红二军团进抵盘县、29日红六军团进抵亦资孔，以及随后召开的盘县会议",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "WUDSW2026": {
+      "title": "纪念中国工农红军长征胜利90周年",
+      "publisher": "中共中央党史和文献研究院专题图集",
+      "url": "https://www.dswxyjy.org.cn/GB/427277/462086/index.html",
+      "evidence_type": "官方展陈时间线",
+      "supports": "图集将乌蒙山区回旋战记为1936年3月2日至29日",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "JS35_YN2025": {
+      "title": "寻访红军过禄劝皎平渡口的足迹",
+      "publisher": "中共云南党史网，2025",
+      "url": "https://www.ynds.yn.gov.cn/html/2025/zhongyanghongjunqiaodujinshajiang_0428/1002831.html",
+      "evidence_type": "党史专题回顾",
+      "supports": "4月29日指示和5月3日至9日中央红军大部从皎平渡过江",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "JS35_YN2016": {
+      "title": "巧渡金沙江，红军主力胜利大转移",
+      "publisher": "中共云南党史网，2016",
+      "url": "https://www.ynds.yn.gov.cn/html/dangshiyanjiu/2016/10/22/680462a0-eea3-40d1-9676-3d4eeb8bfaf6.html",
+      "evidence_type": "采访与党史回顾",
+      "supports": "4月29日后的三路安排和5月3日至9日皎平渡渡运",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "JS36_YN2021": {
+      "title": "红二、红六军团四进云南征战回顾",
+      "publisher": "云南网，李彦垒、齐卫平，2021-10-26",
+      "url": "https://m.yunnan.cn/system/2021/10/26/031732989.shtml",
+      "evidence_type": "署名历史回顾",
+      "supports": "4月25日前卫抵达、26日渡江、27日主力与28日后卫分列",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "BZ_CHAPTER_2016": {
+      "title": "第二十三章　红四方面军南下川康边",
+      "url": "https://dangshi.people.com.cn/n1/2016/0902/c406330-28687932.html",
+      "publisher": "人民网党史频道，2016-09-02",
+      "evidence_type": "公开书籍节选",
+      "supports": "百丈战斗19日进入高潮及战至21日的报道范围",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "BZ_JIN_MEMOIR": {
+      "title": "金昭典长征回忆录（第三部分）",
+      "url": "https://hajnd.org.cn/Item/1015_3.aspx",
+      "publisher": "湖北红安革命纪念地管理中心公开文本",
+      "evidence_type": "亲历者回忆刊本",
+      "supports": "21日黑竹关前锋部队后撤",
+      "caveat": "记录所叙前锋部队，无法据此确定百丈地区各单位同日全部退出。",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "ZL_RANGE_2022": {
+      "title": "党中央在西北建立革命根据地的奠基礼",
+      "url": "https://dangshi.people.com.cn/n1/2022/0117/c436975-32332657.html",
+      "publisher": "人民网党史学习教育专题，2022-01-17",
+      "evidence_type": "公开党史回顾",
+      "supports": "综述采用11月21日至26日，另列23日午夜土寨残部突围",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "ZL_FOLLOWUP_MEMOIR": {
+      "title": "欧致富：抬着将军战直罗",
+      "url": "https://www.81.cn/wh_208594/9975365.html",
+      "publisher": "中国军网／解放军报，欧致富",
+      "evidence_type": "亲历回忆与编者说明",
+      "supports": "编者导语将镇内战斗和随后截至26日的行动分开叙述",
+      "caveat": "26日范围据编者导语。与11月24日收束的军史回顾日期并列。",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "LM_RED25_NY": {
+      "title": "英雄业绩炳史册 丰碑永矗七里岗",
+      "url": "https://www.nydi.gov.cn/sitesources/nysjwjw/page_pc/qlnyjsjxs/ljwhzpzb/article1f8e52a52e44457f936069efc3b3ea2e.html",
+      "publisher": "南阳市纪委监委网站",
+      "evidence_type": "地方历史回顾",
+      "supports": "11月26日独树镇七里岗和27日拂晓进入伏牛山东麓",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "LM_RED25_YJH": {
+      "title": "庾家河战斗：彻底粉碎国民党军的追堵计划",
+      "url": "https://www.81.mil.cn/js_208592/16357533.html",
+      "publisher": "中国军网",
+      "evidence_type": "公开军史回顾",
+      "supports": "12月10日上午庾家河会议与程子华、徐海东负伤",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "LM_RED25_PLA2026": {
+      "title": "红二十五军长征",
+      "url": "https://www.81.mil.cn/yljnt_208627/lsda_208656/16499156.html",
+      "publisher": "中国军网",
+      "evidence_type": "公开军史回顾",
+      "supports": "8月21日泾川四坡村事件与吴焕先牺牲",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "LM15_JN_MINTAO": {
+      "title": "红军长征过静宁",
+      "url": "https://www.gsjn.gov.cn/zjjn/jnfz/art/2022/art_f50ab4aff934446c8967070a69859278.html",
+      "publisher": "静宁县人民政府网",
+      "evidence_type": "地方历史回顾",
+      "supports": "岷洮西战役8月5日至9月7日的叙述范围",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "LM15_HADAPU_2016": {
+      "title": "红二方面军长征在甘肃的历程",
+      "url": "https://dangshi.people.com.cn/n1/2016/1020/c85037-28794827.html",
+      "publisher": "人民网党史频道，2016-10-20",
+      "evidence_type": "公开党史回顾",
+      "supports": "9月1日红二方面军总指挥部和红二军先头部队到达哈达铺",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "LM03_TUCHENG": {
+      "title": "“土城会议”——拉开四渡赤水的序幕",
+      "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/16440082.html",
+      "publisher": "国防部网站",
+      "evidence_type": "公开历史回顾或图集",
+      "supports": "所引1月20日计划的文书名称及日期",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "LM03_PARTY_TIMELINE": {
+      "title": "纪念中国工农红军长征胜利90周年",
+      "url": "https://www.dswxyjy.org.cn/GB/427277/462086/index.html",
+      "publisher": "中共中央党史和文献研究院",
+      "evidence_type": "公开历史回顾或图集",
+      "supports": "2月24日至28日桐梓、娄山关和遵义的图集说明",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "LM07_GRASSLAND_CHAPTER": {
+      "title": "第十七章　过草地",
+      "url": "https://dangshi.people.com.cn/n1/2016/0826/c406330-28669055.html",
+      "publisher": "人民网党史频道，2016-08-26",
+      "evidence_type": "公开历史回顾或图集",
+      "supports": "包座前置日期中的24日深夜另说",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "LM05_XINHUA_2016": {
+      "title": "雄关漫道真如铁——重走红军长征路纪行",
+      "url": "https://dangshi.people.com.cn/n1/2016/1012/c85037-28772616.html",
+      "publisher": "人民网党史频道",
+      "evidence_type": "公开历史回顾或图集",
+      "supports": "5月24日晚安顺场先遣行动的公开回顾",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false
+    },
+    "LM06_LIANGHEKOU_1935": {
+      "title": "中共中央政治局关于一、四方面军会合后的战略方针决定（刊本）",
+      "url": "https://www.openstax.marxists.info/chinese/pdf/ccp/2/1-10a.pdf",
+      "publisher": "《中共中央文件选集》公开镜像",
+      "supports": "两河口会议后形成的书面决定及其文书性质",
+      "evidence_type": "公开文书刊本",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false,
+      "caveat": "刊本用于查证文书。本次未核原件，现场会议至文书通过有独立日期。",
+      "evidence_kind": "archive_publication"
+    },
+    "LM06_LIANGHEKOU_DATES": {
+      "title": "党史百年·天天读：6月26日两河口会议",
+      "url": "https://www.dswxyjy.org.cn/GB/434461/434467/434691/index.html",
+      "publisher": "中共中央党史和文献研究院",
+      "supports": "6月26日会议与6月28日书面决定的日期",
+      "evidence_type": "公开史料回顾",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false,
+      "caveat": "回顾提供日级过程，未载两个节点的具体钟点。"
+    },
+    "LM06_SHAWO_HEADQUARTERS": {
+      "title": "长征前后红军中为什么有两个总政治部？",
+      "url": "https://dangshi.people.com.cn/n/2015/0225/c85037-26595445.html",
+      "publisher": "人民网党史频道",
+      "supports": "沙窝会议商定恢复红一方面军总部，8月8日正式恢复及指挥任命",
+      "evidence_type": "公开史料回顾",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false,
+      "caveat": "组织沿革日期，不能据此推定总部或部队已经在某地点展开。"
+    },
+    "LM06_SHAWO_RESOLUTION": {
+      "title": "中央关于一、四方面军会合后的政治形势与任务的决议",
+      "url": "https://www.ccphistory.org.cn/shds/czzdzwt/content/6b74262c-13b1-4da1-a20e-ac27c1996dc9.html",
+      "publisher": "上海党史网",
+      "supports": "选编说明载8月4—6日沙窝会议及会址区域",
+      "evidence_type": "公开史料回顾",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false,
+      "caveat": "此处按选编说明定位会议区间，决议与各项机构恢复日期另查。"
+    },
+    "LM06_SUMMER_PLAN_DATE": {
+      "title": "党史上的今天：8月3日",
+      "url": "https://www.forestry.gov.cn/lyj/1/dszl/20260803/683021.html",
+      "publisher": "国家林业和草原局",
+      "supports": "夏洮计划制定日期及两路军编成",
+      "evidence_type": "公开史料回顾",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false,
+      "caveat": "计划所载组织关系与实际到达日期分列。"
+    },
+    "LM06_GRASSLAND_DEPARTURE": {
+      "title": "1935年8月21日，红一、四方面军开始穿越草地",
+      "url": "https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11735370.html",
+      "publisher": "盐田档案与史志信息网",
+      "supports": "8月21日从毛儿盖出发及8月27日巴西方向的另一记述",
+      "evidence_type": "公开史料回顾",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false,
+      "caveat": "集体节点不能外推为逐部队的逐时行程。"
+    },
+    "LM06_JINGNING_GAZETTEER": {
+      "title": "红军长征过静宁",
+      "url": "https://www.gsjn.gov.cn/zjjn/jnfz/art/2022/art_f50ab4aff934446c8967070a69859278.html",
+      "publisher": "静宁县县志办",
+      "original_archive_examined": false,
+      "evidence_type": "公开史料回顾",
+      "supports": "懋功会师后两方面军合计兵力概数",
+      "accessed": "2026-11-24（复核留存正文）",
+      "caveat": "地方史志回顾。总兵力为两方面军会师后的概数，未附同期点名册或分部实力表。"
+    },
+    "JS36_WENLV_2021": {
+      "title": "追寻长征足迹 重走丽江石鼓红军渡口",
+      "url": "http://m.wenlvnews.com/p/527691.html",
+      "publisher": "文旅头条",
+      "original_archive_examined": false,
+      "evidence_type": "公开史料回顾",
+      "supports": "石鼓各渡口全阶段累计完成人数",
+      "accessed": "2026-11-24（复核留存正文）",
+      "caveat": "地方公开报道的网页留存文本。所述人数为阶段总量的概数，未查各渡口名册和分日记录。"
+    },
+    "LM05_WAR_REPORT_186": {
+      "title": "大渡河沿岸胜利的总结",
+      "publisher": "红一军团政治部《战士》第186期，1935年6月3日。见中共中央文献研究室编《建党以来重要文献选编》第十二册",
+      "url": "https://en.marxists.info/chinese/pdf/ccp/3/12.pdf",
+      "evidence_type": "同期刊物的文献选编刊本",
+      "supports": "第（3）节关于泸定桥先行过桥者人数的同期记述",
+      "caveat": "依据文献选编刊本核读。馆藏原报及同一分队的逐员名单未核。",
+      "accessed": "2026-11-27",
       "original_archive_examined": false
     }
   }

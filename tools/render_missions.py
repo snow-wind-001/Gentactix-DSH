@@ -3,12 +3,20 @@ import argparse
 import json
 import math
 from pathlib import Path
-import re
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = ['delay', 'delay', 'assault', 'breakout', 'assault', 'delay', 'assault',
             'delay', 'breakout', 'assault', 'assault', 'breakout', 'delay', 'rail',
             'underground', 'assault', 'assault', 'air', 'air', 'reception']
+# Published synthetic exercise clocks are fixed model inputs. Adding historical
+# events must not retime another instance of an existing exercise identity.
+INITIAL_DATES = {
+    'AJ01':'1937-08-13', 'AJ02':'1937-09-25', 'AJ03':'1937-09-23', 'AJ04':'1938-03-23',
+    'AJ05':'1938-03-23', 'AJ06':'1938-10-24', 'AJ07':'1938-10-06', 'AJ08':'1939-09-14',
+    'AJ09':'1941-09-07', 'AJ10':'1941-12-24', 'AJ11':'1939-12-04', 'AJ12':'1944-01-01',
+    'AJ13':'1944-06-22', 'AJ14':'1940-07-22', 'AJ15':'1942-05-01', 'AJ16':'1944-04-12',
+    'AJ17':'1944-03-05', 'AJ18':'1945-04-09', 'AJ19':'1945-01-27', 'AJ20':'1945-08-09',
+}
 GOALS = {'assault': '红方控制目标区，蓝方无可用编组在区内，连续保持两轮',
          'air': '在空中支援影响到货条件下控制目标区两轮',
          'delay': '坚持至截止回合，红方至少两个编组仍有人员，蓝方未进入后方出口600米内',
@@ -27,8 +35,7 @@ def render():
         def pos(x, y):
             return {'lat': round(lat + y / 111.32, 6), 'lng': round(lng + x / (111.32 * math.cos(math.radians(lat))), 6)}
         source = '教学合成初态：人数、库存、局部坐标、钟点与系数均为假设，非历史实际部署；未完成历史地图配准'
-        date = next((e['date'] for e in s['events'] if re.fullmatch(r'\d{4}-\d{2}-\d{2}', e['date'])),
-                    re.search(r'\d{4}', s['name'])[0] + '-01-01')
+        date = INITIAL_DATES[s['id']]
         spec = {'id': s['id'] + '-local-v1', 'battle': s['name'], 'title': s['name'] + '／局部教学演习',
                 'profile': profile, 'source_ids': s['sources'], 'assumptions': source,
                 'time_step': '30分钟', 'deadline_turn': 4, 'required_turns': 2, 'ceasefire_turn': 2,

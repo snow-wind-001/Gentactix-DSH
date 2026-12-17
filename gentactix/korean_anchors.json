@@ -19,6 +19,11 @@
       "title": "Korean War Educator: Martin Markley outpost grid conversions",
       "url": "https://thekwe.org/topics/outpost_wars/outpost_wars_korea.htm",
       "note": "只录地名、格网与坐标事实；网页未说明大地基准。"
+    },
+    "korean-weather-station": {
+      "name": "韩国气象资料铁原观测点",
+      "url": "https://www.codil.or.kr/filebank/original/RK/OTKCRK181127/OTKCRK181127.pdf",
+      "note": "现代观测点仅用于地名工作范围，不代表1951年作战阵地。"
     }
   },
   "identity_references": [
@@ -31,8 +36,8 @@
       "url": "https://webdoc.sub.gwdg.de/ebook/p/2005/CMH_2/www.army.mil/cmh-pg/books/korea/truce/map6.gif"
     },
     {
-      "title": "US Army: Truce Tent and Fighting Front, chapterXXII (Kumsong)",
-      "url": "https://webdoc.sub.gwdg.de/ebook/p/2005/CMH_2/www.army.mil/cmh-pg/books/korea/truce/ch22.htm"
+      "title": "US Army: Truce Tent and Fighting Front, chapterXXI (The Last Offensive, Kumsong)",
+      "url": "https://webdoc.sub.gwdg.de/ebook/p/2005/CMH_2/www.army.mil/cmh-pg/books/korea/truce/ch21.htm"
     },
     {
       "title": "Australian War Memorial: Battle for Maryang San",
@@ -453,6 +458,19 @@
       "source_dms": "N38 23 20.53 E127 44 45.07",
       "uncertainty_km": 1,
       "note": "Martin Markley换算表；原网页未交代大地基准，按约1公里工作不确定度使用，非工事级测绘。"
+    },
+    "cheorwon": {
+      "name": "抗美援朝-中线-铁原",
+      "coordinates": [
+        38.14788,
+        127.3042
+      ],
+      "kind": "现代地名参考点",
+      "source": "korean-weather-station",
+      "source_url": "https://www.codil.or.kr/filebank/original/RK/OTKCRK181127/OTKCRK181127.pdf",
+      "source_name": "韩国气象资料铁原观测点",
+      "uncertainty_km": 2,
+      "note": "现代铁原气象站位置，仅用于地图工作范围和地名检索，不代表1951年部队部署、工事或铁原城区边界。"
     }
   },
   "campaigns": {
@@ -496,7 +514,8 @@
         "chuncheon",
         "hyonni",
         "inje",
-        "whitehorse"
+        "whitehorse",
+        "cheorwon"
       ]
     },
     "抗美援朝-夏秋季防御战役-1951.08.18至1951.10.22": {

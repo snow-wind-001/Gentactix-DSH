@@ -1,0 +1,119 @@
+﻿场景,封存版本,上级标识,档案名称,实际列出的直属条目数,覆盖声明引用次数,覆盖声明来源标识（去重）,本版复核登记来源,复核登记定位,空名单项目原文复读（其余行未在本轮复读）,复核补充来源标识,复核补充来源定位
+AJ01-shanghai,1.1.7,ww2.cn.armygroup9,第9集团军司令部,2,2,SH_ARCHIVE,SH_ARCHIVE,专题导言，第9集团军第87、88师等部向上海推进段,,,
+AJ02-taiyuan,1.1.4,ww2.cn.corps9,第9军指挥部,1,2,TY_REVIEW,TY_REVIEW,10月13日起忻口正面及具名将领段,,TY_HAO_DOC,日记介绍的忻口防御部署段
+AJ03-pingxingguan,1.1.7,ww2.cn.division115,八路军第115师指挥部,4,4,PXG_DEPLOY,PXG_DEPLOY,恭王府博物馆文章具体部署段及后续独立团记述,,,
+AJ03-pingxingguan,1.1.7,ww2.jp.division5,日军第5师团指挥部,1,2,PXG_DEPLOY,PXG_DEPLOY,恭王府博物馆文章9月21日与25日两处，所记第21旅团和相关部队,,,
+AJ03-pingxingguan,1.1.7,ww2.jp.brigade21,日军第21旅团指挥部,1,2,PXG_DEPLOY / PXG_JAPAN,PXG_DEPLOY,恭王府博物馆文章9月21日记述及25日第21旅团与辎重叙述,,PXG_JAPAN,转引日方资料的第21联队辎重部队与兵站汽车队分列处
+AJ03-pingxingguan,1.1.7,ww2.jp.regiment21,日军步兵第21联队指挥部,1,2,PXG_JAPAN,PXG_JAPAN,转引日方资料的第21联队大行李队条目及小结,,,
+AJ04-xuzhou,1.3.9,ww2.jp.division5,日军第5师团,1,2,XZ_ARCHIVE,XZ_ARCHIVE,导言两师团方向及坂本支队参与段,,JACAR_C11111465700 / JACAR_C11110927600,卷内条目 C11111465700，1938年4月1日至5月15日，作成者栏 / 条目 C11110927600，4月1日日次
+AJ04-xuzhou,1.3.9,ww2.jp.division10,日军第10师团,1,2,XZ_ARCHIVE,XZ_ARCHIVE,导言津浦路线第10师团及随后濑谷支队段,,JACAR_C11110927600,条目 C11110927600，4月1日日次
+AJ05-taierzhuang,1.1.6,ww2.jp.division5,日军第5师团,1,2,XZ_ARCHIVE,XZ_ARCHIVE,导言3月临沂与后续坂本支队记述,,JACAR_C11111465700 / JACAR_C11110927600,卷内条目 C11111465700，1938年4月1日至5月15日，作成者栏 / 条目 C11110927600，4月1日日次
+AJ05-taierzhuang,1.1.6,ww2.jp.division10,日军第10师团,1,2,TEZ_DAY / XZ_ARCHIVE,TEZ_DAY,3月24日至28日台儿庄守城与濑谷支队段,,JACAR_C11110927600,条目 C11110927600，4月1日日次
+AJ06-wuhan,1.6.22,ww2.jp.division10,日军第10师团,1,1,WH_WUXI,WH_WUXI,网页末部武汉保卫战叙述，北线第2军及第10师的段落,,WH_ZX_DABIE8,2025年第8期印刷第39页右栏末段；第42页分别述及师团与冈田支队
+AJ06-wuhan,1.6.22,ww2.cn.army71,第71军,3,1,WH_ZX_DABIE7,WH_ZX_DABIE7,2025年第7期印刷第31页左栏第71军段、第33页第88师记述及第34页第87师记述,,,
+AJ06-wuhan,1.6.22,ww2.cn.army59,第59军,2,1,WH_ZX_DABIE8,WH_ZX_DABIE8,2025年第8期印刷第40页右栏第59军段及12日两师记载，第41页相关文字,,,
+AJ06-wuhan,1.6.22,ww2.cn.army30,第30军,2,1,WH_ZX_DABIE7,WH_ZX_DABIE7,2025年第7期印刷第33页左栏，第30军第30师与随后第31师两句,,,
+AJ06-wuhan,1.6.22,ww2.cn.army42,第42军,1,1,WH_ZX_DABIE7,WH_ZX_DABIE7,2025年第7期印刷第33页左栏，第42军第27师和第51军并列处,,,
+AJ06-wuhan,1.6.22,ww2.jp.division16,日军第16师团,1,1,WH_ZX_DABIE7,WH_ZX_DABIE7,2025年第7期印刷第31页师团主力段和第33页左栏17日所记筱原支队,,,
+AJ07-wanjialing,2.3.26,ww2.cn.army4,第4军,1,1,WJL_GUO,WJL_GUO,印刷第118页第4军第90师句、第119页所记第4军一部,,,
+AJ07-wanjialing,2.3.26,ww2.cn.army66,第66军,2,1,WJL_GUO,WJL_GUO,印刷第118页的10月6日记述及第119页的10月7日参战段,,WJL_ACCOUNT / WJL_SAAC_ARMY66_REPORT / WH_TABLE3_JOURNAL_2016 / WJL_SICHUAN_29_AFFILIATION / WJL_GUO119_DIGITAL_REVIEW / WJL_ZHANG1978_BOOK_CATALOG / WJL_XUE_NLC55174 / WJL_WU1940_NLC66_CH2 / WJL_SAAC_ARMY66_BODY_P3,正文“10月7日”开头段，仅核读该段所列师号与投入范围 / 万家岭大捷专题单件题录 / 第72页表三，第九战区下第1兵团第66军支系与第2兵团第30集团军支系 / 印刷第237页（PDF第135页）左栏第二十九集团军段 / 印刷第119页（PDF第9页）10月7日段；第一个师号后第二个师号的末位；段尾注 / 书目著者、出版者与出版年；第320页线索另见郭代习论文印刷第119页页脚第8注 / 第五节「南潯會戰」，纸本第8页末段及第9页首段（PDF第13、14页） / 纸本第34—35页（PDF第63—64页） / 公开影像第3张（纸页右半部，「乙、我軍方面」标题左邻首列）
+AJ07-wanjialing,2.3.26,ww2.cn.army74,第74军,2,1,WJL_GUO,WJL_GUO,印刷第118页的10月6日记述及第119页的10月7日至8日参战段,,,
+AJ07-wanjialing,2.3.26,ww2.cn.army32,第32军,3,1,WJL_GUO,WJL_GUO,印刷第118页下半部参战部队列举中第32军与三个师,,,
+AJ07-wanjialing,2.3.26,ww2.jp.division106,日军第106师团,1,1,WJL_ARCHIVE,WJL_ARCHIVE,国家档案局专题导言第2至3段，师团主力及所涉联队,,WJL_GUO,印刷第117页上段，第123联队一部的记载
+AJ07-wanjialing,2.3.26,ww2.jp.division27,日军第27师团,1,1,WJL_ARCHIVE,WJL_ARCHIVE,国家档案局专题导言第2段，第27师团一部,,WJL_GUO,印刷第119页首段，师团留置的佐枝支队
+AJ07-wanjialing,2.3.26,ww2.cn.army18,第18军,1,1,WJL_GUO,WJL_GUO,印刷第118页下半部第18军及第60师，第119页首段第60师记载,,,
+AJ07-wanjialing,2.3.26,ww2.cn.army64,第64军,1,1,WJL_GUO,WJL_GUO,印刷第118页下半部第64军第187师一项,,,
+AJ07-wanjialing,2.3.26,ww2.cn.army72,第72军,1,1,WJL_GUO,WJL_GUO,印刷第118页下半部第72军、新编第15师；第119页首段新编师记载,,WJL_SICHUAN_MAJOR_BATTLES / WJL_ARMY72_RETROSPECT / WH_TABLE3_JOURNAL_2016 / WJL_CHANGSHA_1941_CHART / WJL_WU1940_NLC_OCT5_NEW13_NEW15,印刷第237页（分篇PDF第135页）第三十集团军编成段 / “1938年由川系刘湘集团新组建”段，编建与1939年初对调两处 / 第72页表三，第九战区下第1兵团第66军支系与第2兵团第30集团军支系 / 印刷第42页（PDF第10页）图二及其图注 / 第二编第二章第一节，纸本第31页（PDF第60页）十月五日段首、第32页（PDF第61页）戊项括注
+AJ07-wanjialing,2.3.26,ww2.cn.army78,第78军,1,1,WJL_GUO,WJL_GUO,印刷第118页下半部第78军、新编第13师；第119页首段新编师记载,,WJL_SICHUAN_MAJOR_BATTLES / WJL_ARMY72_RETROSPECT / WH_TABLE3_JOURNAL_2016 / WJL_CHANGSHA_1941_CHART / WJL_WU1940_NLC_OCT5_NEW13_NEW15,印刷第237页（分篇PDF第135页）第三十集团军编成段 / “1938年由川系刘湘集团新组建”段，编建与1939年初对调两处 / 第72页表三，第九战区下第1兵团第66军支系与第2兵团第30集团军支系 / 印刷第42页（PDF第10页）图二及其图注 / 第二编第二章第一节，纸本第31页（PDF第60页）十月五日段首、第32页（PDF第61页）戊项括注
+AJ07-wanjialing,2.3.26,ww2.cn.division161,第161师,1,1,WJL_GUO,WJL_GUO,印刷第119页10月7日段，第159师与另一师一部并列处,,WJL_SICHUAN_29_AFFILIATION / WJL_GUO119_DIGITAL_REVIEW / WJL_ZHANG1978_BOOK_CATALOG / WJL_SAAC_ARMY66_BODY_P3,印刷第237页（PDF第135页）左栏第二十九集团军段 / 印刷第119页（PDF第9页）10月7日段；第一个师号后第二个师号的末位；段尾注 / 书目著者、出版者与出版年；第320页线索另见郭代习论文印刷第119页页脚第8注 / 公开影像第3张（纸页右半部，「乙、我軍方面」标题左邻首列）
+AJ07-wanjialing,2.3.26,ww2.cn.division142,第142师,1,1,WJL_GUO,WJL_GUO,印刷第119页后段与第120页，分别记第142师欠一团的两段,,,
+AJ07-wanjialing,2.3.26,ww2.jp.division101,日军第101师团,1,1,WJL_GUO,WJL_GUO,印刷第116页首段，第149联队原属与会合后的统一指挥句,,,
+AJ08-changsha1,1.2.5,ww2.cn.corps52,第52军指挥部,2,2,CS_STUDY,CS_STUDY,第一次长沙会战湘北方向及新墙河防御段,,CS_HUNAN_ARCHIVE,列第一次长沙会战的部队番号段
+AJ11-kunlun,1.1.5,ww2.cn.corps5,第5军指挥部,1,2,KL_ARCHIVE / KL_MEMOIR,KL_ARCHIVE,北路部队编成及12月18日第五军反攻段,,KL_MEMOIR,12月18日清晨第五军及荣誉第1师段
+AJ13-hengyang,1.1.4,ww2.cn.corps10,第10军指挥部,1,2,HY_LOCAL,HY_LOCAL,张家山段所列第10军、预备第10师及第30团,,,
+AJ13-hengyang,1.1.4,ww2.cn.reserve_division10,预备第10师指挥部,1,2,HY_LOCAL,HY_LOCAL,张家山6月28日至7月14日第30团记载,,,
+AJ14-hundred,1.1.6,ww2.cn.brigade385,八路军第129师第385旅指挥部,2,2,BT_YANGQUAN,BT_YANGQUAN,开头百团大战第一阶段、385旅第14与第769团段,,,
+AJ14-hundred,1.1.6,ww2.jp.independent_brigade4,日军独立混成第4旅团指挥系统,1,2,BT_YANGQUAN,BT_YANGQUAN,阳泉第4独立混成旅团驻军与狮脑山防御叙述,,BT_JACAR_15_HISTORY / BT_JACAR_15_STAFF / BT_EHIME_15_GARRISON / BT_YQ_GARRISON,公开扫描件 PDF 第25、26页，影像帧0994、0995的年份与第三中队栏 / PDF 第11—15页，影像帧1055—1059，表头日期与本部、第一至第四中队标题 / 三　その他の郷土編成部隊，独立步兵第15大队段的编入及昭和十五年八月两段 / 阳泉车站与日军驻军段
+AJ15-jizhong,1.1.4,ww2.jp.division110,日军第110师团司令部,1,2,JZ_OOB,JZ_OOB,敌我战役部署所引日方计划，直接参加、配合两类部队,,,
+AJ15-jizhong,1.1.4,ww2.jp.division26,日军第26师团司令部,1,2,JZ_OOB,JZ_OOB,敌我战役部署所引日方计划中的坂本支队配属条目,,JZ_SAKAMOTO_PLAN_TRANSLATION / JZ_SAKAMOTO_FIRST_PERIOD_TRANSLATION / JZ_SAKAMOTO_JACAR_STAFF,影印本印刷第148页（PDF第156页）“直接参加作战的部队”项，坂本支队一行 / 影印本印刷第154页（PDF第162页）第一期作战下的白泷部队段 / C13032136100 馆藏题录及内容栏表首，所属簿册 C13032134100
+AJ15-jizhong,1.1.4,ww2.jp.independent_brigade7,日军独立混成第7旅团司令部,1,2,JZ_OOB,JZ_OOB,敌我战役部署所引直接参加的计划及随后小川部队记述,,,
+AJ15-jizhong,1.1.4,ww2.jp.independent_brigade9,日军独立混成第9旅团司令部,1,2,JZ_OOB,JZ_OOB,敌我战役部署直接参加条目及后文池上部队相关段,,,
+AJ16-counter1944,1.1.4,ww2.cn.huaihai_detachment4,淮海军分区第4支队指挥部,1,2,GY_MEMOIR,GY_MEMOIR,高杨战役小节开头的番号沿革及1944年4月19日至20日记述,,,
+AJ17-cheqiao,1.4.8,ww2.cn.new4_division3,新四军第3师北侧策应指挥机构,1,2,CQ_LOCAL2024,CQ_LOCAL2024,第3师友邻方向及车桥战役部署相关段,,CQ_1941_BRIGADE_REPORT / CQ_HUAIAN_CONTEXT / CQ_DIVISION_REPORT_NEIGHBOR_PLAN_PAGE16 / CQ_SU_MEMOIR_THIRD_DIVISION_PAGE103 / CQ_YE_MEMOIR_SEVENTH_BRIGADE_PAGE106 / CQ_HUAIRENDA_2021_ZHUWEIZI_REG20 / CQ_CNR_2020_RED_FIRST_COMPANY,PDF第11页，第一表题头及参战部队栏 / 新四军在淮安的战斗历程，叙述3月5—6日车桥战役的一段 / PDF第13页报头，第16页“五、作战计划”之“（七）友邻三师部署”第1项，续于第17页 / PDF第100页题名，第103页第三师配合段与该篇书目说明 / PDF第103页叶飞篇题名与编者注，第106页洪学智报朱圩子消息段 / PDF第41页（印页41），“三是重访遗址”段的朱圩子记事 / “英雄司号员的冲锋号”小节，第20团一连、大顺集与朱圩子段
+AJ18-xiangxi,1.1.7,ww2.cn.army4,第四方面军,1,2,XX_ARCHIVE / XX_GROUND,XX_ARCHIVE,专题导言王耀武第四方面军及第三件指挥系统表目录,,XX_GROUND / XX_ARCHIVE_ORG,会战中方序列及第74军小节 / 专题第三件原档目录及图版，第四方面军湘西会战指挥系统表
+AJ18-xiangxi,1.1.7,ww2.cn.corps74,第74军,1,2,XX_GROUND,XX_GROUND,中方参战序列第74军段及随后所载第57师,,,
+AJ18-xiangxi,1.1.7,ww2.jp.army20,日军第20军,1,2,XX_ARCHIVE / XX_GROUND,XX_ARCHIVE,导言日军第20军及第二件1945年4月7日敌情判断目录,,XX_GROUND,日方参战序列及4月下旬第116师团活动段
+AJ19-burma,1.1.4,ww2.cn.corps71,第71军指挥部,1,2,SS_REVIEW,SS_REVIEW,松山前期攻坚与后续换防回顾,,SS_WANG_MEMOIR,开头编制段及1944年7月初阵地移交段
+AJ20-reception,1.6.10,ww2.cn.pingbei_command,八路军平北军分区指挥部,2,2,ZJK_UNITS,ZJK_UNITS,8月15日奉电进军及8月23日城内所列部队,,,
+KW01-first,1.2.6,kw.cn.division118,志愿军第118师,2,3,KW1_LSD / KW1_OOB,KW1_LSD,国防部转载《两水洞遭遇战》开头、前卫团记载及后段第353团支援范围,,,
+KW01-first,1.2.6,kw.rok.division6,韩国第6师,1,2,KW1_LSD / KW1_OOB,KW1_LSD,国防部转载《两水洞遭遇战》导语及末段第2团主力记载,,,
+KW01-first,1.2.6,kw.rok.regiment2,韩国第6师第2团,3,3,KW1_LSD / KW1_LSD_ARMY,KW1_LSD,国防部转载《两水洞遭遇战》导语与末段前卫第3营、团主力记载,,,
+KW01-first,1.2.6,kw.us.cavalry_division1,美骑兵第1师,3,4,KW1_DPAA_ARTY99 / KW1_DPAA_BERRY / KW1_DPAA_TANK70,KW1_DPAA_BERRY,Berry 个人档案历史概述开头及 Unit 栏,,KW1_DPAA_ARTY99 / KW1_DPAA_TANK70,Miller 个人档案 Unit 栏及 Battery C 记述 / Paulley 个人档案 Unit 栏及直属连、配属排所在段
+KW01-first,1.2.6,kw.us.cavalry_regiment8,美骑兵第8团,3,4,KW1_DPAA_BERRY,KW1_DPAA_BERRY,Berry 个人档案概述中11月1日三营一段及 Unit 栏,,,
+KW01-first,1.2.6,kw.rok.division1,韩国第1师,2,3,KW1_DPAA_BATTLE / KW1_UNSAN,KW1_DPAA_BATTLE,美国国防部战俘与失踪人员统计局云山专题，韩国第1师背景与第15团协同记载,,KW1_UNSAN,《激战云山城》换防段及随后另述韩国第15团的段落
+KW01-first,1.2.6,kw.us.artillery99,美第99野战炮兵营编制上级,1,2,KW1_DPAA_ARTY99,KW1_DPAA_ARTY99,Miller 个人档案 Unit 栏及11月1日 Battery C 支援记载,,,
+KW01-first,1.2.6,kw.us.tank70,美第70坦克营编制上级,1,2,KW1_DPAA_TANK70,KW1_DPAA_TANK70,Paulley 个人档案 Unit 栏与所述排的配属句,,,
+KW02-second,1.2.7,kw.cn.corps38,志愿军第38军,1,2,KW2_CN,KW2_CN,西线反击中11月28日至30日，第38军与第113师分别记述处,,,
+KW02-second,1.2.7,kw.cn.corps27,志愿军第27军,2,3,KW2_CN,KW2_CN,东线反击中11月28日第80师及30日晚第80、81师记载,,,
+KW02-second,1.2.7,kw.us.army8,美第8集团军,1,2,KW2_CN,KW2_CN,战役背景中美第8集团军西线段及11月25日至29日美骑兵第1师记载,,,
+KW02-second,1.2.7,kw.us.corps10,美第10军,2,3,KW2_CN / KW2_US,KW2_CN,东线反击开头美第10军括列三个师及后续各师段,,,
+KW03-third,1.2.5,kw.cn.corps40,志愿军第40军,2,3,KW3_CN,KW3_CN,右纵队编成与第40军第118师参加段,,KW3_TONGJI,12月31日开始作战后第40军两师记述
+KW04-fourth,1.2.6,kw.cn.corps40,志愿军第40军,1,2,KW4_CN,KW4_CN,2月14日邓华调整部署段,,,
+KW04-fourth,1.2.6,kw.cn.corps39,志愿军第39军,1,2,KW4_CN,KW4_CN,2月14日调整部署中第115师及第39军第116师,,KW4_NIKH_ATIS_2856,卷25，第2856号，页首、野战报告528–MISPI–0150及第3节b项
+KW04-fourth,1.2.6,kw.cn.corps42,志愿军第42军,1,2,KW4_CN,KW4_CN,2月14日第126师一个团与该师另段任务,,KW4_NIKH_ATIS_3917 / KW4_NIKH_ATIS_4085,卷46，第3917号，页首、野战报告521 LDI 0452、第1节及第3节a、b、c、h项 / 卷49，第4085号，页首、第九军野战报告0307、第1节及第3节a、b项
+KW04-fourth,1.2.6,kw.us.division2,美步兵第2师,3,4,KW4_PRESS / KW4_US,KW4_US,第2步兵师第23步兵团战斗队与法国营段,,KW4_PRESS / KW4_US_GO49 / KW4_CMH_ORG,战例中团级战斗队编成与野战炮兵条目 / 总令第49号第1页，署日和I节第1项第23团战斗队嘉奖名单及日期 / 第8节 Chipyong-ni 开篇及团级战斗队组成段
+KW05-fifth,2.3.11,kw.cn.corps63,志愿军第63军,3,1,KW5_CN,KW5_CN,《雪马里战斗：志愿军痛歼格罗斯特营》第一阶段与第187师段,,KW5_IRON_CN,《铁原阻击战：临危受命 力挽狂澜》分散阻击及第188师接替两段
+KW05-fifth,2.3.11,kw.cn.division189,志愿军第189师,2,1,KW5_IRON_81,KW5_IRON_81,中国军网《铁原阻击战：临危受命 力挽狂澜》6月2日至3日第566团记载,,,
+KW05-fifth,2.3.11,kw.cn.division188,志愿军第188师,2,1,KW5_IRON_CN,KW5_IRON_CN,《铁原阻击战：临危受命 力挽狂澜》第188师接替段、第563团和第564团记述,,,
+KW06-autumn1951,1.2.4,kw.cn.corps64,志愿军第64军,1,2,KW6_CN,KW6_CN,马良山、高旺山防御所列第64军第191师,,KW6_CN_OTHER,开篇所载两处高地防御任务
+KW06-autumn1951,1.2.4,kw.cn.division191,志愿军第191师,1,2,KW6_CN / KW6_DVA,KW6_DVA,Forces involved 小节，第571团所属与马良山防线段,,,
+KW06-autumn1951,1.2.4,kw.uk.commonwealth_brigade28,英联邦第28旅,1,2,KW6_AWM / KW6_DVA,KW6_DVA,Forces involved 小节及10月5日段,,KW6_AWM,Operation Commando 小节，10月5日至6日
+KW07-counter1952,1.2.8,kw.cn.corps39,志愿军第39军,1,2,KW7_CN,KW7_CN,开篇9月18日第39军部署及后续第116师第348团第2营,,KW7_CMH_KELLY,第13章 The Fight for Outpost KELLY
+KW07-counter1952,1.2.8,kw.cn.division116,志愿军第116师,1,2,KW7_CN,KW7_CN,高阳垈西山首夜部署及第348团身份的段落,,KW7_CMH_KELLY,第13章 The Fight for Outpost KELLY
+KW07-counter1952,1.2.8,kw.us.division3,美步兵第3师,1,2,KW7_CN,KW7_CN,开篇美第3师据守高地及所列排级分队,,KW7_CMH_KELLY_ARCHIVE / KW7_CMH_HONOR_KELLY / KW7_DPAA_KELLY_ARCHIVE / KW7_UN_S2897_KELLY_ARCHIVE / KW7_DPAA_KELLY_SEP24_CASE / KW7_CMH_KELLY,第13章 The Fight for Outpost KELLY，印本第299—300页，17日记事及B链接防段 / PDF 第237页，Defeat at Outpost Kelly 节，17日夜与18日清晨段及页下注 / 公开个案资料页，Unit 栏及1952年9月18日叙述段 / PDF第8页下半，西线段从第17日到次日，紧接Kelly地名；第1页文件页首及转递照会，第2页第54号报告题头 / 单页PDF，表内Unit与Date of Loss栏及下方个案叙述 / 第13章 The Fight for Outpost KELLY，印本第299—300页（官方PDF第325—326页）
+KW08-sangganling,1.2.4,kw.cn.corps15,志愿军第15军,1,2,KW8_CN,KW8_CN,开篇两高地守备与第15军第45师第135团记述,,,
+KW08-sangganling,1.2.4,kw.cn.division45,志愿军第45师,1,2,KW8_CN,KW8_CN,初期两个高地守备与第135团所列范围,,KW8_134_LATER,第15军第45师第134团第3营第8连参战段
+KW08-sangganling,1.2.4,kw.us.division7,美步兵第7师,2,3,KW8_US,KW8_US,第13章 Operation SHOWDOWN，10月14日至15日,,,
+KW08-sangganling,1.2.4,kw.us.regiment31,美第31步兵团,3,4,KW8_US,KW8_US,第13章 Operation SHOWDOWN，首日及翌日换入各营,,,
+KW09-summer1953,1.4.9,kw.cn.corps68,志愿军第68军,1,2,KW9_CN,KW9_CN,金城战役西集团右翼与第68军第203师段,,,
+KW09-summer1953,1.4.9,kw.cn.division203,志愿军第203师,2,3,KW9_CN,KW9_CN,第203师所列参战编组及第607、第609团部分,,,
+KW09-summer1953,1.4.9,kw.cn.regiment609,志愿军第609团,1,2,KW9_CN,KW9_CN,第609团第2营及合编分队记述,,,
+KW09-summer1953,1.4.9,kw.cn.regiment607,志愿军第607团,1,2,KW9_CN,KW9_CN,第607团侦察班与临时配属分队记述,,,
+KW09-summer1953,1.4.9,kw.rok.capital_division,韩军首都师,1,2,KW9_CN,KW9_CN,第203师当面部队及韩军首都师第1团称谓段,,KW9_CMH_CAPITAL,"Courts-Martial, Reconstitution, and Redemption 中1953年7月金城段"
+LM01-xiangjiang,1.7.8,lm.red.cmc,中革军委,2,1,XJ_GX,XJ_GX,兵临湘江小节中军委两个纵队段及新圩阻击战开头,,XJ_ZHU_19341125_PUBLISHED / XJ_ZHU_19341201_PUBLISHED / XJ_CMC_OCTOBER_ORGANIZATION_BA-2024 / XJ_CMC_OCTOBER_ARCHIVE_NOTICE-2016,刊本PDF第109页署时、丙段B/C；第110页编者注〔4〕〔5〕 / 刊本PDF第111页署时、丙段与丁段E；第112页编者注〔7〕 / 长征的整装出发小节，10月9、10日命令及两纵队组成两段 / 2016年12月19日第4版转载，第二段及10月10日第一野战纵队组成命令图注
+LM01-xiangjiang,1.7.8,lm.red.corps3,红三军团,3,1,XJ_GX,XJ_GX,三大阻击战分节中红五师、红六师第十八团与红四师的记载,,,
+LM01-xiangjiang,1.7.8,lm.red.division4,红三军团第4师,3,1,XJ_MEM,XJ_MEM,光华铺阻击战一节转引《兴安县志》的三个团分工段,,,
+LM01-xiangjiang,1.7.8,lm.red.division5,红三军团第5师,3,1,XJ_GX,XJ_GX,新圩阻击战首段11月27日记载及11月30日换防段,,,
+LM01-xiangjiang,1.7.8,lm.red.division6,红三军团第6师,1,1,XJ_GX,XJ_GX,新圩阻击战11月30日换防段及抢渡湘江末段,,,
+LM01-xiangjiang,1.7.8,lm.gx.corps15,桂军第15军,3,1,XJ_GX,XJ_GX,新圩阻击战11月28日至29日段及光华铺阻击战11月29日至30日段,,,
+LM01-xiangjiang,1.7.8,lm.gx.corps7,桂军第7军,2,1,XJ_GX,XJ_GX,新圩阻击战11月29日起诸部段及光华铺阻击战第十九师一部段,,,
+LM01-xiangjiang,1.7.8,lm.red.corps1,红一军团,2,1,XJ_GX,XJ_GX,兵临湘江小节红一军团先头部队段、脚山铺阻击战开头与后续分段,,,
+LM01-xiangjiang,1.7.8,lm.red.corps5,红五军团,3,1,XJ_GX,XJ_GX,抢渡湘江小节12月1日红五军团部、第13师及随后第34师段,,,
+LM01-xiangjiang,1.7.8,lm.red.division2,红一军团第2师,3,1,XJ_GX,XJ_GX,脚山铺阻击战开头11月27日与后文11月29日两段,,,
+LM01-xiangjiang,1.7.8,lm.red.division34,红五军团第34师,3,1,XJ_RED34_2022,XJ_RED34_2022,朱良才一节，11月30日深夜第100、第101及第102团的记载,,,
+LM04-jinsha1935,1.3.5,lm.red.cmc,中革军委,1,2,JS35_DS,JS35_DS,干部团先遣段、5月3日晚成立渡江指挥部段及后续军委纵队估算段,,,
+LM06-maogong,1.4.3,mg.red.front1,红一方面军指挥参考,2,1,PLAN,PLAN,1935年8月3日夏洮计划正文中右路军及左路军组成段,,,
+LM06-maogong,1.4.3,mg.red.front4,红四方面军指挥参考,2,1,PLAN,PLAN,1935年8月3日夏洮计划正文中右路军及左路军组成段,,,
+LM06-maogong,1.4.3,mg.red.right_column,右路军临时指挥参考,0,1,PLAN,PLAN,以1935年8月3日开头的夏洮计划纪事，混合编组及右路军组成句,1935年8月3日条列出右路军临时组成，包括来自两个方面军的单位及部分纵队；适用于该次混合编组。,,
+LM07-baozuo,1.3.3,lm.red.front4,红四方面军,2,3,BZ_PEOPLE2016 / BZ_PLA2025 / BZ_PLA2026,BZ_PLA2025,包座战役报道中右路军组成与受命参加的组织段,,,
+LM07-baozuo,1.3.3,lm.red.army4,红4军,1,2,BZ_PLA2026,BZ_PLA2026,《包座战斗》计划段与后文红4军第10师记载,,,
+LM07-baozuo,1.3.3,lm.blue.division49,国民党军第49师,3,4,BZ_PEOPLE2016,BZ_PEOPLE2016,包座小节8月30日先头部队和31日具名第289、291、294团的段落,,,
+LM09-red25,1.6.9,r25.red.corps15,红十五军团（永坪改编后编制参考）,3,2,LM09_YONGPING_MOD / LM_RED25_CHEN,LM_RED25_CHEN,第一次在陕甘的红军大会师一节，9月17日联席会议及庆祝大会后成立军团的两段,,,
+LM10-jialing,1.3.8,jl.red.front,红四方面军总指挥部,6,2,JL_PEOPLE2016 / JL_PEOPLE2025,JL_PEOPLE2025,第二节两梯队部署段及第三节各军渡江段,,JL_PEOPLE2016,第十三章部署段与塔子山渡江段
+LM10-jialing,1.3.8,jl.red.army30,红30军,1,1,JL_PEOPLE2025,JL_PEOPLE2025,第四节3月31日剑阁及4月2日剑门关所列第88、第89师,,,
+LM10-jialing,1.3.8,jl.red.div88,红30军第88师,2,3,JL_PEOPLE2016 / JL_PEOPLE2025 / JL_PLA2021,JL_PLA2021,3月28日塔子山首批部队及第263团登岸所在段,,JL_PEOPLE2016 / JL_LI_TIANHUAN_1945_FORMATION / JL_LI_TIANHUAN_1945_CROSSING / JL_MOD_NANCHONG / JL_CNR_JIANG_2016_CORPS30 / JL_LI_XIANNIAN_LATER_88TH,第十三章29日拂晓红88师后续两个团段 / 李文题下署1945年2月1日（PDF第28页）；第32页三十军条及该条末段 / 李文“过嘉陵江及其以后”，PDF第38页末段及第39页页首 / 1935年3月强渡嘉陵江，红30军第88师渡江段 / 央广军事2016年9月18日刊，3月28日夜和29日拂晓两段 / 印刷第20页，1936年10月红第30军筹备渡黄河段中的第88师组成
+LM13-jinsha1936,1.5.3,lm.red.command26,红二、六军团总指挥部,1,2,JS36_MCT,JS36_MCT,丽江段贺龙称谓及渡江结束段所记红二、六军团,,JS36_RED2_051024_OUTLINE / JS36_RED2_051024_ORGANIZATION / JS36_RED2_051024_REN_TELEGRAM / JS36_WOODHUANG_HUNAN_ARCHIVES / JS36_WOODHUANG_LONGMARCH_CH3 / JS36_XIANGXI_JULY5_ORGANIZATION,《中国工农红军第二方面军战史资料选编》电子排本PDF第99页篇题、题下月份及第103页乙节 / 《中国工农红军第二方面军战史资料选编》电子排本PDF第215页末与第216页首 / 《中国工农红军第二方面军战史资料选编》电子排本PDF第216页末与第217页首，题下日期、正文第（一）项 / 机构概况的红二、六军团段；档案情况及其内容列馆藏2—5号、2—6号 / 章首1934年10月24日木黄会师及两军团整编段 / 4月25–28日、7月5日条
+LM13-jinsha1936,1.5.3,lm.red.corps2,红2军团指挥部,2,3,JS36_MCT,JS36_MCT,红二军团进入丽江及其后红4师、红5师分段记述,,,
+LM13-jinsha1936,1.5.3,lm.red.division4.corps2,红2军团第4师指挥部,1,2,JS36_MCT,JS36_MCT,红4师25日到石鼓、红12团起渡及26日全师续渡段,,,
+LM14-zhiluo,1.3.3,lm.ne.army57,东北军第57军,3,4,LM14_CAC,LM14_CAC,11月上旬第57军和第109师段，以及21至24日东西两路增援段,,,
+LM15-reunion,1.5.12,re.red.front1,红一方面军指挥参考,2,1,GUANGMANG,GUANGMANG,印刷第23页左栏首段，10月7日会合及9日接应名单,,,
+LM15-reunion,1.5.12,re.red.front2,红二方面军指挥参考（7月5日起）,0,1,PLA_LIUPAN,PLA_LIUPAN,第二节7月甘孜会合后的合编段；第三节10月22日电报及22日、23日会合段,《红旗漫卷六盘山》第二节叙及7月甘孜会合后组成红二方面军的三个单位；第三节的10月会合另属一事。,LM15_CCP_BRIEF_1936,甘孜会师后，中共中央指定合编红二方面军段
+LM15-reunion,1.5.12,re.red.front4,红四方面军指挥参考,2,1,GUANGMANG,GUANGMANG,印刷第23页左栏首段的10月7日至9日记载及右栏的会后休整段,,,
+LM15-reunion,1.5.12,re.red.corps1,红一军团指挥参考,2,1,PLA_LIUPAN,PLA_LIUPAN,第三节记10月22日将台堡和23日兴隆镇分别会合的段落,,,
+LM15-reunion,1.5.12,re.red.corps15,红15军团指挥参考,1,1,GUANGMANG,GUANGMANG,印刷第23页左栏首段，10月7日会合及9日接应的第73师记载,,,
+LM15-reunion,1.5.12,re.red.division1,红一军团第1师,0,1,GUANGMANG,GUANGMANG,印刷第23页左栏首段，10月7日至9日的会合与接应记载,《光芒》印刷第23页左栏首段点名该单位参加会合或到达。该段未给其直属名单。,,
+LM15-reunion,1.5.12,re.red.division2,红一军团第2师,0,1,GUANGMANG,GUANGMANG,印刷第23页左栏首段（10月7日、9日）及左栏末段（18日老君坡会合）,《光芒》印刷第23页左栏末段另指明10月18日会合的第2师第5团，可支持该团在这一日期的隶属记述。,,
+LM15-reunion,1.5.12,re.red.division73,红15军团第73师,0,1,GUANGMANG,GUANGMANG,印刷第23页左栏首段，10月7日会合与9日接应的第73师记载,《光芒》印刷第23页左栏首段点名该单位参加会合或到达。该段未给其直属名单。,LM15_XH_ZHANG_YUANHE,张大军正文，1936年8月底特别支队段及前置张元和小传
+LM15-reunion,1.5.12,re.red.army4,红四方面军第4军,1,1,GUANGMANG,GUANGMANG,印刷第23页左栏首段，10月7日先头部队与8日第10师的两项记载,,,
+LM15-reunion,1.5.12,re.red.army31,红四方面军第31军,0,1,GUANGMANG,GUANGMANG,印刷第23页左栏首段，10月9日总部与相继到达单位,《光芒》印刷第23页左栏首段点名该单位参加会合或到达。该段未给其直属名单。,,
+LM15-reunion,1.5.12,re.red.army4.division10,红四方面军第4军第10师,0,1,GUANGMANG,GUANGMANG,印刷第23页左栏首段，10月8日该师在青江驿会合的叙述,《光芒》印刷第23页左栏首段点名该单位参加会合或到达。该段未给其直属名单。,,

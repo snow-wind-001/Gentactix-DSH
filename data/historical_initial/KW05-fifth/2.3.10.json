@@ -1,0 +1,4192 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "KW05-fifth",
+  "version": "2.3.10",
+  "battle": "抗美援朝-第五次战役-1951.04.22至1951.06.10",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "仅雪马里末期局部，不包括后期180师撤退、铁原阻击；这些不能变成25日默认事件。",
+      "187师和560团同阶段记载，但计算只取最下层560团，避免父子重复。",
+      "公开资料身份、参战和工作范围不等于实到人数、完好装备或精确部署已核。来源原始档案未逐件查验，缺载事实保持null。",
+      "仅登记的地面局部阶段可另填计算参数；未完成全战役航空、海军、坑道、冻伤或跨阶段增援模型，不把缺项静默换成普通步兵。",
+      "1.1.0新增铁原阻击战独立阶段：保留5月28日命令、63军三师配置、194师配属、189师交接、563/564团要点和6月12日转休整；不把雪马里、180师或公开总损失强行合并。",
+      "1.2.0修正第189师角色：该师在铁原阶段承担左翼阻击且未登记下级计算节点，改为可执行编制叶子；不改变1.1.0事实快照，不填充兵额、装备或阵位。",
+      "1.3.0增加第63军对第65军第194师的临时作战指挥关系；保留第194师行政隶属差异，不改变计算叶子或缺载数值。",
+      "1.4.0补充官方公开战史的阶段总量参考：第63军约2.4万余人、当面联合国军4个师约4.7万人、双方火炮约240余门与1300余门、联合国军坦克400余辆；这些是统计对象参考，不分摊到单位事实或初态资源。",
+      "1.5.0补充第563团公开访谈中的两个时间快照：出国前约2800余人、上高台山时约1600余人；不把快照转成6月4日现员或逐日战损。",
+      "1.6.0增加第189师6月1日至3日“不足万人”阶段兵力区间，保存为0至9999人的来源范围，不填入单位facts。",
+      "1.8.0将第189师向第188师的阶段性接替登记为事件级relief关系；新增第63军自身伤亡两万余和当面联合国军毙伤一万五千余的只读统计口径，不把任一数字分摊到单位或裁决回合。",
+      "1.9.0保留5月28日17时为主时间锚点，并登记部分公开回顾所写5月27日的日期差异；日期差异不改写事件排序、模型时钟或单位到场。",
+      "2.0.0为所有单位登记下级覆盖状态；partial/unknown只表达公开资料边界，不填充下级事实、余部人数、装备或阵位。",
+      "2.1.0将第188师在563/564团具体阻击操作中的范围标为reference，保留行政建制和接替事实，避免父子操作双计。",
+      "2.2.0补入中国军网公开战史的5月28日至6月12日细化节点：561团第3营、189师第566团、563团两个要点分队和564团第5连；新增敌方毙伤及装甲群只读统计，均不转成初态或裁决数值。",
+      "2.3.1按既有公开资料地址登记回放出处编号，保留原文、时段、出处定位和原件核验状态。",
+      "2.3.2登记同期民事或谈判文书的数字。保留所列对象、时间及状态。",
+      "2.3.3 为雪马里4月25日阶段补录235高地的具名史料。英方出处覆盖第1营及地名，8时为中方记述。按原有日日期对新版回放分组。",
+      "2.3.4 校订6月11日铁原北部方位及6月12日关联单位，并新增第五次战役与地方记载的日期附录。",
+      "2.3.5 为第561团第3营当面敌方损失概数更正出处，并登记只读文书。"
+    ]
+  },
+  "sources": {
+    "KW5_CN": {
+      "title": "雪马里战斗：志愿军痛歼格罗斯特营",
+      "url": "https://www.81.mil.cn/2021zt/2021-09/07/content_10087100.htm",
+      "publisher": "中国军网转载学习时报，2021-09-07",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "记560团4月25日8时主攻，及24—25日外围阻援；全歼是中方战果表述，不能换成全部阵亡。"
+    },
+    "KW5_UK": {
+      "title": "Battle of the Imjin River",
+      "url": "https://www.nam.ac.uk/explore/battle-imjin",
+      "publisher": "英国国家陆军博物馆",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "提供29旅、格罗斯特第1营、170迫击炮连C分队等；文中跨战区总数和中国损失估计不能用于本局精确人数。"
+    },
+    "KW5_IRON_CN": {
+      "title": "铁原阻击战：临危受命 力挽狂澜",
+      "url": "https://cpc.people.com.cn/n1/2022/1106/c443712-32559739.html",
+      "publisher": "中国国防报／中国共产党新闻网，2022-11-06",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开战史回顾；用于时间节点、军师部署和接替关系，不提供逐单位同日兵额、装备库存或精确阵位。"
+    },
+    "KW5_IRON_MOD": {
+      "title": "抗美援朝铁原阻击战：志愿军第63军一战铸就“英雄铁军”",
+      "url": "https://www.mod.gov.cn/gfbw/gfjy_index/15989018.html",
+      "publisher": "中华人民共和国国防部／解放军报，2021-10-31",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开战史回顾；用于5月28日17时命令、作战地域、进攻阶段和6月12日任务完成，不把叙述换算成伤亡配额。"
+    },
+    "KW5_IRON_CPC2025": {
+      "title": "生死铁原：一场“存亡之战”",
+      "url": "https://cpc.people.com.cn/n1/2025/0415/c443712-40460070.html",
+      "publisher": "中国共产党新闻网，2025-04-15",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开战史回顾引用第563团团长访谈；出国前和上阵地时是不同时间快照，未提供完整名册、装备或具体日期，不能直接作为6月4日开局现员。"
+    },
+    "KW5_IRON_MIL2024": {
+      "title": "铁原阻击战",
+      "url": "https://www.81.mil.cn/yljnt_208627/lsda_208656/16329938.html",
+      "publisher": "中国军网转载学习时报，2024-08-02",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开战史回顾；“不足万人”是第189师阶段兵力概数，未提供逐日名册或各营分项，不能解释为精确现员或战损。"
+    },
+    "KW5_GEO_YEONCHEON": {
+      "title": "GeoNames 1832699：涟川现代地名参考",
+      "url": "https://www.geonames.org/1832699/",
+      "publisher": "GeoNames，KR地名数据",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "现代涟川地名参考点，非1951年山口、交通线、阵地或部队部署；2公里为工作误差圈。"
+    },
+    "KW5_GEO_CHEORWON": {
+      "title": "韩国气象资料：铁原现代观测点",
+      "url": "https://www.codil.or.kr/filebank/original/RK/OTKCRK181127/OTKCRK181127.pdf",
+      "publisher": "韩国建设기술연구원公开资料",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "现代铁原气象站位置，仅用于现代地名和地图工作范围；不代表1951年城区边界、交通线、工事或部队部署；2公里为工作误差圈。"
+    },
+    "KW5_IRON_XH": {
+      "title": "军史回眸之铁原阻击战：志愿军出色的战术素养击败美军优势火力",
+      "url": "https://www.xinhuanet.com/mil/2021-02/21/c_1211034081.htm",
+      "publisher": "新华网转载中国军网，2021-02-21",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开战史回顾；“部队伤亡达两万余人”是第63军阶段总量口径，不提供逐师逐日伤亡或伤亡类别，不能反推本局人员扣减。"
+    },
+    "KW5_IRON_81": {
+      "title": "铁原阻击战：临危受命 力挽狂澜",
+      "url": "https://www.81.cn/js_208592/jdt_208593/10197124.html",
+      "publisher": "中国国防报／中国军网，2022-11-04",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开战史回顾；用于561团第3营、189师566团、563团高台山分队、564团第5连及5月28日至6月12日过程节点，不提供完整逐连名册、同日现员、装备库存或精确阵位。"
+    },
+    "KW_UN_A1801": {
+      "title": "联合国秘书长关于救济与重建捐助情况的报告（A/1801，1951年5月16日）",
+      "publisher": "联合国数字图书馆",
+      "url": "https://digitallibrary.un.org/record/863483/files/A_1801-EN.pdf",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开英文本第2页。报告汇列捐助提议、正式确认及附件所列部分交付状态，各自范围须分读。"
+    },
+    "KW5_CN_PEOPLE": {
+      "title": "雪马里战斗：志愿军痛歼格罗斯特营",
+      "url": "https://dangshi.people.com.cn/n1/2021/0830/c436975-32211838.html",
+      "publisher": "人民网转载公开战史回顾，2021-08-30",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "与现存中国军网同题报道口径一致，作为可定位转载；未提供原始作战日记。"
+    },
+    "KW_MOD_FLAG_HISTORY_PAGE4": {
+      "title": "印记：为什么战旗美如画（第五次战役）",
+      "url": "https://www.mod.gov.cn/gfbw/jmsd/4884653_4.html",
+      "publisher": "中华人民共和国国防部网站",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "第五次战役的起止日期为全战役分期。"
+    },
+    "KW_81_IRON_BLOCKADE": {
+      "title": "中国军网军史资料：铁原阻击战",
+      "url": "https://www.81.cn/yljnt_208627/lsda_208656/16329938.html",
+      "publisher": "中国军网",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "文章首段采用5月下旬至6月10日的叙述范围，后续交接与休整另查。"
+    },
+    "KW5_CMH_CAMPAIGN": {
+      "title": "U.S. Army Center of Military History, Korean War campaign summary",
+      "url": "https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/Korean-War/",
+      "publisher": "美国陆军军事史中心",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "按军史总览采用铁原和金化的占领日期，未列铁原最先到达的分队。"
+    },
+    "KW5_CMH_REGIMENT": {
+      "title": "U.S. Army Center of Military History, The 65th Infantry in Korea, 1950–1953",
+      "url": "https://history.army.mil/portals/143/Images/Publications/catalog/70-116-1.pdf",
+      "publisher": "美国陆军军事史中心",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "印刷第151页叙述特定分队进入铁原的日期，报告转录与原件须分别核查。"
+    },
+    "KW5_IRON_JFJB_2021": {
+      "title": "铁原阻击战铸就“英雄铁军”",
+      "url": "https://dangshi.people.com.cn/n1/2021/1031/c436975-32269426.html",
+      "publisher": "解放军报，周治龙；人民网转载，2021-10-31",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开战史回顾。1300余为报道所述第561团第3营当面敌方毙伤概数，未见同期战损名册或对方对应统计。"
+    },
+    "KW5_IRON_JFJB_2021_P8": {
+      "title": "周治龙《铁原阻击战铸就“英雄铁军”》纸本版面",
+      "url": "https://www.81.cn/jfjbmap/content/1/2021-10/31/08/2021103108_pdf.pdf#page=1",
+      "publisher": "《解放军报》2021年10月31日第8版",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读出版版面数字件，未见1951年电报原件。国防部和人民网转载与版面为同一篇周治龙文章，不是独立原始证据。"
+    },
+    "KW5_IRON_XIA_2020_DATE_SCOPE": {
+      "title": "夏明星《傅崇碧》回顾中分列的5月27日与28日",
+      "url": "https://www.hswh.org.cn/wzzx/llyd/js/2020-12-11/66538.html",
+      "publisher": "《党史博采》文章，红色文化网转载，页面标注2020年12月13日",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "作者在5月28日段末引《抗美援朝战争史》，未核其具体版次和页码。未见两日电报的原件、文号或收发记录。"
+    },
+    "KW5_UN_S2196": {
+      "title": "联合国文件 S/2196 所收美第8集团军第423号公报",
+      "url": "https://digitallibrary.un.org/record/480944/files/S_2196-EN.pdf#page=3",
+      "publisher": "联合国安全理事会文件 S/2196；照会署1951年6月12日，文件页首为6月13日",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "facsimile_review": "核读联合国公开扫描件第1页的日期和附件目录，以及印页第3页第423号公报首段。",
+      "limitations": "采用文件所转公报的报告口径，不是收发电底稿或到场名册。公报不在入城句中逐项重标时区，也没有证明最早到场的是哪一支分队。"
+    },
+    "KW5_UN_S2246": {
+      "title": "联合国文件 S/2246 所收第23号在朝行动报告",
+      "url": "https://digitallibrary.un.org/record/480083/files/S_2246-EN.pdf#page=2",
+      "publisher": "联合国安全理事会文件 S/2246；照会署1951年7月16日，文件页首为7月17日",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "facsimile_review": "核读联合国公开扫描件第1页的时间范围及印页第2页对铁原、金化和三角地区南部的段落。",
+      "limitations": "是美国转递的联合国军报告。地区控制与城镇入城并非同一统计层次，文书不能单独核实中方撤转、到达或人员装备数量。"
+    },
+    "KW5_RMRB_19510526": {
+      "title": "新华社朝鲜前线5月25日电，4月22日至5月21日反击报道（《人民日报》第1版转录）",
+      "url": "https://cn.govopendata.com/renminribao/1951/05/26/1/",
+      "publisher": "《人民日报》1951年05月26日第1版，公开文字转录，电讯署5月25日",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "同期报载的一方新闻口径。核对公开文字转录，未见纸本影像、部队名册或对方可逐项比对的原始损失清单。"
+    },
+    "KW5_RMRB_19510622": {
+      "title": "新华社朝鲜前线6月21日电，5月22日至6月10日阻击报道（《人民日报》第1版转录）",
+      "url": "https://cn.govopendata.com/renminribao/1951/06/22/1/",
+      "publisher": "《人民日报》1951年06月22日第1版，公开文字转录，电讯署6月21日",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "同期报载的一方新闻口径。核对公开文字转录，未见纸本影像、部队名册或对方可逐项比对的原始损失清单。"
+    },
+    "KW5_REISTER_TABLE22": {
+      "title": "Frank A. Reister《Battle Casualties and Medical Statistics》第22表",
+      "url": "https://achh.army.mil/history/book-korea-reister-ch2/",
+      "publisher": "美国陆军军医总监办公室战后汇编，美国陆军军医历史与传承中心电子版",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "这是战后汇编的美陆军己方伤亡统计表，不是1951年逐人名册。资料覆盖纳入报告的师及脚注所述配属范围，不涵盖所有联合国军、非战斗损失或失踪被俘。"
+    }
+  },
+  "phases": [
+    {
+      "id": "campaign_reference",
+      "label": "战役参战参考（非同日部署）",
+      "date": {
+        "label": "1951年4月22日至6月10日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "KW5_CN",
+            "locator": "战役范围与过程"
+          }
+        ]
+      },
+      "scope": "累计参战身份参考，不能作为同一时刻战斗部署。",
+      "evidence": [
+        {
+          "source_id": "KW5_CN",
+          "locator": "战役范围与过程"
+        }
+      ]
+    },
+    {
+      "id": "gloster_final_morning",
+      "label": "雪马里235高地：25日晨",
+      "date": {
+        "label": "1951-04-25",
+        "precision": "day",
+        "evidence": [
+          {
+            "source_id": "KW5_CN",
+            "locator": "25日8时560团主攻235高地"
+          }
+        ]
+      },
+      "scope": "中心为临津江雪马里方向的工作范围，不是测绘战位；英营被俘、阵亡、失散不可合并为战死。",
+      "evidence": [
+        {
+          "source_id": "KW5_CN",
+          "locator": "25日8时560团主攻235高地"
+        }
+      ],
+      "execution_window": {
+        "start": "1951-04-25T08:00",
+        "end": "1951-04-25T12:00",
+        "kind": "model_scope_limit",
+        "note": "钟点窗口为局部模型边界；史料未载的分钟不视为历史准确时刻。中心为临津江雪马里方向的工作范围，不是测绘战位；英营被俘、阵亡、失散不可合并为战死。",
+        "evidence": [
+          {
+            "source_id": "KW5_CN",
+            "locator": "25日8时560团主攻235高地"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 37.966,
+          "lng": 126.946
+        },
+        "radius_km": 18,
+        "kind": "model_scope_limit",
+        "note": "既有地名/地形参考与人为工作半径，不是历史部队点位或测绘边界。中心为临津江雪马里方向的工作范围，不是测绘战位；英营被俘、阵亡、失散不可合并为战死。",
+        "evidence": [
+          {
+            "source_id": "KW5_CN",
+            "locator": "25日8时560团主攻235高地"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "KW05-Imjin-Hill235-Apr25",
+          "kind": "combat",
+          "date": {
+            "label": "1951-04-25 08时",
+            "precision": "hour"
+          },
+          "unit_ids": [
+            "kw.cn.regiment560",
+            "kw.uk.gloucestershire.battalion1",
+            "kw.uk.mortar170.troop_c"
+          ],
+          "places": [
+            {
+              "name": "雪马里235高地",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_CN_PEOPLE",
+                  "locator": "末段，25日8时与第560团、格罗斯特营、235高地"
+                },
+                {
+                  "source_id": "KW5_UK",
+                  "locator": "Surrounded 与 Capture 两节，第1营、高地及被俘记载"
+                }
+              ]
+            }
+          ],
+          "description": "中方公开战史记第560团在25日8时与雪马里235高地的格罗斯特营主阵地发生交战。英方博物馆材料将第1营与235高地相关联。",
+          "limitations": "8时来自中方记述。英方材料未给同一钟点；其叙述的突围与被俘保留各自范围。营级损失不按战死解释，实际逐部位置、实力、装备和各类减员仍缺载。",
+          "evidence": [
+            {
+              "source_id": "KW5_CN_PEOPLE",
+              "locator": "末段，25日8时与第560团、格罗斯特营、235高地"
+            },
+            {
+              "source_id": "KW5_UK",
+              "locator": "Surrounded 与 Capture 两节，第1营、高地及被俘记载"
+            }
+          ],
+          "unit_scopes": {
+            "kw.cn.regiment560": {
+              "extent": "elements",
+              "scope": "中方回顾所列第560团，逐营到场及人数未载。",
+              "evidence": [
+                {
+                  "source_id": "KW5_CN_PEOPLE",
+                  "locator": "末段，25日8时与第560团、格罗斯特营、235高地"
+                }
+              ]
+            },
+            "kw.uk.gloucestershire.battalion1": {
+              "extent": "elements",
+              "scope": "记载所涉第1营在该地域的部队，精确时点和到场名单未核。",
+              "evidence": [
+                {
+                  "source_id": "KW5_UK",
+                  "locator": "Surrounded 与 Capture 两节，第1营、高地及被俘记载"
+                }
+              ]
+            },
+            "kw.uk.mortar170.troop_c": {
+              "extent": "reference",
+              "scope": "集体嘉奖所列协同单位。嘉奖范围覆盖局部战斗过程，未证明8时精确位置。",
+              "evidence": [
+                {
+                  "source_id": "KW5_UK",
+                  "locator": "Citation 节所载嘉奖文，第1营与第170独立迫击炮连C分队"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "iron_blockade",
+      "label": "铁原阻击战：第63军阻击阶段",
+      "date": {
+        "label": "1951年5月28日至6月12日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_CN",
+            "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+          }
+        ]
+      },
+      "scope": "第五次战役后期涟川—铁原阻击工作范围；不含雪马里4月25日局部，也不把第60军第180师春川以北损失移入本阶段。",
+      "evidence": [
+        {
+          "source_id": "KW5_IRON_CN",
+          "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+        }
+      ],
+      "execution_window": {
+        "start": "1951-05-28T17:00:00",
+        "end": "1951-06-13T00:00:00",
+        "kind": "model_scope_limit",
+        "note": "5月28日17时为命令锚点，6月12日19时30分为转向休整节点；零时和截止边界是离散化模型边界，不代表所有单位同刻到场或撤出。",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_MOD",
+            "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 38.14788,
+          "lng": 127.3042
+        },
+        "radius_km": 25,
+        "kind": "model_scope_limit",
+        "note": "铁原现代地名参考中心和25公里工作半径，不是1951年阵地或工事边界；铁原气象站坐标仅作现代地名定位。",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_CN",
+            "locator": "涟川—铁原之间正面约25公里、纵深约20公里"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "KW05-Iron-order-May28-17",
+          "kind": "command",
+          "date": {
+            "label": "1951-05-28 17时",
+            "precision": "hour"
+          },
+          "unit_ids": [
+            "kw.cn.corps63",
+            "kw.cn.division194"
+          ],
+          "unit_scopes": {
+            "kw.cn.corps63": {
+              "extent": "reference",
+              "scope": "来源记录指挥或当面对象关系；不作为独立步兵实体、整建制人数、装备或库存计算。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            },
+            "kw.cn.division194": {
+              "extent": "elements",
+              "scope": "来源明确提及该单位或其投入部；未声明完整现员、装备、精确阵位或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "涟川",
+              "position": {
+                "kind": "place_reference",
+                "lat": 38.10113,
+                "lng": 127.07727,
+                "uncertainty_km": 2,
+                "note": "现代涟川地名参考，非1951年部队部署。"
+              },
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                },
+                {
+                  "source_id": "KW5_GEO_YEONCHEON",
+                  "locator": "现代地名坐标参考，仅用于地图地域定位"
+                }
+              ]
+            },
+            {
+              "name": "铁原",
+              "position": {
+                "kind": "place_reference",
+                "lat": 38.14788,
+                "lng": 127.3042,
+                "uncertainty_km": 2,
+                "note": "现代铁原地名参考，非1951年部队部署或交通线边界。"
+              },
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                },
+                {
+                  "source_id": "KW5_GEO_CHEORWON",
+                  "locator": "现代地名坐标参考，仅用于地图地域定位"
+                }
+              ]
+            }
+          ],
+          "description": "志愿军司令部命令第63军并指挥第65军第194师在涟川—铁原之间组织阻击，掩护主力、伤员和物资转移。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MOD",
+              "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+            }
+          ],
+          "limitations": "来源过程关联，不生成逐小时战损、弹药配额或必然历史胜负。未知兵额、装备、阵位和伤亡保持未知。",
+          "date_variants": [
+            {
+              "label": "1951年5月27日",
+              "precision": "day",
+              "scope": "部分公开战史回顾将接到死守铁原的紧急命令记为5月27日，但未提供与5月28日17时相同的钟点精度；该说法不覆盖主时间锚点。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "5月27日第63军军长接到死守铁原紧急命令"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KW05-Iron-contact-May28-30",
+          "kind": "defense",
+          "date": {
+            "label": "1951-05-28至1951-05-30",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.cn.division187",
+            "kw.cn.division189",
+            "kw.cn.division194",
+            "kw.un.division1cav",
+            "kw.un.division3",
+            "kw.un.division24",
+            "kw.un.division25"
+          ],
+          "unit_scopes": {
+            "kw.cn.division187": {
+              "extent": "reference",
+              "scope": "来源仅将该建制作为方向、指挥或当面对象参考，不作为本操作独立人员、装备、库存或战损实体。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原阻击战战术节点与单位投入关系"
+                }
+              ]
+            },
+            "kw.cn.division189": {
+              "extent": "reference",
+              "scope": "来源仅将该建制作为方向、指挥或当面对象参考，不作为本操作独立人员、装备、库存或战损实体。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原阻击战战术节点与单位投入关系"
+                }
+              ]
+            },
+            "kw.cn.division194": {
+              "extent": "reference",
+              "scope": "来源仅将该建制作为方向、指挥或当面对象参考，不作为本操作独立人员、装备、库存或战损实体。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原阻击战战术节点与单位投入关系"
+                }
+              ]
+            },
+            "kw.un.division1cav": {
+              "extent": "reference",
+              "scope": "来源仅将该建制作为方向、指挥或当面对象参考，不作为本操作独立人员、装备、库存或战损实体。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原阻击战战术节点与单位投入关系"
+                }
+              ]
+            },
+            "kw.un.division3": {
+              "extent": "reference",
+              "scope": "来源仅将该建制作为方向、指挥或当面对象参考，不作为本操作独立人员、装备、库存或战损实体。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原阻击战战术节点与单位投入关系"
+                }
+              ]
+            },
+            "kw.un.division24": {
+              "extent": "reference",
+              "scope": "来源仅将该建制作为方向、指挥或当面对象参考，不作为本操作独立人员、装备、库存或战损实体。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原阻击战战术节点与单位投入关系"
+                }
+              ]
+            },
+            "kw.un.division25": {
+              "extent": "reference",
+              "scope": "来源仅将该建制作为方向、指挥或当面对象参考，不作为本操作独立人员、装备、库存或战损实体。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原阻击战战术节点与单位投入关系"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "文岩里",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原战术节点的公开地域叙述"
+                }
+              ]
+            },
+            {
+              "name": "朔宁",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原战术节点的公开地域叙述"
+                }
+              ]
+            },
+            {
+              "name": "涟川",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原战术节点的公开地域叙述"
+                }
+              ]
+            },
+            {
+              "name": "铁原",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原战术节点的公开地域叙述"
+                }
+              ]
+            }
+          ],
+          "description": "5月28日起联合国军持续向涟川—铁原方向反扑；第63军在部队转移和整顿尚未完成时进入阻击地域，至5月30日完成主要阵地展开。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_81",
+              "locator": "铁原阻击战逐日战斗过程与分队行动"
+            }
+          ],
+          "limitations": "来源过程关联，不生成逐小时战损、弹药配额或必然历史胜负；缺载兵额、装备和阵位保持未知。"
+        },
+        {
+          "id": "KW05-Iron-deployment-May30",
+          "kind": "defense",
+          "date": {
+            "label": "1951-05-30",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.cn.division187",
+            "kw.cn.division189",
+            "kw.cn.division188",
+            "kw.cn.division194"
+          ],
+          "unit_scopes": {
+            "kw.cn.division187": {
+              "extent": "elements",
+              "scope": "来源明确提及该单位或其投入部；未声明完整现员、装备、精确阵位或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+                }
+              ]
+            },
+            "kw.cn.division189": {
+              "extent": "elements",
+              "scope": "来源明确提及该单位或其投入部；未声明完整现员、装备、精确阵位或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+                }
+              ]
+            },
+            "kw.cn.division188": {
+              "extent": "elements",
+              "scope": "来源明确提及该单位或其投入部；未声明完整现员、装备、精确阵位或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+                }
+              ]
+            },
+            "kw.cn.division194": {
+              "extent": "elements",
+              "scope": "来源明确提及该单位或其投入部；未声明完整现员、装备、精确阵位或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "玉女峰",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+                }
+              ]
+            },
+            {
+              "name": "内洞",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+                }
+              ]
+            },
+            {
+              "name": "朔宁",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+                }
+              ]
+            },
+            {
+              "name": "下浦",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+                }
+              ]
+            }
+          ],
+          "description": "第187师右翼、第189师左翼、第188师预备队和第194师配属防御进入阵地；不表示各下级满编到场。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ],
+          "limitations": "来源过程关联，不生成逐小时战损、弹药配额或必然历史胜负。未知兵额、装备、阵位和伤亡保持未知。"
+        },
+        {
+          "id": "KW05-Iron-assault-Jun1",
+          "kind": "defense",
+          "date": {
+            "label": "1951-06-01",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.cn.division187",
+            "kw.cn.division189",
+            "kw.un.division1cav",
+            "kw.un.division3",
+            "kw.un.division24",
+            "kw.un.division25"
+          ],
+          "unit_scopes": {
+            "kw.cn.division187": {
+              "extent": "elements",
+              "scope": "来源明确提及该单位或其投入部；未声明完整现员、装备、精确阵位或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            },
+            "kw.cn.division189": {
+              "extent": "elements",
+              "scope": "来源明确提及该单位或其投入部；未声明完整现员、装备、精确阵位或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            },
+            "kw.un.division1cav": {
+              "extent": "reference",
+              "scope": "来源记录指挥或当面对象关系；不作为独立步兵实体、整建制人数、装备或库存计算。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            },
+            "kw.un.division3": {
+              "extent": "reference",
+              "scope": "来源记录指挥或当面对象关系；不作为独立步兵实体、整建制人数、装备或库存计算。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            },
+            "kw.un.division24": {
+              "extent": "reference",
+              "scope": "来源记录指挥或当面对象关系；不作为独立步兵实体、整建制人数、装备或库存计算。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            },
+            "kw.un.division25": {
+              "extent": "reference",
+              "scope": "来源记录指挥或当面对象关系；不作为独立步兵实体、整建制人数、装备或库存计算。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "涟川山口",
+              "position": {
+                "kind": "place_reference",
+                "lat": 38.10113,
+                "lng": 127.07727,
+                "uncertainty_km": 2,
+                "note": "以现代涟川地域作山口地图参考，非1951年山口测量点或部队部署。"
+              },
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                },
+                {
+                  "source_id": "KW5_GEO_YEONCHEON",
+                  "locator": "现代地名坐标参考，仅用于地图地域定位"
+                }
+              ]
+            },
+            {
+              "name": "铁原交通线",
+              "position": {
+                "kind": "place_reference",
+                "lat": 38.14788,
+                "lng": 127.3042,
+                "uncertainty_km": 2,
+                "note": "以现代铁原地域作交通线地图参考，非1951年交通线测量点或部队部署。"
+              },
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                },
+                {
+                  "source_id": "KW5_GEO_CHEORWON",
+                  "locator": "现代地名坐标参考，仅用于地图地域定位"
+                }
+              ]
+            }
+          ],
+          "description": "6月1日敌军在试探后转入全面进攻，主要矛头指向第187师第561团第3营承担的涟川山口；第189师方向同时承受炮火、航空与装甲支援的轮番攻击。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MOD",
+              "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+            },
+            {
+              "source_id": "KW5_IRON_81",
+              "locator": "6月1日全面进攻与涟川山口主攻"
+            }
+          ],
+          "limitations": "来源过程关联，不生成逐小时战损、弹药配额或必然历史胜负。未知兵额、装备、阵位和伤亡保持未知。"
+        },
+        {
+          "id": "KW05-Iron-189-566-Jun2-3",
+          "kind": "defense",
+          "date": {
+            "label": "1951-06-02至1951-06-03",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.cn.division189",
+            "kw.cn.regiment566",
+            "kw.un.division25"
+          ],
+          "unit_scopes": {
+            "kw.cn.division189": {
+              "extent": "reference",
+              "scope": "来源仅将该建制作为方向、指挥或当面对象参考，不作为本操作独立人员、装备、库存或战损实体。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原阻击战战术节点与单位投入关系"
+                }
+              ]
+            },
+            "kw.cn.regiment566": {
+              "extent": "elements",
+              "scope": "来源明确提及该单位或其投入分队；未声明完整现员、装备、精确阵位或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原阻击战战术节点与单位投入关系"
+                }
+              ]
+            },
+            "kw.un.division25": {
+              "extent": "reference",
+              "scope": "来源仅将该建制作为方向、指挥或当面对象参考，不作为本操作独立人员、装备、库存或战损实体。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原阻击战战术节点与单位投入关系"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "233.2高地",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原战术节点的公开地域叙述"
+                }
+              ]
+            },
+            {
+              "name": "种子山",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原战术节点的公开地域叙述"
+                }
+              ]
+            },
+            {
+              "name": "五峰寺",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "铁原战术节点的公开地域叙述"
+                }
+              ]
+            }
+          ],
+          "description": "6月2日第189师在233.2高地、种子山和五峰寺方向遭轮番攻击；当晚第566团组织敢死队，3日凌晨夜袭并夺回种子山等失守阵地，随后第189师因建制严重受损移交主要阵地。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_81",
+              "locator": "铁原阻击战逐日战斗过程与分队行动"
+            }
+          ],
+          "limitations": "来源过程关联，不生成逐小时战损、弹药配额或必然历史胜负；缺载兵额、装备和阵位保持未知。"
+        },
+        {
+          "id": "KW05-Iron-relief-Jun3",
+          "kind": "relief",
+          "date": {
+            "label": "1951-06-03",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.cn.division189",
+            "kw.cn.division188",
+            "kw.cn.regiment563"
+          ],
+          "unit_scopes": {
+            "kw.cn.division189": {
+              "extent": "elements",
+              "scope": "来源明确提及该单位或其投入部；未声明完整现员、装备、精确阵位或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+                }
+              ]
+            },
+            "kw.cn.division188": {
+              "extent": "reference",
+              "scope": "第188师作为接替编组参考，第563团为该事件登记的具体接替分队。不作为该操作的独立人员、装备、库存或战损实体。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+                }
+              ]
+            },
+            "kw.cn.regiment563": {
+              "extent": "elements",
+              "scope": "来源明确提及该单位或其投入部；未声明完整现员、装备、精确阵位或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "铁原西侧",
+              "position": {
+                "kind": "place_reference",
+                "lat": 38.14788,
+                "lng": 127.3042,
+                "uncertainty_km": 2,
+                "note": "以现代铁原地域作西侧方向参考，非1951年部队部署。"
+              },
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+                },
+                {
+                  "source_id": "KW5_GEO_CHEORWON",
+                  "locator": "现代地名坐标参考，仅用于地图地域定位"
+                }
+              ]
+            },
+            {
+              "name": "高台山",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+                }
+              ]
+            }
+          ],
+          "description": "第189师战斗减员严重，阵地逐步移交第188师；第563团准备接替并继续迟滞。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ],
+          "limitations": "来源过程关联，不生成逐小时战损、弹药配额或必然历史胜负。未知兵额、装备、阵位和伤亡保持未知。",
+          "transitions": [
+            {
+              "id": "KW05-Iron-handoff-189-to-188-Jun3",
+              "kind": "relief",
+              "from_unit_ids": [
+                "kw.cn.division189"
+              ],
+              "to_unit_ids": [
+                "kw.cn.division188"
+              ],
+              "scope": "第189师在连续阻击后建制受损，阵地逐步移交第188师；第563团为第188师所属接替分队，不能把本事件解释为第189师全部人员已转入第188师。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "第189师交接与第188师接替"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "KW05-Iron-563-Jun4-6",
+          "kind": "defense",
+          "date": {
+            "label": "1951-06-04至06-06",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.cn.regiment563",
+            "kw.cn.division188",
+            "kw.un.division1cav"
+          ],
+          "unit_scopes": {
+            "kw.cn.regiment563": {
+              "extent": "elements",
+              "scope": "来源明确提及该单位或其投入部；未声明完整现员、装备、精确阵位或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            },
+            "kw.cn.division188": {
+              "extent": "reference",
+              "scope": "第188师作为方向和建制参考，第563团承担本操作的具体计算元素。不作为该操作的独立人员、装备、库存或战损实体。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            },
+            "kw.un.division1cav": {
+              "extent": "reference",
+              "scope": "来源记录指挥或当面对象关系；不作为独立步兵实体、整建制人数、装备或库存计算。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "高台山",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "6月4日至6日高台山、207高地及255.1、200高地战斗"
+                }
+              ]
+            },
+            {
+              "name": "207高地",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "6月4日至6日高台山、207高地及255.1、200高地战斗"
+                }
+              ]
+            },
+            {
+              "name": "255.1高地",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "6月4日至6日高台山、207高地及255.1、200高地战斗"
+                }
+              ]
+            },
+            {
+              "name": "200高地",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_81",
+                  "locator": "6月4日至6日高台山、207高地及255.1、200高地战斗"
+                }
+              ]
+            }
+          ],
+          "description": "6月4日晨第188师第563团进入高台山，尚未完成通信架设即遭美骑兵第1师前锋攻击。6月5日至6日，第563团第1连第2排固守207高地，第8连固守255.1和200高地，在坦克、飞机和炮火支援下反复阻击；公开回顾记载分队伤亡、弹尽和失联过程，但不提供完整团级现员。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MOD",
+              "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+            },
+            {
+              "source_id": "KW5_IRON_81",
+              "locator": "第563团高台山、207高地和第8连战斗过程"
+            }
+          ],
+          "limitations": "来源过程关联，不生成逐小时战损、弹药配额或必然历史胜负。未知兵额、装备、阵位和伤亡保持未知。"
+        },
+        {
+          "id": "KW05-Iron-564-Jun9-10",
+          "kind": "defense",
+          "date": {
+            "label": "1951-06-09至06-10",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.cn.regiment564",
+            "kw.cn.division188",
+            "kw.un.division1cav"
+          ],
+          "unit_scopes": {
+            "kw.cn.regiment564": {
+              "extent": "elements",
+              "scope": "来源明确提及该单位或其投入部；未声明完整现员、装备、精确阵位或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            },
+            "kw.cn.division188": {
+              "extent": "reference",
+              "scope": "第188师作为方向和建制参考，第564团承担本操作的具体计算元素。不作为该操作的独立人员、装备、库存或战损实体。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            },
+            "kw.un.division1cav": {
+              "extent": "reference",
+              "scope": "来源记录指挥或当面对象关系；不作为独立步兵实体、整建制人数、装备或库存计算。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "内外加小孤山",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            },
+            {
+              "name": "87号公路",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_MOD",
+                  "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+                }
+              ]
+            }
+          ],
+          "description": "6月9日下午第188师第564团第5连两个排约70余人进入内外加小孤山，依托87号公路旁水库爆破迟滞美军装甲机动。6月10日晨爆破后继续承受航空、炮兵和坦克攻击，下午约14时最后通话后失联；该分队完成迟滞任务，不能据此反推第564团全团损失。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MOD",
+              "locator": "5月28日17时命令、25公里正面、6月1日进攻及12日任务完成"
+            },
+            {
+              "source_id": "KW5_IRON_81",
+              "locator": "第564团第5连内外加小孤山水库爆破与14时通话"
+            }
+          ],
+          "limitations": "来源过程关联，不生成逐小时战损、弹药配额或必然历史胜负。未知兵额、装备、阵位和伤亡保持未知。"
+        },
+        {
+          "id": "KW05-Iron-new-line-Jun11",
+          "kind": "defense",
+          "date": {
+            "label": "1951-06-11",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "kw.cn.corps63"
+          ],
+          "unit_scopes": {
+            "kw.cn.corps63": {
+              "extent": "reference",
+              "scope": "来源在入城段前回顾第63军此前阻击。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "“第63军的浴血苦战”段，6月11日入城及所见铁原北部新防线"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "铁原城区",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "“第63军的浴血苦战”段，6月11日入城及所见铁原北部新防线"
+                },
+                {
+                  "source_id": "KW5_CMH_CAMPAIGN",
+                  "locator": "UN Summer-Fall Offensive之前的小节，1951年6月1日段中6月11日铁原和金化"
+                }
+              ]
+            },
+            {
+              "name": "铁原北部",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "“第63军的浴血苦战”段，6月11日入城及所见铁原北部新防线"
+                }
+              ]
+            }
+          ],
+          "description": "中方战史回顾记6月11日有联合国军进入铁原城区，并记铁原北部已出现新的防线。美陆军军史总览也将铁原被占领记在11日。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "“第63军的浴血苦战”段，6月11日入城及所见铁原北部新防线"
+            },
+            {
+              "source_id": "KW5_CMH_CAMPAIGN",
+              "locator": "UN Summer-Fall Offensive之前的小节，1951年6月1日段中6月11日铁原和金化"
+            }
+          ],
+          "limitations": "铁原北部是回顾所载方向，精确阵位未载。第63军作为此前阻击的背景参考，新防线各部归属仍待核对。"
+        },
+        {
+          "id": "KW05-Iron-withdraw-Jun12",
+          "kind": "withdrawal",
+          "date": {
+            "label": "1951-06-12 19时30分",
+            "precision": "hour"
+          },
+          "unit_ids": [
+            "kw.cn.corps63"
+          ],
+          "unit_scopes": {
+            "kw.cn.corps63": {
+              "extent": "reference",
+              "scope": "回顾以第63军为命令对象，未分列所属师的到达及展开。",
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "“第63军的浴血苦战”段，6月12日19时30分第63军向伊川休整"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "伊川",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KW5_IRON_CN",
+                  "locator": "“第63军的浴血苦战”段，6月12日19时30分第63军向伊川休整"
+                }
+              ]
+            }
+          ],
+          "description": "中方战史回顾记第63军于6月12日19时30分奉兵团命令转向伊川休整，地点登记为命令所指地域。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "“第63军的浴血苦战”段，6月12日19时30分第63军向伊川休整"
+            }
+          ],
+          "limitations": "所载钟点用于奉命转向。所属各师实到人数、出发位置和抵达时刻仍缺载。"
+        }
+      ],
+      "relations": [
+        {
+          "id": "KW05-Iron-operational-command-194",
+          "kind": "operational_command",
+          "parent_id": "kw.cn.corps63",
+          "child_id": "kw.cn.division194",
+          "scope": "5月28日命令形成的临时作战指挥关系；第194师行政上属于第65军，不能改写为第63军行政编制。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MOD",
+              "locator": "5月28日17时命令、63军并指挥第65军第194师"
+            }
+          ]
+        }
+      ],
+      "measurements": [
+        {
+          "id": "KW05-Iron-M-cnpersonnel",
+          "date": {
+            "label": "1951年5月28日至6月1日前后",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.cn.corps63"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 24000,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_strength",
+          "population": "第63军防御兵力公开概数；不含第194师配属的独立核定，也不是各师同日现员或本局初态人数。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MOD",
+              "locator": "防御正面4个师4.7万余人；第63军2.4万余人"
+            }
+          ],
+          "limitations": "官方公开战史概数，未提供同一时点逐师名册；不向第187、188、189师或第194师分摊，不写入unit facts。"
+        },
+        {
+          "id": "KW05-Iron-M-unpersonnel",
+          "date": {
+            "label": "1951年5月28日至6月1日前后",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.un.division1cav",
+            "kw.un.division3",
+            "kw.un.division24",
+            "kw.un.division25"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 47000,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_strength",
+          "population": "当面联合国军4个师公开概数；不是4个师逐师现员或铁原局部同时投入配额。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MOD",
+              "locator": "防御正面4个师4.7万余人；第63军2.4万余人"
+            }
+          ],
+          "limitations": "官方公开战史概数，不能拆分为各师或各日的现员，不与其他战区累计兵力相加。"
+        },
+        {
+          "id": "KW05-Iron-M-cnartillery",
+          "date": {
+            "label": "1951年5月28日至6月1日前后",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.cn.corps63"
+          ],
+          "metric": "artillery",
+          "quantity": {
+            "relation": "gt",
+            "lower": 240,
+            "upper": null,
+            "unit": "guns"
+          },
+          "statistic": "reported_equipment",
+          "population": "第63军火炮公开概数；不是可立即射击的炮位、弹药库存或各师配属数量。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MOD",
+              "locator": "防御正面4个师4.7万余人；第63军2.4万余人"
+            }
+          ],
+          "limitations": "官方公开战史概数，不拆分到师团或火力时段，不写入equipment facts。"
+        },
+        {
+          "id": "KW05-Iron-M-unartillery",
+          "date": {
+            "label": "1951年5月28日至6月1日前后",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.un.division1cav",
+            "kw.un.division3",
+            "kw.un.division24",
+            "kw.un.division25"
+          ],
+          "metric": "artillery",
+          "quantity": {
+            "relation": "gt",
+            "lower": 1300,
+            "upper": null,
+            "unit": "guns"
+          },
+          "statistic": "reported_equipment",
+          "population": "当面联合国军4个师火炮公开概数；不是铁原正面逐日射击量或可用弹药。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MOD",
+              "locator": "防御正面4个师4.7万余人；第63军2.4万余人"
+            }
+          ],
+          "limitations": "官方公开战史概数，不分摊到四个师或单次火力准备。"
+        },
+        {
+          "id": "KW05-Iron-M-untanks",
+          "date": {
+            "label": "1951年5月28日至6月1日前后",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.un.division1cav",
+            "kw.un.division3",
+            "kw.un.division24",
+            "kw.un.division25"
+          ],
+          "metric": "tanks",
+          "quantity": {
+            "relation": "gt",
+            "lower": 400,
+            "upper": null,
+            "unit": "vehicles"
+          },
+          "statistic": "reported_equipment",
+          "population": "当面联合国军坦克公开概数；不是进入铁原防御纵深的同时在场数量。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MOD",
+              "locator": "防御正面4个师4.7万余人；第63军2.4万余人"
+            }
+          ],
+          "limitations": "官方公开战史概数，不推导装甲分队位置、油料或每日出动次数。"
+        },
+        {
+          "id": "KW05-Iron-M-563-before-departure",
+          "date": {
+            "label": "出国前，具体日期未载",
+            "precision": "range"
+          },
+          "unit_ids": [
+            "kw.cn.regiment563"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 2800,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_existing_strength",
+          "population": "第563团出国前全团人数快照；不是铁原阶段开局、上高台山时或6月4日现员。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CPC2025",
+              "locator": "第563团团长访谈：出国前全团2800多人"
+            }
+          ],
+          "limitations": "访谈回顾未给出确切日期和名册，不与后续1600余人快照相减推导战损。"
+        },
+        {
+          "id": "KW05-Iron-M-563-highland-entry",
+          "date": {
+            "label": "进入高台山阵地时，具体日期未载",
+            "precision": "range"
+          },
+          "unit_ids": [
+            "kw.cn.regiment563"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 1600,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_existing_strength",
+          "population": "第563团进入高台山阵地时的人员快照；不是6月4日统一开局现员，也不是战斗结束余部。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CPC2025",
+              "locator": "第563团团长访谈：上去时还有1600多人"
+            }
+          ],
+          "limitations": "“上去时”缺少精确日期和编制边界，不能据此计算铁原阶段战损或补员。"
+        },
+        {
+          "id": "KW05-Iron-M-189-strength-under10k",
+          "date": {
+            "label": "1951年6月1日至6月3日",
+            "precision": "range"
+          },
+          "unit_ids": [
+            "kw.cn.division189"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "range",
+            "lower": 0,
+            "upper": 9999,
+            "unit": "persons"
+          },
+          "statistic": "reported_strength",
+          "population": "第189师在6月1日至3日阻击阶段的公开“不足万人”口径；不是6月1日精确开局现员，也不是该师战斗减员后的余部。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MIL2024",
+              "locator": "6月1日至3日第189师以不足万人兵力作战"
+            }
+          ],
+          "limitations": "来源只给上限性质的整数口径；用0至9999表示“少于10000”而不伪造下限，不能据此计算损失或补员。"
+        },
+        {
+          "id": "KW05-Iron-M-63-casualties",
+          "date": {
+            "label": "1951年5月下旬至6月上旬铁原阻击阶段",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.cn.corps63"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 20000,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_casualties",
+          "population": "新华网公开战史回顾所称第63军部队伤亡总量；范围为军级阶段概数，未拆分为阵亡、负伤、失踪或非战斗减员。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_XH",
+              "locator": "连续抵抗十几天后部队伤亡达两万余人"
+            }
+          ],
+          "limitations": "军级阶段总量，不能与第189师不足万人、第563团时间快照或第五次战役全军减员相减相加，不写入unit facts。"
+        },
+        {
+          "id": "KW05-Iron-M-un-casualties",
+          "date": {
+            "label": "1951年5月下旬至6月上旬铁原阻击阶段",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.un.division1cav"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 15000,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_casualties",
+          "population": "中国军队公开战史对美军4个师轮番进攻造成的毙伤总量表述；以美骑兵第1师作为当面联合国军统计对象参考，不代表该师单独损失。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MIL2024",
+              "locator": "第189师阶段及铁原阻击战共歼敌一万五千余人的公开战史表述"
+            }
+          ],
+          "limitations": "这是中方公开的毙伤合计口径，统计对象覆盖当面进攻部队而非单一师，不能转成AFSIM逐回合阵亡或负伤。"
+        },
+        {
+          "id": "KW05-Iron-M-561-enemy-casualties",
+          "date": {
+            "label": "1951年6月1日至6月4日",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.cn.regiment561",
+            "kw.un.division1cav"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 1300,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_enemy_casualties",
+          "population": "公开战史记载第561团第3营在榛田里北山、新村北山、162和167.1高地坚守4天3夜，毙伤当面敌1300余人；该数为敌方损失概数。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_JFJB_2021",
+              "locator": "第561团第3营段，记四天三夜及当面敌方毙伤概数"
+            }
+          ],
+          "limitations": "敌方毙伤概数，不是第561团自身减员，不写入人员账、AFSIM初态或回合战损。"
+        },
+        {
+          "id": "KW05-Iron-M-564-tanks-water",
+          "date": {
+            "label": "1951年6月10日",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "kw.cn.regiment564",
+            "kw.un.division1cav"
+          ],
+          "metric": "tanks",
+          "quantity": {
+            "relation": "gt",
+            "lower": 10,
+            "upper": null,
+            "unit": "vehicles"
+          },
+          "statistic": "reported_equipment",
+          "population": "公开战史记载美军10余辆坦克沿87号公路推进并受水库爆破阻滞；该数描述当面装甲群，不代表全师坦克库存或确认全部毁伤。",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_81",
+              "locator": "公开战史对该战术节点的结果概数"
+            }
+          ],
+          "limitations": "当面装甲群规模概数，不写入敌方全师库存、固定损失或本局交战结果。"
+        }
+      ]
+    },
+    {
+      "id": "iron_dates_archive",
+      "label": "铁原与第五次战役结束日期史料",
+      "archive_only": true,
+      "date": {
+        "label": "1951-06-10至1951-06-12",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "KW_MOD_FLAG_HISTORY_PAGE4",
+            "locator": "第五次战役段首句，4月22日开始与6月10日结束"
+          },
+          {
+            "source_id": "KW5_CMH_REGIMENT",
+            "locator": "From Seoul to the Ch’orwon Valley，印刷第151页末段"
+          }
+        ]
+      },
+      "scope": "查阅第五次战役分期、铁原城区记载和具名分队的日期。另有回顾所述阻击期间供辨析。",
+      "evidence": [
+        {
+          "source_id": "KW_MOD_FLAG_HISTORY_PAGE4",
+          "locator": "第五次战役段首句，4月22日开始与6月10日结束"
+        },
+        {
+          "source_id": "KW_81_IRON_BLOCKADE",
+          "locator": "正文首段，涟川、铁原及5月下旬至6月10日的叙述范围"
+        },
+        {
+          "source_id": "KW5_CMH_CAMPAIGN",
+          "locator": "UN Summer-Fall Offensive之前的小节，1951年6月1日段中6月11日铁原和金化"
+        },
+        {
+          "source_id": "KW5_CMH_REGIMENT",
+          "locator": "From Seoul to the Ch’orwon Valley，印刷第151页末段"
+        }
+      ],
+      "archive_document_ids": [
+        "kw05-fifth-conclusion-scope",
+        "kw05-iron-campaign-period",
+        "kw05-iron-us-occupation-jun11",
+        "kw05-iron-us-patrol-jun12"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "kw.cn.corps63",
+      "name": "志愿军第63军",
+      "team": "red",
+      "role": "command",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "KW5_CN",
+          "locator": "第一梯队与雪马里"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段实到人数；战果、全师总量或编制表不能当作本局实到人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段五类装备可用量与库存；支援数量和累计投入不能均摊给每个单位。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "只核参战地域与相对任务，没有已配准的逐单位精确阵地；计算位置须另标估计。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_CN",
+              "locator": "第一梯队与雪马里"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_CN",
+              "locator": "第一梯队与雪马里"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "partial",
+        "scope": "公开资料列出第187、188、189师及第194师配属关系，但未核完整军属序列、余部和同日下级到场。",
+        "evidence": [
+          {
+            "source_id": "KW5_CN",
+            "locator": "第一梯队与雪马里；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.cn.division187",
+      "name": "志愿军第187师",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": "kw.cn.corps63",
+      "evidence": [
+        {
+          "source_id": "KW5_CN",
+          "locator": "187师与560团任务"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段实到人数；战果、全师总量或编制表不能当作本局实到人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段五类装备可用量与库存；支援数量和累计投入不能均摊给每个单位。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "只核参战地域与相对任务，没有已配准的逐单位精确阵地；计算位置须另标估计。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_CN",
+              "locator": "187师与560团任务"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_CN",
+              "locator": "187师与560团任务"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_CN",
+            "locator": "187师与560团任务；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.cn.regiment560",
+      "name": "志愿军第560团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "kw.cn.division187",
+      "evidence": [
+        {
+          "source_id": "KW5_CN",
+          "locator": "25日8时主攻"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段实到人数；战果、全师总量或编制表不能当作本局实到人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段五类装备可用量与库存；支援数量和累计投入不能均摊给每个单位。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "只核参战地域与相对任务，没有已配准的逐单位精确阵地；计算位置须另标估计。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_CN",
+              "locator": "25日8时主攻"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_CN",
+              "locator": "25日8时主攻"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_CN",
+            "locator": "25日8时主攻；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.cn.regiment561",
+      "name": "志愿军第561团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "kw.cn.division187",
+      "evidence": [
+        {
+          "source_id": "KW5_CN",
+          "locator": "外围穿插与阻援，非本局235高地主攻"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段实到人数；战果、全师总量或编制表不能当作本局实到人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段五类装备可用量与库存；支援数量和累计投入不能均摊给每个单位。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "只核参战地域与相对任务，没有已配准的逐单位精确阵地；计算位置须另标估计。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_CN",
+              "locator": "外围穿插与阻援，非本局235高地主攻"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_CN",
+              "locator": "外围穿插与阻援，非本局235高地主攻"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_81",
+              "locator": "第561团第3营在涟川山口榛田里北山、新村北山及162、167.1高地阻击"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_CN",
+            "locator": "外围穿插与阻援，非本局235高地主攻；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.cn.division189",
+      "name": "志愿军第189师",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": "kw.cn.corps63",
+      "evidence": [
+        {
+          "source_id": "KW5_CN",
+          "locator": "外围阻援"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段实到人数；战果、全师总量或编制表不能当作本局实到人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段五类装备可用量与库存；支援数量和累计投入不能均摊给每个单位。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "只核参战地域与相对任务，没有已配准的逐单位精确阵地；计算位置须另标估计。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_CN",
+              "locator": "外围阻援"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_CN",
+              "locator": "外围阻援"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "partial",
+        "scope": "公开战史明确第565、566团在不同阶段出现，但未提供第189师完整团营序列、余部和同日下级到场；仅登记可核身份。",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_81",
+            "locator": "第189师下属第566团在6月2日至3日承担夜袭与阻击"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.cn.regiment565",
+      "name": "志愿军第565团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "kw.cn.division189",
+      "evidence": [
+        {
+          "source_id": "KW5_CN",
+          "locator": "25日外围阻援，不放入主峰"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段实到人数；战果、全师总量或编制表不能当作本局实到人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段五类装备可用量与库存；支援数量和累计投入不能均摊给每个单位。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "只核参战地域与相对任务，没有已配准的逐单位精确阵地；计算位置须另标估计。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_CN",
+              "locator": "25日外围阻援，不放入主峰"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_CN",
+              "locator": "25日外围阻援，不放入主峰"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_CN",
+            "locator": "25日外围阻援，不放入主峰；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.uk.brigade29",
+      "name": "英第29旅",
+      "team": "blue",
+      "role": "command",
+      "echelon": "旅",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "KW5_UK",
+          "locator": "29旅编成"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段实到人数；战果、全师总量或编制表不能当作本局实到人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段五类装备可用量与库存；支援数量和累计投入不能均摊给每个单位。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "只核参战地域与相对任务，没有已配准的逐单位精确阵地；计算位置须另标估计。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_UK",
+              "locator": "29旅编成"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_UK",
+              "locator": "29旅编成"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_UK",
+            "locator": "29旅编成；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.uk.gloucestershire.battalion1",
+      "name": "英格罗斯特团第1营",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "营",
+      "parent_id": "kw.uk.brigade29",
+      "evidence": [
+        {
+          "source_id": "KW5_UK",
+          "locator": "235高地被围部队"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段实到人数；战果、全师总量或编制表不能当作本局实到人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段五类装备可用量与库存；支援数量和累计投入不能均摊给每个单位。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "只核参战地域与相对任务，没有已配准的逐单位精确阵地；计算位置须另标估计。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_UK",
+              "locator": "235高地被围部队"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_UK",
+              "locator": "235高地被围部队"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_UK",
+            "locator": "235高地被围部队；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.uk.mortar170.troop_c",
+      "name": "英第170独立迫击炮连C分队",
+      "team": "blue",
+      "role": "support",
+      "echelon": "炮兵分队",
+      "parent_id": "kw.uk.brigade29",
+      "evidence": [
+        {
+          "source_id": "KW5_UK",
+          "locator": "与格罗斯特营共同获嘉奖的C分队"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段实到人数；战果、全师总量或编制表不能当作本局实到人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段五类装备可用量与库存；支援数量和累计投入不能均摊给每个单位。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "只核参战地域与相对任务，没有已配准的逐单位精确阵地；计算位置须另标估计。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_UK",
+              "locator": "与格罗斯特营共同获嘉奖的C分队"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_UK",
+              "locator": "与格罗斯特营共同获嘉奖的C分队"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_UK",
+            "locator": "与格罗斯特营共同获嘉奖的C分队；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.uk.artillery45",
+      "name": "英第45野战炮兵团",
+      "team": "blue",
+      "role": "support",
+      "echelon": "团",
+      "parent_id": "kw.uk.brigade29",
+      "evidence": [
+        {
+          "source_id": "KW5_UK",
+          "locator": "旅支援炮兵，非235高地全部同地部署"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段实到人数；战果、全师总量或编制表不能当作本局实到人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段五类装备可用量与库存；支援数量和累计投入不能均摊给每个单位。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "只核参战地域与相对任务，没有已配准的逐单位精确阵地；计算位置须另标估计。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_UK",
+              "locator": "旅支援炮兵，非235高地全部同地部署"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_UK",
+              "locator": "旅支援炮兵，非235高地全部同地部署"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_UK",
+            "locator": "旅支援炮兵，非235高地全部同地部署；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.uk.ulster.battalion1",
+      "name": "英皇家奥斯特来复枪团第1营",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "营",
+      "parent_id": "kw.uk.brigade29",
+      "evidence": [
+        {
+          "source_id": "KW5_UK",
+          "locator": "相邻营撤退方向，不是被围格罗斯特营"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段实到人数；战果、全师总量或编制表不能当作本局实到人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段五类装备可用量与库存；支援数量和累计投入不能均摊给每个单位。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "只核参战地域与相对任务，没有已配准的逐单位精确阵地；计算位置须另标估计。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_UK",
+              "locator": "相邻营撤退方向，不是被围格罗斯特营"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_UK",
+              "locator": "相邻营撤退方向，不是被围格罗斯特营"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_UK",
+            "locator": "相邻营撤退方向，不是被围格罗斯特营；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.cn.division188",
+      "name": "志愿军第188师",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": "kw.cn.corps63",
+      "evidence": [
+        {
+          "source_id": "KW5_IRON_CN",
+          "locator": "第188师预备队与后续接替"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "第188师预备队与后续接替"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "第188师预备队与后续接替"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "partial",
+        "scope": "公开资料明确列出第563、564团承担后续阻击，但未核第188师完整团营序列和余部。",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_CN",
+            "locator": "第188师预备队与后续接替；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.cn.division194",
+      "name": "志愿军第65军第194师（配属）",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "KW5_IRON_CN",
+          "locator": "第194师配属玉女峰、内洞、朔宁、下浦"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "第194师配属玉女峰、内洞、朔宁、下浦"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "第194师配属玉女峰、内洞、朔宁、下浦"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_CN",
+            "locator": "第194师配属玉女峰、内洞、朔宁、下浦；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.cn.regiment563",
+      "name": "志愿军第188师第563团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "kw.cn.division188",
+      "evidence": [
+        {
+          "source_id": "KW5_IRON_CN",
+          "locator": "6月4日高台山及后续阻击"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "6月4日高台山及后续阻击"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "6月4日高台山及后续阻击"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_CN",
+            "locator": "6月4日高台山及后续阻击；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.cn.regiment564",
+      "name": "志愿军第188师第564团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "kw.cn.division188",
+      "evidence": [
+        {
+          "source_id": "KW5_IRON_MOD",
+          "locator": "6月9—10日内外加小孤山阻击"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MOD",
+              "locator": "6月9—10日内外加小孤山阻击"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MOD",
+              "locator": "6月9—10日内外加小孤山阻击"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_MOD",
+            "locator": "6月9—10日内外加小孤山阻击；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.un.division1cav",
+      "name": "联合国军美骑兵第1师（对象参考）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "KW5_IRON_MOD",
+          "locator": "6月4日后进攻方向对象"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MOD",
+              "locator": "6月4日后进攻方向对象"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_MOD",
+              "locator": "6月4日后进攻方向对象"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_MOD",
+            "locator": "6月4日后进攻方向对象；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.un.division3",
+      "name": "联合国军美第3师（对象参考）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "KW5_IRON_CN",
+          "locator": "铁原方向四师进攻对象"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原方向四师进攻对象"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原方向四师进攻对象"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_CN",
+            "locator": "铁原方向四师进攻对象；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.un.division24",
+      "name": "联合国军美第24师（对象参考）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "KW5_IRON_CN",
+          "locator": "铁原方向四师进攻对象"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原方向四师进攻对象"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原方向四师进攻对象"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_CN",
+            "locator": "铁原方向四师进攻对象；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.un.division25",
+      "name": "联合国军美第25师（对象参考）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "KW5_IRON_CN",
+          "locator": "6月3日加入攻击对象"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "铁原阶段未核逐单位同日人数、分类装备和精确阵位；保持未知。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "6月3日加入攻击对象"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "6月3日加入攻击对象"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_CN",
+              "locator": "铁原阻击战：临危受命、三师配置、189师交接和6月12日转向休整"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_CN",
+            "locator": "6月3日加入攻击对象；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kw.cn.regiment566",
+      "name": "志愿军第189师第566团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "kw.cn.division189",
+      "evidence": [
+        {
+          "source_id": "KW5_IRON_81",
+          "locator": "6月2日第233.2高地、种子山及五峰寺方向"
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "公开战史明确该团参加6月2日至3日阻击和夜袭，但未核本阶段实到人数、分类装备或精确阵位。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "公开战史明确该团参加6月2日至3日阻击和夜袭，但未核本阶段实到人数、分类装备或精确阵位。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "公开战史明确该团参加6月2日至3日阻击和夜袭，但未核本阶段实到人数、分类装备或精确阵位。"
+        }
+      },
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "KW5_CN",
+              "locator": "25日外围阻援，不放入主峰"
+            }
+          ]
+        },
+        {
+          "phase_id": "gloster_final_morning",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "KW5_CN",
+              "locator": "25日外围阻援，不放入主峰"
+            }
+          ]
+        },
+        {
+          "phase_id": "iron_blockade",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KW5_IRON_81",
+              "locator": "6月2日至3日第566团夜袭种子山并参加左翼阻击"
+            }
+          ]
+        }
+      ],
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本阶段公开资料未提供可验证的完整下级序列、余部或同日下级到场，保持未知。",
+        "evidence": [
+          {
+            "source_id": "KW5_CN",
+            "locator": "25日外围阻援，不放入主峰；下级覆盖范围核对",
+            "note": "覆盖状态只描述资料边界，不生成下级单位、人员、装备或部署。"
+          }
+        ]
+      }
+    }
+  ],
+  "archive_source_ids": {
+    "https://history.army.mil/portals/143/Images/Publications/catalog/19-4.pdf": "KW_CMH_19_4",
+    "https://www.81.cn/2014zyjls/2014-03/26/content_5827961_2.htm": "KW_XINHUA_FIFTH_CAMPAIGN",
+    "https://www.81.cn/yljnt_208627/lsda_208656/16329938.html": "KW_81_IRON_BLOCKADE",
+    "https://www.dswxyjy.org.cn/n/2015/1019/c244520-27715299-2.html": "KW_DSWXYJY_CAMPAIGN_HISTORY",
+    "https://www.mod.gov.cn/gfbw/jmsd/4884653_4.html": "KW_MOD_FLAG_HISTORY_PAGE4",
+    "https://www.nam.ac.uk/explore/battle-imjin": "KW5_UK",
+    "https://www.sohu.com/a/668198828_120015077": "KW_HONG_XUEZHI_MEMOIR"
+  },
+  "archive_figures": [
+    {
+      "id": "korea-relief-participating-governments",
+      "side": "参与政府",
+      "metric": "民事救济与重建计划参与政府数",
+      "value": 43,
+      "qualifier": "个",
+      "scope": "联合国秘书长1951年5月16日报告所列朝鲜救济与重建计划参与政府",
+      "note": "报告将安理会决议项下的捐助提议计入。参与或承诺的口径有别于实际拨付、物资送达或受益人数。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "KW_UN_A1801",
+          "locator": "A/1801 第2页，朝鲜救济与重建计划 D 项及该项脚注"
+        }
+      ]
+    },
+    {
+      "id": "korea-relief-original-offers-confirmed",
+      "side": "参与政府",
+      "metric": "最初一批捐助正式确认政府数",
+      "value": 12,
+      "qualifier": "个",
+      "scope": "1951年5月16日报告中原先提出捐助的13个政府",
+      "note": "这是初始捐助提议的正式确认数。随后新提议与全部参与政府的口径另列。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "KW_UN_A1801",
+          "locator": "A/1801 第2页，朝鲜救济与重建计划 A 项"
+        }
+      ]
+    },
+    {
+      "id": "KW05-Iron-M-561-enemy-casualties",
+      "side": "第561团第3营当面敌方",
+      "metric": "第561团第3营战史所记当面敌方毙伤",
+      "value": 1300,
+      "qualifier": "余人",
+      "scope": "第561团第3营四天三夜的当面敌方损失",
+      "note": "周治龙文所述敌方毙伤概数。所涉首日另载数值属于同一过程，勿与总数叠加。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "KW5_IRON_JFJB_2021",
+          "locator": "第561团第3营段，记四天三夜及当面敌方毙伤概数"
+        }
+      ]
+    },
+    {
+      "id": "kw05-rmrb-may-window-total",
+      "side": "同期新华社电讯所报对方",
+      "metric": "电讯所报毙伤俘及投降合计",
+      "value": 46302,
+      "qualifier": "人",
+      "scope": "1951-04-22 至 1951-05-21，中朝方面所报两次反击及其间战事的对方总数。",
+      "note": "同期电讯的一方报道，保留原范围与限定词。没有同口径双方原始名册，不用于填充单日、单个部队的伤亡或初态。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "KW5_RMRB_19510526",
+          "locator": "第1版电讯，第二节第四项"
+        }
+      ]
+    },
+    {
+      "id": "kw05-rmrb-may-window-dead-wounded",
+      "side": "同期新华社电讯所报对方",
+      "metric": "电讯所报毙伤小计",
+      "value": 36273,
+      "qualifier": "人",
+      "scope": "1951-04-22 至 1951-05-21，上述总数内的毙伤项，未分列死亡与负伤。",
+      "note": "同期电讯的一方报道，保留原范围与限定词。没有同口径双方原始名册，不用于填充单日、单个部队的伤亡或初态。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "KW5_RMRB_19510526",
+          "locator": "第1版电讯，第二节第一项"
+        }
+      ]
+    },
+    {
+      "id": "kw05-rmrb-may-window-captured",
+      "side": "同期新华社电讯所报对方",
+      "metric": "电讯所报俘获小计",
+      "value": 9887,
+      "qualifier": "人",
+      "scope": "1951-04-22 至 1951-05-21，上述总数内的俘获项。",
+      "note": "同期电讯的一方报道，保留原范围与限定词。没有同口径双方原始名册，不用于填充单日、单个部队的伤亡或初态。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "KW5_RMRB_19510526",
+          "locator": "第1版电讯，第二节第二项"
+        }
+      ]
+    },
+    {
+      "id": "kw05-rmrb-may-window-surrendered",
+      "side": "同期新华社电讯所报对方",
+      "metric": "电讯所报投降小计",
+      "value": 142,
+      "qualifier": "人",
+      "scope": "1951-04-22 至 1951-05-21，上述总数内另外列出的投降项。",
+      "note": "同期电讯的一方报道，保留原范围与限定词。没有同口径双方原始名册，不用于填充单日、单个部队的伤亡或初态。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "KW5_RMRB_19510526",
+          "locator": "第1版电讯，第二节第三项"
+        }
+      ]
+    },
+    {
+      "id": "kw05-rmrb-june-window-total",
+      "side": "同期新华社电讯所报对方",
+      "metric": "电讯所报全线对方损失",
+      "value": 36000,
+      "qualifier": "余人",
+      "scope": "1951-05-22 至 1951-06-10，报道的多地域全线总数，未逐列毙伤俘分类。",
+      "note": "同期电讯的一方报道，保留原范围与限定词。没有同口径双方原始名册，不用于填充单日、单个部队的伤亡或初态。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "KW5_RMRB_19510622",
+          "locator": "第1版电讯，第1段与第4段全线统计"
+        }
+      ]
+    },
+    {
+      "id": "kw05-rmrb-june-window-us",
+      "side": "同期新华社电讯所报对方",
+      "metric": "电讯所报全线美军损失分项",
+      "value": 22000,
+      "qualifier": "余人",
+      "scope": "1951-05-22 至 1951-06-10，全线总数中所报美军分项，不是另一次损失。",
+      "note": "同期电讯的一方报道，保留原范围与限定词。没有同口径双方原始名册，不用于填充单日、单个部队的伤亡或初态。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "KW5_RMRB_19510622",
+          "locator": "第1版电讯，第4段全线总数后的美军分项"
+        }
+      ]
+    },
+    {
+      "id": "kw05-rmrb-june-window-local",
+      "side": "同期新华社电讯所报对方",
+      "metric": "电讯所报涟川至铁原局部杀伤",
+      "value": 1100,
+      "qualifier": "人以上",
+      "scope": "1951-06-06 至 1951-06-08，电讯所报涟川至铁原一线三日的对方损失，非铁原全役或第63军自身伤亡。",
+      "note": "同期电讯的一方报道，保留原范围与限定词。没有同口径双方原始名册，不用于填充单日、单个部队的伤亡或初态。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "KW5_RMRB_19510622",
+          "locator": "第1版电讯，第2段涟川至铁原一线三日数字句"
+        }
+      ]
+    },
+    {
+      "id": "kw05-reister-piledriver-total",
+      "side": "美陆军军医统计所报己方",
+      "metric": "战斗伤亡合计",
+      "value": 2018,
+      "qualifier": "例",
+      "scope": "1951-06-03 至 1951-06-12，第22表纳入四个师及脚注说明的配属范围，不等于铁原城区或全战区。",
+      "note": "合计已包含下列三项，不能再把三项加到合计上。保留美陆军军医资料自身的统计口径，没有各单位与地点分项，不作推演初态、损耗率或当回合结果。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "KW5_REISTER_TABLE22",
+          "locator": "第2章表22，Operation Piledriver 行，Total hit 栏"
+        }
+      ]
+    },
+    {
+      "id": "kw05-reister-piledriver-kia",
+      "side": "美陆军军医统计所报己方",
+      "metric": "战斗中阵亡",
+      "value": 231,
+      "qualifier": "人",
+      "scope": "1951-06-03 至 1951-06-12，第22表纳入四个师及脚注说明的配属范围，不等于铁原城区或全战区。",
+      "note": "不含表中负伤数，不另推伤后死亡、失踪或被俘。保留美陆军军医资料自身的统计口径，没有各单位与地点分项，不作推演初态、损耗率或当回合结果。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "KW5_REISTER_TABLE22",
+          "locator": "第2章表22，Operation Piledriver 行，KIA 栏"
+        }
+      ]
+    },
+    {
+      "id": "kw05-reister-piledriver-cro",
+      "side": "美陆军军医统计所报己方",
+      "metric": "负伤门诊留档",
+      "value": 379,
+      "qualifier": "例",
+      "scope": "1951-06-03 至 1951-06-12，第22表纳入四个师及脚注说明的配属范围，不等于铁原城区或全战区。",
+      "note": "所列轻伤病例按门诊处置，仅留档，并在报告日结束前归队，不等同住院。保留美陆军军医资料自身的统计口径，没有各单位与地点分项，不作推演初态、损耗率或当回合结果。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "KW5_REISTER_TABLE22",
+          "locator": "第2章表22，Operation Piledriver 行，WIA CRO，脚注2 栏"
+        }
+      ]
+    },
+    {
+      "id": "kw05-reister-piledriver-adm",
+      "side": "美陆军军医统计所报己方",
+      "metric": "战斗负伤收治",
+      "value": 1408,
+      "qualifier": "例",
+      "scope": "1951-06-03 至 1951-06-12，第22表纳入四个师及脚注说明的配属范围，不等于铁原城区或全战区。",
+      "note": "指战斗负伤后收入医疗机构的记录，不全是死亡，也不包含另列门诊数。保留美陆军军医资料自身的统计口径，没有各单位与地点分项，不作推演初态、损耗率或当回合结果。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "KW5_REISTER_TABLE22",
+          "locator": "第2章表22，Operation Piledriver 行，WIA Adm，脚注3 栏"
+        }
+      ]
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "kw05-fifth-conclusion-scope",
+      "date": "1951-06-10",
+      "description": "国防部网站战史回顾将第五次战役列为4月22日至6月10日。此处登记全战役分期所用结束日。铁原城区相关记载和第63军后续休整另列。",
+      "evidence": [
+        {
+          "source_id": "KW_MOD_FLAG_HISTORY_PAGE4",
+          "locator": "第五次战役段首句，4月22日开始与6月10日结束"
+        }
+      ]
+    },
+    {
+      "id": "kw05-iron-campaign-period",
+      "date": null,
+      "description": "中国军网军史条目以5月下旬至6月10日记第63军在涟川和铁原地区的阻击。这是该文概述的范围，后续第63军转向伊川休整另有记载。",
+      "evidence": [
+        {
+          "source_id": "KW_81_IRON_BLOCKADE",
+          "locator": "正文首段，涟川、铁原及5月下旬至6月10日的叙述范围"
+        }
+      ]
+    },
+    {
+      "id": "kw05-iron-us-occupation-jun11",
+      "date": "1951-06-11",
+      "description": "美国陆军军史总览把铁原及金化被占领记在6月11日。中方回顾也记11日入城。次日美方部队史记载特定巡逻分队进入铁原，所记对象和日期分别登记。",
+      "evidence": [
+        {
+          "source_id": "KW5_CMH_CAMPAIGN",
+          "locator": "UN Summer-Fall Offensive之前的小节，1951年6月1日段中6月11日铁原和金化"
+        },
+        {
+          "source_id": "KW5_IRON_CN",
+          "locator": "“第63军的浴血苦战”段，6月11日入城及所见铁原北部新防线"
+        }
+      ]
+    },
+    {
+      "id": "kw05-iron-us-patrol-jun12",
+      "date": "1951-06-12",
+      "description": "美国陆军部队史记第3侦察连和第7步兵团的徒步巡逻分队于6月12日早晨进入铁原。这条记载对应具名分队，确切钟点和最早入城人员未载。",
+      "evidence": [
+        {
+          "source_id": "KW5_CMH_REGIMENT",
+          "locator": "From Seoul to the Ch’orwon Valley，印刷第151页末段"
+        }
+      ]
+    },
+    {
+      "id": "kw05-561-reported-casualties",
+      "date": "2021-10-31",
+      "description": "《解放军报》周治龙的公开回顾以第561团第3营四天三夜所面对的敌军为统计对象，记毙伤1300余人。1951年6月1日为文章所载全面进攻开始日，文章未逐日登记这项总数。此条日期为转载署日。",
+      "evidence": [
+        {
+          "source_id": "KW5_IRON_JFJB_2021",
+          "locator": "第561团第3营段，记四天三夜及当面敌方毙伤概数"
+        }
+      ]
+    },
+    {
+      "id": "kw05-iron-command-received-may27",
+      "date": "2022-11-06",
+      "description": "中国国防报回顾把傅崇碧接到铁原紧急命令记在1951年5月27日，未给出钟点及原电文号。2022年11月6日是人民网所示刊载日期。",
+      "evidence": [
+        {
+          "source_id": "KW5_IRON_CN",
+          "locator": "开篇从第五次战役第二阶段写到傅崇碧受命的段落"
+        }
+      ]
+    },
+    {
+      "id": "kw05-iron-order-may28-printed",
+      "date": "2021-10-31",
+      "description": "周治龙文章将具名电令系于1951年5月28日17时。纸本版面与国防部、人民网转载同文。这是后来发表的战史回顾，不是当年的电报影像。",
+      "evidence": [
+        {
+          "source_id": "KW5_IRON_JFJB_2021_P8",
+          "locator": "第8版《铁原阻击战铸就“英雄铁军”》开头第二段，自1951年5月28日17时起"
+        }
+      ]
+    },
+    {
+      "id": "kw05-iron-may27-may28-separate-account",
+      "date": "2020-12-13",
+      "description": "这篇回顾把27日停止休整、转入防御的命令，与28日17时具名电令分两段记述。可用于说明两种日期的指涉可能不同，不能凭后出文章确认两份原电，也不能把27日当作全部行动开始日。",
+      "evidence": [
+        {
+          "source_id": "KW5_IRON_XIA_2020_DATE_SCOPE",
+          "locator": "文章第二节标题之前，北移段及紧接的5月28日17时段"
+        }
+      ]
+    },
+    {
+      "id": "kw05-iron-s2196-jun11",
+      "date": "1951-06-13",
+      "description": "S/2196 文件页首日期为6月13日，转送照会署6月12日。附件第423号公报是在6月11日发布的当日记载，称第8集团军部队下午1时进入铁原。只作为公报的时间说法，不据此判定最早入城分队，不把时刻写入回放执行事件。",
+      "evidence": [
+        {
+          "source_id": "KW5_UN_S2196",
+          "locator": "印页第1页附件目录及第3页第423号公报首段"
+        }
+      ]
+    },
+    {
+      "id": "kw05-iron-s2246-area-scope",
+      "date": "1951-07-17",
+      "description": "第23号报告覆盖6月1日至15日。报告按两个地区范围记述进展，称截至6月11日已控制铁原、金化两个交通中心，截至6月12日对方已放弃三角地区南部。原文表达的是截至日期，不能改作首次发生时刻。",
+      "evidence": [
+        {
+          "source_id": "KW5_UN_S2246",
+          "locator": "印页第1页报告覆盖日期及第2页开头与西中部段"
+        }
+      ]
+    },
+    {
+      "id": "kw05-rmrb-19510526-reported-window",
+      "date": "1951-05-26",
+      "evidence": [
+        {
+          "source_id": "KW5_RMRB_19510526",
+          "locator": "第1版新华社朝鲜前线二十五日电，首段与第二节分项"
+        }
+      ],
+      "description": "5月26日第1版刊发5月25日电。统计覆盖4月22日至5月21日两次反击及其间战事。电讯分列毙伤、俘获和投降，合计含三类。不是第五次战役全程总数或铁原阻击战统计。"
+    },
+    {
+      "id": "kw05-rmrb-19510622-reported-window",
+      "date": "1951-06-22",
+      "evidence": [
+        {
+          "source_id": "KW5_RMRB_19510622",
+          "locator": "第1版新华社朝鲜前线二十一日电，第1、2、4段"
+        }
+      ],
+      "description": "6月22日第1版刊发6月21日电。5月22日至6月10日全线数字、其中美军分项、以及6月6日至8日涟川至铁原一线数字分别登记。另一处记6月10日撤离两城，这是电讯所载撤离日，不是对方首次入城日、部队到达休整地日或所有战事的同一终止点。"
+    },
+    {
+      "id": "kw05-reister-table22-piledriver",
+      "date": null,
+      "evidence": [
+        {
+          "source_id": "KW5_REISTER_TABLE22",
+          "locator": "第2章表22，Operation Piledriver 行、Number 组及脚注1—3"
+        }
+      ],
+      "description": "美陆军军医史第22表把1951年6月3日至12日列作该行动的统计期间。纳入四个美陆军师，按表下注释含相关配属的独立团战斗队。合计为阵亡、门诊仅作记录的负伤、收治负伤三项。没有逐日、逐战场地点或单个师的伤亡分布，也不是联合国军全体伤亡。"
+    }
+  ],
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "kw05-fifth-conclusion-scope",
+        "kw05-iron-campaign-period"
+      ],
+      "note": "两篇回顾都列6月10日，前者用于全战役分期，后者用于其所述铁原阻击范围。",
+      "evidence": [
+        {
+          "document_id": "kw05-fifth-conclusion-scope",
+          "source_id": "KW_MOD_FLAG_HISTORY_PAGE4"
+        },
+        {
+          "document_id": "kw05-iron-campaign-period",
+          "source_id": "KW_81_IRON_BLOCKADE"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kw05-iron-campaign-period",
+        "kw05-iron-us-occupation-jun11"
+      ],
+      "note": "铁原条目所述阻击范围与军史总览所记入城日期各自查阅。",
+      "evidence": [
+        {
+          "document_id": "kw05-iron-campaign-period",
+          "source_id": "KW_81_IRON_BLOCKADE"
+        },
+        {
+          "document_id": "kw05-iron-us-occupation-jun11",
+          "source_id": "KW5_CMH_CAMPAIGN"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kw05-iron-us-occupation-jun11",
+        "kw05-iron-us-patrol-jun12"
+      ],
+      "note": "军史总览列6月11日的地区结果，部队史列12日具名分队入城。条目采用不同对象和范围。",
+      "evidence": [
+        {
+          "document_id": "kw05-iron-us-occupation-jun11",
+          "source_id": "KW5_CMH_CAMPAIGN"
+        },
+        {
+          "document_id": "kw05-iron-us-patrol-jun12",
+          "source_id": "KW5_CMH_REGIMENT"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kw05-iron-command-received-may27",
+        "kw05-iron-order-may28-printed"
+      ],
+      "note": "27日是该篇回顾所记接令日，28日17时是另一篇记述的发电时刻。原件未核，不能证明电文相同。",
+      "evidence": [
+        {
+          "document_id": "kw05-iron-command-received-may27",
+          "source_id": "KW5_IRON_CN"
+        },
+        {
+          "document_id": "kw05-iron-order-may28-printed",
+          "source_id": "KW5_IRON_JFJB_2021_P8"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kw05-iron-may27-may28-separate-account",
+        "kw05-iron-order-may28-printed"
+      ],
+      "note": "夏明星回顾分记两日的命令范围，周治龙刊本给出28日17时。两文都是后出资料。",
+      "evidence": [
+        {
+          "document_id": "kw05-iron-may27-may28-separate-account",
+          "source_id": "KW5_IRON_XIA_2020_DATE_SCOPE"
+        },
+        {
+          "document_id": "kw05-iron-order-may28-printed",
+          "source_id": "KW5_IRON_JFJB_2021_P8"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kw05-iron-us-occupation-jun11",
+        "kw05-iron-s2196-jun11"
+      ],
+      "note": "军史总览列日级结果，公报另载当日入城时刻。公报时刻不用于改写总览原条目的日期精度。",
+      "evidence": [
+        {
+          "document_id": "kw05-iron-us-occupation-jun11",
+          "source_id": "KW5_CMH_CAMPAIGN"
+        },
+        {
+          "document_id": "kw05-iron-s2196-jun11",
+          "source_id": "KW5_UN_S2196"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kw05-iron-us-patrol-jun12",
+        "kw05-iron-s2196-jun11"
+      ],
+      "note": "公报先记11日第8集团军部队入城，部队史另记12日早晨具名巡逻分队。范围不同，不能将后者写成首次入城。",
+      "evidence": [
+        {
+          "document_id": "kw05-iron-us-patrol-jun12",
+          "source_id": "KW5_CMH_REGIMENT"
+        },
+        {
+          "document_id": "kw05-iron-s2196-jun11",
+          "source_id": "KW5_UN_S2196"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kw05-iron-s2196-jun11",
+        "kw05-iron-s2246-area-scope"
+      ],
+      "note": "一份是当日公报，一份是半月行动报告，均经美国转递。对读用于区分叙述范围，不加算为两个独立现场来源。",
+      "evidence": [
+        {
+          "document_id": "kw05-iron-s2196-jun11",
+          "source_id": "KW5_UN_S2196"
+        },
+        {
+          "document_id": "kw05-iron-s2246-area-scope",
+          "source_id": "KW5_UN_S2246"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kw05-rmrb-19510526-reported-window",
+        "kw05-rmrb-19510622-reported-window"
+      ],
+      "note": "同一通讯社的两次刊载，以5月21日及22日分开统计，报道用语和分类明细有别。原文口径并列，不合计为可核全役伤亡。",
+      "evidence": [
+        {
+          "document_id": "kw05-rmrb-19510526-reported-window",
+          "source_id": "KW5_RMRB_19510526"
+        },
+        {
+          "document_id": "kw05-rmrb-19510622-reported-window",
+          "source_id": "KW5_RMRB_19510622"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kw05-rmrb-19510622-reported-window",
+        "kw05-fifth-conclusion-scope"
+      ],
+      "note": "一件是同期电讯的全线统计截止日，另一件是后出战史的第五次战役分期。同日不等于同一统计对象。",
+      "evidence": [
+        {
+          "document_id": "kw05-rmrb-19510622-reported-window",
+          "source_id": "KW5_RMRB_19510622"
+        },
+        {
+          "document_id": "kw05-fifth-conclusion-scope",
+          "source_id": "KW_MOD_FLAG_HISTORY_PAGE4"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kw05-rmrb-19510622-reported-window",
+        "kw05-iron-s2196-jun11"
+      ],
+      "note": "电讯记6月10日撤离，美方当日公报另记6月11日入城。撤离、入城与部队到达休整地须分开。",
+      "evidence": [
+        {
+          "document_id": "kw05-rmrb-19510622-reported-window",
+          "source_id": "KW5_RMRB_19510622"
+        },
+        {
+          "document_id": "kw05-iron-s2196-jun11",
+          "source_id": "KW5_UN_S2196"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kw05-rmrb-19510622-reported-window",
+        "kw05-561-reported-casualties"
+      ],
+      "note": "电讯的涟川至铁原局部三日数字与后出文章所述第561团第3营四天三夜数字，日期范围和分母并未证实相同或互不重叠，不能相加或互换。",
+      "evidence": [
+        {
+          "document_id": "kw05-rmrb-19510622-reported-window",
+          "source_id": "KW5_RMRB_19510622"
+        },
+        {
+          "document_id": "kw05-561-reported-casualties",
+          "source_id": "KW5_IRON_JFJB_2021"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kw05-reister-table22-piledriver",
+        "kw05-rmrb-19510622-reported-window"
+      ],
+      "note": "该表是6月3日至12日四个美陆军师的己方汇编。同期电讯另报5月22日至6月10日全线损失及6月6日至8日局部数字。日期重叠不代表统计对象、军种或分类相同，不能直接相减、合并或裁定误差。",
+      "evidence": [
+        {
+          "document_id": "kw05-reister-table22-piledriver",
+          "source_id": "KW5_REISTER_TABLE22"
+        },
+        {
+          "document_id": "kw05-rmrb-19510622-reported-window",
+          "source_id": "KW5_RMRB_19510622"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kw05-reister-table22-piledriver",
+        "kw05-iron-s2246-area-scope"
+      ],
+      "note": "军医表的统计窗口与第23号行动报告的6月1日至15日覆盖期不同。行动报告对城镇和区域控制的截至日期不加作伤亡或分队离场日期。",
+      "evidence": [
+        {
+          "document_id": "kw05-reister-table22-piledriver",
+          "source_id": "KW5_REISTER_TABLE22"
+        },
+        {
+          "document_id": "kw05-iron-s2246-area-scope",
+          "source_id": "KW5_UN_S2246"
+        }
+      ]
+    }
+  ],
+  "archive_context_links": [
+    {
+      "event_digest": "fe7ebd0fcb587301fdd4404a044c4a43762e5952b034172e2e513bb5b144860d",
+      "document_id": "kw05-iron-campaign-period",
+      "source_id": "KW_81_IRON_BLOCKADE",
+      "note": "这里关联原叙述中铁原方向的出处。第180师的记载属另一地域和部队。"
+    },
+    {
+      "event_digest": "d04b376cbac4d334640f5fe2f37538f2bdb6c1e2f2a3a0b0db3692810f48ca82",
+      "document_id": "kw05-fifth-conclusion-scope",
+      "source_id": "KW_MOD_FLAG_HISTORY_PAGE4",
+      "note": "全战役结束日按该回顾的第五次战役分期。铁原后续条目按各自范围查阅。"
+    },
+    {
+      "event_digest": "cd714561b9dfbf3351a9a43cd1a3025e2ea388d3a15204d563cbfb29e7ec8fde",
+      "document_id": "kw05-iron-command-received-may27",
+      "source_id": "KW5_IRON_MOD",
+      "document_source_id": "KW5_IRON_CN",
+      "relation": "comparison",
+      "note": "受命日期与记述范围对读。原有28日17时标签不变，不据不同日期推定同一份原电或状态交接。"
+    },
+    {
+      "event_digest": "cd714561b9dfbf3351a9a43cd1a3025e2ea388d3a15204d563cbfb29e7ec8fde",
+      "document_id": "kw05-iron-order-may28-printed",
+      "source_id": "KW5_IRON_MOD",
+      "document_source_id": "KW5_IRON_JFJB_2021_P8",
+      "relation": "comparison",
+      "note": "受命日期与记述范围对读。原有28日17时标签不变，不据不同日期推定同一份原电或状态交接。"
+    },
+    {
+      "event_digest": "cd714561b9dfbf3351a9a43cd1a3025e2ea388d3a15204d563cbfb29e7ec8fde",
+      "document_id": "kw05-iron-may27-may28-separate-account",
+      "source_id": "KW5_IRON_MOD",
+      "document_source_id": "KW5_IRON_XIA_2020_DATE_SCOPE",
+      "relation": "comparison",
+      "note": "受命日期与记述范围对读。原有28日17时标签不变，不据不同日期推定同一份原电或状态交接。"
+    },
+    {
+      "event_digest": "ea046df4184c0e4697c566744ad0f45522ae3a6dda6ddcc122bb7feee559d061",
+      "document_id": "kw05-iron-s2196-jun11",
+      "source_id": "KW5_IRON_CN",
+      "document_source_id": "KW5_UN_S2196",
+      "relation": "comparison",
+      "note": "同日入城对读。公报记第8集团军部队入城，不能确认原条目所述新防线的位置和组成。"
+    },
+    {
+      "event_digest": "ea046df4184c0e4697c566744ad0f45522ae3a6dda6ddcc122bb7feee559d061",
+      "document_id": "kw05-iron-s2246-area-scope",
+      "source_id": "KW5_CMH_CAMPAIGN",
+      "document_source_id": "KW5_UN_S2246",
+      "relation": "comparison",
+      "note": "军史总览与1951年报告对读。第23号报告写截至11日的两个交通中心控制，不逐队记入城。"
+    },
+    {
+      "event_digest": "ba58a6aa272850f271ee2ebac38123a7a8150f68603009f01c9f12e06612654b",
+      "document_id": "kw05-iron-s2246-area-scope",
+      "source_id": "KW5_IRON_CN",
+      "document_source_id": "KW5_UN_S2246",
+      "relation": "comparison",
+      "note": "同日异事。半月报告的地区截至日期不同于中方回顾所记第63军休整令，不把两者合成一次撤退或交接。"
+    }
+  ],
+  "archive_document_places": {
+    "kw05-iron-campaign-period": [
+      {
+        "name": "涟川",
+        "scope": "中国军网军史条目列为铁原阻击的地域范围。",
+        "source_ids": [
+          "KW_81_IRON_BLOCKADE"
+        ]
+      },
+      {
+        "name": "铁原",
+        "scope": "中国军网军史条目列为铁原阻击的地域范围。",
+        "source_ids": [
+          "KW_81_IRON_BLOCKADE"
+        ]
+      }
+    ],
+    "kw05-iron-us-occupation-jun11": [
+      {
+        "name": "铁原",
+        "scope": "美国陆军军史总览列举6月11日所涉城镇。",
+        "source_ids": [
+          "KW5_CMH_CAMPAIGN"
+        ]
+      },
+      {
+        "name": "金化",
+        "scope": "美国陆军军史总览列举6月11日所涉城镇。",
+        "source_ids": [
+          "KW5_CMH_CAMPAIGN"
+        ]
+      }
+    ],
+    "kw05-iron-us-patrol-jun12": [
+      {
+        "name": "铁原城区",
+        "scope": "美国陆军部队史所列分队进入地域，精确地点未载。",
+        "source_ids": [
+          "KW5_CMH_REGIMENT"
+        ],
+        "unit_mentions": [
+          {
+            "name": "美军第3侦察连",
+            "scope": "部队史将该连列为6月12日早晨入城者之一。",
+            "source_ids": [
+              "KW5_CMH_REGIMENT"
+            ]
+          },
+          {
+            "name": "美军第7步兵团徒步巡逻分队",
+            "scope": "部队史所指为巡逻分队。",
+            "source_ids": [
+              "KW5_CMH_REGIMENT"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "archive_measurement_figures": {
+    "KW05-Iron-M-561-enemy-casualties": {
+      "figure_digest": "63064cec7fb4862560e1dc672f24a928a848770e31f4f5cf6fe2a8d6f8939819",
+      "document_id": "kw05-561-reported-casualties"
+    }
+  },
+  "archive_reference_documents": {
+    "campaign_reference": {
+      "kw05-fifth-conclusion-scope": "整场第五次战役按该战史列为4月22日至6月10日。铁原地方过程的后续记载不能用来延长整役分期。",
+      "kw05-iron-campaign-period": "军史条目自5月下旬列至6月10日，指涟川、铁原方向的第63军记述，范围窄于整个第五次战役。"
+    }
+  },
+  "archive_document_reported_dates": {
+    "kw05-iron-command-received-may27": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1951-05-27",
+          "1951-05-27"
+        ],
+        "scope": "回顾所记接令日。尚不能认定为28日17时公开记述的同一份电报。",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_CN",
+            "locator": "开篇从第五次战役第二阶段写到傅崇碧受命的段落"
+          }
+        ]
+      }
+    ],
+    "kw05-iron-order-may28-printed": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1951-05-28",
+          "1951-05-28"
+        ],
+        "scope": "所述具名电令的日期，正文记17时。这里的日期范围按日检索，不改动原有小时级标签。",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_JFJB_2021_P8",
+            "locator": "第8版《铁原阻击战铸就“英雄铁军”》开头第二段，自1951年5月28日17时起"
+          }
+        ]
+      }
+    ],
+    "kw05-iron-may27-may28-separate-account": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1951-05-27",
+          "1951-05-27"
+        ],
+        "scope": "该文所记较广的转入防御命令日期，未给出钟点。",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_XIA_2020_DATE_SCOPE",
+            "locator": "文章第二节标题之前，北移段及紧接的5月28日17时段"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1951-05-28",
+          "1951-05-28"
+        ],
+        "scope": "同一回顾另记的具名电令日期，正文记17时。",
+        "evidence": [
+          {
+            "source_id": "KW5_IRON_XIA_2020_DATE_SCOPE",
+            "locator": "文章第二节标题之前，北移段及紧接的5月28日17时段"
+          }
+        ]
+      }
+    ],
+    "kw05-iron-s2196-jun11": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1951-06-11",
+          "1951-06-11"
+        ],
+        "scope": "第423号公报所记入城日，正文记下午1时。此处按日登记，区分正文时刻、公报发布时间和外层文件日期。",
+        "evidence": [
+          {
+            "source_id": "KW5_UN_S2196",
+            "locator": "印页第1页附件目录及第3页第423号公报首段"
+          }
+        ]
+      }
+    ],
+    "kw05-iron-s2246-area-scope": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1951-06-11",
+          "1951-06-11"
+        ],
+        "scope": "报告所称两个交通中心已受控制的截至日，不是各支部队入城时刻。",
+        "evidence": [
+          {
+            "source_id": "KW5_UN_S2246",
+            "locator": "印页第1页报告覆盖日期及第2页开头与西中部段"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1951-06-12",
+          "1951-06-12"
+        ],
+        "scope": "报告所称三角地区南部已被放弃的截至日，不是第63军休整令或抵达日。",
+        "evidence": [
+          {
+            "source_id": "KW5_UN_S2246",
+            "locator": "印页第1页报告覆盖日期及第2页开头与西中部段"
+          }
+        ]
+      }
+    ],
+    "kw05-rmrb-19510526-reported-window": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1951-04-22",
+          "1951-05-21"
+        ],
+        "scope": "新闻统计范围，涵盖两次反击及其间战事，未覆盖6月铁原。",
+        "evidence": [
+          {
+            "source_id": "KW5_RMRB_19510526",
+            "locator": "首段起止日期，第二节第四项合计"
+          }
+        ]
+      }
+    ],
+    "kw05-rmrb-19510622-reported-window": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1951-05-22",
+          "1951-06-10"
+        ],
+        "scope": "本电全线统计范围和其中美军分项，不能缩为铁原方向。",
+        "evidence": [
+          {
+            "source_id": "KW5_RMRB_19510622",
+            "locator": "第1、4段全线统计"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1951-06-06",
+          "1951-06-08"
+        ],
+        "scope": "该句数字所述的三天，不能使用同一段的6月4日作为其统计起始日。",
+        "evidence": [
+          {
+            "source_id": "KW5_RMRB_19510622",
+            "locator": "第2段涟川至铁原局部数字句"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1951-06-10",
+          "1951-06-10"
+        ],
+        "scope": "电讯所称两城撤离日，不是同一份材料所载入城或归建时刻。",
+        "evidence": [
+          {
+            "source_id": "KW5_RMRB_19510622",
+            "locator": "第2段末尾撤离日期句"
+          }
+        ]
+      }
+    ],
+    "kw05-reister-table22-piledriver": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1951-06-03",
+          "1951-06-12"
+        ],
+        "scope": "表22所列纳入该项汇编的统计日界，不是著作刊日，也不是铁原战事统一起止。",
+        "evidence": [
+          {
+            "source_id": "KW5_REISTER_TABLE22",
+            "locator": "表22该行动行的 Calendar period 栏及脚注1"
+          }
+        ]
+      }
+    ]
+  },
+  "archive_figure_links": {
+    "kw05-rmrb-may-window-total": "kw05-rmrb-19510526-reported-window",
+    "kw05-rmrb-may-window-dead-wounded": "kw05-rmrb-19510526-reported-window",
+    "kw05-rmrb-may-window-captured": "kw05-rmrb-19510526-reported-window",
+    "kw05-rmrb-may-window-surrendered": "kw05-rmrb-19510526-reported-window",
+    "kw05-rmrb-june-window-total": "kw05-rmrb-19510622-reported-window",
+    "kw05-rmrb-june-window-us": "kw05-rmrb-19510622-reported-window",
+    "kw05-rmrb-june-window-local": "kw05-rmrb-19510622-reported-window",
+    "kw05-reister-piledriver-total": "kw05-reister-table22-piledriver",
+    "kw05-reister-piledriver-kia": "kw05-reister-table22-piledriver",
+    "kw05-reister-piledriver-cro": "kw05-reister-table22-piledriver",
+    "kw05-reister-piledriver-adm": "kw05-reister-table22-piledriver"
+  }
+}

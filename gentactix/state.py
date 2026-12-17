@@ -57,7 +57,7 @@ UNIT_TEAM_KEYS = ('red_units', 'blue_units')
 UNIT_KEY_ALIASES = {
     'name': ('名称', '单位名称', '部队名称', '单位', '部队', 'unit_name'),
     'type': ('类型', '兵种', '兵种类型', '单位类型', '类别', 'unit_type'),
-    'hp': ('HP', 'hp值', '兵力', '生命值', '血量', '耐久', '存活兵力'),
+    'hp': ('HP', 'hp值', '兵力', '兵力值', '生命值', '血量', '耐久', '存活兵力', 'health'),
     'combat_power': ('战斗力', '战力', '攻击力', '攻击强度', 'power', 'attack'),
     'speed': ('移动速度', '速度', '行进速度', 'mobility'),
     'attack_range': ('射程', '攻击范围', '打击范围', 'range'),
@@ -99,8 +99,10 @@ def normalize_engagement_keys(battle):
     # 攻击方坐标可能被写成 {"lat":…, "lng":…} 或 "35.1,112.9" 字符串，统一成 [lat, lng]
     pos = battle.get('attacker_pos')
     if isinstance(pos, dict):
-        p_lat = to_float(pos.get('lat', pos.get('纬度')))
-        p_lng = to_float(pos.get('lng', pos.get('经度')))
+        raw_lat = pos.get('lat') if pos.get('lat') not in (None, '') else pos.get('纬度')
+        raw_lng = pos.get('lng') if pos.get('lng') not in (None, '') else pos.get('经度')
+        p_lat = to_float(raw_lat)
+        p_lng = to_float(raw_lng)
         if p_lat is not None and p_lng is not None:
             battle['attacker_pos'] = [p_lat, p_lng]
     elif isinstance(pos, str):
@@ -166,9 +168,12 @@ def get_unit_field(unit, *keys, default=''):
 
 def extract_lat_lng(unit):
     """统一提取单位的经纬度（覆盖全应用出现过的所有别名键），非数值返回 (None, None)。"""
-    lat = to_float(unit.get('lat', unit.get('current_lat', unit.get('latitude', unit.get('纬度')))))
-    lng = to_float(unit.get('lng', unit.get('current_lng', unit.get('longitude', unit.get('经度')))))
-    return lat, lng
+    def coordinate(key):
+        for name in (key, *UNIT_KEY_ALIASES[key]):
+            if unit.get(name) not in (None, ''):
+                return to_float(unit[name])
+        return None
+    return coordinate('lat'), coordinate('lng')
 
 
 def compose_report_entry(body, source_note=None, prefix=""):

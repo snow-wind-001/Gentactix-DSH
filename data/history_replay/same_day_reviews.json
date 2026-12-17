@@ -1,0 +1,126 @@
+{
+  "LM10-jialing": {
+    "0b8bc6091f65275adb2cddee2e8a0ed0dae4fca997e28254afdec25558a4edb8": {
+      "disposition": "keep_separate",
+      "reason": "《中国国防报》2023年3月16日第4版剑门关段分列4月2日拂晓抵近与11时开始，两条各按原记载时段保留。"
+    }
+  },
+  "AJ02-taiyuan": {
+    "d4aee72440a769026ae3a7c53ee9a09665f4b6fd62be24fa38fbfeb45e501d7c": {
+      "disposition": "scope_differs",
+      "reason": "正面攻势的会战概述与单一局部窗口范围不同，保留两条。"
+    }
+  },
+  "AJ03-pingxingguan": {
+    "3d733a9544fd95c0a3386189abcee45fcaea49235967cd7eaed124d242484046": {
+      "disposition": "scope_differs",
+      "reason": "原记录列出发起时刻异文，局部条目覆盖一段地面过程。保留原有时刻精度。"
+    },
+    "d196c3798a22d16fc983689b807fc7cb0612e7f43b86b553249baa22d6240b62": {
+      "disposition": "scope_differs",
+      "reason": "原记录讲交战中的一部分，局部条目覆盖更宽的地面过程。保留各自范围。"
+    },
+    "4b7358e8ab76972c3ad1284228c719cacc7b7c2b1a635a5e2e88b982bded51ac": {
+      "disposition": "keep_separate",
+      "reason": "航空援战记载与航空介入前的地面条目分列。"
+    },
+    "6180884bc6d5b52ca4afe8110b5b4344af0dcac8889db7a8ba674b8bc0a8707e": {
+      "disposition": "keep_separate",
+      "reason": "事件描述明确为伏击结束后，保留此前条目与后续记载。"
+    }
+  },
+  "AJ11-kunlun": {
+    "62ca1c9101b4d0a4213781fde097b3e0f36a15b7149dcc631fe1160f80e8daa9": {
+      "disposition": "scope_differs",
+      "reason": "档案馆按日记载的第5军正面行动与局部条目的参战范围、时间精度不同。"
+    }
+  },
+  "AJ01-shanghai": {
+    "e865b699756f40fb89a2d4d045ae73b55fc6fca45de2fc476a4c684b2124fccb": {
+      "disposition": "keep_separate",
+      "reason": "上午的交战记载与下午的开局条目在所列时段上分列。"
+    },
+    "8d1a0e53178023ac776fe98f1b5435f8b3e724a12c203f1996322ef3759e981f": {
+      "disposition": "scope_differs",
+      "reason": "扩大战事的下令记载与下午发生接战的局部条目范围不同。"
+    }
+  },
+  "AJ08-changsha1": {
+    "11169faf2960615d652712e1e3c8120f2c17fd89308849f6ccdff8398dd1e0c7": {
+      "disposition": "scope_differs",
+      "reason": "湘北方向当日概述与新墙河局部窗口的地域范围不同。"
+    }
+  },
+  "AJ10-changsha3": {
+    "10f92905a4acb821dbb9f678253bbfba32c43baf512da60628e6a307ddead672": {
+      "disposition": "scope_differs",
+      "reason": "长沙城方向的当日概述与南郊早间的单一局部条目范围不同。"
+    }
+  },
+  "AJ09-changsha2": {
+    "8bb2d9b710115fe3eef84aa48e77be37d085179d9d1cbe2d3e5e601dfe04ab59": {
+      "disposition": "scope_differs",
+      "reason": "会战起日是会战级记录，大云山方向是序战局部条目。两个统计层级分列。"
+    }
+  },
+  "AJ17-cheqiao": {
+    "e760d32ed25640c88dcb9a0e46715cb81c72328badb6f98956da83d6ecb4b536": {
+      "disposition": "scope_differs",
+      "reason": "分钟级发起时刻与凌晨局部概述保留各自出处；局部窗口起始不能校定分钟。"
+    },
+    "04fc6bfd708f799a2023e739aa941741b55127ed7079396295ebb7ffc61ba5e8": {
+      "disposition": "keep_separate",
+      "reason": "午后增援记录与凌晨主攻条目为同日不同活动，分列。"
+    }
+  },
+  "KW08-sangganling": {
+    "ccdd0bdc143284e3654b2a60e5cbe61c89a6be78a318b4ad5ae884f62d8e31c9": {
+      "disposition": "scope_differs",
+      "reason": "两处高地的当日战事概述与单一高地方向的局部条目覆盖不同。"
+    }
+  },
+  "KW01-first": {
+    "c951203437696768dc43ad98c3c03191c2b905a4123c43d0b91c5494d53a2bbb": {
+      "disposition": "scope_differs",
+      "reason": "师级日级叙述涵盖前期接触，不能由局部条目的时点反填整条史料。"
+    }
+  },
+  "KW03-third": {
+    "0e1d1523bd88fd1b7ed354684edae157144a16b2db98095f939aa3abdce40b5e": {
+      "disposition": "scope_differs",
+      "reason": "西线晚间反击概述和单一军方向的时点来源范围不同，保留各自精度。"
+    }
+  },
+  "LM02-wujiang": {
+    "43418e1987cdbf7dc116f8da6d1a4708af810ebdfc51d90a9b7982e0806728a0": {
+      "disposition": "keep_separate",
+      "reason": "上午重新组织渡江的报道与架桥完成、后续通行分别记录。"
+    },
+    "4e2d3fa23f6d5146c51357ac4df6c79dec8bab965513b8b026349c62c6fa748c": {
+      "disposition": "keep_separate",
+      "reason": "回忆描述的是渡江首批，架桥完成与随后通行另有条目。"
+    }
+  },
+  "LM14-zhiluo": {
+    "2f48f2d94efb9b3513f545b87af247304336f3761d559dda1c80b6bc67d96a2a": {
+      "disposition": "scope_differs",
+      "reason": "拂晓发起是单一节点，关联局部条目的时间范围延续至午后。"
+    },
+    "904bbe7a016161585635bd44941f1cedeaabff713e5d4c2854b052e7e77e4cb0": {
+      "disposition": "scope_differs",
+      "reason": "午后出现的战况记载与覆盖整段的局部条目范围不同。"
+    }
+  },
+  "LM13-jinsha1936": {
+    "86ea770efad28c87e3d38def8a241c9c68be993da211008cc3c3f8f728d03aab": {
+      "disposition": "keep_separate",
+      "reason": "先头抵达与随后起渡分别记录；抵达时段异文维持两说。"
+    }
+  },
+  "LM09-red25": {
+    "ac503c9811736f86c3adbcb55d52f2bd551fa1f82f7be777617d47ab95848c09": {
+      "disposition": "keep_separate",
+      "reason": "来源所记为先头到达，不能因相近钟点将其与接触条目合为一条。"
+    }
+  }
+}

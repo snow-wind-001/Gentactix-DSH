@@ -36,11 +36,11 @@ import hashlib
 import json
 import math
 
-from . import adjudication_lib, supply as supply_paths
+from . import adjudication_lib, supply as supply_paths, personnel_projection
 from .unit_types import classify_unit
 
 # 版本标记：界面上显示，用来区分「内核改了」和「这局确实没变化」
-ADJUDICATOR_VERSION = "geo-5"
+ADJUDICATOR_VERSION = "geo-6"
 
 # 平面近似的换算系数（km / 度）
 _KM_PER_DEG_LAT = 110.57
@@ -242,10 +242,13 @@ def _field(unit, key, default=None):
 
 
 def _to_float(value):
+    if isinstance(value, bool):
+        return None
     try:
-        return float(value)
+        out = float(value)
     except (TypeError, ValueError):
         return None
+    return out if math.isfinite(out) else None
 
 
 def _longest_match(text, table, default):
@@ -304,10 +307,12 @@ def unit_attack_range_m(unit):
 
 def unit_control_radius_km(unit, minimum=3.0):
     """该单位能形成的区域控制半径（km）= max(下限, 射程 × 1.2)。"""
-    hp = _to_float(_field(unit, "hp"))
-    if hp is not None and hp <= 0:
+    if personnel_projection.inactive(unit):
         return 0.0
     profile = classify_unit(_field(unit, "type", ""))
+    explicit = _to_float(unit.get('ground_control_radius_km'))
+    if isinstance(unit.get('formation'),dict) and explicit is not None and explicit>=0 and (not profile or profile.get('ground_geometry')):
+        return explicit
     if profile and not profile["ground_control"]:
         return 0.0
     reach_km = unit_attack_range_m(unit) * ENGAGEMENT_RADIUS_FACTOR / 1000.0
@@ -328,7 +333,8 @@ def _unit_view(unit, team):
     lng = _to_float(_field(unit, "lng"))
     if lat is None or lng is None:
         return None
-    hp = _to_float(_field(unit, "hp"))
+    hp = personnel_projection.strength_pct(unit)
+    if hp is None:hp = _to_float(_field(unit, "hp"))
     return {
         "name": str(_field(unit, "name", "未命名单位") or "未命名单位").strip() or "未命名单位",
         "team": team,
@@ -343,9 +349,8 @@ def _collect_units(war_state):
     units, skipped = [], []
     for team, key in UNIT_CONTAINERS:
         for unit in (war_state.get(key) or []):
-            hp = _to_float(_field(unit, "hp"))
-            if hp is not None and hp <= 0:
-                skipped.append(f"{_field(unit, 'name', '未命名单位')}（HP≤0，保留记录但不参加地面几何）")
+            if personnel_projection.inactive(unit):
+                skipped.append(f"{_field(unit, 'name', '未命名单位')}（无可用人员或旧HP≤0，保留记录但不参加地面几何）")
                 continue
             profile = classify_unit(_field(unit, "type", ""))
             if profile and not profile["ground_geometry"]:
@@ -437,15 +442,9 @@ def _sealed_ratio(pos, threats, max_km, directions=24, step_km=0.5):
     sealed = 0
     for i in range(directions):
         bearing = 360.0 * i / directions
-        hit = False
-        dist = step_km
-        while dist <= max_km:
-            point = offset_point(pos, bearing, dist)
-            if any(distance_km(point, tpos) <= radius for _, tpos, radius in threats):
-                hit = True
-                break
-            dist += step_km
-        if hit:
+        end = offset_point(pos, bearing, max_km)
+        blocked, _, _ = _blocked_along(pos, end, threats)
+        if blocked:
             sealed += 1
     return sealed / float(directions)
 
@@ -460,15 +459,9 @@ def _retreat_open(pos, threats, away_bearing, max_km, spread=75.0, rays=7, step_
     for i in range(rays):
         offset = -spread + (2 * spread) * i / (rays - 1)
         bearing = (away_bearing + offset) % 360.0
-        clear = True
-        dist = step_km
-        while dist <= max_km:
-            point = offset_point(pos, bearing, dist)
-            if any(distance_km(point, tpos) <= radius for _, tpos, radius in threats):
-                clear = False
-                break
-            dist += step_km
-        if clear:
+        end = offset_point(pos, bearing, max_km)
+        blocked, _, _ = _blocked_along(pos, end, threats)
+        if not blocked:
             return True, bearing
     return False, None
 
@@ -526,9 +519,9 @@ def adjudicate(war_state, time_step="30分钟", turn=0, params=None):
     # 标成「平原」（×1.0），而内核不能靠模型的诚实度来保证机动尺度。
     # 注意只认 params（= spec.explicit）里真实写下的键，DEFAULT_PARAMS 里的
     # terrain_factor 默认值不算「标定」，否则「未标定」与「标定成 1.0」无法区分。
-    calibrated_factor = (params or {}).get("terrain_factor")
-    if calibrated_factor is not None:
-        factor = float(calibrated_factor)
+    calibrated_factor = _to_float((params or {}).get("terrain_factor"))
+    if calibrated_factor is not None and calibrated_factor > 0:
+        factor = calibrated_factor
         terrain_source = "战役参数库配置"
     else:
         factor = terrain_factor(terrain)
@@ -770,10 +763,14 @@ def _compose_digest(result, max_chars=2000):
     # 超长：先砍「机动上限」中够不着的行（信息量最低），保留硬约束完整。
     compact = ["\n■ 机动上限（仅列本回合可接触的单位，未列出的均够不着）"]
     for row in result["units"]:
-        if row["can_contact"] or row["nearest_enemy"] is None:
+        if row["can_contact"]:
             compact.append(
                 f"· {row['name']}（{_team_cn(row['team'])}）：可机动 {row['reach_km']:.1f} km；"
                 f"距 {row['nearest_enemy']} {row['nearest_enemy_km']:.1f} km ⇒ 可接触"
+            )
+        elif row["nearest_enemy"] is None:
+            compact.append(
+                f"· {row['name']}（{_team_cn(row['team'])}）：可机动 {row['reach_km']:.1f} km；无敌方单位"
             )
     trimmed = (head + "\n".join(compact) + "\n" + "\n".join(status_lines)
                + "\n" + tail)
@@ -786,7 +783,7 @@ def _compose_digest(result, max_chars=2000):
 def _fingerprint(result):
     """结果指纹：同输入同输出时必然一致，可用来证明「可复现」。"""
     payload = {k: v for k, v in result.items() if k not in ("digest", "fingerprint")}
-    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, allow_nan=False)
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
 
 
@@ -802,22 +799,24 @@ def check_movement(prev_state, new_state, adjudication, tolerance=1.15):
     """
     if not isinstance(prev_state, dict) or not isinstance(new_state, dict):
         return []
-    allowed = {row["name"]: row["reach_km"] for row in (adjudication or {}).get("units", [])}
+    allowed = {(row.get("team"), row["name"]): row["reach_km"] for row in (adjudication or {}).get("units", [])}
+    allowed_by_name = {row["name"]: row["reach_km"] for row in (adjudication or {}).get("units", [])}
 
     prev_units, _ = _collect_units(prev_state)
     new_units, _ = _collect_units(new_state)
-    prev_by_name = {u["name"]: u for u in prev_units}
+    prev_by_key = {(u["team"], u["name"]): u for u in prev_units}
 
     violations = []
     for unit in new_units:
-        before = prev_by_name.get(unit["name"])
+        key = (unit["team"], unit["name"])
+        before = prev_by_key.get(key)
         if before is None:
             continue
         moved = distance_km(before["pos"], unit["pos"])
-        limit = allowed.get(unit["name"])
-        if limit is None or limit <= 0:
+        limit = allowed.get(key) if key in allowed else allowed_by_name.get(unit["name"])
+        if limit is None or limit < 0:
             continue
-        if moved > limit * tolerance:
+        if (limit == 0 and moved > 0.01) or (limit > 0 and moved > limit * tolerance):
             violations.append({
                 "name": unit["name"],
                 "moved_km": round(moved, 2),

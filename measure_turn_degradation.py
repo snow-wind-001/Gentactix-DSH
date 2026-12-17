@@ -98,15 +98,27 @@ for turn in (1, 10, 50, 100, 300):
 sizes = [r[1] for r in rows]
 spread = max(sizes) - min(sizes)
 check("单回合 prompt 长度几乎恒定（波动 < 200 字符）", spread < 200, f"波动 {spread} 字符")
-check("第 300 回合的 prompt 仍只占 64K 的一成左右（<15%）",
-      sizes[-1] < 64 * 1024 * 0.15, f"{sizes[-1] / (64 * 1024) * 100:.1f}%")
+print("  字符计数不是模型token数；不以字符/65536宣称上下文占用率。")
+# The external-state planner should be independent of retained full history,
+# rather than relying on an arbitrary percentage of an unknown tokenizer.
+from backend import afsim_state
+external = {'id': 'degradation-audit', 'war_state': build_state(1), 'time_step': '30分钟',
+            'scenario_input': '长平之战', 'battle_choice': '长平之战', 'turn_count': 1,
+            'simulation_mode': 'open', 'history': [], 'trajectory': []}
+prepared = {'state': {'intent': ''}, 'manual': [], 'blocked': []}
+short = afsim_state.planning_prompt(external, prepared)
+external['history'] = ['不可序列化进规划上下文的长战史' * 1000] * 300
+external['trajectory'] = [{'payload': '完整状态历史' * 1000}] * 300
+long = afsim_state.planning_prompt(external, prepared)
+check("AFSIM规划上下文不随300回合完整战史增长", short == long,
+      f"{len(short)} → {len(long)} 字符")
 
 # ==========================================
 print()
 print("=" * 66)
 print("Q2 复盘 / 问答 prompt 随回合数增长")
 print("=" * 66)
-print(f"  {'回合':>5} {'history 字符':>12} {'复盘 prompt':>12} {'占 64K':>8}")
+print(f"  {'回合':>5} {'history 字符':>12} {'复盘 prompt':>12} {'字符/65536（非token）':>8}")
 for turns in (5, 10, 20, 30, 50, 100):
     hist = [brief(f"T+{i} 赵军与秦军在丹河两岸对峙，", 10) for i in range(turns)]
     war = build_state(turns)
@@ -120,8 +132,8 @@ for turns in (5, 10, 20, 30, 50, 100):
 # 找越界点：按每回合约 240 字符的战报累积，算多少回合撑满 64K
 per_turn = len(json.dumps([brief("x" * 10, 10)], ensure_ascii=False))
 limit_turn = int(64 * 1024 / per_turn)
-print(f"\n  单条战报约 {per_turn} 字符 ⇒ 复盘约第 {limit_turn} 回合撞满 64K 上下文")
-check("复盘在第 50 回合仍有余量（占 64K < 40%）",
+print(f"\n  单条战报约 {per_turn} 字符；约 {limit_turn} 回合达到65536字符，实际token边界须由模型分词器核定。")
+check("50回合复盘示例低于26214字符的文本体积预算（不代表token余量）",
       len(json.dumps([brief("x" * 10, 10) for _ in range(50)], ensure_ascii=False)
           + json.dumps(build_state(50), ensure_ascii=False)) < 64 * 1024 * 0.4,
       "已超 40%")
@@ -187,3 +199,4 @@ print()
 print("=" * 66)
 print(f"结果：{PASS} 通过 / {FAIL} 失败")
 print("=" * 66)
+sys.exit(1 if FAIL else 0)

@@ -14,6 +14,9 @@ ARMOR_SYMBOL = "<div style='width: 14px; height: 6px; border: 2px solid black; b
 def classify_unit(unit_type):
     """具体分类优先，避免机械化步兵落入步兵、机枪被单字“机”认作航空。"""
     text = str(unit_type or "").strip().lower()
+    exact = next((p for p in UNIT_PROFILES if text == p["id"] or text in p.get("aliases", ())), None)
+    if exact is not None:
+        return exact
     return next((p for p in UNIT_PROFILES if any(k in text for k in p["keywords"])), None)
 
 

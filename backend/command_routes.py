@@ -56,7 +56,24 @@ def _persist(session, cs):
 
 def _draft(order):
     return {k: copy.deepcopy(v) for k, v in order.items()
-            if k in ('id', 'unit_id', 'action', 'destination', 'target_id', 'duration')}
+            if k in commands.DRAFT_FIELDS}
+
+
+def _command_unit_index(units):
+    """Keep identities and menu choices; existing Native readers supply details."""
+    rows=[]
+    for unit in units:
+        row={key:copy.deepcopy(unit[key]) for key in
+            ('id','team','name','present','ambiguous','position','type','available','controllable')
+            if key in unit}
+        capabilities=unit.get('capabilities') or {}
+        row['capabilities']={key:copy.deepcopy(capabilities[key])
+            for key in ('actions','enabled','reason','air_pools') if key in capabilities}
+        if 'participation' in capabilities:
+            row['capabilities']['participation']={key:copy.deepcopy(capabilities['participation'][key])
+                for key in ('enabled','choices','status') if key in capabilities['participation']}
+        rows.append(row)
+    return rows
 
 
 def build_router(get_session, serialized):
@@ -103,7 +120,7 @@ def build_router(get_session, serialized):
                 for order in cs['orders']:
                     if order['unit_id'] in proposal.get('interpreted_units', []):
                         parsed_order = next(o for o in proposal['orders'] if o['unit_id'] == order['unit_id'])
-                        keys = ('unit_id', 'action', 'destination', 'target_id')
+                        keys = ('unit_id', 'action', 'destination', 'target_id','air_pool','end_turn','participation')
                         if any(order.get(k) != parsed_order.get(k) for k in keys) or order['duration'] != parsed_order.get('duration', 'next'):
                             raise ValueError('草稿已被编辑，请作为菜单命令保存或重新解析；不能保留旧解释来源')
                         order['interpretation_ref'] = request.proposal_id
@@ -125,6 +142,8 @@ def build_router(get_session, serialized):
             return commands.view(session)
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
+        except OSError as exc:
+            raise HTTPException(503, '命令检查点写入失败，原队列保留') from exc
 
     @router.post('/api/sessions/{sid}/commands/resolve')
     @serialized
@@ -145,12 +164,23 @@ def build_router(get_session, serialized):
                 '不虚构地图坐标；move的destination只能使用提供的map_target，未给位置应询问地图选点。'
                 'selected_units非空时只能给这些单位下令；其他单位可成为射击目标。'
                 '只返回JSON {"orders":[{"unit_id":"id","action":"hold|move|fire|resupply|...",'
-                '"destination":{"lat":0,"lng":0},"target_id":"id","duration":"next|until_arrived"}],'
+                '"destination":{"lat":0,"lng":0},"target_id":"id","duration":"next|until_arrived|until_turn","end_turn":截止回合整数}],'
                 '"intent":"总体软偏好", "no_fire":false,"clarifications":["待确认问题"]}。'
                 '不使用的destination/target_id不输出。仅给出输入明确指定的命令，禁止主动取消其他单位命令。'
-                '持续任务仅支持移动；不主动射击解释为当前控制方no_fire=true，保持已有约束除非用户明确取消。'
-                '\n当前公开观察与动作能力：' + json.dumps({k: observation[k] for k in
-                    ('units', 'control_team', 'director', 'intent', 'no_fire')}, ensure_ascii=False)
+                'AFSIM的air_support为目标航空打击，须提供敌方target_id；航空资源由后台校验，不能当成地面射击。'
+                '若capabilities.air_pools含多个资源池，须按用户选择提交air_pool的本方池ID；未选择时请求澄清，不代选或丢弃。'
+                'until_arrived仅用于移动。until_turn仅用于hold/recon/restore_comms，end_turn为最后执行的绝对回合号（含），须在当前回合之后且不超过1000回合。其他持续方式不传end_turn。'
+                '只有用户明确要求退出当前作战后方待命或重新投入，且capabilities.participation.enabled时，才在move+until_arrived附participation="withdraw"或"reenter"。'
+                '普通撤退/前进不附该字段；后方仍保留位置账目并可受攻击，退出或返场只在实际到达后由宿主判定。'
+                '若用户指定持续N回合，截止为当前turn加N；指定时刻必须与当前模拟时间和回合跨度对应的边界一致，否则返回clarifications，不能静默向前或向后取整。'
+                '不主动射击解释为当前控制方no_fire=true，保持已有约束除非用户明确取消；持续待命或侦察仅约束选中单位，不擅自改变全军no_fire。'
+                '兵团、军或任务群命令须实际调用get_force_organization，先按名称读取nodes或groups，再用kind=members、hierarchy=command沿next_args读全当前成员。'
+                '当前作战配属与修订优先于旧对话；historical行政参考不授予指挥权，抽调后的单位不能继续按原上级下令。'
+                '下方仅为身份和菜单索引，人员装备、库存、射程与编制详情通过现有只读原生工具查询；缺少未提供的资料才询问用户，不要求用户重复列出工具可读成员。'
+                '\n当前回合、当地模拟时间与跨度：'+json.dumps({'turn':session['turn_count'],'current_time':session['war_state'].get('current_time'),'time_step':session['time_step']},ensure_ascii=False)+
+                '\n当前身份索引、动作菜单及控制约束：' + json.dumps({
+                    'units':_command_unit_index(observation['units']),
+                    **{k:observation[k] for k in ('control_team','director','intent','no_fire')}}, ensure_ascii=False)
                 + '\n选中单位：' + json.dumps(request.selected_units)
                 + '\nmap_target：' + json.dumps(target)
                 + '\n用户下令：' + request.text)
@@ -159,8 +189,12 @@ def build_router(get_session, serialized):
         observer = h.RunObserver('自然语言命令解析')
         session.update(progress=observer.progress, active_observer=observer)
         try:
-            role_id = f"gentactix-{sid}e{session.get('role_epoch', 0)}-commander"
+            # Preserve old journals; the Native reader contract starts a new
+            # parser namespace instead of inheriting large, stale unit dumps.
+            role_id = f"gentactix-{sid}e{session.get('role_epoch', 0)}-commander-v2"
+            from . import afsim_state
             parsed = h.get_ai_response(prompt, role_id=role_id, observer=observer,
+                native_context=afsim_state.operation_context(session),
                 cancel_check=lambda: bool(session.get('cancel_requested')))
             if session.get('cancel_requested'):
                 raise RuntimeError('用户已取消解析，队列未修改')
@@ -194,6 +228,7 @@ def build_router(get_session, serialized):
             result['interpreted_units'] = [o['unit_id'] for o in orders]
             extensions.persist_artifact(session, 'command-proposals', result)
             session.setdefault('command_proposals', {})[identifier] = result
+            session['engine_last_meta'] = observer.meta()
             return result
         except Exception as exc:
             extensions.record_failure(session, observer, 'command-resolve', exc)
@@ -239,25 +274,26 @@ def build_router(get_session, serialized):
         return {'total': len(rows), 'items': rows[offset:offset+limit]}
 
     @router.post('/api/sessions/{sid}/commands/open-branch')
-    @serialized
+    @serialized(checkpoint=False)
     def open_branch(sid: str, request: Revision):
         original = get_session(sid)
         _check(original, request)
         if not original.get('war_state'):
             raise HTTPException(409, '请先初始化战局')
-        branch = session_store.serializable(original)
-        branch.update(id=uuid.uuid4().hex[:12], simulation_mode='open',
-            trajectory=[], counterfactuals=[], causal_analysis=None, failed_operations=[],
-            decision_log=[], cancel_requested=False, progress=None, active_observer=None)
-        branch['branch_origin'] = {'session_id': sid, 'turn': original['turn_count'],
-            'world_version': request.world_version, 'basis': '开放假设分支；不冒充史实回放'}
-        branch.pop('command_state', None)
-        branch.pop('command_proposals', None)
-        session_store.validate(branch)
-        session_store.save(branch)
+        if original['war_state'].get('history_replay'):
+            raise HTTPException(409, '史料帧未提供完整可计算部署，不能直接派生反事实；请从战役目录新建开放教学想定')
+        from . import session_branch
+        try:
+            branch=session_branch.prepare(original,uuid.uuid4().hex[:12])
+            session_store.save(branch)
+        except (ValueError,KeyError,TypeError) as exc:
+            raise HTTPException(422,str(exc)) from exc
+        except OSError as exc:
+            raise HTTPException(503,'分支检查点保存失败，原战局与任务保留') from exc
         # Reuse the existing session registry via the injected accessor's module.
-        from .main import _SESSIONS, _snapshot
-        _SESSIONS[branch['id']] = branch
+        from .main import _SESSIONS, _SESSION_LOCK, _snapshot
+        with _SESSION_LOCK:
+            _SESSIONS[branch['id']] = branch
         return _snapshot(branch)
 
     @router.post('/api/sessions/{sid}/commands/compare')
@@ -267,7 +303,9 @@ def build_router(get_session, serialized):
         _check(session, request)
         try:
             record = next((t for t in session.get('trajectory', []) if t['turn'] == request.turn), None)
-            if not record or not record.get('before', {}).get('mission'):
+            external = session.get('execution_backend') == 'afsim'
+            dsh=not external and bool(record and record.get('after',{}).get('dsh_execution'))
+            if not record or not record.get('before') or (not external and not record.get('before', {}).get('mission')):
                 raise ValueError('该回合没有可重算的固定规则；普通开放场景请使用已有只读DSH分支')
             branch = {**session, 'war_state': copy.deepcopy(record['before']),
                 'turn_count': request.turn - 1, 'simulation_mode': 'open'}
@@ -278,14 +316,35 @@ def build_router(get_session, serialized):
             branch['command_state'] = cs
             replaced = [commands.step_order(branch, o, cs) for o in cs['orders']]
             names = {o['unit'] for o in replaced}
-            factual = record['after']['mission']['last_orders']
+            factual = record.get('external_execution', {}).get('orders', []) if external else record['after']['mission']['last_orders']
+            if external and 'orders' not in record.get('external_execution', {}):
+                raise ValueError('该回合缺少已执行命令证据，不能还原相同条件的AFSIM对照')
             alternative = [copy.deepcopy(o) for o in factual if o['unit'] not in names] + replaced
-            result = missions.counterfactual(record['before'], record['after'], alternative, record['time_step'])
+            if external:
+                from . import afsim_comparison
+                observer = h.RunObserver('只读AFSIM命令对照')
+                session['active_observer'] = observer; session['progress'] = observer.progress
+                try:
+                    result = afsim_comparison.compare(session, record, alternative,
+                        lambda: bool(session.get('cancel_requested')), observer.progress)
+                finally:
+                    session['active_observer'] = None; session['progress'] = None
+                    session['cancel_requested'] = False
+            elif dsh:
+                from . import dsh_simulation
+                observer=h.RunObserver('DSH只读命令干预')
+                session.update(active_observer=observer,progress=observer.progress)
+                try:result=dsh_simulation.compare(session,record,alternative,observer)
+                finally:session.update(active_observer=None,progress=None,cancel_requested=False)
+            else:
+                result = missions.counterfactual(record['before'], record['after'], alternative, record['time_step'])
             result.update(turn=request.turn, source_trace_id=record['id'], intervention=replaced,
-                scope='仅替换所选单位命令，固定其余命令与决策前状态；纯规则重算，不写回主战局。')
+                scope='仅替换所选单位命令，固定其余命令与决策前状态；' + ('AFSIM实际重算' if external else 'DSH模型估计干预，有随机性' if dsh else '纯规则重算') + '，不写回主战局。')
             result['artifact_id'] = extensions.persist_artifact(session, 'command-comparisons', result)
             return result
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
+        except RuntimeError as exc:
+            raise HTTPException(502, '只读AFSIM对照失败，主战局未改动：' + str(exc)) from exc
 
     return router

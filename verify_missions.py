@@ -1,8 +1,10 @@
 """Fixed teaching rules: conservation, intervention isolation, logistics and objectives."""
 import copy
 import json
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from gentactix import missions as m, rag, prompts, sim_clock
 
 
@@ -26,6 +28,21 @@ class MissionTests(unittest.TestCase):
     def test_generated_catalog_current(self):
         from tools.render_missions import render
         self.assertEqual(m.DATA.read_text(),render())
+
+    def test_new_historical_events_do_not_retime_existing_synthetic_exercises(self):
+        from tools import render_missions as renderer
+        root=Path(__file__).resolve().parent
+        scenarios=json.loads((root/'data/anti_japanese_war/scenarios.json').read_text())
+        battle=next(s for s in scenarios['scenarios']if s['id']=='AJ06')
+        battle['events'].insert(0,{'date':'1938-09-02','summary':'新增史料事件，不是修改既有合成演习钟点。'})
+        with tempfile.TemporaryDirectory()as directory:
+            folder=Path(directory);(folder/'data/anti_japanese_war').mkdir(parents=True);(folder/'gentactix').mkdir()
+            (folder/'data/anti_japanese_war/scenarios.json').write_text(json.dumps(scenarios,ensure_ascii=False))
+            (folder/'gentactix/anti_japanese_war_anchors.json').write_bytes((root/'gentactix/anti_japanese_war_anchors.json').read_bytes())
+            with patch.object(renderer,'ROOT',folder):
+                result=json.loads(renderer.render())
+        exercise=next(s for s in result['missions']if s['id']=='AJ06-local-v1')
+        self.assertEqual(exercise['initial_state']['current_time'],'1938-10-24 08:00')
 
     def test_pinned_rules_all_twenty(self):
         for s in m.catalog():
@@ -53,7 +70,7 @@ class MissionTests(unittest.TestCase):
         opened=prompts.build_step_prompt(w,1,'30分钟',False,'',simulation_mode='open')
         replay=prompts.build_step_prompt(w,1,'30分钟',False,'',simulation_mode='replay')
         self.assertNotIn('必须让相关单位发生',opened)
-        self.assertIn('开放推演',opened);self.assertIn('历史回放',replay)
+        self.assertIn('开放推演',opened);self.assertIn('严格历史重现',replay)
         self.assertNotIn('12 到 24',prompts.build_init_prompt('湘江',{},''))
 
     def test_daily_clock_alias(self):

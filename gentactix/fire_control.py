@@ -33,11 +33,27 @@ def check(state, previous=None):
         known = [coord([u.get('lat'), u.get('lng')]) for u in (unit, prior)]
         if not any(p is not None and distance_km(start, p) <= .05 for p in known):
             flag('unverified_origin', '射击起点不在本回合起止位置50米内；需明确可验证的射击位置')
-        if number(unit.get('hp')) is not None and unit['hp'] <= 0 and not prior:
+        def _inactive(u):
+            cur = number((u.get('personnel') or {}).get('current'))
+            if cur is not None:
+                return cur <= 0
+            hp_val = number(u.get('hp'))
+            return hp_val is not None and hp_val <= 0
+        if _inactive(unit) and (not prior or _inactive(prior)):
             flag('inactive_attacker', '无可用攻击单位')
         distance = distance_km(start, target) * 1000
         maximum = number(unit.get('attack_range'))
         minimum = number(unit.get('min_attack_range', 0))
+        if state.get('combined_arms') and event.get('weapon_action') in ('bombard','suppress'):
+            from . import combined_arms
+            definition=state.get('mission',{}).get('definition',{})
+            prior_guns=[e for e in prior.get('equipment',unit.get('equipment',[])) if e.get('category')=='artillery']
+            if not combined_arms.is_combined(state) or not any(e.get('operational',0)>0 for e in prior_guns):
+                flag('invalid_artillery','未登记可用炮兵，不能套用间瞄射程')
+            else:
+                limits=combined_arms.weapon_limits(state,prior or unit)
+                maximum=number(limits['bombard']['max_range_m'])
+                minimum=number(limits.get('bombard',{}).get('min_range_m'))
         if maximum is not None and (maximum <= 0 or distance > maximum + 1):
             flag('range_exceeded', f'目标距离{distance:.1f}米，超出最大射程{maximum:g}米')
         if minimum is not None and distance + 1 < minimum:

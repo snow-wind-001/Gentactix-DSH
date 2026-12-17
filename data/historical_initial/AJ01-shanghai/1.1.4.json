@@ -1,0 +1,790 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "AJ01-shanghai",
+  "version": "1.1.4",
+  "battle": "抗日战争-淞沪会战-1937.08.13至1937.11.12",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "仅截取上海市区首日地面双方；后续登陆师团保留后续参考，不代表吴淞、罗店或金山卫全线。",
+      "仅提供有来源的具名参战框架。人数、分类装备、库存和逐单位阵地缺载，保持null；参数化配置须独立说明估计。",
+      "阶段时钟、区域半径和胜负阈值是计算假设；不代表已完成全会战复现、航空舰炮/后续增援或历史战损标定。",
+      "1.1.0将淞沪1937年8月13日16—22时开局地面接战绑定到来源操作；后续登陆和全会战阶段保持独立。",
+      "1.1.1登记1个上级节点的直属下级资料范围，按局部记载与完整范围待核标明。",
+      "1.1.2按所记日日期分组显示史料；保留同日顺序和原有日期精度。",
+      "1.1.3 新增一条公开档案电报题录。日期为发报日，报告中事件的时间和实到情况须另核。",
+      "1.1.4 增加上海南市难民区只读附录，以出处分别登记公告署日、领事发报和委员会所载开放时刻。"
+    ]
+  },
+  "sources": {
+    "SH_ARCHIVE": {
+      "title": "淞沪会战（档案专题）",
+      "url": "https://www.saac.gov.cn/zt/2014-08/25/content_63842.htm",
+      "publisher": "国家档案局",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "阅读机构专题介绍与档案目录，未逐页核验影像；8月27日电不能作为8月13日逐小时命令。"
+    },
+    "SH_TELEGRAM_AUG27": {
+      "title": "张治中报告第87、88师等调整部署情形致蒋介石等电",
+      "url": "https://www.saac.gov.cn/zt/2014-08/25/content_63842.htm",
+      "publisher": "国家档案局网站，中国第二历史档案馆提供",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "只使用公开题录。报告所述事件的时点、具体内容和人员地点待核。"
+    },
+    "SH_ICRC_CIRCULAR_347": {
+      "title": "红十字国际委员会第347号通报《中日冲突》附录所收南市两份公告",
+      "url": "https://library.icrc.org/library/docs/DOC/CIRC_1932_1941.pdf#page=295",
+      "publisher": "红十字国际委员会，1938年5月25日通报，红十字国际委员会图书馆公开扫描",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "facsimile_review": "核读通报印刷第7—8页（合订PDF第295—296页）。",
+      "limitations": "所见为1938年通报附录刊载的英文文书，分别记录公告署日和声明所载开放时刻。原始张贴件、开放时实际入住人数及后续安置情况另核。"
+    },
+    "SH_FRUS_715": {
+      "title": "驻上海美国总领事关于1937年11月3日上海情况的电报，第715件",
+      "url": "https://history.state.gov/historicaldocuments/frus1937v03/d715",
+      "publisher": "美国国务院历史办公室《美国对外关系文件》1937年第III卷",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "据电报公开转录。领事只转述其所了解的安全区磋商并明确保留因果不确定。发电时间只适用于电报。"
+    }
+  },
+  "phases": [
+    {
+      "id": "reference",
+      "label": "全战役参战参考（非同日部署）",
+      "date": {
+        "label": "1937.08.13至1937.11.12",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "SH_ARCHIVE",
+            "locator": "专题开端：第9集团军87、88师与驻沪海军陆战队交战"
+          }
+        ]
+      },
+      "scope": "保留累计参战身份；不宣称所有单位在战役开端同时到场。",
+      "evidence": [
+        {
+          "source_id": "SH_ARCHIVE",
+          "locator": "专题开端：第9集团军87、88师与驻沪海军陆战队交战"
+        }
+      ],
+      "operations": [
+        {
+          "id": "SH-command-report-Aug27",
+          "kind": "command",
+          "date": {
+            "label": "1937-08-27",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "ww2.cn.armygroup9",
+            "ww2.cn.division87",
+            "ww2.cn.division88"
+          ],
+          "places": [],
+          "description": "档案题录登记，8月27日，第9集团军总司令张治中向蒋介石等报告第87、88师等部的部署调整情况。",
+          "limitations": "日期是电报所列发报日。报告涉及的单位范围见题录，原报全文及事件时间另核。",
+          "evidence": [
+            {
+              "source_id": "SH_TELEGRAM_AUG27",
+              "locator": "八一三淞沪会战专题第3件，8月27日张治中电报题录"
+            }
+          ],
+          "unit_scopes": {
+            "ww2.cn.armygroup9": {
+              "extent": "reference",
+              "scope": "题录所列发报单位，司令部位置未据此核定。",
+              "evidence": [
+                {
+                  "source_id": "SH_TELEGRAM_AUG27",
+                  "locator": "八一三淞沪会战专题第3件，8月27日张治中电报题录"
+                }
+              ]
+            },
+            "ww2.cn.division87": {
+              "extent": "reference",
+              "scope": "题录所列报告涉及单位，实际调整日、地点和到场范围另核。",
+              "evidence": [
+                {
+                  "source_id": "SH_TELEGRAM_AUG27",
+                  "locator": "八一三淞沪会战专题第3件，8月27日张治中电报题录"
+                }
+              ]
+            },
+            "ww2.cn.division88": {
+              "extent": "reference",
+              "scope": "题录所列报告涉及单位，实际调整日、地点和到场范围另核。",
+              "evidence": [
+                {
+                  "source_id": "SH_TELEGRAM_AUG27",
+                  "locator": "八一三淞沪会战专题第3件，8月27日张治中电报题录"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "city_aug13",
+      "label": "8月13日上海市区地面接触",
+      "date": {
+        "label": "1937-08-13",
+        "precision": "day",
+        "evidence": [
+          {
+            "source_id": "SH_ARCHIVE",
+            "locator": "专题开端：第9集团军87、88师与驻沪海军陆战队交战"
+          }
+        ]
+      },
+      "scope": "仅截取上海市区首日地面双方；后续登陆师团保留后续参考，不代表吴淞、罗店或金山卫全线。",
+      "evidence": [
+        {
+          "source_id": "SH_ARCHIVE",
+          "locator": "专题开端：第9集团军87、88师与驻沪海军陆战队交战"
+        }
+      ],
+      "execution_window": {
+        "start": "1937-08-13T16:00",
+        "end": "1937-08-13T22:00",
+        "kind": "model_scope_limit",
+        "note": "本日局部计算假设窗口，钟点不作史实命令；超窗须另核后续部队与兵种，不能自动继承为全会战。",
+        "evidence": [
+          {
+            "source_id": "SH_ARCHIVE",
+            "locator": "专题开端：第9集团军87、88师与驻沪海军陆战队交战"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 31.22222,
+          "lng": 121.45806
+        },
+        "radius_km": 22,
+        "kind": "model_scope_limit",
+        "note": "地名附近的计算区域假设，以现代参考点或文字地域为中心；不是已测绘的历史阵地、战线或射界。",
+        "evidence": [
+          {
+            "source_id": "SH_ARCHIVE",
+            "locator": "专题开端：第9集团军87、88师与驻沪海军陆战队交战"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "AJ01-SHANGHAI-city-opening-Aug13-1600",
+          "kind": "combat",
+          "date": {
+            "label": "1937-08-13 16时至22时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "ww2.cn.division87",
+            "ww2.cn.division88",
+            "ww2.jp.shanghai_marines"
+          ],
+          "unit_scopes": {
+            "ww2.cn.division87": {
+              "extent": "elements",
+              "scope": "来源确认第87师参加8月13日上海市区开局接战；未核现员、装备和精确街区部署。",
+              "evidence": [
+                {
+                  "source_id": "SH_ARCHIVE",
+                  "locator": "专题开端：第9集团军87、88师与驻沪海军陆战队交战"
+                }
+              ]
+            },
+            "ww2.cn.division88": {
+              "extent": "elements",
+              "scope": "来源确认第88师参加8月13日上海市区开局接战；不把后续增援和撤退提前加入。",
+              "evidence": [
+                {
+                  "source_id": "SH_ARCHIVE",
+                  "locator": "专题开端：第9集团军87、88师与驻沪海军陆战队交战"
+                }
+              ]
+            },
+            "ww2.jp.shanghai_marines": {
+              "extent": "elements",
+              "scope": "来源确认驻沪海军陆战队为当面日方单位；后续第3、第11师团登陆保持后续状态。",
+              "evidence": [
+                {
+                  "source_id": "SH_ARCHIVE",
+                  "locator": "专题开端：第9集团军87、88师与驻沪海军陆战队交战"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "上海市区及闸北方向",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "SH_ARCHIVE",
+                  "locator": "专题开端：第9集团军87、88师与驻沪海军陆战队交战"
+                }
+              ]
+            }
+          ],
+          "description": "1937年8月13日下午，第87师、第88师与驻沪海军陆战队在上海市区及闸北方向发生开局接战；本窗口只绑定首日地面接触，不提前生成金山卫登陆、淞沪增援或全会战撤退。",
+          "evidence": [
+            {
+              "source_id": "SH_ARCHIVE",
+              "locator": "专题开端：第9集团军87、88师与驻沪海军陆战队交战"
+            }
+          ],
+          "limitations": "仅绑定淞沪会战开局局部窗口；未纳入海空军、租界约束、后续登陆、城市街区精确部署、现员装备或战损。"
+        }
+      ]
+    },
+    {
+      "id": "nantao_refugee_documents",
+      "label": "上海南市难民区文书",
+      "archive_only": true,
+      "date": {
+        "label": "1937-11-03至1937-11-09",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "SH_ICRC_CIRCULAR_347",
+            "locator": "通报印刷第7页（合订PDF第295页），附录首份公告开头、委员会名单及落款"
+          },
+          {
+            "source_id": "SH_ICRC_CIRCULAR_347",
+            "locator": "通报印刷第7页开放声明末段及第8页委员会说明（合订PDF第295—296页）"
+          }
+        ]
+      },
+      "scope": "查阅中方公告、领事通讯和监督委员会所载开放时刻。",
+      "evidence": [
+        {
+          "source_id": "SH_ICRC_CIRCULAR_347",
+          "locator": "通报印刷第7页（合订PDF第295页），附录首份公告开头、委员会名单及落款"
+        },
+        {
+          "source_id": "SH_FRUS_715",
+          "locator": "第715件电头及第657页正文第三段有关安全区磋商的转述"
+        },
+        {
+          "source_id": "SH_ICRC_CIRCULAR_347",
+          "locator": "通报印刷第7页开放声明末段及第8页委员会说明（合订PDF第295—296页）"
+        }
+      ],
+      "archive_document_ids": [
+        "sh-nantao-proclamation-nov03",
+        "sh-nantao-consular-report-nov03",
+        "sh-nantao-opening-nov09"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ww2.cn.armygroup9",
+      "name": "第9集团军司令部",
+      "team": "red",
+      "role": "command",
+      "echelon": "集团军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "SH_ARCHIVE",
+          "locator": "张治中指挥第9集团军"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "SH_ARCHIVE",
+              "locator": "张治中指挥第9集团军"
+            }
+          ]
+        },
+        {
+          "phase_id": "city_aug13",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "SH_ARCHIVE",
+              "locator": "张治中指挥第9集团军"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "8月13日上海市区条目只登记第87、第88师。该日第9集团军的完整直属序列与后续参战部分分别待核。",
+        "evidence": [
+          {
+            "source_id": "SH_ARCHIVE",
+            "locator": "张治中指挥第9集团军"
+          },
+          {
+            "source_id": "SH_ARCHIVE",
+            "locator": "8月13日投入市区作战的87、88师"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.division87",
+      "name": "第87师",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": "ww2.cn.armygroup9",
+      "evidence": [
+        {
+          "source_id": "SH_ARCHIVE",
+          "locator": "8月13日投入市区作战的87、88师"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "SH_ARCHIVE",
+              "locator": "8月13日投入市区作战的87、88师"
+            }
+          ]
+        },
+        {
+          "phase_id": "city_aug13",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "SH_ARCHIVE",
+              "locator": "8月13日投入市区作战的87、88师"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.division88",
+      "name": "第88师",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": "ww2.cn.armygroup9",
+      "evidence": [
+        {
+          "source_id": "SH_ARCHIVE",
+          "locator": "8月13日投入市区作战的87、88师"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "SH_ARCHIVE",
+              "locator": "8月13日投入市区作战的87、88师"
+            }
+          ]
+        },
+        {
+          "phase_id": "city_aug13",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "SH_ARCHIVE",
+              "locator": "8月13日投入市区作战的87、88师"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.shanghai_marines",
+      "name": "日本驻沪海军陆战队",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "驻沪陆战部队",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "SH_ARCHIVE",
+          "locator": "驻沪海军陆战队虹口基地；为地面陆战人员而非海上舰艇"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "SH_ARCHIVE",
+              "locator": "驻沪海军陆战队虹口基地；为地面陆战人员而非海上舰艇"
+            }
+          ]
+        },
+        {
+          "phase_id": "city_aug13",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "SH_ARCHIVE",
+              "locator": "驻沪海军陆战队虹口基地；为地面陆战人员而非海上舰艇"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.division36",
+      "name": "第36师",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "SH_ARCHIVE",
+          "locator": "专题后续增援序列；不据此断言13日已投入市区"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "SH_ARCHIVE",
+              "locator": "专题后续增援序列；不据此断言13日已投入市区"
+            }
+          ]
+        },
+        {
+          "phase_id": "city_aug13",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "SH_ARCHIVE",
+              "locator": "专题后续增援序列；不据此断言13日已投入市区"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.division3",
+      "name": "日军第3师团",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "SH_ARCHIVE",
+          "locator": "后续上海派遣军两个师团登陆，不是13日驻沪兵力"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "SH_ARCHIVE",
+              "locator": "后续上海派遣军两个师团登陆，不是13日驻沪兵力"
+            }
+          ]
+        },
+        {
+          "phase_id": "city_aug13",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "SH_ARCHIVE",
+              "locator": "后续上海派遣军两个师团登陆，不是13日驻沪兵力"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.division11",
+      "name": "日军第11师团",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "SH_ARCHIVE",
+          "locator": "后续上海派遣军两个师团登陆，不是13日驻沪兵力"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "SH_ARCHIVE",
+              "locator": "后续上海派遣军两个师团登陆，不是13日驻沪兵力"
+            }
+          ]
+        },
+        {
+          "phase_id": "city_aug13",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "SH_ARCHIVE",
+              "locator": "后续上海派遣军两个师团登陆，不是13日驻沪兵力"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "sh-nantao-proclamation-nov03",
+      "date": "1937-11-03",
+      "description": "红十字国际委员会通报附录所收中方公告署于1937年11月3日。公告划定南市部分区域供平民避难，说明安排具临时和人道性质，并列出国际委员会成员。公告署日与后续开放时刻分别登记。",
+      "evidence": [
+        {
+          "source_id": "SH_ICRC_CIRCULAR_347",
+          "locator": "通报印刷第7页（合订PDF第295页），附录首份公告开头、委员会名单及落款"
+        }
+      ]
+    },
+    {
+      "id": "sh-nantao-consular-report-nov03",
+      "date": "1937-11-03",
+      "time": "18:00",
+      "description": "美国驻上海总领事高斯于11月3日18时发电。电报转述法方和国际救济委员会代表曾就南市、徐家汇一带安全区作出努力。领事明确保留相关情况与磋商之间的因果判断。18时为电报电头所载发电时刻。",
+      "evidence": [
+        {
+          "source_id": "SH_FRUS_715",
+          "locator": "第715件电头及第657页正文第三段有关安全区磋商的转述"
+        }
+      ]
+    },
+    {
+      "id": "sh-nantao-opening-nov09",
+      "date": "1937-11-09",
+      "time": "17:00",
+      "description": "南市难民区监督委员会声明，自11月9日17时起依协议条件开放该区供平民居住。附随说明记载中方民政管理及委员会监督。17时为声明所载开放时刻，声明公布的钟点和开放当日入住人数另核。",
+      "evidence": [
+        {
+          "source_id": "SH_ICRC_CIRCULAR_347",
+          "locator": "通报印刷第7页开放声明末段及第8页委员会说明（合订PDF第295—296页）"
+        }
+      ]
+    }
+  ],
+  "archive_document_places": {
+    "sh-nantao-proclamation-nov03": [
+      {
+        "name": "南市",
+        "scope": "公告所述上海旧城的部分民事避难区域。",
+        "source_ids": [
+          "SH_ICRC_CIRCULAR_347"
+        ]
+      }
+    ],
+    "sh-nantao-consular-report-nov03": [
+      {
+        "name": "南市",
+        "scope": "领事转述磋商时提及的历史地名。",
+        "source_ids": [
+          "SH_FRUS_715"
+        ]
+      },
+      {
+        "name": "徐家汇",
+        "scope": "领事转述磋商时提及的历史地名。",
+        "source_ids": [
+          "SH_FRUS_715"
+        ]
+      }
+    ],
+    "sh-nantao-opening-nov09": [
+      {
+        "name": "南市",
+        "scope": "声明所称依条件开放供平民居住的指定区域。",
+        "source_ids": [
+          "SH_ICRC_CIRCULAR_347"
+        ]
+      }
+    ]
+  },
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "sh-nantao-proclamation-nov03",
+        "sh-nantao-opening-nov09"
+      ],
+      "note": "两份公告同见第347号通报附录。中方公告列明难民区安排，监督委员会后续声明另载开放时间。",
+      "evidence": [
+        {
+          "document_id": "sh-nantao-proclamation-nov03",
+          "source_id": "SH_ICRC_CIRCULAR_347"
+        },
+        {
+          "document_id": "sh-nantao-opening-nov09",
+          "source_id": "SH_ICRC_CIRCULAR_347"
+        }
+      ]
+    }
+  ],
+  "archive_figures": [
+    {
+      "id": "sh-nantao-committee-listed",
+      "side": "上海民事救济",
+      "metric": "11月3日公告列名的国际委员会成员数",
+      "value": 7,
+      "qualifier": "人（按公告名单计）",
+      "scope": "1937年11月3日中方公告国际委员会成员名单。",
+      "note": "按名单段逐名计数。公告落款另列，难民人数及后续委员名册另核。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "SH_ICRC_CIRCULAR_347",
+          "locator": "通报印刷第7页（合订PDF第295页），首份公告签署栏上方的国际委员会名单"
+        }
+      ]
+    }
+  ],
+  "archive_figure_links": {
+    "sh-nantao-committee-listed": "sh-nantao-proclamation-nov03"
+  }
+}

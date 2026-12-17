@@ -16,6 +16,144 @@ def save(s, orders, **options):
 
 
 class OrderDomainTests(unittest.TestCase):
+    def test_receipt_budget_is_frozen_from_before_world(self):
+        from gentactix import sustainment
+        s=session();s.update(war_state=m.initial('CA-AJ18-v1'),execution_backend='afsim')
+        s['war_state']['mission']['turn']=1;s['turn_count']=1
+        prepared=c.prepare(s);after=copy.deepcopy(s['war_state'])
+        after['mission']['turn']=2
+        expected=sustainment.decision_context(s['war_state'],s['war_state']['red_units'][0])
+        result,_=c.finish(s,prepared,after,instruction='本轮补给')
+        receipt=result['receipts'][-len(c.view(s)['units'])]
+        self.assertEqual({k:receipt['decision_context'][k] for k in expected},expected)
+        self.assertEqual(receipt['operator_instruction'],'本轮补给')
+        self.assertEqual(receipt['decision_context']['team_hold_food_budget'],
+                         sustainment.assess(s['war_state'])['teams']['red']['minimum_hold_food'])
+        self.assertNotEqual(expected['remaining_turns'],sustainment.decision_context(after,after['red_units'][0])['remaining_turns'])
+
+    def test_over_budget_error_identifies_actor_distance_and_correction(self):
+        s=session();actor=next(u for u in c.view(s)['units'] if u['team']=='red')
+        destination={'lat':actor['position']['lat']+.05,'lng':actor['position']['lng']}
+        order={'unit_id':actor['id'],'action':'move','duration':'next','destination':destination}
+        original=copy.deepcopy(s)
+        with self.assertRaises(ValueError) as error:save(s,[order])
+        message=str(error.exception)
+        for text in (actor['name'],actor['id'],'km','until_arrived','预算'):
+            self.assertIn(text,message)
+        self.assertEqual(s,original)
+    def test_native_nondelivery_never_completes_model_or_one_turn_human_orders(self):
+        for source in ('model_batch','native_unit_agent','human'):
+            for action in ('recon','hold'):
+                with self.subTest(source=source,action=action):
+                    s=session();s.update(war_state=m.initial('CA-AJ18-v1'),execution_backend='afsim')
+                    actor=next(u for u in c.view(s)['units'] if u['team']=='red')
+                    if source=='human':
+                        s['command_state']=save(s,[{'unit_id':actor['id'],'action':action,'duration':'next'}])
+                    prepared=c.prepare(s);after=copy.deepcopy(s['war_state'])
+                    unit=next(u for u in after['red_units'] if u['name']==actor['name'])
+                    unit['formation']['last_execution']={'turn':1,'action':'未交付','command_done':0,'blocked':0}
+                    state,_=c.finish(s,prepared,after,executed=[{'unit':actor['name'],'action':action}],
+                        rationales=[{'team':'red','unit_name':actor['name'],'source':source,'rationale':'QA规划'}])
+                    receipt=next(r for r in state['receipts'] if r['unit_id']==actor['id'])
+                    self.assertEqual(receipt['status'],'blocked')
+                    self.assertIn('未交付',receipt['reason'])
+                    self.assertEqual(receipt['source'],source)
+                    self.assertFalse(state['orders'])
+                    if source=='human':self.assertNotIn('按用户已确认命令执行',receipt['rationale'])
+
+    def test_native_nondelivery_retains_continuous_move_even_if_at_destination(self):
+        s=session();s.update(war_state=m.initial('CA-AJ18-v1'),execution_backend='afsim')
+        actor=next(u for u in c.view(s)['units'] if u['team']=='red')
+        unit=next(u for u in s['war_state']['red_units'] if u['name']==actor['name'])
+        destination={'lat':unit['lat'],'lng':unit['lng']+.001}
+        s['command_state']=save(s,[{'unit_id':actor['id'],'action':'move','duration':'until_arrived','destination':destination}])
+        prepared=c.prepare(s);after=copy.deepcopy(s['war_state'])
+        following=next(u for u in after['red_units'] if u['name']==actor['name']);following.update(destination)
+        following['formation']['last_execution']={'turn':1,'action':'未交付','command_done':0,'blocked':0}
+        state,_=c.finish(s,prepared,after,executed=[prepared['manual'][0]['order']])
+        receipt=next(r for r in state['receipts'] if r['unit_id']==actor['id'])
+        self.assertEqual(receipt['status'],'blocked')
+        self.assertEqual(len(state['orders']),1)
+        self.assertEqual(state['orders'][0]['status'],'executing')
+        self.assertEqual(state['orders'][0]['destination'],destination)
+
+    def test_bounded_native_nondelivery_retries_but_never_claims_completion(self):
+        s=session();s.update(war_state=m.initial('CA-AJ18-v1'),execution_backend='afsim')
+        actor=next(u for u in c.view(s)['units'] if u['team']=='red')
+        s['command_state']=save(s,[{'unit_id':actor['id'],'action':'hold','duration':'until_turn','end_turn':2}])
+        for turn in (1,2):
+            prepared=c.prepare(s);self.assertEqual(len(prepared['manual']),1)
+            after=copy.deepcopy(s['war_state'])
+            unit=next(u for u in after['red_units'] if u['name']==actor['name'])
+            unit['formation']['last_execution']={'turn':turn,'action':'未交付','command_done':0,'blocked':0}
+            state,_=c.finish(s,prepared,after,executed=[prepared['manual'][0]['order']])
+            receipt=next(r for r in state['receipts'] if r['turn']==turn and r['unit_id']==actor['id'])
+            self.assertEqual(receipt['status'],'blocked' if turn==1 else 'expired')
+            self.assertIn('未交付',receipt['reason'])
+            self.assertEqual(len(state['orders']),1 if turn==1 else 0)
+            if turn==1:self.assertEqual(state['orders'][0]['status'],'executing')
+            s.update(command_state=state,turn_count=turn,war_state=after)
+
+    def test_bounded_preparation_ends_when_unit_is_disabled(self):
+        self.s['command_state']=save(self.s,[self.order(duration='until_turn',end_turn=3)])
+        prepared=c.prepare(self.s);after=copy.deepcopy(self.s['war_state'])
+        unit=next(u for u in after['red_units'] if u['name']==self.red['name']);unit['hp']=0;unit['personnel']['current']=0
+        state,_=c.finish(self.s,prepared,after,executed=[prepared['manual'][0]['order']])
+        self.assertFalse(state['orders']);self.assertEqual(state['archive'][-1]['status'],'expired')
+
+    def test_bounded_hold_survives_turns_and_returns_control_after_deadline(self):
+        self.s['command_state']=save(self.s,[self.order(duration='until_turn',end_turn=2)])
+        identity=self.s['command_state']['orders'][0]['id']
+        original_world=copy.deepcopy(self.s['war_state'])
+        for turn in (1,2):
+            prepared=c.prepare(self.s)
+            self.assertEqual(len(prepared['manual']),1)
+            proposal={'unit':self.red['name'],'action':'resupply'}
+            executed=c.merge_proposal(self.s,prepared,[proposal])
+            self.assertEqual(next(o['action'] for o in executed if o['unit']==self.red['name']),'hold')
+            after=copy.deepcopy(self.s['war_state'])
+            state,decisions=c.finish(self.s,prepared,after,executed=executed)
+            receipt=next(r for r in state['receipts'] if r['turn']==turn and r['unit_id']==self.red['id'])
+            self.assertEqual(receipt['source'],'human')
+            self.assertEqual(receipt['command_id'],identity)
+            self.assertEqual(receipt['status'],'executing' if turn==1 else 'completed')
+            self.assertEqual(len(state['orders']),1 if turn==1 else 0)
+            self.s.update(command_state=state,turn_count=turn)
+            c.validate_saved(self.s)
+        prepared=c.prepare(self.s)
+        self.assertFalse(prepared['manual'])
+        self.assertEqual(c.merge_proposal(self.s,prepared,[proposal]),[proposal])
+        self.assertEqual(self.s['war_state'],original_world)
+
+    def test_bounded_preparation_orders_validate_and_cancel_without_model(self):
+        for extra in ({'end_turn':True},{'end_turn':0},{'end_turn':1001},{'end_turn':1.5},
+                      {'end_turn':2,'action':'fire'},{'end_turn':2,'action':'move'},{}):
+            with self.subTest(extra=extra),self.assertRaises(ValueError):
+                save(self.s,[self.order(duration='until_turn',**extra)])
+        with self.assertRaises(ValueError):save(self.s,[self.order(duration='next',end_turn=2)])
+        self.s['command_state']=save(self.s,[self.order(duration='until_turn',end_turn=2)])
+        old=self.s['command_state']['orders'][0]
+        restored=copy.deepcopy(self.s);c.validate_saved(restored)
+        self.assertEqual(c.prepare(restored)['manual'][0]['command']['end_turn'],2)
+        restored['command_state']=c.cancel(restored,old['id'])
+        self.assertFalse(c.prepare(restored)['manual'])
+        self.assertEqual(restored['command_state']['archive'][-1]['status'],'cancelled')
+        edited=save(self.s,[{**self.order(duration='until_turn',end_turn=3),'id':old['id']}])
+        self.assertNotEqual(edited['orders'][0]['id'],old['id'])
+
+    def test_overdue_preparation_does_not_override_a_new_model_decision(self):
+        self.s['command_state']=save(self.s,[self.order(duration='until_turn',end_turn=1)])
+        self.s['turn_count']=1  # Restored older queue at its exact deadline.
+        prepared=c.prepare(self.s)
+        self.assertFalse(prepared['manual'])
+        actual=[{'unit':self.red['name'],'action':'resupply'}]
+        self.assertEqual(c.merge_proposal(self.s,prepared,actual),actual)
+        state,_=c.finish(self.s,prepared,copy.deepcopy(self.s['war_state']),executed=actual)
+        receipt=next(r for r in state['receipts'] if r['unit_id']==self.red['id'])
+        self.assertEqual(receipt['source'],'model_batch');self.assertIsNone(receipt['command_id'])
+        self.assertFalse(state['orders'])
+        self.assertEqual(state['archive'][-1]['status'],'expired')
+
     def setUp(self):
         self.s = session()
         self.rows = c.view(self.s)['units']
@@ -24,6 +162,34 @@ class OrderDomainTests(unittest.TestCase):
 
     def order(self, action='hold', **extra):
         return {'unit_id': self.red['id'], 'action': action, **extra}
+
+    def test_partial_native_execution_receipt_explains_resources_and_actual_executor(self):
+        for engine in ('afsim','narrative'):
+            s=session();s.update(war_state=m.initial('CA-AJ18-v1'),execution_backend=engine)
+            unit=s['war_state']['red_units'][0];entry=next(u for u in c.view(s)['units'] if u['name']==unit['name'])
+            destination={'lat':unit['lat']+.001,'lng':unit['lng']}
+            s['command_state']=save(s,[{'unit_id':entry['id'],'action':'move','destination':destination,'duration':'next'}])
+            prepared=c.prepare(s);after=copy.deepcopy(s['war_state']);changed=after['red_units'][0]
+            changed['lat']+=.0005;changed['formation']['last_execution']={'turn':1,'action':'move','blocked':10,'command_done':1}
+            state,_=c.finish(s,prepared,after,executed=[prepared['manual'][0]['order']])
+            receipt=next(r for r in state['receipts'] if r['unit_id']==entry['id'])
+            self.assertIn('燃油',receipt['reason'])
+            self.assertNotIn('行动未执行',receipt['reason'])
+            self.assertNotEqual(receipt['before_position'],receipt['after_position'])
+            self.assertEqual('AFSIM' in receipt['reason'],engine=='afsim')
+
+    def test_fuel_limited_continuous_move_finishes_inside_arrival_tolerance(self):
+        s=session();s.update(war_state=m.initial('CA-AJ18-v1'),execution_backend='afsim')
+        unit=s['war_state']['red_units'][0];entry=next(u for u in c.view(s)['units'] if u['name']==unit['name'])
+        destination={'lat':unit['lat']+.001,'lng':unit['lng']}
+        s['command_state']=save(s,[{'unit_id':entry['id'],'action':'move','destination':destination,'duration':'until_arrived'}])
+        prepared=c.prepare(s);after=copy.deepcopy(s['war_state']);after['red_units'][0]['lat']+=.00095
+        after['red_units'][0]['formation']['last_execution']={'turn':1,'action':'move','blocked':10,'command_done':1}
+        state,_=c.finish(s,prepared,after,executed=[prepared['manual'][0]['order']])
+        receipt=next(r for r in state['receipts'] if r['unit_id']==entry['id'])
+        self.assertEqual(receipt['status'],'completed')
+        self.assertFalse(state['orders'])
+        self.assertIn('燃油',receipt['reason'])
 
     def test_legacy_ids_are_stable_and_dont_modify_initial_hash(self):
         before = copy.deepcopy(self.s)

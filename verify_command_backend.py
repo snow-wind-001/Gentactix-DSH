@@ -17,6 +17,82 @@ except ImportError:
 
 @unittest.skipUnless(BACKEND, 'Requires desktop Python dependencies')
 class CommandAPITests(unittest.TestCase):
+    def test_natural_language_reader_binds_current_task_organization(self):
+        organization=self.client.get(self.path+'/force-organization').json()
+        unit=next(u for u in self.view()['units'] if u['team']=='red')
+        revision=dict(expected_turn=organization['turn'],revision=organization['command_revision'],
+            world_version=organization['world_version'],organization_revision=organization['revision'])
+        detached=self.client.post(self.path+'/force-organization/detach',json={**revision,
+            'unit_ids':[unit['id']],'label':'独立警戒群','assumption':'QA临时配属，不改变历史建制'})
+        self.assertEqual(detached.status_code,200,detached.text)
+        session=main._SESSIONS[self.sid]
+        world=copy.deepcopy(session['war_state']);groups=copy.deepcopy(session['force_organization'])
+        calls=[]
+        def model(prompt,**kwargs):
+            context=kwargs.get('native_context')
+            self.assertIsNotNone(context,'命令解析须绑定现有原生只读查询')
+            self.assertEqual(context['session']['force_organization'],groups)
+            self.assertEqual(context['session']['war_state'],world)
+            calls.append(kwargs['role_id'])
+            return {'orders':[{'unit_id':unit['id'],'action':'hold'}],'clarifications':[]}
+        with patch.object(h,'get_ai_response',side_effect=model):
+            response=self.client.post(self.path+'/commands/resolve',json={**self.revision(),
+                'text':'独立警戒群本轮待命'})
+        self.assertEqual(response.status_code,200,response.text)
+        self.assertEqual(len(calls),1)
+        self.assertFalse(self.view()['orders'])
+        self.assertEqual(session['war_state'],world)
+
+    def test_command_index_defers_long_unit_sources_to_existing_readers(self):
+        prompts=[]
+        def model(prompt,**kwargs):
+            prompts.append(prompt)
+            return {'orders':[],'clarifications':['QA只核输入边界，不下达命令']}
+        with patch.object(h,'get_ai_response',side_effect=model):
+            first=self.client.post(self.path+'/commands/resolve',json={**self.revision(),'text':'待命'})
+            unit=main._SESSIONS[self.sid]['war_state']['red_units'][0]
+            note='QA长篇来源只经原生详情工具读取。'*4000
+            unit['personnel']['source']=note
+            second=self.client.post(self.path+'/commands/resolve',json={**self.revision(),'text':'待命'})
+        self.assertEqual(first.status_code,200,first.text)
+        self.assertEqual(second.status_code,200,second.text)
+        self.assertEqual(len(prompts),2)
+        self.assertNotIn(note,prompts[1])
+        self.assertEqual(len(prompts[0]),len(prompts[1]))
+
+    def test_bounded_orders_persist_and_finish_without_extra_model_calls(self):
+        initial=self.view()
+        self.put([{'unit_id':u['id'],'action':'hold','duration':'until_turn','end_turn':2} for u in initial['units']])
+        for turn in (1,2):
+            request=self.request()
+            with patch.object(h,'get_ai_response',side_effect=AssertionError('manual coverage must skip model')):
+                response=self.client.post(self.path+'/next',json=request)
+                replay=self.client.post(self.path+'/next',json=request)
+            self.assertEqual(response.status_code,200,response.text)
+            self.assertTrue(replay.json()['command_result']['replayed'])
+            restored,errors=session_store.load_all();self.assertFalse(errors)
+            main._SESSIONS[self.sid]=restored[self.sid]
+            view=self.view()
+            self.assertEqual(len(view['orders']),len(initial['units']) if turn==1 else 0)
+            if turn==1:self.assertTrue(all(o['end_turn']==2 for o in view['orders']))
+        receipts=self.client.get(self.path+'/unit-decisions').json()['items']
+        self.assertTrue(all(r['source']=='human' for r in receipts))
+
+    def test_natural_language_bounded_order_deadline_must_match_confirmation(self):
+        u=next(u for u in self.view()['units'] if u['team']=='red')
+        order={'unit_id':u['id'],'action':'hold','duration':'until_turn','end_turn':2}
+        before=copy.deepcopy(main._SESSIONS[self.sid]['war_state'])
+        with patch.object(h,'get_ai_response',return_value={'orders':[order],'clarifications':[]}):
+            response=self.client.post(self.path+'/commands/resolve',json={**self.revision(),'text':'待命两回合','selected_units':[u['id']]})
+        self.assertEqual(response.status_code,200,response.text);draft=response.json()
+        self.assertFalse(self.view()['orders'])
+        invalid=self.client.put(self.path+'/commands',json={**self.revision(),'orders':[{**order,'end_turn':3}],'proposal_id':draft['id']})
+        self.assertEqual(invalid.status_code,422,invalid.text)
+        accepted=self.client.put(self.path+'/commands',json={**self.revision(),'orders':draft['orders'],'proposal_id':draft['id']})
+        self.assertEqual(accepted.status_code,200,accepted.text)
+        self.assertEqual(accepted.json()['orders'][0]['end_turn'],2)
+        self.assertEqual(main._SESSIONS[self.sid]['war_state'],before)
+
     def setUp(self):
         fixtures.MissionAPITests.setUp(self)
         self.start = lambda: fixtures.MissionAPITests.start(self)

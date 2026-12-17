@@ -31,14 +31,16 @@ name+坐标，hp/type/morale/supply 被静默抹掉。补回的字段是上一�
 """
 
 import copy
+from .state import UNIT_KEY_ALIASES
 
 UNIT_TEAMS = ('red_units', 'blue_units')
 
 # hp 上涨超过 1% 才提示，以下算四舍五入噪音（8000 → 8001 不值得打扰用户）
 HP_GAIN_TOLERANCE = 0.01
 
-_NAME_KEYS = ('name', '名称', '单位名称', '部队名称', 'unit_name')
-_HP_KEYS = ('hp', 'HP', '兵力', 'health', '生命值', '血量')
+_NAME_KEYS = ('name', *UNIT_KEY_ALIASES['name'])
+_HP_KEYS = ('hp', *UNIT_KEY_ALIASES['hp'])
+_CANONICAL = {alias: key for key, aliases in UNIT_KEY_ALIASES.items() for alias in aliases}
 
 
 def unit_name(unit):
@@ -56,13 +58,18 @@ def unit_hp(unit):
     """取 hp，非数值返回 None（None 表示「不知道」，不是 0）。"""
     if not isinstance(unit, dict):
         return None
+    import math
     for key in _HP_KEYS:
-        if key in unit:
+        if key in unit and unit[key] not in (None, ''):
+            raw = unit[key]
+            if isinstance(raw, bool):
+                continue
             try:
-                value = float(unit[key])
-            except (TypeError, ValueError):
-                return None
-            return value if value == value else None  # 过滤 NaN
+                value = float(raw)
+            except (TypeError, ValueError, OverflowError):
+                continue
+            if math.isfinite(value):
+                return value
     return None
 
 
@@ -84,19 +91,29 @@ def _declared_eliminated(new_state):
     return names
 
 
+_TRANSIENT_KEYS = frozenset({'node_name'})
+
+
 def _merge_missing_fields(prev_unit, new_unit):
     """同名单位只回部分字段时，把上一回合已有、这次漏写的键补回。
 
     只填不覆：模型写过的键（哪怕值是 0）一律保留；补回的只是上一回合
     已经存在的信息，与整条回填同理，不编造新状态。返回补上的键列表。
     """
+    # 任一拼法已给出新值时，禁止从旧记录补入同一字段的其他拼法。
+    present = {_CANONICAL.get(k, k) for k, v in new_unit.items() if v not in (None, '')}
     filled = []
     for key, value in prev_unit.items():
-        if key in _NAME_KEYS:
+        if key in _NAME_KEYS or key in _TRANSIENT_KEYS:
             continue
-        if new_unit.get(key) in (None, ''):
-            new_unit[key] = copy.deepcopy(value)
-            filled.append(key)
+        canonical = _CANONICAL.get(key, key)
+        if canonical in present or value in (None, ''):
+            continue
+        if key != canonical and prev_unit.get(canonical) not in (None, ''):
+            continue
+        new_unit[key] = copy.deepcopy(value)
+        present.add(canonical)
+        filled.append(key)
     return filled
 
 

@@ -119,10 +119,6 @@ init_state = {
     ],
 }
 
-# st.toast 在 bare 模式下无 ScriptRunContext，打桩即可
-import streamlit as st
-st.toast = lambda *a, **k: None
-
 geo.sanitize_init_units(init_state, cp)
 
 expect_pos = {

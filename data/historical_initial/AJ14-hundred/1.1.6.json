@@ -1,0 +1,1255 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "AJ14-hundred",
+  "version": "1.1.6",
+  "battle": "抗日战争-百团大战-1940.08.20至1941.01.24",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "仅狮脑山阻击掩护交通破袭；不能用本山头控制替代全部铁路瘫痪或根据地反扫荡胜负。",
+      "仅提供有来源的具名参战框架。人数、分类装备、库存和逐单位阵地缺载，保持null；参数化配置须独立说明估计。",
+      "阶段时钟、区域半径和胜负阈值是计算假设；不代表已完成全会战复现、航空舰炮/后续增援或历史战损标定。",
+      "1.1.0将1940年8月21日狮脑山第14、769团掩护破袭窗口绑定到来源操作；全战役105团和后续反扫荡保持独立。",
+      "1.1.1登记2个上级节点的直属下级资料范围，按局部记载与完整范围待核标明。",
+      "1.1.2按所记日日期分组显示史料；保留同日顺序和原有日期精度。",
+      "1.1.3 增补战役文书题录、部分公开影像及分期对读。"
+    ]
+  },
+  "sources": {
+    "BT_YANGQUAN": {
+      "title": "百团大战之阳泉鏖战",
+      "url": "https://www.81.cn/zt/2025nzt/mjlsmhxl/lsfbkzjy/16397185.html",
+      "publisher": "解放军报／中国军网",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "A22": {
+      "title": "百团大战",
+      "url": "https://www.dswxyjy.org.cn/n/2014/0530/c244520-25086486.html",
+      "publisher": "中共中央党史研究室著《中国共产党历史》第一卷下册，党史和文献研究院网站刊载",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "核读2014年5月30日网页的三阶段分期及其统计范围。"
+    },
+    "A23": {
+      "title": "烽火抗战展览百团大战说明",
+      "url": "https://www.1937china.com/kzgdata/clzl/ztzl/qqzt2024/",
+      "publisher": "中国人民抗日战争纪念馆专题展览",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "核读展页内百团大战图说数据。图说明确采用翌年1月24日，未列逐地收束日期。"
+    },
+    "BT_NAMING_0822": {
+      "title": "铁血抗争 档案见证",
+      "url": "https://cpc.people.com.cn/n1/2025/1104/c443712-40596163.html",
+      "publisher": "中国军网解读解放军档案馆馆藏，人民网刊载",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读馆藏解读关于8月22日电报稿的引述。电报稿影像与送达情况未逐页核验。"
+    },
+    "BT_NAMING_0826": {
+      "title": "百团大战档案中的抗战记忆",
+      "url": "https://www.12371.cn/2025/06/27/ARTI1750985581228926.shtml",
+      "publisher": "共产党员网档案回顾",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读回顾中8月8日文书图题、8月20日实际起点以及8月26日宣传指示的引述。"
+    },
+    "BT_PREP_0722": {
+      "title": "7月22日百团大战预备命令公开题录",
+      "url": "https://www.saac.gov.cn/zt/2015-07/22/content_105501.htm",
+      "publisher": "中央档案馆提供，国家档案局刊载",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开题录所载日期、文书名称和主体。"
+    },
+    "BT_PREP_0722_SCAN": {
+      "title": "7月22日百团大战预备命令首页影像",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20150701/00256493774d16fd9e1d43.jpg",
+      "publisher": "中央档案馆提供，国家档案局刊载",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开首页影像的题签或段落回指。",
+      "facsimile_review": "核读首页题签所列预备命令与七月廿二日。"
+    },
+    "BT_ORDER_0808": {
+      "title": "8月8日百团大战行动命令公开题录",
+      "url": "https://www.saac.gov.cn/zt/2015-08/08/content_109862.htm",
+      "publisher": "中央档案馆提供，国家档案局刊载",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开题录所载日期、文书名称和主体。"
+    },
+    "BT_ORDER_0808_SCAN": {
+      "title": "8月8日百团大战行动命令首页影像",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20150728/00256493774d1721396a14.jpg",
+      "publisher": "中央档案馆提供，国家档案局刊载",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开首页影像的题签或段落回指。",
+      "facsimile_review": "核读首页题头及首段回指七月廿二日命令。"
+    },
+    "BT_ORDER_0916": {
+      "title": "9月16日百团大战第二阶段作战命令公开题录",
+      "url": "https://www.saac.gov.cn/zt/2015-09/16/content_115028.htm",
+      "publisher": "中央档案馆提供，国家档案局刊载",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开题录所载日期、文书名称和主体。"
+    },
+    "BT_PLAN_1019": {
+      "title": "10月19日关于百团大战反“扫荡”计划的电报公开题录",
+      "url": "https://www.saac.gov.cn/zt/2015-10/19/content_119045.htm",
+      "publisher": "中央档案馆提供，国家档案局刊载",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开题录所载日期、文书名称和主体。"
+    },
+    "BT_SUPPORT_1115": {
+      "title": "晋中各县百团大战支前统计和敌寇造成损失统计表公开题录",
+      "url": "https://www.saac.gov.cn/zt/2014-09/15/content_66826_5.htm",
+      "publisher": "中央档案馆提供，国家档案局刊载",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开题录所载日期、文书名称和主体。"
+    },
+    "BT_REPORT_0126": {
+      "title": "晋察冀军区司令部百团大战总结报告公开题录",
+      "url": "https://www.saac.gov.cn/zt/2014-09/15/content_66829_5.htm",
+      "publisher": "中央档案馆提供，国家档案局刊载",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开题录所载日期、文书名称和主体。"
+    },
+    "BT_JACAR_15_HISTORY": {
+      "title": "独立步兵第15大队《大队历史》所载阳泉附近记事",
+      "url": "https://www.jacar.archives.go.jp/content/item/aj12/C200006936500/raw/C11110082200.c0945100005.okitaiokinawa_007.0970_01.pdf#page=26",
+      "publisher": "日本亚洲历史资料中心 JACAR C11110082200，防卫省防卫研究所藏（沖台-沖縄-110）",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开影像第25、26页，未查原卷实体。所称阳泉附近未细化为狮脑山；不可换算为逐日到场人次。",
+      "facsimile_review": "公开扫描件 PDF 第25、26页，影像帧0994、0995的年份与第三中队栏"
+    },
+    "BT_JACAR_15_STAFF": {
+      "title": "独立步兵第15大队1940年年末职员表",
+      "url": "https://www.jacar.archives.go.jp/content/item/aj12/C200006936600/raw/C11110082300.c0945100005.okitaiokinawa_007.1045_01.pdf#page=11",
+      "publisher": "日本亚洲历史资料中心 JACAR C11110082300，防卫省防卫研究所藏（沖台-沖縄-110）",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开影像的表头与组织标题，未查原卷实体。不录姓名，不从干部职员表推算全员，也不倒填当年8月。",
+      "facsimile_review": "PDF 第11—15页，影像帧1055—1059，表头日期与本部、第一至第四中队标题"
+    },
+    "BT_EHIME_15_GARRISON": {
+      "title": "《爱媛县史·近代下》独立步兵第15大队条",
+      "url": "https://i-manabi.jp/system/regionals/regionals/ecode:2/66/view/8358",
+      "publisher": "爱媛县生涯学习信息系统《えひめの記憶》，原书1988年2月29日发行",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "地方史后出叙述，编成时间、本部驻地与各分队所在分别记述，非狮脑山现场名册。"
+    }
+  },
+  "phases": [
+    {
+      "id": "reference",
+      "label": "全战役参战参考（非同日部署）",
+      "date": {
+        "label": "1940.08.20至1941.01.24",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "BT_YANGQUAN",
+            "locator": "狮脑山14、769团与阳泉独立混成4旅团有关部队"
+          }
+        ]
+      },
+      "scope": "保留累计参战身份；不宣称所有单位在战役开端同时到场。",
+      "evidence": [
+        {
+          "source_id": "BT_YANGQUAN",
+          "locator": "狮脑山14、769团与阳泉独立混成4旅团有关部队"
+        }
+      ]
+    },
+    {
+      "id": "shinaoshan_aug21",
+      "label": "8月21日狮脑山掩护破袭",
+      "date": {
+        "label": "1940-08-21",
+        "precision": "day",
+        "evidence": [
+          {
+            "source_id": "BT_YANGQUAN",
+            "locator": "狮脑山14、769团与阳泉独立混成4旅团有关部队"
+          }
+        ]
+      },
+      "scope": "仅狮脑山阻击掩护交通破袭；不能用本山头控制替代全部铁路瘫痪或根据地反扫荡胜负。",
+      "evidence": [
+        {
+          "source_id": "BT_YANGQUAN",
+          "locator": "狮脑山14、769团与阳泉独立混成4旅团有关部队"
+        }
+      ],
+      "execution_window": {
+        "start": "1940-08-21T06:00",
+        "end": "1940-08-21T14:00",
+        "kind": "model_scope_limit",
+        "note": "本日局部计算假设窗口，钟点不作史实命令；超窗须另核后续部队与兵种，不能自动继承为全会战。",
+        "evidence": [
+          {
+            "source_id": "BT_YANGQUAN",
+            "locator": "狮脑山14、769团与阳泉独立混成4旅团有关部队"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 37.8575,
+          "lng": 113.56333
+        },
+        "radius_km": 16,
+        "kind": "model_scope_limit",
+        "note": "地名附近的计算区域假设，以现代参考点或文字地域为中心；不是已测绘的历史阵地、战线或射界。",
+        "evidence": [
+          {
+            "source_id": "BT_YANGQUAN",
+            "locator": "狮脑山14、769团与阳泉独立混成4旅团有关部队"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "AJ14-HUNDRED-shinaoshan-cover-0821",
+          "kind": "combat",
+          "date": {
+            "label": "1940-08-21 06时至14时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "ww2.cn.regiment14",
+            "ww2.cn.regiment769",
+            "ww2.jp.independent_battalion15"
+          ],
+          "unit_scopes": {
+            "ww2.cn.regiment14": {
+              "extent": "elements",
+              "scope": "来源确认第14团承担狮脑山掩护破袭任务；未核本窗口现员、装备和精确阵位。",
+              "evidence": [
+                {
+                  "source_id": "BT_YANGQUAN",
+                  "locator": "狮脑山14、769团与阳泉独立混成4旅团有关部队"
+                }
+              ]
+            },
+            "ww2.cn.regiment769": {
+              "extent": "elements",
+              "scope": "来源确认第769团参与狮脑山方向掩护；不把第129师其他部队或全战役105团并入本窗口。",
+              "evidence": [
+                {
+                  "source_id": "BT_YANGQUAN",
+                  "locator": "狮脑山14、769团与阳泉独立混成4旅团有关部队"
+                }
+              ]
+            },
+            "ww2.jp.independent_battalion15": {
+              "extent": "elements",
+              "scope": "仅登记独立混成第4旅团所属狮脑山方向第15大队；不把旅团全部守备和后续扫荡部队物化。",
+              "evidence": [
+                {
+                  "source_id": "BT_YANGQUAN",
+                  "locator": "狮脑山14、769团与阳泉独立混成4旅团有关部队"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "狮脑山方向",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "BT_YANGQUAN",
+                  "locator": "狮脑山14、769团与阳泉独立混成4旅团有关部队"
+                }
+              ]
+            }
+          ],
+          "description": "第14团与第769团在狮脑山方向承担交通破袭的掩护任务，日军独立步兵第15大队作为当地守备方向部队记录；本窗口不代表全战役铁路瘫痪或反扫荡结局。",
+          "evidence": [
+            {
+              "source_id": "BT_YANGQUAN",
+              "locator": "狮脑山14、769团与阳泉独立混成4旅团有关部队"
+            }
+          ],
+          "limitations": "仅绑定狮脑山局部掩护窗口；未纳入铁路桥隧逐目标破袭、全战役105团、后续据点攻坚、反扫荡、现员装备或历史战损。"
+        }
+      ]
+    },
+    {
+      "id": "hundred_regiments_orders_and_periodization",
+      "label": "百团大战文书日期与统计分期",
+      "archive_only": true,
+      "date": {
+        "label": "1940年7月至1941年1月",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "BT_PREP_0722",
+            "locator": "公开题录题名、署日及供稿机构"
+          },
+          {
+            "source_id": "BT_ORDER_0808",
+            "locator": "公开题录题名、署日及供稿机构"
+          },
+          {
+            "source_id": "BT_ORDER_0916",
+            "locator": "公开题录题名及9月16日日期"
+          },
+          {
+            "source_id": "BT_PLAN_1019",
+            "locator": "公开题录题名、发报者及10月19日日期"
+          },
+          {
+            "source_id": "BT_SUPPORT_1115",
+            "locator": "第7项公开题录日期、统计编制范围"
+          },
+          {
+            "source_id": "BT_REPORT_0126",
+            "locator": "第10项公开题录，晋察冀军区司令部及1月26日日期"
+          },
+          {
+            "source_id": "BT_NAMING_0822",
+            "locator": "“百团大战”档案段，8月22日联名电报稿"
+          },
+          {
+            "source_id": "BT_NAMING_0826",
+            "locator": "“灵活应变”部分，8月26日宣传指示与20日晚回顾"
+          },
+          {
+            "source_id": "BT_NAMING_0826",
+            "locator": "正文8月8日部署图题及下一段，预定8月20日"
+          },
+          {
+            "source_id": "A22",
+            "locator": "正文命令段及三阶段段，8月至12月5日各自边界"
+          },
+          {
+            "source_id": "A23",
+            "locator": "展页百团大战彭德怀照片图说内的8月20日至翌年1月24日"
+          }
+        ]
+      },
+      "scope": "分别查阅预备和行动命令、名称记载、地方统计、分期和后续报告。",
+      "evidence": [
+        {
+          "source_id": "BT_PREP_0722",
+          "locator": "公开题录题名、署日及供稿机构"
+        },
+        {
+          "source_id": "BT_ORDER_0808",
+          "locator": "公开题录题名、署日及供稿机构"
+        },
+        {
+          "source_id": "BT_ORDER_0916",
+          "locator": "公开题录题名及9月16日日期"
+        },
+        {
+          "source_id": "BT_PLAN_1019",
+          "locator": "公开题录题名、发报者及10月19日日期"
+        },
+        {
+          "source_id": "BT_SUPPORT_1115",
+          "locator": "第7项公开题录日期、统计编制范围"
+        },
+        {
+          "source_id": "BT_REPORT_0126",
+          "locator": "第10项公开题录，晋察冀军区司令部及1月26日日期"
+        },
+        {
+          "source_id": "BT_NAMING_0822",
+          "locator": "“百团大战”档案段，8月22日联名电报稿"
+        },
+        {
+          "source_id": "BT_NAMING_0826",
+          "locator": "“灵活应变”部分，8月26日宣传指示与20日晚回顾"
+        },
+        {
+          "source_id": "BT_NAMING_0826",
+          "locator": "正文8月8日部署图题及下一段，预定8月20日"
+        },
+        {
+          "source_id": "A22",
+          "locator": "正文命令段及三阶段段，8月至12月5日各自边界"
+        },
+        {
+          "source_id": "A23",
+          "locator": "展页百团大战彭德怀照片图说内的8月20日至翌年1月24日"
+        }
+      ],
+      "archive_document_ids": [
+        "bt-july22-preparatory-order",
+        "bt-august8-action-order",
+        "bt-august22-naming-telegram-draft",
+        "bt-august26-naming-circular",
+        "bt-september16-second-stage-document",
+        "bt-october19-plan-telegram",
+        "bt-november15-civilian-support-archive",
+        "bt-three-stage-retrospective",
+        "bt-museum-january24-overview",
+        "bt-january26-district-report-title"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ww2.cn.brigade385",
+      "name": "八路军第129师第385旅指挥部",
+      "team": "red",
+      "role": "command",
+      "echelon": "旅",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "BT_YANGQUAN",
+          "locator": "385旅组织14、769团狮脑山防御"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "BT_YANGQUAN",
+              "locator": "385旅组织14、769团狮脑山防御"
+            }
+          ]
+        },
+        {
+          "phase_id": "shinaoshan_aug21",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BT_YANGQUAN",
+              "locator": "385旅组织14、769团狮脑山防御"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "狮脑山资料仅登记该旅所联系的第14团和第769团。常设与临时协作的区别及全旅直属名册待核。",
+        "evidence": [
+          {
+            "source_id": "BT_YANGQUAN",
+            "locator": "385旅组织14、769团狮脑山防御"
+          },
+          {
+            "source_id": "BT_YANGQUAN",
+            "locator": "14、769团共同抗击狮脑山方向进攻"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.regiment14",
+      "name": "八路军第129师第14团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.brigade385",
+      "evidence": [
+        {
+          "source_id": "BT_YANGQUAN",
+          "locator": "14、769团共同抗击狮脑山方向进攻"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "BT_YANGQUAN",
+              "locator": "14、769团共同抗击狮脑山方向进攻"
+            }
+          ]
+        },
+        {
+          "phase_id": "shinaoshan_aug21",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BT_YANGQUAN",
+              "locator": "14、769团共同抗击狮脑山方向进攻"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.regiment769",
+      "name": "八路军第129师第769团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.brigade385",
+      "evidence": [
+        {
+          "source_id": "BT_YANGQUAN",
+          "locator": "14、769团共同抗击狮脑山方向进攻"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "BT_YANGQUAN",
+              "locator": "14、769团共同抗击狮脑山方向进攻"
+            }
+          ]
+        },
+        {
+          "phase_id": "shinaoshan_aug21",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BT_YANGQUAN",
+              "locator": "14、769团共同抗击狮脑山方向进攻"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.independent_brigade4",
+      "name": "日军独立混成第4旅团指挥系统",
+      "team": "blue",
+      "role": "command",
+      "echelon": "旅团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "BT_YANGQUAN",
+          "locator": "阳泉日军独立混成4旅团所属守备兵力"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "BT_YANGQUAN",
+              "locator": "阳泉日军独立混成4旅团所属守备兵力"
+            }
+          ]
+        },
+        {
+          "phase_id": "shinaoshan_aug21",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BT_YANGQUAN",
+              "locator": "阳泉日军独立混成4旅团所属守备兵力"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "本档只登记第15独立步兵大队在狮脑山方向的投入部。驻军整体及独立混成第4旅团完整直属待核。",
+        "evidence": [
+          {
+            "source_id": "BT_YANGQUAN",
+            "locator": "阳泉日军独立混成4旅团所属守备兵力"
+          },
+          {
+            "source_id": "BT_YANGQUAN",
+            "locator": "阳泉驻15大队本部；进攻分队不等于全驻军实到山头"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.jp.independent_battalion15",
+      "name": "日军独立步兵第15大队狮脑山方向部",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "大队部分",
+      "parent_id": "ww2.jp.independent_brigade4",
+      "evidence": [
+        {
+          "source_id": "BT_YANGQUAN",
+          "locator": "阳泉驻15大队本部；进攻分队不等于全驻军实到山头"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "BT_YANGQUAN",
+              "locator": "阳泉驻15大队本部；进攻分队不等于全驻军实到山头"
+            }
+          ]
+        },
+        {
+          "phase_id": "shinaoshan_aug21",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BT_YANGQUAN",
+              "locator": "阳泉驻15大队本部；进攻分队不等于全驻军实到山头"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "bt-july22-preparatory-order",
+      "date": "1940-07-22",
+      "description": "中央档案馆公开题录把朱德、彭德怀、左权的预备命令登记于7月22日。首页题签可复核此日期。资料所示为预备命令的署日，实际行动起点另查。",
+      "evidence": [
+        {
+          "source_id": "BT_PREP_0722",
+          "locator": "公开题录题名、署日及供稿机构"
+        },
+        {
+          "source_id": "BT_PREP_0722_SCAN",
+          "locator": "公开首页上方题签"
+        }
+      ]
+    },
+    {
+      "id": "bt-august8-action-order",
+      "date": "1940-08-08",
+      "description": "国家档案局题录将行动命令登记于8月8日。公开首页回指7月22日的预备命令，档案回顾所引文书将8月20日列为预定开始日。8月8日为文书日期，实际开始的回顾另列8月20日夜。",
+      "evidence": [
+        {
+          "source_id": "BT_ORDER_0808",
+          "locator": "公开题录题名、署日及供稿机构"
+        },
+        {
+          "source_id": "BT_ORDER_0808_SCAN",
+          "locator": "公开首页首段回指7月22日命令"
+        },
+        {
+          "source_id": "BT_NAMING_0826",
+          "locator": "正文8月8日部署图题及下一段，预定8月20日"
+        }
+      ]
+    },
+    {
+      "id": "bt-august22-naming-telegram-draft",
+      "date": "1940-08-22",
+      "description": "解放军档案馆的馆藏解读称，彭德怀、左权8月22日的联名电报稿已经使用“百团大战”名称。这里登记解读所列稿件日期，文书流转与首次公开使用日期仍待核。",
+      "evidence": [
+        {
+          "source_id": "BT_NAMING_0822",
+          "locator": "“百团大战”档案段，8月22日联名电报稿"
+        }
+      ]
+    },
+    {
+      "id": "bt-august26-naming-circular",
+      "date": "1940-08-26",
+      "description": "档案回顾引8月26日彭德怀、左权的宣传指示，文中采用“百团大战”名称，并追述行动已于8月20日夜开始。8月26日为指示日期，8月20日夜为指示所回顾的事件日期。",
+      "evidence": [
+        {
+          "source_id": "BT_NAMING_0826",
+          "locator": "“灵活应变”部分，8月26日宣传指示与20日晚回顾"
+        }
+      ]
+    },
+    {
+      "id": "bt-september16-second-stage-document",
+      "date": "1940-09-16",
+      "description": "国家档案局题录将第二阶段作战命令登记于9月16日。党史综述把第二阶段列为9月20日至10月5日。文书日期与综述分期分别查阅。",
+      "evidence": [
+        {
+          "source_id": "BT_ORDER_0916",
+          "locator": "公开题录题名及9月16日日期"
+        },
+        {
+          "source_id": "A22",
+          "locator": "正文命令段及三阶段段，8月至12月5日各自边界"
+        }
+      ]
+    },
+    {
+      "id": "bt-october19-plan-telegram",
+      "date": "1940-10-19",
+      "description": "国家档案局题录登记10月19日彭德怀、左权关于反“扫荡”计划的电报。党史综述用10月6日作为第三阶段起点。发报日期和阶段综述采用的日期范围分别查阅。",
+      "evidence": [
+        {
+          "source_id": "BT_PLAN_1019",
+          "locator": "公开题录题名、发报者及10月19日日期"
+        },
+        {
+          "source_id": "A22",
+          "locator": "正文命令段及三阶段段，8月至12月5日各自边界"
+        }
+      ]
+    },
+    {
+      "id": "bt-november15-civilian-support-archive",
+      "date": "1940-11-15",
+      "description": "题录第7件以11月15日登记晋中各县支前统计和日军侵占造成损失的统计表。这里保留题录范围，分县分项、统计起止和未报告地区须另查原表。",
+      "evidence": [
+        {
+          "source_id": "BT_SUPPORT_1115",
+          "locator": "第7项公开题录日期、统计编制范围"
+        }
+      ]
+    },
+    {
+      "id": "bt-three-stage-retrospective",
+      "date": "2014-05-30",
+      "description": "党史综述把第一阶段列为8月20日至9月10日，第二阶段为9月20日至10月5日，第三阶段为10月6日至12月5日。所列三阶段与篇中统计一同查阅。条目日期为综述网页发布日期。",
+      "evidence": [
+        {
+          "source_id": "A22",
+          "locator": "正文命令段及三阶段段，8月至12月5日各自边界"
+        }
+      ]
+    },
+    {
+      "id": "bt-museum-january24-overview",
+      "date": null,
+      "description": "中国人民抗日战争纪念馆展页的百团大战图说采用1940年8月20日至1941年1月24日的战役范围。图说所述日期是展陈分期，地方事项的具体结束日期另待核。图说编写日期未定。",
+      "evidence": [
+        {
+          "source_id": "A23",
+          "locator": "展页百团大战彭德怀照片图说内的8月20日至翌年1月24日"
+        }
+      ]
+    },
+    {
+      "id": "bt-january26-district-report-title",
+      "date": "1941-01-26",
+      "description": "国家档案局第10件题录将晋察冀军区司令部百团大战总结报告列于1月26日。这是军区报告的题录日期，报告统计覆盖期须另查正文。馆方战役图说另用1月24日作为结束日。",
+      "evidence": [
+        {
+          "source_id": "BT_REPORT_0126",
+          "locator": "第10项公开题录，晋察冀军区司令部及1月26日日期"
+        }
+      ]
+    },
+    {
+      "id": "bt-jp15-battalion-history-aug1940",
+      "date": null,
+      "description": "《大队历史》先以昭和十五年纪年。随后的第三中队栏把8月20日至25日一项写为阳泉附近，另列26日至27日的阳泉附近记录。两条均未在该栏写狮脑山地名，也没有逐日到场名单。",
+      "evidence": [
+        {
+          "source_id": "BT_JACAR_15_HISTORY",
+          "locator": "公开扫描件 PDF 第25、26页，影像帧0994、0995的年份与第三中队栏"
+        }
+      ]
+    },
+    {
+      "id": "bt-jp15-staff-1940-dec31",
+      "date": "1940-12-31",
+      "description": "《大队历史》同卷的附表另以昭和十五年十二月三十一日列本部及第一至第四中队职员。年末职员表不是8月阳泉到场表，更不是第四旅团全体直属名册。",
+      "evidence": [
+        {
+          "source_id": "BT_JACAR_15_STAFF",
+          "locator": "PDF 第11—15页，影像帧1055—1059，表头日期与本部、第一至第四中队标题"
+        }
+      ]
+    },
+    {
+      "id": "bt-ehime-yangquan-garrison-scope",
+      "date": "1988-02-29",
+      "description": "《爱媛县史》记该大队在1938年编入独立混成第4旅团，叙及1940年8月又记本部在阳泉、下属分散担任警备。本部驻地不能代替各分队当日所在地。",
+      "evidence": [
+        {
+          "source_id": "BT_EHIME_15_GARRISON",
+          "locator": "三　その他の郷土編成部隊，独立步兵第15大队段的编入及昭和十五年八月两段"
+        }
+      ]
+    }
+  ],
+  "archive_document_places": {
+    "bt-november15-civilian-support-archive": [
+      {
+        "name": "晋中",
+        "scope": "表格题录所指各县范围。",
+        "source_ids": [
+          "BT_SUPPORT_1115"
+        ]
+      }
+    ]
+  },
+  "archive_context_links": [
+    {
+      "event_digest": "d5c7c8e9911b826e919380f684bf6d9f0fb7436afb7c9df584cee6e68e4af238",
+      "document_id": "bt-july22-preparatory-order",
+      "source_id": "A22",
+      "document_source_id": "BT_PREP_0722",
+      "note": "公开首页和归档题录可核对预备命令署日。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "d5c7c8e9911b826e919380f684bf6d9f0fb7436afb7c9df584cee6e68e4af238",
+      "document_id": "bt-three-stage-retrospective",
+      "source_id": "A22",
+      "document_source_id": "A22",
+      "note": "综述命令段另载预备命令及上报关系。"
+    },
+    {
+      "event_digest": "142d112940792cfb578635685fb020349db2d920098351c0012d323364c5a117",
+      "document_id": "bt-august8-action-order",
+      "source_id": "A22",
+      "document_source_id": "BT_ORDER_0808",
+      "note": "行动命令的题录日期是8月8日。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "142d112940792cfb578635685fb020349db2d920098351c0012d323364c5a117",
+      "document_id": "bt-july22-preparatory-order",
+      "source_id": "A22",
+      "document_source_id": "BT_PREP_0722",
+      "note": "8月8日文书首页回指先前的7月22日预备命令。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "388f11880402eeb9bb473e0a3f129e4c15ba9efc9f2bdf83652ff0c02cbb5e74",
+      "document_id": "bt-august26-naming-circular",
+      "source_id": "A22",
+      "document_source_id": "BT_NAMING_0826",
+      "note": "8月26日的指示追述行动于8月20日夜开始。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "388f11880402eeb9bb473e0a3f129e4c15ba9efc9f2bdf83652ff0c02cbb5e74",
+      "document_id": "bt-three-stage-retrospective",
+      "source_id": "A22",
+      "document_source_id": "A22",
+      "note": "综述所列实际行动起点与第一阶段范围。"
+    },
+    {
+      "event_digest": "7cec67a322ddac2b5df8677c4c5216ae910a7d555ed5de72e81c53b3a5d40dff",
+      "document_id": "bt-september16-second-stage-document",
+      "source_id": "A22",
+      "document_source_id": "BT_ORDER_0916",
+      "note": "第二阶段命令题录日为9月16日，综述分期从20日计。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "7cec67a322ddac2b5df8677c4c5216ae910a7d555ed5de72e81c53b3a5d40dff",
+      "document_id": "bt-three-stage-retrospective",
+      "source_id": "A22",
+      "document_source_id": "A22",
+      "note": "综述将第二阶段列为9月20日至10月5日。"
+    },
+    {
+      "event_digest": "a4508ca7436321d45721588b693fbca73b36bc8186681d63a9b18659562923f5",
+      "document_id": "bt-october19-plan-telegram",
+      "source_id": "A22",
+      "document_source_id": "BT_PLAN_1019",
+      "note": "10月19日电报在综述所列10月6日阶段起点之后。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "a4508ca7436321d45721588b693fbca73b36bc8186681d63a9b18659562923f5",
+      "document_id": "bt-three-stage-retrospective",
+      "source_id": "A22",
+      "document_source_id": "A22",
+      "note": "同篇综述保留10月6日和10月19日不同事项。"
+    },
+    {
+      "event_digest": "dfe570e0d002d3043295e8de76b3239aec1ea9df0c32e5814b823de40b2bbffe",
+      "document_id": "bt-three-stage-retrospective",
+      "source_id": "A22",
+      "document_source_id": "A22",
+      "note": "12月5日是此综述采用的第三阶段截止日。"
+    },
+    {
+      "event_digest": "dfe570e0d002d3043295e8de76b3239aec1ea9df0c32e5814b823de40b2bbffe",
+      "document_id": "bt-museum-january24-overview",
+      "source_id": "A22",
+      "document_source_id": "A23",
+      "note": "馆方图说以次年1月24日作为战役范围终点。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "8e8c0a09b90abe995232534f83644023282958a20dc95a60e54f1e93376c3dfe",
+      "document_id": "bt-museum-january24-overview",
+      "source_id": "A23",
+      "document_source_id": "A23",
+      "note": "馆方展页图说列出1月24日。"
+    },
+    {
+      "event_digest": "8e8c0a09b90abe995232534f83644023282958a20dc95a60e54f1e93376c3dfe",
+      "document_id": "bt-january26-district-report-title",
+      "source_id": "A23",
+      "document_source_id": "BT_REPORT_0126",
+      "note": "军区总结题录列1月26日，属于后续报告。",
+      "relation": "comparison"
+    }
+  ],
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "bt-july22-preparatory-order",
+        "bt-august8-action-order"
+      ],
+      "note": "按双方题录和8月8日首页回指，分别查阅两份命令。",
+      "evidence": [
+        {
+          "document_id": "bt-july22-preparatory-order",
+          "source_id": "BT_PREP_0722"
+        },
+        {
+          "document_id": "bt-august8-action-order",
+          "source_id": "BT_ORDER_0808"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "bt-august8-action-order",
+        "bt-august26-naming-circular"
+      ],
+      "note": "行动命令、其中预定日期与后续指示回顾的实际起点分别查阅。",
+      "evidence": [
+        {
+          "document_id": "bt-august8-action-order",
+          "source_id": "BT_ORDER_0808"
+        },
+        {
+          "document_id": "bt-august26-naming-circular",
+          "source_id": "BT_NAMING_0826"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "bt-august22-naming-telegram-draft",
+        "bt-august26-naming-circular"
+      ],
+      "note": "8月22日电报稿和8月26日指示均见名称记载，分别按出处查阅。",
+      "evidence": [
+        {
+          "document_id": "bt-august22-naming-telegram-draft",
+          "source_id": "BT_NAMING_0822"
+        },
+        {
+          "document_id": "bt-august26-naming-circular",
+          "source_id": "BT_NAMING_0826"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "bt-september16-second-stage-document",
+        "bt-three-stage-retrospective"
+      ],
+      "note": "9月16日为命令题录日，9月20日为综述分期起点。",
+      "evidence": [
+        {
+          "document_id": "bt-september16-second-stage-document",
+          "source_id": "BT_ORDER_0916"
+        },
+        {
+          "document_id": "bt-three-stage-retrospective",
+          "source_id": "A22"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "bt-october19-plan-telegram",
+        "bt-november15-civilian-support-archive"
+      ],
+      "note": "10月计划文书与11月地方支前和损失表各有统计对象。",
+      "evidence": [
+        {
+          "document_id": "bt-october19-plan-telegram",
+          "source_id": "BT_PLAN_1019"
+        },
+        {
+          "document_id": "bt-november15-civilian-support-archive",
+          "source_id": "BT_SUPPORT_1115"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "bt-three-stage-retrospective",
+        "bt-museum-january24-overview"
+      ],
+      "note": "12月5日与次年1月24日分别属于两份材料所用时段。",
+      "evidence": [
+        {
+          "document_id": "bt-three-stage-retrospective",
+          "source_id": "A22"
+        },
+        {
+          "document_id": "bt-museum-january24-overview",
+          "source_id": "A23"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "bt-museum-january24-overview",
+        "bt-january26-district-report-title"
+      ],
+      "note": "图说范围止于1月24日，军区总结题录列1月26日。",
+      "evidence": [
+        {
+          "document_id": "bt-museum-january24-overview",
+          "source_id": "A23"
+        },
+        {
+          "document_id": "bt-january26-district-report-title",
+          "source_id": "BT_REPORT_0126"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "bt-jp15-battalion-history-aug1940",
+        "bt-jp15-staff-1940-dec31"
+      ],
+      "note": "大队活动记事与年末职员表不是同一份名单，更不能将年底记录倒填到8月。",
+      "evidence": [
+        {
+          "document_id": "bt-jp15-battalion-history-aug1940",
+          "source_id": "BT_JACAR_15_HISTORY"
+        },
+        {
+          "document_id": "bt-jp15-staff-1940-dec31",
+          "source_id": "BT_JACAR_15_STAFF"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "bt-jp15-battalion-history-aug1940",
+        "bt-ehime-yangquan-garrison-scope"
+      ],
+      "note": "地方史分别记大队本部驻地与分散警备，大队历史另记第三中队在阳泉附近。两处叙述都不能证明其狮脑山实到范围。",
+      "evidence": [
+        {
+          "document_id": "bt-jp15-battalion-history-aug1940",
+          "source_id": "BT_JACAR_15_HISTORY"
+        },
+        {
+          "document_id": "bt-ehime-yangquan-garrison-scope",
+          "source_id": "BT_EHIME_15_GARRISON"
+        }
+      ]
+    }
+  ],
+  "archive_document_reported_dates": {
+    "bt-three-stage-retrospective": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1940-08-20",
+          "1940-09-10"
+        ],
+        "scope": "综述所划第一阶段。",
+        "evidence": [
+          {
+            "source_id": "A22",
+            "locator": "正文命令段及三阶段段，8月至12月5日各自边界"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1940-09-20",
+          "1940-10-05"
+        ],
+        "scope": "综述所划第二阶段。",
+        "evidence": [
+          {
+            "source_id": "A22",
+            "locator": "正文命令段及三阶段段，8月至12月5日各自边界"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1940-10-06",
+          "1940-12-05"
+        ],
+        "scope": "综述所划第三阶段。其他材料的统计范围另查本档相应文书。",
+        "evidence": [
+          {
+            "source_id": "A22",
+            "locator": "正文命令段及三阶段段，8月至12月5日各自边界"
+          }
+        ]
+      }
+    ],
+    "bt-jp15-battalion-history-aug1940": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1940-08-20",
+          "1940-08-25"
+        ],
+        "scope": "大队历史所记阳泉附近的第一段范围，不表示每天或同地到场。",
+        "evidence": [
+          {
+            "source_id": "BT_JACAR_15_HISTORY",
+            "locator": "公开扫描件 PDF 第25、26页，影像帧0994、0995的年份与第三中队栏"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1940-08-26",
+          "1940-08-27"
+        ],
+        "scope": "同一栏另列的第二段范围，不能扩大为狮脑山或整支大队。",
+        "evidence": [
+          {
+            "source_id": "BT_JACAR_15_HISTORY",
+            "locator": "公开扫描件 PDF 第25、26页，影像帧0994、0995的年份与第三中队栏"
+          }
+        ]
+      }
+    ],
+    "bt-jp15-staff-1940-dec31": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1940-12-31",
+          "1940-12-31"
+        ],
+        "scope": "职员表表头日期，与8月阳泉附近记事分开。",
+        "evidence": [
+          {
+            "source_id": "BT_JACAR_15_STAFF",
+            "locator": "PDF 第11—15页，影像帧1055—1059，表头日期与本部、第一至第四中队标题"
+          }
+        ]
+      }
+    ],
+    "bt-ehime-yangquan-garrison-scope": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1940-08-01",
+          "1940-08-31"
+        ],
+        "scope": "原文只给1940年8月，此处为月份检索范围，不给出到场日。",
+        "evidence": [
+          {
+            "source_id": "BT_EHIME_15_GARRISON",
+            "locator": "三　その他の郷土編成部隊，独立步兵第15大队段的编入及昭和十五年八月两段"
+          }
+        ]
+      }
+    ]
+  },
+  "archive_reference_documents": {
+    "reference": {
+      "bt-september16-second-stage-document": "9月16日是第二阶段命令题录的日期。综述所列9月20日开始与10月5日结束另作分期，并非命令署日。",
+      "bt-january26-district-report-title": "1月26日是晋察冀军区司令部总结的题录日期，未据此改写战役截止日期或推定统计覆盖期。"
+    }
+  }
+}

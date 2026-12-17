@@ -1,0 +1,1514 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "LM11-baizhang",
+  "version": "1.3.3",
+  "battle": "红军长征-百丈关战役-1935.11",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "有出处的阶段参战身份，不是完整战斗序列。未知实到人数、装备与部队坐标留空；计算值必须单独说明估计依据。",
+      "战役总伤亡、出发兵力和战后残部不能替代阶段初态；不得按回合平摊伤亡或固定史实结局。",
+      "13日至21日的进攻、撤退叙述与19日至25日激战七日属于不同分期；只选交集19日至20日作区域计算窗口，不宣布争议已解决。",
+      "师、纵队为百丈地区参战集合，内部团营与到场先后未核齐。不可将地方回顾的2万、10万和20万战区统计相加。",
+      "1.1.0将百丈地区1935年11月19—21日争夺窗口绑定到来源操作；日期异文与全南下阶段保持独立。",
+      "1.2.0补五条时间线定位，分别呈现21日各来源所述范围及19日至25日的地区综述。",
+      "1.3.1核读国防部转载报道，核正交通队个案的阵亡出处，另列报道所载负伤约数。数字均保留个人回忆及分队范围。",
+      "1.3.2 单列秦忠回忆中的第93师交通队规模、牺牲和负伤，保留各自的限定词。",
+      "1.3.3 登记百丈关分期与出处，保留各文书采用的时间及伤亡口径。"
+    ]
+  },
+  "sources": {
+    "LOCAL": {
+      "title": "百丈关下忆峥嵘 血色丰碑映青山",
+      "url": "https://www.yasskl.org.cn/news/yaskl_0604/2025122/2512293445367033049.html",
+      "publisher": "雅安市社会科学界联合会，2025-01-22",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "地方社科回顾；参战序列可作区域阶段参考，非逐日到达表，全文获取不稳定，不据此核定实到人数。"
+    },
+    "MILITARY": {
+      "title": "红军长征中有哪些重要战役战斗？",
+      "url": "https://www.81.mil.cn/yw_208727/16343466.html",
+      "publisher": "中国军网，2024",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开回顾，未核原始名册、逐时命令及实到兵力；仅支持所列身份与过程。"
+    },
+    "MUSEUM": {
+      "title": "解读长征（37）：一场歼敌1.5万又转攻为防的战斗",
+      "url": "https://dangshi.people.com.cn/n1/2016/0920/c85037-28726730.html",
+      "publisher": "姜廷玉，中国人民革命军事博物馆研究员／人民网，2016-09-20",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开回顾，未核原始名册、逐时命令及实到兵力；仅支持所列身份与过程。"
+    },
+    "GEO_baizhang": {
+      "title": "红军长征-百丈镇",
+      "url": "https://www.geonames.org/1817206/",
+      "publisher": "GeoNames；项目2026-10-22地名核验",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "现代聚落点。不是历史渡口、桥面或阵地；计算半径与部署是模型假设。"
+    },
+    "S17": {
+      "title": "百丈关的红色追寻：长征精神依旧滋润着的这片红色热土",
+      "publisher": "国防部转载《解放军报》，邓玉平，2024-03-23",
+      "url": "http://www.mod.gov.cn/gfbw/gfjy_index/16296109.html",
+      "evidence_kind": "published_memoir",
+      "original_archive_examined": false,
+      "limitations": "邓玉平转述秦忠回忆。确切统计范围和原始档册待核。"
+    },
+    "BZ_XU_SELECTED_1986": {
+      "title": "徐向前《红四方面军的英勇长征》",
+      "url": "https://www.marxists.org/chinese/pdf/ccp/112558.pdf#page=241",
+      "publisher": "《徐向前军事文选》，解放军出版社，1993年",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "刊本题署1986年9月。回顾与事发相隔约半世纪，所列伤亡为作者回顾，逐部统计原表待核。",
+      "facsimile_review": "核读公开刊本PDF第235页题署和第241页第（四）节相关段落。"
+    },
+    "BZ_REDNET_CHRONOLOGY": {
+      "title": "《百丈关战役》战役经过段",
+      "url": "https://news.rednet.cn/c/2014/12/02/4066470.htm",
+      "publisher": "湖南红网转载中国青年网，2014-12-02",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "仅采用正文中注明日期的过程记述。网页表格的结果栏与正文评述存在差异。"
+    },
+    "BZ_XU_BIOGRAPHY_2006": {
+      "title": "《徐向前（4）》所载百丈关过程",
+      "url": "https://cpc.people.com.cn/GB/67481/71472/4844496.html",
+      "publisher": "中国共产党新闻网，2006-09-21",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开人物专题的回顾。逐日军事文书与具体钟点仍缺载。"
+    },
+    "BZ_YAAN_HISTORY_20251201": {
+      "title": "《百丈关下忆峥嵘 血色丰碑映青山》",
+      "url": "https://www.yasskl.org.cn/news/yaskl_0604/2025122/2512293445367033049.html",
+      "publisher": "雅安市委党史研究室、雅安日报；雅安社会科学网转载，2025-12-01",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "据网页发布时间登记。所列部队为11月中下旬地区参战范围，逐部到场时间待核。"
+    }
+  },
+  "phases": [
+    {
+      "id": "campaign_reference",
+      "label": "百丈地区分期口径参考",
+      "date": {
+        "label": "1935年11月",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "MILITARY",
+            "locator": "百丈战斗总述与七日口径"
+          }
+        ]
+      },
+      "scope": "百丈地区分期口径参考",
+      "evidence": [
+        {
+          "source_id": "MILITARY",
+          "locator": "百丈战斗总述与七日口径"
+        }
+      ]
+    },
+    {
+      "id": "baizhang_contest",
+      "label": "百丈地区争夺与转入防御",
+      "date": {
+        "label": "1935年11月19日至20日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "LOCAL",
+            "locator": "11月中下旬参战师与川军部队"
+          }
+        ]
+      },
+      "scope": "百丈地区区域级消耗与退却通路；不当作一个关口内所有师同时接战。",
+      "evidence": [
+        {
+          "source_id": "LOCAL",
+          "locator": "11月中下旬参战师与川军部队"
+        }
+      ],
+      "geographic_scope": {
+        "center": {
+          "lat": 30.18732,
+          "lng": 103.26072
+        },
+        "radius_km": 45,
+        "kind": "model_scope_limit",
+        "note": "以现代地名为地域检索中心；半径为模型边界，所有单位位置另填，不是实测历史阵地。",
+        "evidence": [
+          {
+            "source_id": "GEO_baizhang",
+            "locator": "现代地名记录及项目long_march_anchors.json"
+          }
+        ]
+      },
+      "execution_window": {
+        "start": "1935-11-19T00:00",
+        "end": "1935-11-21T00:00",
+        "kind": "model_scope_limit",
+        "note": "限制本地计算片段；钟点为离散化假设，除明确引用时刻外不称历史时刻。开放推演不强制历史结果。",
+        "evidence": [
+          {
+            "source_id": "LOCAL",
+            "locator": "11月中下旬参战师与川军部队"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "LM11-BAIZHANG-contest-1119-1121",
+          "kind": "combat",
+          "date": {
+            "label": "1935-11-19至1935-11-21",
+            "precision": "range"
+          },
+          "unit_ids": [
+            "bz.red.div25",
+            "bz.red.div10",
+            "bz.red.div88",
+            "bz.red.div89",
+            "bz.red.div90",
+            "bz.red.div93",
+            "bz.blue.li",
+            "bz.blue.guo",
+            "bz.blue.fan"
+          ],
+          "unit_scopes": {
+            "bz.red.div25": {
+              "extent": "elements",
+              "scope": "来源确认该建制参加百丈地区争夺；未核本窗口现员、装备、阵地和具体日期异文。",
+              "evidence": [
+                {
+                  "source_id": "LOCAL",
+                  "locator": "11月中下旬参战师与川军部队"
+                }
+              ]
+            },
+            "bz.red.div10": {
+              "extent": "elements",
+              "scope": "来源确认该建制参加百丈地区争夺；未核本窗口现员、装备、阵地和具体日期异文。",
+              "evidence": [
+                {
+                  "source_id": "LOCAL",
+                  "locator": "11月中下旬参战师与川军部队"
+                }
+              ]
+            },
+            "bz.red.div88": {
+              "extent": "elements",
+              "scope": "来源确认该建制参加百丈地区争夺；未核本窗口现员、装备、阵地和具体日期异文。",
+              "evidence": [
+                {
+                  "source_id": "LOCAL",
+                  "locator": "11月中下旬参战师与川军部队"
+                }
+              ]
+            },
+            "bz.red.div89": {
+              "extent": "elements",
+              "scope": "来源确认该建制参加百丈地区争夺；未核本窗口现员、装备、阵地和具体日期异文。",
+              "evidence": [
+                {
+                  "source_id": "LOCAL",
+                  "locator": "11月中下旬参战师与川军部队"
+                }
+              ]
+            },
+            "bz.red.div90": {
+              "extent": "elements",
+              "scope": "来源确认该建制参加百丈地区争夺；未核本窗口现员、装备、阵地和具体日期异文。",
+              "evidence": [
+                {
+                  "source_id": "LOCAL",
+                  "locator": "11月中下旬参战师与川军部队"
+                }
+              ]
+            },
+            "bz.red.div93": {
+              "extent": "elements",
+              "scope": "来源确认该建制参加百丈地区争夺；未核本窗口现员、装备、阵地和具体日期异文。",
+              "evidence": [
+                {
+                  "source_id": "LOCAL",
+                  "locator": "11月中下旬参战师与川军部队"
+                }
+              ]
+            },
+            "bz.blue.li": {
+              "extent": "elements",
+              "scope": "来源确认该建制参加百丈地区争夺；未核本窗口现员、装备、阵地和具体日期异文。",
+              "evidence": [
+                {
+                  "source_id": "LOCAL",
+                  "locator": "11月中下旬参战师与川军部队"
+                }
+              ]
+            },
+            "bz.blue.guo": {
+              "extent": "elements",
+              "scope": "来源确认该建制参加百丈地区争夺；未核本窗口现员、装备、阵地和具体日期异文。",
+              "evidence": [
+                {
+                  "source_id": "LOCAL",
+                  "locator": "11月中下旬参战师与川军部队"
+                }
+              ]
+            },
+            "bz.blue.fan": {
+              "extent": "elements",
+              "scope": "来源确认该建制参加百丈地区争夺；未核本窗口现员、装备、阵地和具体日期异文。",
+              "evidence": [
+                {
+                  "source_id": "LOCAL",
+                  "locator": "11月中下旬参战师与川军部队"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "百丈关及外围",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "LOCAL",
+                  "locator": "11月中下旬参战师与川军部队"
+                }
+              ]
+            }
+          ],
+          "description": "红四方面军参战师与川军参战部在百丈地区进行争夺并转入防御；日期采用来源分期窗口，不强制某一方达成历史结局。",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战师与川军部队"
+            }
+          ],
+          "limitations": "仅绑定百丈地区局部争夺窗口；未纳入全南下阶段、后续撤退、现员装备或战损。"
+        }
+      ]
+    },
+    {
+      "id": "baizhang_team_archive",
+      "label": "百丈关第93师交通队回忆",
+      "date": {
+        "label": "1935年11月",
+        "precision": "month",
+        "evidence": [
+          {
+            "source_id": "S17",
+            "locator": "邓玉平《百丈关的红色追寻》正文，秦忠回忆段末句，分别列交通队规模、牺牲和负伤"
+          }
+        ]
+      },
+      "scope": "查阅文献标明的群体人数与统计口径，每条显示原有日期精度及出处。",
+      "archive_only": true,
+      "evidence": [
+        {
+          "source_id": "S17",
+          "locator": "邓玉平《百丈关的红色追寻》正文，秦忠回忆段末句，分别列交通队规模、牺牲和负伤"
+        }
+      ],
+      "archive_document_ids": [
+        "baizhang-qinzhong-traffic-team"
+      ],
+      "measurements": [
+        {
+          "id": "LM11-M-traffic-team",
+          "date": {
+            "label": "1935年11月；确切统计期间未载",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "bz.red.div93"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 50,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_group_size",
+          "population": "秦忠回忆中的红31军第93师交通队规模。",
+          "evidence": [
+            {
+              "source_id": "S17",
+              "locator": "邓玉平《百丈关的红色追寻》正文，秦忠回忆段末句，分别列交通队规模、牺牲和负伤"
+            }
+          ],
+          "limitations": "个人回忆所载约略人数，未载统计时点及名册。"
+        },
+        {
+          "id": "LM11-M-traffic-fatalities",
+          "date": {
+            "label": "1935年11月；确切统计期间未载",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "bz.red.div93"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "eq",
+            "lower": 17,
+            "upper": 17,
+            "unit": "persons"
+          },
+          "statistic": "reported_fatalities",
+          "population": "秦忠回忆所列该交通队牺牲人数。",
+          "evidence": [
+            {
+              "source_id": "S17",
+              "locator": "邓玉平《百丈关的红色追寻》正文，秦忠回忆段末句，分别列交通队规模、牺牲和负伤"
+            }
+          ],
+          "limitations": "仅限该交通队，确切统计期间和分项名单未载。"
+        },
+        {
+          "id": "LM11-M-traffic-wounded",
+          "date": {
+            "label": "1935年11月；确切统计期间未载",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "bz.red.div93"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 20,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_wounded",
+          "population": "秦忠回忆所列该交通队负伤人数，原文为20多人。",
+          "evidence": [
+            {
+              "source_id": "S17",
+              "locator": "邓玉平《百丈关的红色追寻》正文，秦忠回忆段末句，分别列交通队规模、牺牲和负伤"
+            }
+          ],
+          "limitations": "仅限该交通队，确切统计期间和分项名单未载。"
+        }
+      ]
+    },
+    {
+      "id": "baizhang_period_documents",
+      "label": "百丈关分期、撤出与地方编制记载",
+      "archive_only": true,
+      "date": {
+        "label": "1935年10月24日至11月下旬及后出回顾",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "BZ_XU_SELECTED_1986",
+            "locator": "PDF第241页，第（四）节所列第二场战役，十月二十四日及十一月中旬段"
+          },
+          {
+            "source_id": "BZ_XU_SELECTED_1986",
+            "locator": "PDF第241页，第（四）节自十九日起七天七夜及伤亡、撤离段"
+          },
+          {
+            "source_id": "BZ_REDNET_CHRONOLOGY",
+            "locator": "正文第2节，11月13日发起与14日占领记述"
+          },
+          {
+            "source_id": "BZ_XU_BIOGRAPHY_2006",
+            "locator": "正文“困惑与磨难”部分，14日、16日及另段的11月19日拂晓和七昼夜"
+          },
+          {
+            "source_id": "BZ_YAAN_HISTORY_20251201",
+            "locator": "“千尺村头 血色鏖战”，21日总指挥部决定与当日撤出段"
+          },
+          {
+            "source_id": "BZ_YAAN_HISTORY_20251201",
+            "locator": "“千尺村头 血色鏖战”，11月中下旬双方参战编制段"
+          }
+        ]
+      },
+      "scope": "分列整体阶段、局部事项、地区参战记载及有来源范围的统计。",
+      "evidence": [
+        {
+          "source_id": "BZ_XU_SELECTED_1986",
+          "locator": "PDF第241页，第（四）节所列第二场战役，十月二十四日及十一月中旬段"
+        },
+        {
+          "source_id": "BZ_XU_SELECTED_1986",
+          "locator": "PDF第241页，第（四）节自十九日起七天七夜及伤亡、撤离段"
+        },
+        {
+          "source_id": "BZ_REDNET_CHRONOLOGY",
+          "locator": "正文第2节，11月13日发起与14日占领记述"
+        },
+        {
+          "source_id": "BZ_XU_BIOGRAPHY_2006",
+          "locator": "正文“困惑与磨难”部分，14日、16日及另段的11月19日拂晓和七昼夜"
+        },
+        {
+          "source_id": "BZ_YAAN_HISTORY_20251201",
+          "locator": "“千尺村头 血色鏖战”，21日总指挥部决定与当日撤出段"
+        },
+        {
+          "source_id": "BZ_YAAN_HISTORY_20251201",
+          "locator": "“千尺村头 血色鏖战”，11月中下旬双方参战编制段"
+        }
+      ],
+      "archive_document_ids": [
+        "baizhang-xu-october-campaign-period",
+        "baizhang-nov13-opening-account",
+        "baizhang-nov16-town-account",
+        "baizhang-xu-nov19-seven-days",
+        "baizhang-nov21-local-withdrawal",
+        "baizhang-november-regional-roster"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "bz.red.div25",
+      "name": "红9军第25师百丈参战部",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师参战部",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "LOCAL",
+          "locator": "11月中下旬参战部队序列"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ]
+        },
+        {
+          "phase_id": "baizhang_contest",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "bz.red.div10",
+      "name": "红4军第10师百丈参战部",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师参战部",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "LOCAL",
+          "locator": "11月中下旬参战部队序列"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ]
+        },
+        {
+          "phase_id": "baizhang_contest",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "bz.red.div88",
+      "name": "红30军第88师百丈参战部",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师参战部",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "LOCAL",
+          "locator": "11月中下旬参战部队序列"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ]
+        },
+        {
+          "phase_id": "baizhang_contest",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "bz.red.div89",
+      "name": "红30军第89师百丈参战部",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师参战部",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "LOCAL",
+          "locator": "11月中下旬参战部队序列"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ]
+        },
+        {
+          "phase_id": "baizhang_contest",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "bz.red.div90",
+      "name": "红30军第90师百丈参战部",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师参战部",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "LOCAL",
+          "locator": "11月中下旬参战部队序列"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ]
+        },
+        {
+          "phase_id": "baizhang_contest",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "bz.red.div93",
+      "name": "红31军第93师百丈参战部",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师参战部",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "LOCAL",
+          "locator": "11月中下旬参战部队序列"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ]
+        },
+        {
+          "phase_id": "baizhang_contest",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "11月中下旬参战部队序列"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "bz.blue.li",
+      "name": "李家钰部百丈参战部",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "区域参战部",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "LOCAL",
+          "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "baizhang_contest",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "bz.blue.guo",
+      "name": "郭勋祺部百丈参战部",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "区域参战部",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "LOCAL",
+          "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "baizhang_contest",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "bz.blue.fan",
+      "name": "范绍增部百丈参战部",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "区域参战部",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "LOCAL",
+          "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "baizhang_contest",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "LOCAL",
+              "locator": "川军李家钰、郭勋祺、范绍增部的地域投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_measurement_figures": {
+    "LM11-M-traffic-team": {
+      "figure_digest": "23361fc9416108eaa5978318bdeb5139a93656c5046ee6c12e494e4f8670a4d2",
+      "document_id": "baizhang-qinzhong-traffic-team"
+    },
+    "LM11-M-traffic-fatalities": {
+      "figure_digest": "f69895fc9701214483162e2f014538850a419c5faf5517f246242ff5399cfacd",
+      "document_id": "baizhang-qinzhong-traffic-team"
+    },
+    "LM11-M-traffic-wounded": {
+      "figure_digest": "fbf93fe854b5073e75be48e3ad02adee6be5c93c1c964ddb5c55c9dabace8c73",
+      "document_id": "baizhang-qinzhong-traffic-team"
+    }
+  },
+  "archive_entries": [
+    {
+      "id": "baizhang-qinzhong-traffic-team",
+      "date": null,
+      "description": "邓玉平2024年3月23日刊文转述秦忠回忆，分别列交通队规模、牺牲与负伤。原采访时间及统计起止日期未载。",
+      "evidence": [
+        {
+          "source_id": "S17",
+          "locator": "邓玉平《百丈关的红色追寻》正文，秦忠回忆段末句，分别列交通队规模、牺牲和负伤"
+        }
+      ]
+    },
+    {
+      "id": "baizhang-xu-october-campaign-period",
+      "date": "1986-09",
+      "description": "徐向前的回顾将10月24日发起的天全、芦山、名山一带行动列为较早的战役阶段，随后另述11月中旬名山、邛崃与百丈关交战。1986年9月为刊本所署写作年月。",
+      "evidence": [
+        {
+          "source_id": "BZ_XU_SELECTED_1986",
+          "locator": "PDF第241页，第（四）节所列第二场战役，十月二十四日及十一月中旬段"
+        }
+      ]
+    },
+    {
+      "id": "baizhang-nov13-opening-account",
+      "date": "2014-12-02",
+      "description": "2014年转载文章的过程段记11月13日发起、14日占领朱家场和太和场。两日各有事项，具体钟点未载。传略也记载14日经过两个地方。",
+      "evidence": [
+        {
+          "source_id": "BZ_REDNET_CHRONOLOGY",
+          "locator": "正文第2节，11月13日发起与14日占领记述"
+        },
+        {
+          "source_id": "BZ_XU_BIOGRAPHY_2006",
+          "locator": "正文“困惑与磨难”部分，14日、16日及另段的11月19日拂晓和七昼夜"
+        }
+      ]
+    },
+    {
+      "id": "baizhang-nov16-town-account",
+      "date": "2006-09-21",
+      "description": "2006年刊载的徐向前人物专题记11月16日占领百丈关重镇，11月19日拂晓的交战另段记载。专题没有给出16日占领百丈的确切钟点。",
+      "evidence": [
+        {
+          "source_id": "BZ_XU_BIOGRAPHY_2006",
+          "locator": "正文“困惑与磨难”部分，14日、16日及另段的11月19日拂晓和七昼夜"
+        }
+      ]
+    },
+    {
+      "id": "baizhang-xu-nov19-seven-days",
+      "date": "1986-09",
+      "description": "徐向前的刊本回顾从11月19日起叙述百丈交战，并记七天七夜。双方统计分别为其所记对方毙伤15000人、红军自身伤亡万余人。回顾未在此段逐部列出撤离日，逐部统计账也未载。",
+      "evidence": [
+        {
+          "source_id": "BZ_XU_SELECTED_1986",
+          "locator": "PDF第241页，第（四）节自十九日起七天七夜及伤亡、撤离段"
+        }
+      ]
+    },
+    {
+      "id": "baizhang-nov21-local-withdrawal",
+      "date": "2025-12-01",
+      "description": "地方党史回顾把11月21日总指挥部决定与当日撤出百丈列在同一段。当前只记录此处撤出的日期，具体时刻及各部何时退出更广地区待核。2025年12月1日为转载页面发布日期。",
+      "evidence": [
+        {
+          "source_id": "BZ_YAAN_HISTORY_20251201",
+          "locator": "“千尺村头 血色鏖战”，21日总指挥部决定与当日撤出段"
+        }
+      ]
+    },
+    {
+      "id": "baizhang-november-regional-roster",
+      "date": "2025-12-01",
+      "description": "地方党史文章列出11月中下旬百丈关及周边的参战编制。文书按区域列名，可与档案同版身份对照，原记载仅支持所列范围，尚缺逐部到场名册。",
+      "evidence": [
+        {
+          "source_id": "BZ_YAAN_HISTORY_20251201",
+          "locator": "“千尺村头 血色鏖战”，11月中下旬双方参战编制段"
+        }
+      ]
+    }
+  ],
+  "archive_document_places": {
+    "baizhang-nov13-opening-account": [
+      {
+        "name": "朱家场、太和场",
+        "scope": "正文所载11月14日的地名范围。",
+        "source_ids": [
+          "BZ_REDNET_CHRONOLOGY"
+        ]
+      }
+    ],
+    "baizhang-nov16-town-account": [
+      {
+        "name": "百丈关",
+        "scope": "人物专题所列11月16日的地区。",
+        "source_ids": [
+          "BZ_XU_BIOGRAPHY_2006"
+        ]
+      }
+    ],
+    "baizhang-xu-nov19-seven-days": [
+      {
+        "name": "百丈地区",
+        "scope": "作者回顾所涉交战和伤亡统计范围。",
+        "source_ids": [
+          "BZ_XU_SELECTED_1986"
+        ]
+      }
+    ],
+    "baizhang-nov21-local-withdrawal": [
+      {
+        "name": "百丈",
+        "scope": "地方回顾记载21日撤出的地点。",
+        "source_ids": [
+          "BZ_YAAN_HISTORY_20251201"
+        ]
+      }
+    ],
+    "baizhang-november-regional-roster": [
+      {
+        "name": "百丈关及周边",
+        "scope": "地方回顾所述11月中下旬交战区域。",
+        "source_ids": [
+          "BZ_YAAN_HISTORY_20251201"
+        ],
+        "unit_mentions": [
+          {
+            "name": "红9军第25师百丈参战部",
+            "scope": "地方回顾中的地区参战身份，未载该部确切抵达日时。",
+            "source_ids": [
+              "BZ_YAAN_HISTORY_20251201"
+            ],
+            "roster_unit_id": "bz.red.div25"
+          },
+          {
+            "name": "红4军第10师百丈参战部",
+            "scope": "地方回顾中的地区参战身份，未载该部确切抵达日时。",
+            "source_ids": [
+              "BZ_YAAN_HISTORY_20251201"
+            ],
+            "roster_unit_id": "bz.red.div10"
+          },
+          {
+            "name": "红30军第88师百丈参战部",
+            "scope": "地方回顾中的地区参战身份，未载该部确切抵达日时。",
+            "source_ids": [
+              "BZ_YAAN_HISTORY_20251201"
+            ],
+            "roster_unit_id": "bz.red.div88"
+          },
+          {
+            "name": "红30军第89师百丈参战部",
+            "scope": "地方回顾中的地区参战身份，未载该部确切抵达日时。",
+            "source_ids": [
+              "BZ_YAAN_HISTORY_20251201"
+            ],
+            "roster_unit_id": "bz.red.div89"
+          },
+          {
+            "name": "红30军第90师百丈参战部",
+            "scope": "地方回顾中的地区参战身份，未载该部确切抵达日时。",
+            "source_ids": [
+              "BZ_YAAN_HISTORY_20251201"
+            ],
+            "roster_unit_id": "bz.red.div90"
+          },
+          {
+            "name": "红31军第93师百丈参战部",
+            "scope": "地方回顾中的地区参战身份，未载该部确切抵达日时。",
+            "source_ids": [
+              "BZ_YAAN_HISTORY_20251201"
+            ],
+            "roster_unit_id": "bz.red.div93"
+          },
+          {
+            "name": "李家钰部百丈参战部",
+            "scope": "地方回顾中的地区参战身份，未载该部确切抵达日时。",
+            "source_ids": [
+              "BZ_YAAN_HISTORY_20251201"
+            ],
+            "roster_unit_id": "bz.blue.li"
+          },
+          {
+            "name": "郭勋祺部百丈参战部",
+            "scope": "地方回顾中的地区参战身份，未载该部确切抵达日时。",
+            "source_ids": [
+              "BZ_YAAN_HISTORY_20251201"
+            ],
+            "roster_unit_id": "bz.blue.guo"
+          },
+          {
+            "name": "范绍增部百丈参战部",
+            "scope": "地方回顾中的地区参战身份，未载该部确切抵达日时。",
+            "source_ids": [
+              "BZ_YAAN_HISTORY_20251201"
+            ],
+            "roster_unit_id": "bz.blue.fan"
+          }
+        ]
+      }
+    ]
+  },
+  "archive_context_links": [
+    {
+      "event_digest": "ddca5d0a872ff19570b8d6bc86acb4b395b9371ce19c02029a955513073758ea",
+      "document_id": "baizhang-nov13-opening-account",
+      "source_id": "S18",
+      "document_source_id": "BZ_REDNET_CHRONOLOGY",
+      "note": "转载过程段给出13日及其后14日的事项。"
+    },
+    {
+      "event_digest": "ddca5d0a872ff19570b8d6bc86acb4b395b9371ce19c02029a955513073758ea",
+      "document_id": "baizhang-xu-october-campaign-period",
+      "source_id": "S18",
+      "document_source_id": "BZ_XU_SELECTED_1986",
+      "note": "10月24日及11月中旬为更宽的南下分期。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "1a118a2d9d9826dcfe4fd5307438df8081a3510440bc64eeab3b1e76cf86bac8",
+      "document_id": "baizhang-nov16-town-account",
+      "source_id": "S18",
+      "document_source_id": "BZ_XU_BIOGRAPHY_2006",
+      "note": "人物专题也以16日登记百丈关的局部事项。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "baba08bbbeeefbfff09fad4e9cf3abc4c5dc6008ad9b00495870f640a0aebead",
+      "document_id": "baizhang-nov16-town-account",
+      "source_id": "S18",
+      "document_source_id": "BZ_XU_BIOGRAPHY_2006",
+      "note": "人物专题把16日和19日拂晓作为不同节点。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "baba08bbbeeefbfff09fad4e9cf3abc4c5dc6008ad9b00495870f640a0aebead",
+      "document_id": "baizhang-xu-nov19-seven-days",
+      "source_id": "S18",
+      "document_source_id": "BZ_XU_SELECTED_1986",
+      "note": "刊本记19日开始，具体钟点以其他回顾为出处。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "0cbb3379f4df2472cfe4e852b2159b62565073e2021c5cd58973a746beb51c4c",
+      "document_id": "baizhang-xu-nov19-seven-days",
+      "source_id": "S11",
+      "document_source_id": "BZ_XU_SELECTED_1986",
+      "note": "刊本写19日开始与七天七夜，本段未独立列出25日为最后一日。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "4a25513e8131a7627226339e30ee0786b46ed15d4d979675f30b796c70a23a85",
+      "document_id": "baizhang-nov21-local-withdrawal",
+      "source_id": "S18",
+      "document_source_id": "BZ_YAAN_HISTORY_20251201",
+      "note": "地方回顾记21日决定和当日撤出百丈。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "4a25513e8131a7627226339e30ee0786b46ed15d4d979675f30b796c70a23a85",
+      "document_id": "baizhang-xu-nov19-seven-days",
+      "source_id": "S18",
+      "document_source_id": "BZ_XU_SELECTED_1986",
+      "note": "整体交战持续时段和百丈局部撤出各查原记载。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "332bbf670d00d680aa4b3441821116acc3523f2b731aca397599a2016c5667f9",
+      "document_id": "baizhang-november-regional-roster",
+      "source_id": "LOCAL",
+      "document_source_id": "BZ_YAAN_HISTORY_20251201",
+      "note": "同一地方文书列出地区参战身份，逐部时间待核。"
+    },
+    {
+      "event_digest": "332bbf670d00d680aa4b3441821116acc3523f2b731aca397599a2016c5667f9",
+      "document_id": "baizhang-xu-nov19-seven-days",
+      "source_id": "LOCAL",
+      "document_source_id": "BZ_XU_SELECTED_1986",
+      "note": "原窗口止于21日，刊本所述七天七夜另查原文范围。",
+      "relation": "comparison"
+    }
+  ],
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "baizhang-xu-october-campaign-period",
+        "baizhang-nov13-opening-account"
+      ],
+      "note": "较早的南下阶段与11月13—14日的事项分别查阅。",
+      "evidence": [
+        {
+          "document_id": "baizhang-xu-october-campaign-period",
+          "source_id": "BZ_XU_SELECTED_1986"
+        },
+        {
+          "document_id": "baizhang-nov13-opening-account",
+          "source_id": "BZ_REDNET_CHRONOLOGY"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "baizhang-nov13-opening-account",
+        "baizhang-nov16-town-account"
+      ],
+      "note": "13—14日与16日分别查阅。",
+      "evidence": [
+        {
+          "document_id": "baizhang-nov13-opening-account",
+          "source_id": "BZ_REDNET_CHRONOLOGY"
+        },
+        {
+          "document_id": "baizhang-nov16-town-account",
+          "source_id": "BZ_XU_BIOGRAPHY_2006"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "baizhang-nov16-town-account",
+        "baizhang-xu-nov19-seven-days"
+      ],
+      "note": "16日局部记载与19日起的时段分别查阅。",
+      "evidence": [
+        {
+          "document_id": "baizhang-nov16-town-account",
+          "source_id": "BZ_XU_BIOGRAPHY_2006"
+        },
+        {
+          "document_id": "baizhang-xu-nov19-seven-days",
+          "source_id": "BZ_XU_SELECTED_1986"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "baizhang-xu-nov19-seven-days",
+        "baizhang-nov21-local-withdrawal"
+      ],
+      "note": "回顾所述交战时长与地方记载的撤出日期分别查阅。",
+      "evidence": [
+        {
+          "document_id": "baizhang-xu-nov19-seven-days",
+          "source_id": "BZ_XU_SELECTED_1986"
+        },
+        {
+          "document_id": "baizhang-nov21-local-withdrawal",
+          "source_id": "BZ_YAAN_HISTORY_20251201"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "baizhang-november-regional-roster",
+        "baizhang-nov21-local-withdrawal"
+      ],
+      "note": "同一篇地方回顾分列地区参战编制和撤出记述。",
+      "evidence": [
+        {
+          "document_id": "baizhang-november-regional-roster",
+          "source_id": "BZ_YAAN_HISTORY_20251201"
+        },
+        {
+          "document_id": "baizhang-nov21-local-withdrawal",
+          "source_id": "BZ_YAAN_HISTORY_20251201"
+        }
+      ]
+    }
+  ],
+  "archive_figures": [
+    {
+      "id": "BZ-XU-RED-CASUALTIES",
+      "side": "红军",
+      "metric": "徐向前回顾所列红军伤亡合计",
+      "value": 10000,
+      "qualifier": "余人",
+      "scope": "《红四方面军的英勇长征》所述百丈决战",
+      "note": "作者所述自身伤亡合计，无阵亡与负伤分项。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "BZ_XU_SELECTED_1986",
+          "locator": "PDF第241页，第（四）节自十九日起七天七夜及伤亡、撤离段"
+        }
+      ]
+    },
+    {
+      "id": "BZ-XU-OPPOSING-CASUALTIES",
+      "side": "国民党军",
+      "metric": "徐向前回顾所列对方毙伤合计",
+      "value": 15000,
+      "qualifier": "人",
+      "scope": "《红四方面军的英勇长征》所述百丈决战",
+      "note": "红军指挥员回顾所列对方毙伤，缺对方独立的同范围账册。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "BZ_XU_SELECTED_1986",
+          "locator": "PDF第241页，第（四）节自十九日起七天七夜及伤亡、撤离段"
+        }
+      ]
+    }
+  ],
+  "archive_figure_links": {
+    "BZ-XU-RED-CASUALTIES": "baizhang-xu-nov19-seven-days",
+    "BZ-XU-OPPOSING-CASUALTIES": "baizhang-xu-nov19-seven-days"
+  }
+}

@@ -1,0 +1,2551 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "LM09-red25",
+  "version": "1.6.6",
+  "battle": "红军长征-红二十五军长征-1934.11.16至1935.09.16",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "有出处的阶段参战身份，不是完整战斗序列。未知实到人数、装备与部队坐标留空；计算值必须单独说明估计依据。",
+      "战役总伤亡、出发兵力和战后残部不能替代阶段初态；不得按回合平摊伤亡或固定史实结局。",
+      "独树镇13时前梯队与后梯队后续到场分开；不从出发2900余人推算各团当日人数。",
+      "庾家河、四坡等中途过程仍需独立配置，独树镇与永坪不能同图按小时交战。",
+      "1.1.0绑定来源局部操作；未补造人员、装备、阵位或战果数字。",
+      "补证何家冲出发和永坪阶段，分列抵达、会师、合编决定和庆祝，保留回顾口径。",
+      "1.3.0补四条回放出处，新增12月10日传单展项，会议和文书落款分别展示。",
+      "1.6.1根据已留存的发布机构网页正文补齐1处逐项出处定位，保留原条目和异文。",
+      "1.6.2 校正独树镇黄昏阶段及永坪会师的史料归属。永坪按日级登记，不合并次日组织决定与后日庆祝。",
+      "1.6.3 将永坪9月17日的合编决定登记为史料附录，与16日会师互相参照，18日庆祝保留独立记载。"
+    ]
+  },
+  "sources": {
+    "DUSHU": {
+      "title": "红二十五军鏖战独树镇",
+      "url": "https://cpc.people.com.cn/n1/2024/1126/c443712-40369199.html",
+      "publisher": "人民政协报，胡遵远，2024-11-26",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开回顾，未核原始名册、逐时命令及实到兵力；仅支持所列身份与过程。"
+    },
+    "REUNION": {
+      "title": "红军长征中的会师",
+      "url": "https://www.mod.gov.cn/gfbw/gfjy_index/jt_214147/16418520.html",
+      "publisher": "中国国防报／国防部",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开回顾，未核原始名册、逐时命令及实到兵力；仅支持所列身份与过程。"
+    },
+    "GEO_dushu": {
+      "title": "红军长征-独树镇",
+      "url": "https://www.geonames.org/1811783/",
+      "publisher": "GeoNames；项目2026-10-22地名核验",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "现代聚落点。不是历史渡口、桥面或阵地；计算半径与部署是模型假设。"
+    },
+    "GEO_yongping": {
+      "title": "红军长征-永坪",
+      "url": "https://www.geonames.org/1786276/",
+      "publisher": "GeoNames；项目2026-10-22地名核验",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "现代聚落点。不是历史渡口、桥面或阵地；计算半径与部署是模型假设。"
+    },
+    "RED25_FLYER_YUNXI": {
+      "title": "《什么是红军》油印传单展项",
+      "url": "https://www.hbda.gov.cn/info/3547.jspx",
+      "publisher": "湖北档案信息网，郧西县档案馆藏",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读档案著录及说明，传单影像未逐字校读。落款日不证明印制或散发的具体钟点。"
+    },
+    "RED25_CPPCC_2026": {
+      "title": "“中央红军之向导”——回望红二十五军的长征",
+      "url": "https://www.hljzx.gov.cn/contents/68/14160.html",
+      "publisher": "人民政协网／人民政协报，陈劲松，黑龙江省政协网转载",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开回顾的转载文本。保留出发全军数的“余人”口径，未查出发原始名册。"
+    },
+    "RED25_NCHA_2026": {
+      "title": "长征：四支队伍，行程不止二万五千里",
+      "url": "http://www.ncha.gov.cn/art/2026/8/10/art_2868_204248.html",
+      "publisher": "国家文物局网站",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开综述的网页留存文本。出发数与抵达数均为概数，未查行军沿途名册或永坪现场清册。"
+    },
+    "LM_RED25_CHEN": {
+      "title": "我在西北经历的三次红军大会师",
+      "url": "https://www.dswxyjy.org.cn/n/2014/0121/c244516-24182609.html",
+      "publisher": "中共中央党史和文献研究院网站刊载陈鹤桥回忆",
+      "evidence_kind": "published_memoir",
+      "original_archive_examined": false,
+      "limitations": "亲历者事后回忆，第一部分分列抵达、会合、联席会议与联欢大会，未记这些事件的钟点。"
+    },
+    "LM09_YONGPING_HEBEI": {
+      "title": "红二十五军：长征中第一支抵陕部队",
+      "url": "https://fgw.pds.gov.cn/contents/22248/754352.html",
+      "publisher": "孟峰磊（河北省委党史研究室），平顶山市发改委网站刊载",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "作者回顾分列15日到达和16日会合，未读同时期原件。"
+    },
+    "LM09_YONGPING_HB_ARCHIVE": {
+      "title": "红色档案背后的长征故事：三千儿郎辞大别山，看档案里的红二十五军长征",
+      "url": "https://da.xzdw.gov.cn/dawh/hsdags/202608/t20260828_693122.html",
+      "publisher": "湖北省档案馆撰文，西藏档案网转载，2026-08-28",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "此处核对文章所列日期，未核永坪会合的原始报告或布告原件。"
+    },
+    "LM09_YONGPING_MOD": {
+      "title": "红军长征中的会师",
+      "url": "https://www.mod.gov.cn/gfbw/gfjy_index/16418522.html",
+      "publisher": "中华人民共和国国防部网站",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开战史回顾。永坪会师小节给出三个军与三个新师的顺次关系，未列逐项交接时刻或完整直属名册。"
+    },
+    "S15": {
+      "title": "“中央红军之向导”——回望红二十五军的长征",
+      "url": "https://www.hljzx.gov.cn/contents/68/14160.html",
+      "publisher": "黑龙江政协网站刊载的《人民政协报》回顾",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "沿用原回放已引用的合编日期记载，不据此判定逐部到场或交割。"
+    }
+  },
+  "phases": [
+    {
+      "id": "campaign_reference",
+      "label": "红25军全程参考",
+      "date": {
+        "label": "1934年11月16日至1935年9月16日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "REUNION",
+            "locator": "红25军转移及永坪会师"
+          }
+        ]
+      },
+      "scope": "红25军全程参考",
+      "evidence": [
+        {
+          "source_id": "REUNION",
+          "locator": "红25军转移及永坪会师"
+        }
+      ],
+      "measurements": [
+        {
+          "id": "LM09-M-departure-cppcc",
+          "date": {
+            "label": "1934年11月16日，何家冲出发时",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "r25.red.army25"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 2980,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_existing_strength",
+          "population": "从何家冲出发时的红二十五军全军人数。单位链接指向档案中的军级身份。",
+          "evidence": [
+            {
+              "source_id": "RED25_CPPCC_2026",
+              "locator": "记述11月16日从罗山县何家冲出发的段落及紧随其后的全军实有人数段"
+            }
+          ],
+          "limitations": "保留“2980余人”。与另一来源的出发数是同一对象，不得相加，也不能分摊至独树镇各团。"
+        },
+        {
+          "id": "LM09-M-departure-ncha",
+          "date": {
+            "label": "1934年11月16日，何家冲出发时",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "r25.red.army25"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 2900,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_existing_strength",
+          "population": "从何家冲出发时的红二十五军全军人数，按国家文物局网页综述的精度。",
+          "evidence": [
+            {
+              "source_id": "RED25_NCHA_2026",
+              "locator": "红二十五军段，叙述出发与抵达陕北两个兵力数的同一段"
+            }
+          ],
+          "limitations": "保留“2900余人”的概述口径。与“2980余人”统计对象相同，不得相加或求均值。"
+        },
+        {
+          "id": "LM09-M-arrival-ncha",
+          "date": {
+            "label": "1935年9月，抵达陕北时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "r25.red.army25"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 3400,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_strength",
+          "population": "国家文物局网页综述所报抵达陕北时期的红二十五军全军兵力，不含会师友军。",
+          "evidence": [
+            {
+              "source_id": "RED25_NCHA_2026",
+              "locator": "红二十五军段，叙述出发与抵达陕北两个兵力数的同一段"
+            }
+          ],
+          "limitations": "来源没有把数值绑定到永坪某一天的现场点名。不得由两个约数相减生成精确补员数。"
+        }
+      ]
+    },
+    {
+      "id": "dushu_first_contact",
+      "label": "独树镇前梯队初遇",
+      "date": {
+        "label": "1934年11月26日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "DUSHU",
+            "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+          }
+        ]
+      },
+      "scope": "仅先头224团与已据公路的115旅、骑兵团。14时为限制援军未绑定的保守计算边界，不断言后续部队准确到场钟点。",
+      "evidence": [
+        {
+          "source_id": "DUSHU",
+          "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+        }
+      ],
+      "geographic_scope": {
+        "center": {
+          "lat": 33.32543,
+          "lng": 113.15969
+        },
+        "radius_km": 25,
+        "kind": "model_scope_limit",
+        "note": "以现代地名为地域检索中心；半径为模型边界，所有单位位置另填，不是实测历史阵地。",
+        "evidence": [
+          {
+            "source_id": "GEO_dushu",
+            "locator": "现代地名记录及项目long_march_anchors.json"
+          }
+        ]
+      },
+      "execution_window": {
+        "start": "1934-11-26T13:00",
+        "end": "1934-11-26T14:00",
+        "kind": "model_scope_limit",
+        "note": "限制本地计算片段；钟点为离散化假设，除明确引用时刻外不称历史时刻。开放推演不强制历史结果。",
+        "evidence": [
+          {
+            "source_id": "DUSHU",
+            "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "LM09-RED25-dushu-first-contact-1126",
+          "kind": "combat",
+          "date": {
+            "label": "1934-11-26 13时至14时",
+            "precision": "hour"
+          },
+          "unit_ids": [
+            "r25.red.reg224",
+            "r25.red.reg225",
+            "r25.blue.brig115"
+          ],
+          "unit_scopes": {
+            "r25.red.reg224": {
+              "extent": "elements",
+              "scope": "来源确认第224团13时接敌；未核现员装备",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+                }
+              ]
+            },
+            "r25.red.reg225": {
+              "extent": "elements",
+              "scope": "来源确认第225团随后赶到；不提前加入第223团",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+                }
+              ]
+            },
+            "r25.blue.brig115": {
+              "extent": "elements",
+              "scope": "来源确认第115旅当面方向；未核具体投入",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "独树镇",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+                }
+              ]
+            }
+          ],
+          "description": "红25军第224团于13时接敌，第225团随后赶到，第223团保持后续状态。",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+            }
+          ],
+          "limitations": "仅绑定独树镇前梯队初遇，不纳入黄昏突围和永坪会师。"
+        }
+      ]
+    },
+    {
+      "id": "dushu_evening",
+      "label": "独树镇黄昏脱离与夜间突围",
+      "date": {
+        "label": "1934年11月26日至27日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "DUSHU",
+            "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+          }
+        ]
+      },
+      "scope": "三个团已投入后的夜间脱离；18时和06时为时段模型边界，不能称确证钟点。",
+      "evidence": [
+        {
+          "source_id": "DUSHU",
+          "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+        }
+      ],
+      "geographic_scope": {
+        "center": {
+          "lat": 33.32543,
+          "lng": 113.15969
+        },
+        "radius_km": 25,
+        "kind": "model_scope_limit",
+        "note": "以现代地名为地域检索中心；半径为模型边界，所有单位位置另填，不是实测历史阵地。",
+        "evidence": [
+          {
+            "source_id": "GEO_dushu",
+            "locator": "现代地名记录及项目long_march_anchors.json"
+          }
+        ]
+      },
+      "execution_window": {
+        "start": "1934-11-26T18:00",
+        "end": "1934-11-27T06:00",
+        "kind": "model_scope_limit",
+        "note": "限制本地计算片段；钟点为离散化假设，除明确引用时刻外不称历史时刻。开放推演不强制历史结果。",
+        "evidence": [
+          {
+            "source_id": "DUSHU",
+            "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "LM09-RED25-dushu-evening-breakout-1126",
+          "kind": "withdrawal",
+          "date": {
+            "label": "1934-11-26 18时至1934-11-27 06时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "r25.red.reg223",
+            "r25.red.reg224",
+            "r25.red.reg225",
+            "r25.blue.brig115",
+            "r25.blue.cavalry"
+          ],
+          "unit_scopes": {
+            "r25.red.reg223": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与独树镇黄昏脱离或当面阻截；未核现员装备",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+                }
+              ]
+            },
+            "r25.red.reg224": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与独树镇黄昏脱离或当面阻截；未核现员装备",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+                }
+              ]
+            },
+            "r25.red.reg225": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与独树镇黄昏脱离或当面阻截；未核现员装备",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+                }
+              ]
+            },
+            "r25.blue.brig115": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与独树镇黄昏脱离或当面阻截；未核现员装备",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+                }
+              ]
+            },
+            "r25.blue.cavalry": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与独树镇黄昏脱离或当面阻截；未核现员装备",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "独树镇及突围通道",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+                }
+              ]
+            }
+          ],
+          "description": "红25军各团在独树镇黄昏脱离与夜间突围中重新组织，敌方旅和骑兵团保持当面阻截范围。",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+            }
+          ],
+          "limitations": "不把突围结果改写为确定损失，不纳入后续长征。"
+        }
+      ]
+    },
+    {
+      "id": "yongping_reunion",
+      "label": "永坪会师集结",
+      "date": {
+        "label": "1935年9月16日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "REUNION",
+            "locator": "红25、26、27军会师后编成15军团"
+          }
+        ]
+      },
+      "scope": "采用会师整编前的三个军身份，不与整编后75、78、81师重复。无本地敌军战斗。",
+      "evidence": [
+        {
+          "source_id": "REUNION",
+          "locator": "红25、26、27军会师后编成15军团"
+        }
+      ],
+      "geographic_scope": {
+        "center": {
+          "lat": 37.00444,
+          "lng": 109.81278
+        },
+        "radius_km": 25,
+        "kind": "model_scope_limit",
+        "note": "以现代地名为地域检索中心；半径为模型边界，所有单位位置另填，不是实测历史阵地。",
+        "evidence": [
+          {
+            "source_id": "GEO_yongping",
+            "locator": "现代地名记录及项目long_march_anchors.json"
+          }
+        ]
+      },
+      "execution_window": {
+        "start": "1935-09-16T00:00",
+        "end": "1935-09-17T00:00",
+        "kind": "model_scope_limit",
+        "note": "限制本地计算片段；钟点为离散化假设，除明确引用时刻外不称历史时刻。开放推演不强制历史结果。",
+        "evidence": [
+          {
+            "source_id": "REUNION",
+            "locator": "红25、26、27军会师后编成15军团"
+          }
+        ]
+      },
+      "interaction": {
+        "kind": "non_contact_transfer",
+        "active_teams": [
+          "red"
+        ],
+        "scope": "只计算所列红军转移、集结与供给；不表示全战区无敌军，不生成虚构对手。",
+        "evidence": [
+          {
+            "source_id": "REUNION",
+            "locator": "红25、26、27军会师后编成15军团"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "LM09-RED25-yongping-reunion-0916",
+          "kind": "concentration",
+          "date": {
+            "label": "1935-09-16",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "r25.red.army25",
+            "r25.red.army26",
+            "r25.red.army27"
+          ],
+          "unit_scopes": {
+            "r25.red.army25": {
+              "extent": "reference",
+              "scope": "回忆所列会合建制，具体到场编组与实到人数未载。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次会师一节，9月16日红二十六、二十七军回永坪与三个军会合段"
+                }
+              ]
+            },
+            "r25.red.army26": {
+              "extent": "reference",
+              "scope": "回忆所列会合建制，具体到场编组与实到人数未载。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次会师一节，9月16日红二十六、二十七军回永坪与三个军会合段"
+                }
+              ]
+            },
+            "r25.red.army27": {
+              "extent": "reference",
+              "scope": "回忆所列会合建制，具体到场编组与实到人数未载。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次会师一节，9月16日红二十六、二十七军回永坪与三个军会合段"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "永坪",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次会师一节，9月16日红二十六、二十七军回永坪与三个军会合段"
+                }
+              ]
+            }
+          ],
+          "description": "陈鹤桥记红二十六、二十七军回到永坪，与先到的红二十五军会合。",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次会师一节，9月16日红二十六、二十七军回永坪与三个军会合段"
+            }
+          ],
+          "limitations": "此条仅为会合。9月17日联席会议作出的合编决定及9月18日军民联欢大会另列。未载确切时刻和逐部到场资料。",
+          "replay_event_digest": "d67e88926135648bcef766a290733fecce6cabfb023489c2270a16f68671398f"
+        }
+      ]
+    },
+    {
+      "id": "yongping_organization",
+      "label": "永坪联席会议与组织决定（史料附录）",
+      "date": {
+        "label": "1935-09-17",
+        "precision": "day",
+        "evidence": [
+          {
+            "source_id": "LM_RED25_CHEN",
+            "locator": "第一次会师一节，9月17日联席会议及组织决定段"
+          }
+        ]
+      },
+      "scope": "登记会师后的组织决定。所列番号为决定涉及的建制，未载逐部实到和交接明细。",
+      "evidence": [
+        {
+          "source_id": "LM_RED25_CHEN",
+          "locator": "第一次会师一节，9月17日联席会议及组织决定段"
+        }
+      ],
+      "archive_only": true,
+      "operations": [
+        {
+          "id": "LM09-RED25-yongping-organization-decision-0917",
+          "kind": "command",
+          "date": {
+            "label": "1935-09-17",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "r25.red.army25",
+            "r25.red.army26",
+            "r25.red.army27",
+            "r25.red.corps15"
+          ],
+          "places": [
+            {
+              "name": "永坪",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次会师一节，9月17日联席会议及组织决定段"
+                }
+              ]
+            }
+          ],
+          "description": "陈鹤桥记9月17日举行联席会议，决定将红二十五、二十六、二十七军合编为红十五军团。",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次会师一节，9月17日联席会议及组织决定段"
+            }
+          ],
+          "limitations": "记录会议决定；具体交接时刻、实际到场、人数、装备和库存未载。18日另有军民联欢大会记录。",
+          "unit_scopes": {
+            "r25.red.army25": {
+              "extent": "reference",
+              "scope": "决定涉及的原建制，实际交接范围未载。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次会师一节，9月17日联席会议及组织决定段"
+                }
+              ]
+            },
+            "r25.red.army26": {
+              "extent": "reference",
+              "scope": "决定涉及的原建制，实际交接范围未载。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次会师一节，9月17日联席会议及组织决定段"
+                }
+              ]
+            },
+            "r25.red.army27": {
+              "extent": "reference",
+              "scope": "决定涉及的原建制，实际交接范围未载。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次会师一节，9月17日联席会议及组织决定段"
+                }
+              ]
+            },
+            "r25.red.corps15": {
+              "extent": "reference",
+              "scope": "联席会议决定中所拟组成的军团，不表示当日已完成改编。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次会师一节，9月17日联席会议及组织决定段"
+                }
+              ]
+            }
+          },
+          "replay_event_digest": "b0e4f90d08600d05f9e939626683b53f9d2b26aeef6c84302ff6a4e3f260966d"
+        }
+      ]
+    },
+    {
+      "id": "yongping_formation_reference",
+      "label": "永坪联欢与改编番号（史料附录）",
+      "archive_only": true,
+      "scope": "仅登记永坪会师后的建制沿革，不为9月17日联席决定赋予执行时刻，也不证明任一分队的实到、人数、装备或库存移交。",
+      "date": {
+        "label": "1935-09-18",
+        "precision": "day",
+        "evidence": [
+          {
+            "source_id": "LM_RED25_CHEN",
+            "locator": "第一次在陕甘的红军大会师一节，9月18日军民联欢大会句"
+          },
+          {
+            "source_id": "S15",
+            "locator": "挺进陕北策应中央红军一节，9月18日合编段"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "LM_RED25_CHEN",
+          "locator": "第一次在陕甘的红军大会师一节，9月18日军民联欢大会句"
+        },
+        {
+          "source_id": "S15",
+          "locator": "挺进陕北策应中央红军一节，9月18日合编段"
+        },
+        {
+          "source_id": "LM_RED25_CHEN",
+          "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+        },
+        {
+          "source_id": "LM09_YONGPING_MOD",
+          "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+        }
+      ],
+      "archive_document_ids": [
+        "red25-yongping-sept18-notice-reference"
+      ],
+      "operations": [
+        {
+          "id": "LM09-RED25-yongping-formation-reference-0918",
+          "kind": "command",
+          "date": {
+            "label": "1935-09-18",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "r25.red.army25",
+            "r25.red.army26",
+            "r25.red.army27",
+            "r25.red.corps15",
+            "r25.red.div75",
+            "r25.red.div78",
+            "r25.red.div81"
+          ],
+          "places": [
+            {
+              "name": "永坪",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次在陕甘的红军大会师一节，9月18日军民联欢大会句"
+                }
+              ]
+            }
+          ],
+          "description": "9月18日永坪联欢及同一段会师后组织沿革。红二十五、二十六、二十七军所对应的第75、78、81师与红十五军团分列。",
+          "limitations": "仅登记永坪会师后的建制沿革，不为9月17日联席决定赋予执行时刻，也不证明任一分队的实到、人数、装备或库存移交。",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，9月18日军民联欢大会句"
+            },
+            {
+              "source_id": "S15",
+              "locator": "挺进陕北策应中央红军一节，9月18日合编段"
+            },
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ],
+          "unit_scopes": {
+            "r25.red.army25": {
+              "extent": "reference",
+              "scope": "有出处的改编编号，不等于到场或资源移交。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+                },
+                {
+                  "source_id": "LM09_YONGPING_MOD",
+                  "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+                }
+              ]
+            },
+            "r25.red.army26": {
+              "extent": "reference",
+              "scope": "有出处的改编编号，不等于到场或资源移交。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+                },
+                {
+                  "source_id": "LM09_YONGPING_MOD",
+                  "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+                }
+              ]
+            },
+            "r25.red.army27": {
+              "extent": "reference",
+              "scope": "有出处的改编编号，不等于到场或资源移交。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+                },
+                {
+                  "source_id": "LM09_YONGPING_MOD",
+                  "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+                }
+              ]
+            },
+            "r25.red.corps15": {
+              "extent": "reference",
+              "scope": "有出处的改编编号，不等于到场或资源移交。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+                },
+                {
+                  "source_id": "LM09_YONGPING_MOD",
+                  "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+                }
+              ]
+            },
+            "r25.red.div75": {
+              "extent": "reference",
+              "scope": "有出处的改编编号，不等于到场或资源移交。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+                },
+                {
+                  "source_id": "LM09_YONGPING_MOD",
+                  "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+                }
+              ]
+            },
+            "r25.red.div78": {
+              "extent": "reference",
+              "scope": "有出处的改编编号，不等于到场或资源移交。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+                },
+                {
+                  "source_id": "LM09_YONGPING_MOD",
+                  "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+                }
+              ]
+            },
+            "r25.red.div81": {
+              "extent": "reference",
+              "scope": "有出处的改编编号，不等于到场或资源移交。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+                },
+                {
+                  "source_id": "LM09_YONGPING_MOD",
+                  "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+                }
+              ]
+            }
+          },
+          "transitions": [
+            {
+              "id": "yongping-army25-division75",
+              "kind": "reorganization",
+              "from_unit_ids": [
+                "r25.red.army25"
+              ],
+              "to_unit_ids": [
+                "r25.red.div75"
+              ],
+              "scope": "史料的番号沿革为该军改编为第75师；未核实实到、个体隶属或物资交割。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+                },
+                {
+                  "source_id": "LM09_YONGPING_MOD",
+                  "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+                }
+              ]
+            },
+            {
+              "id": "yongping-army26-division78",
+              "kind": "reorganization",
+              "from_unit_ids": [
+                "r25.red.army26"
+              ],
+              "to_unit_ids": [
+                "r25.red.div78"
+              ],
+              "scope": "史料的番号沿革为该军改编为第78师；未核实实到、个体隶属或物资交割。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+                },
+                {
+                  "source_id": "LM09_YONGPING_MOD",
+                  "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+                }
+              ]
+            },
+            {
+              "id": "yongping-army27-division81",
+              "kind": "reorganization",
+              "from_unit_ids": [
+                "r25.red.army27"
+              ],
+              "to_unit_ids": [
+                "r25.red.div81"
+              ],
+              "scope": "史料的番号沿革为该军改编为第81师；未核实实到、个体隶属或物资交割。",
+              "evidence": [
+                {
+                  "source_id": "LM_RED25_CHEN",
+                  "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+                },
+                {
+                  "source_id": "LM09_YONGPING_MOD",
+                  "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+                }
+              ]
+            }
+          ],
+          "replay_event_digest": "6b40f843dc5aa688890f77785909e80b8c988cf04feb4d36f8c8fffbf101c480"
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "r25.red.reg224",
+      "name": "红25军第224团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "DUSHU",
+          "locator": "独树镇梯队编成、接敌及后续投入"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "r25.red.reg225",
+      "name": "红25军第225团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "DUSHU",
+          "locator": "独树镇梯队编成、接敌及后续投入"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "r25.red.reg223",
+      "name": "红25军第223团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "DUSHU",
+          "locator": "独树镇梯队编成、接敌及后续投入"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "r25.blue.brig115",
+      "name": "国民党第40军第115旅",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "旅",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "DUSHU",
+          "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "r25.blue.cavalry",
+      "name": "国民党第40军骑兵团",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "DUSHU",
+          "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "r25.red.army25",
+      "name": "红25军永坪会师部队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "REUNION",
+          "locator": "9月16日会师及后续整编"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "r25.red.army26",
+      "name": "红26军永坪会师部队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "REUNION",
+          "locator": "9月16日会师及后续整编"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "r25.red.army27",
+      "name": "红27军永坪会师部队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "REUNION",
+          "locator": "9月16日会师及后续整编"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "r25.red.corps15",
+      "name": "红十五军团（永坪改编后编制参考）",
+      "team": "red",
+      "role": "command",
+      "echelon": "军团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "LM_RED25_CHEN",
+          "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+        },
+        {
+          "source_id": "LM09_YONGPING_MOD",
+          "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_organization",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_formation_reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "scope": "仅登记永坪会师后的建制沿革，不为9月17日联席决定赋予执行时刻，也不证明任一分队的实到、人数、装备或库存移交。",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        },
+        "equipment": {
+          "value": null,
+          "scope": "仅登记永坪会师后的建制沿革，不为9月17日联席决定赋予执行时刻，也不证明任一分队的实到、人数、装备或库存移交。",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        },
+        "position": {
+          "value": null,
+          "scope": "仅登记永坪会师后的建制沿革，不为9月17日联席决定赋予执行时刻，也不证明任一分队的实到、人数、装备或库存移交。",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "原文明确三个改编师，只登记这一层。未核齐其他直属机构、分队名册和各单位余部，不能据此判完整覆盖。",
+        "evidence": [
+          {
+            "source_id": "LM_RED25_CHEN",
+            "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+          },
+          {
+            "source_id": "LM09_YONGPING_MOD",
+            "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r25.red.div75",
+      "name": "红十五军团第75师（改编参考）",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": "r25.red.corps15",
+      "evidence": [
+        {
+          "source_id": "LM_RED25_CHEN",
+          "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+        },
+        {
+          "source_id": "LM09_YONGPING_MOD",
+          "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_organization",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_formation_reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "scope": "仅登记永坪会师后的建制沿革，不为9月17日联席决定赋予执行时刻，也不证明任一分队的实到、人数、装备或库存移交。",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        },
+        "equipment": {
+          "value": null,
+          "scope": "仅登记永坪会师后的建制沿革，不为9月17日联席决定赋予执行时刻，也不证明任一分队的实到、人数、装备或库存移交。",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        },
+        "position": {
+          "value": null,
+          "scope": "仅登记永坪会师后的建制沿革，不为9月17日联席决定赋予执行时刻，也不证明任一分队的实到、人数、装备或库存移交。",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "r25.red.div78",
+      "name": "红十五军团第78师（改编参考）",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": "r25.red.corps15",
+      "evidence": [
+        {
+          "source_id": "LM_RED25_CHEN",
+          "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+        },
+        {
+          "source_id": "LM09_YONGPING_MOD",
+          "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_organization",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_formation_reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "scope": "仅登记永坪会师后的建制沿革，不为9月17日联席决定赋予执行时刻，也不证明任一分队的实到、人数、装备或库存移交。",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        },
+        "equipment": {
+          "value": null,
+          "scope": "仅登记永坪会师后的建制沿革，不为9月17日联席决定赋予执行时刻，也不证明任一分队的实到、人数、装备或库存移交。",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        },
+        "position": {
+          "value": null,
+          "scope": "仅登记永坪会师后的建制沿革，不为9月17日联席决定赋予执行时刻，也不证明任一分队的实到、人数、装备或库存移交。",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "r25.red.div81",
+      "name": "红十五军团第81师（改编参考）",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": "r25.red.corps15",
+      "evidence": [
+        {
+          "source_id": "LM_RED25_CHEN",
+          "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+        },
+        {
+          "source_id": "LM09_YONGPING_MOD",
+          "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_organization",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师",
+              "note": "本番号见会师后改编资料，不属于本阶段在场名单。"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_formation_reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "scope": "仅登记永坪会师后的建制沿革，不为9月17日联席决定赋予执行时刻，也不证明任一分队的实到、人数、装备或库存移交。",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        },
+        "equipment": {
+          "value": null,
+          "scope": "仅登记永坪会师后的建制沿革，不为9月17日联席决定赋予执行时刻，也不证明任一分队的实到、人数、装备或库存移交。",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        },
+        "position": {
+          "value": null,
+          "scope": "仅登记永坪会师后的建制沿革，不为9月17日联席决定赋予执行时刻，也不证明任一分队的实到、人数、装备或库存移交。",
+          "evidence": [
+            {
+              "source_id": "LM_RED25_CHEN",
+              "locator": "第一次在陕甘的红军大会师一节，庆祝大会后成立军团及三个军依次改编的段落"
+            },
+            {
+              "source_id": "LM09_YONGPING_MOD",
+              "locator": "永坪会师小节末段，三军依次改编为第75、第78和第81师"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "red25-what-is-red-army-flyer",
+      "date": "1934-12-10",
+      "description": "郧西县档案馆所藏手写油印传单《什么是红军》落款为1934年12月10日，署红军北上抗日先遣队政治部。此条记文书落款和馆藏说明。",
+      "evidence": [
+        {
+          "source_id": "RED25_FLYER_YUNXI",
+          "locator": "省档案馆珍档荟萃展项的传单题名、落款日期、发文名义及馆藏说明"
+        }
+      ]
+    },
+    {
+      "id": "red25-yongping-arrival-and-reunion-review",
+      "date": null,
+      "description": "作者把红二十五军先抵永坪记在9月15日，把与陕甘红军会合记在9月16日。抵达者与会合各方不同，两日分别查阅。",
+      "evidence": [
+        {
+          "source_id": "LM09_YONGPING_HEBEI",
+          "locator": "正文豹子川与永坪的末段，9月15日及16日"
+        }
+      ]
+    },
+    {
+      "id": "red25-yongping-sept15-archive-article",
+      "date": "2026-08-28",
+      "description": "湖北省档案馆供稿的回顾正文把红二十五、二十六、二十七军在延川永坪的会师记为9月15日，与分列15日到达、16日会合的记述并存。",
+      "evidence": [
+        {
+          "source_id": "LM09_YONGPING_HB_ARCHIVE",
+          "locator": "正文末段，“1935年9月15日”会师记述"
+        }
+      ]
+    },
+    {
+      "id": "red25-yongping-sept18-notice-reference",
+      "date": "1935-09-18",
+      "description": "档案馆回顾提到一份日期为9月18日的军团成立布告。此条记录公开文章涉及的布告日期，不转录未见原件，不用这一天倒推联席会议或各部到场。",
+      "evidence": [
+        {
+          "source_id": "LM09_YONGPING_HB_ARCHIVE",
+          "locator": "正文“1935年9月18日军团成立布告”段，仅布告提及"
+        }
+      ]
+    }
+  ],
+  "archive_source_locators": {
+    "da7f527192ec84840fde27fd12a2cb233be6bb21f72bc2854f3ed4bd63695b64": {
+      "S02": "「永坪会师」小节首段，载1935年9月16日三军会师；联席会议和公开庆祝另据其他来源"
+    }
+  },
+  "archive_phase_links": [
+    {
+      "earlier_event_id": "LM09-RED25-yongping-reunion-0916",
+      "later_event_id": "LM09-RED25-yongping-organization-decision-0917",
+      "note": "16日会合，17日联席会议作出合编决定，18日另行庆祝。回忆未载逐部交接及资源去向。",
+      "evidence": [
+        {
+          "source_id": "LM_RED25_CHEN",
+          "locator": "第一次会师一节，9月16日会合及17日联席会议段"
+        }
+      ]
+    },
+    {
+      "earlier_event_id": "LM09-RED25-yongping-organization-decision-0917",
+      "later_event_id": "LM09-RED25-yongping-formation-reference-0918",
+      "note": "17日是联席会议决定，18日另有联欢和编制成立记载。编制沿革不证明几时完成逐部移交。",
+      "evidence": [
+        {
+          "source_id": "LM_RED25_CHEN",
+          "locator": "第一次会师一节，17日联席会议与18日联欢、成立军团两段"
+        }
+      ]
+    }
+  ],
+  "archive_reference_documents": {
+    "campaign_reference": {
+      "red25-what-is-red-army-flyer": "馆藏油印传单署1934年12月10日及发文名义，只能作为该时段的文献实物。不能据此补全长征各阶段的在场单位或到达时间。"
+    }
+  },
+  "archive_document_reported_dates": {
+    "red25-yongping-arrival-and-reunion-review": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1935-09-15",
+          "1935-09-15"
+        ],
+        "scope": "红二十五军先抵永坪。",
+        "evidence": [
+          {
+            "source_id": "LM09_YONGPING_HEBEI",
+            "locator": "正文豹子川与永坪的末段，9月15日及16日"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1935-09-16",
+          "1935-09-16"
+        ],
+        "scope": "与陕甘红军会合。",
+        "evidence": [
+          {
+            "source_id": "LM09_YONGPING_HEBEI",
+            "locator": "正文豹子川与永坪的末段，9月15日及16日"
+          }
+        ]
+      }
+    ],
+    "red25-yongping-sept15-archive-article": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1935-09-15",
+          "1935-09-15"
+        ],
+        "scope": "本文所述会合日，作为日期异文登记。",
+        "evidence": [
+          {
+            "source_id": "LM09_YONGPING_HB_ARCHIVE",
+            "locator": "正文末段，“1935年9月15日”会师记述"
+          }
+        ]
+      }
+    ],
+    "red25-yongping-sept18-notice-reference": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1935-09-18",
+          "1935-09-18"
+        ],
+        "scope": "公开文章所述成立布告日期。",
+        "evidence": [
+          {
+            "source_id": "LM09_YONGPING_HB_ARCHIVE",
+            "locator": "正文“1935年9月18日军团成立布告”段，仅布告提及"
+          }
+        ]
+      }
+    ]
+  },
+  "archive_document_places": {
+    "red25-yongping-arrival-and-reunion-review": [
+      {
+        "name": "永坪",
+        "scope": "所述为延川县永坪镇，未载单位驻地。",
+        "source_ids": [
+          "LM09_YONGPING_HEBEI"
+        ],
+        "unit_mentions": [
+          {
+            "name": "红25军永坪会师部队",
+            "scope": "回顾具名的先抵及会合单位。",
+            "source_ids": [
+              "LM09_YONGPING_HEBEI"
+            ],
+            "roster_unit_id": "r25.red.army25"
+          }
+        ]
+      }
+    ],
+    "red25-yongping-sept15-archive-article": [
+      {
+        "name": "永坪",
+        "scope": "文中会合地点为延川永坪镇。",
+        "source_ids": [
+          "LM09_YONGPING_HB_ARCHIVE"
+        ],
+        "unit_mentions": [
+          {
+            "name": "红25军永坪会师部队",
+            "scope": "回顾具名的会合单位。",
+            "source_ids": [
+              "LM09_YONGPING_HB_ARCHIVE"
+            ],
+            "roster_unit_id": "r25.red.army25"
+          },
+          {
+            "name": "红26军永坪会师部队",
+            "scope": "回顾具名的会合单位。",
+            "source_ids": [
+              "LM09_YONGPING_HB_ARCHIVE"
+            ],
+            "roster_unit_id": "r25.red.army26"
+          },
+          {
+            "name": "红27军永坪会师部队",
+            "scope": "回顾具名的会合单位。",
+            "source_ids": [
+              "LM09_YONGPING_HB_ARCHIVE"
+            ],
+            "roster_unit_id": "r25.red.army27"
+          }
+        ]
+      }
+    ]
+  },
+  "archive_context_links": [
+    {
+      "event_digest": "d67e88926135648bcef766a290733fecce6cabfb023489c2270a16f68671398f",
+      "source_id": "S15",
+      "document_source_id": "LM09_YONGPING_HEBEI",
+      "document_id": "red25-yongping-arrival-and-reunion-review",
+      "relation": "comparison",
+      "note": "区分十五日先期到达和十六日会合，不能把前者当作三军到齐。"
+    },
+    {
+      "event_digest": "d67e88926135648bcef766a290733fecce6cabfb023489c2270a16f68671398f",
+      "source_id": "S15",
+      "document_source_id": "LM09_YONGPING_HB_ARCHIVE",
+      "document_id": "red25-yongping-sept15-archive-article",
+      "relation": "comparison",
+      "note": "日期异文。此文用9月15日述会师，不能当作9月16日日级对应证据。"
+    },
+    {
+      "event_digest": "b0e4f90d08600d05f9e939626683b53f9d2b26aeef6c84302ff6a4e3f260966d",
+      "source_id": "LM_RED25_CHEN",
+      "document_source_id": "LM09_YONGPING_HB_ARCHIVE",
+      "document_id": "red25-yongping-sept18-notice-reference",
+      "relation": "comparison",
+      "note": "9月18日的布告作为次日文书对读，不是9月17日联席会议的纪要。"
+    },
+    {
+      "event_digest": "6b40f843dc5aa688890f77785909e80b8c988cf04feb4d36f8c8fffbf101c480",
+      "document_id": "red25-yongping-sept18-notice-reference",
+      "source_id": "LM_RED25_CHEN",
+      "document_source_id": "LM09_YONGPING_HB_ARCHIVE",
+      "relation": "comparison",
+      "note": "布告日期与联欢同日，但属于不同记录，不是庆祝现场或交接清单。"
+    }
+  ]
+}

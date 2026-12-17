@@ -1,6 +1,7 @@
 """Run all offline checks; optionally compile the Worker and verify its image.
 
     python verify_all.py
+    python verify_all.py --check-timeout 900
     python verify_all.py --with-worker --with-container
 
 Logs and machine-readable results are saved under .cache/qa/. No deployment or
@@ -9,6 +10,7 @@ live model calls are made. Python dependencies must already be installed.
 
 import argparse
 import json
+import math
 import os
 import re
 import shutil
@@ -20,17 +22,47 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / ".cache" / "qa"
 
+# Streamlit and visualization dependencies are kept in the application venv
+# while the DSH SDK and desktop backend live in the isolated wargame
+# environment.  Run checks that exercise Streamlit/viz paths on the venv so
+# their full assertions execute instead of being skipped or missing, rather
+# than mixing the two dependency sets.
+STREAMLIT_CHECKS = {
+    'verify_anchors', 'verify_adjudicator', 'verify_app_integration',
+    'verify_battlefield', 'verify_engine', 'verify_features',
+    'verify_integrity_panel', 'verify_roundtrip_guard', 'verify_streamlit_width',
+    'verify_weapon_ranges', 'verify_workflow',
+}
+
+
+def positive_seconds(value):
+    try:
+        seconds = float(value)
+    except (TypeError, ValueError) as exc:
+        raise argparse.ArgumentTypeError("check timeout must be positive finite seconds") from exc
+    if not math.isfinite(seconds) or seconds <= 0:
+        raise argparse.ArgumentTypeError("check timeout must be positive finite seconds")
+    return seconds
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--with-worker", action="store_true", help="typecheck and bundle Worker without uploading")
     parser.add_argument("--with-container", action="store_true", help="build Docker image and check runtime battle data")
+    parser.add_argument("--check-timeout", type=positive_seconds, default=600,
+                        metavar="SECONDS", help="wall-clock budget per offline check (default: 600 seconds)")
     args = parser.parse_args()
     OUTPUT.mkdir(parents=True, exist_ok=True)
     results = []
     env = os.environ.copy()
     # Do not let an activated ROS/system installation leak packages into the venv.
-    env.pop("PYTHONPATH", None)
+    # ROS exports more than PYTHONPATH.  Its prefix variables can activate
+    # environment-specific package discovery and make pip check report an
+    # unrelated launch-ros dependency as a project failure.
+    for key in ('PYTHONPATH', 'AMENT_PREFIX_PATH', 'COLCON_PREFIX_PATH',
+                'ROS_DISTRO', 'ROS_VERSION', 'ROS_PYTHON_VERSION',
+                'ROS_LOCALHOST_ONLY'):
+        env.pop(key, None)
     env["PYTHONIOENCODING"] = "utf-8"
     env["WRANGLER_SEND_METRICS"] = "false"
     # Cross-suite role/SDK fallbacks must never touch a real user's role index.
@@ -38,8 +70,12 @@ def main():
     for name, suffix in (('SESSION_DIR', 'sessions'), ('TRACE_DIR', 'traces'), ('ROLE_INDEX', 'roles.json'), ('DSH_HOME', '.dsh-wargame-home'), ('DSH_WORKSPACE', '.dsh-wargame-workspace'),
                          ('LLM_CONFIG', 'llm.enc'), ('VAULT_KEY_FILE', 'vault.key')):
         env['GENTACTIX_' + name] = str(isolated / suffix)
+    ui_python = Path(os.environ.get('GENTACTIX_UI_TEST_PYTHON', str(ROOT / '.venv/bin/python')))
+    if not ui_python.is_file():
+        ui_python = Path(sys.executable)
 
-    def run(name, command, timeout=180):
+    def run(name, command, timeout=None):
+        timeout = args.check_timeout if timeout is None else timeout
         started = time.monotonic()
         path = OUTPUT / f"{name}.log"
         error = ""
@@ -68,7 +104,8 @@ def main():
     run("dependencies", [sys.executable, "-m", "pip", "check"])
     for path in sorted(ROOT.glob("verify_*.py")):
         if path.name != Path(__file__).name:
-            run(path.stem, [sys.executable, str(path)])
+            interpreter = str(ui_python) if path.stem in STREAMLIT_CHECKS else sys.executable
+            run(path.stem, [interpreter, str(path)])
     run("measure_turn_degradation", [sys.executable, "measure_turn_degradation.py"])
     probe_path = OUTPUT / "probe_result.json"
     if run("live_probe_dry_run", [sys.executable, "live_adjudication_probe.py", "--dry-run", "--out", str(probe_path)]):
@@ -101,6 +138,7 @@ def main():
     failed = sum(result["exit_code"] != 0 for result in results)
     (OUTPUT / "results.json").write_text(json.dumps({
         "python": sys.version, "passed": len(results) - failed, "failed": failed,
+        "check_timeout_seconds": args.check_timeout,
         "live_model_calls": False, "results": results,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"\n{len(results) - failed}/{len(results)} checks passed. Logs: {OUTPUT}")

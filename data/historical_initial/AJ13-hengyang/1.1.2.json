@@ -1,0 +1,407 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "AJ13-hengyang",
+  "version": "1.1.2",
+  "battle": "抗日战争-衡阳保卫战-1944.06至1944.08.08",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "仅张家山第30团防御片段；日军攻击分队下级番号未核，不用全师团充当一个山头实到兵力。",
+      "仅提供有来源的具名参战框架。人数、分类装备、库存和逐单位阵地缺载，保持null；参数化配置须独立说明估计。",
+      "阶段时钟、区域半径和胜负阈值是计算假设；不代表已完成全会战复现、航空舰炮/后续增援或历史战损标定。",
+      "1.1.0将张家山1944年6月28日06—14时局部攻防绑定到来源操作；衡阳长期守城和后续援军保持独立。",
+      "1.1.1登记2个上级节点的直属下级资料范围，按局部记载与完整范围待核标明。",
+      "1.1.2按所记日日期分组显示史料；保留同日顺序和原有日期精度。"
+    ]
+  },
+  "sources": {
+    "HY_LOCAL": {
+      "title": "衡阳保卫战纪念园启动规划建设",
+      "url": "https://www.hnrd.gov.cn/content/2014/12/09/7262373.html",
+      "publisher": "湖南日报／湖南人大网",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "HY_ARCHIVE": {
+      "title": "衡阳保卫战（档案专题）",
+      "url": "https://www.saac.gov.cn/zt/2014-09/15/content_67066.htm",
+      "publisher": "国家档案局",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    }
+  },
+  "phases": [
+    {
+      "id": "reference",
+      "label": "全战役参战参考（非同日部署）",
+      "date": {
+        "label": "1944.06至1944.08.08",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "张家山：6月28日至7月14日预备10师30团防御"
+          }
+        ]
+      },
+      "scope": "保留累计参战身份；不宣称所有单位在战役开端同时到场。",
+      "evidence": [
+        {
+          "source_id": "HY_LOCAL",
+          "locator": "张家山：6月28日至7月14日预备10师30团防御"
+        }
+      ]
+    },
+    {
+      "id": "zhangjiashan_june28",
+      "label": "6月28日张家山局部防御",
+      "date": {
+        "label": "1944-06-28",
+        "precision": "day",
+        "evidence": [
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "张家山：6月28日至7月14日预备10师30团防御"
+          }
+        ]
+      },
+      "scope": "仅张家山第30团防御片段；日军攻击分队下级番号未核，不用全师团充当一个山头实到兵力。",
+      "evidence": [
+        {
+          "source_id": "HY_LOCAL",
+          "locator": "张家山：6月28日至7月14日预备10师30团防御"
+        }
+      ],
+      "execution_window": {
+        "start": "1944-06-28T06:00",
+        "end": "1944-06-28T14:00",
+        "kind": "model_scope_limit",
+        "note": "本日局部计算假设窗口，钟点不作史实命令；超窗须另核后续部队与兵种，不能自动继承为全会战。",
+        "evidence": [
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "张家山：6月28日至7月14日预备10师30团防御"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 26.88946,
+          "lng": 112.61888
+        },
+        "radius_km": 12,
+        "kind": "model_scope_limit",
+        "note": "地名附近的计算区域假设，以现代参考点或文字地域为中心；不是已测绘的历史阵地、战线或射界。",
+        "evidence": [
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "张家山：6月28日至7月14日预备10师30团防御"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "AJ13-HENGYANG-ZHANGJIASHAN-Jun28-0600",
+          "kind": "combat",
+          "date": {
+            "label": "1944-06-28 06时至14时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "ww2.cn.regiment30",
+            "ww2.jp.zhangjiashan_attack"
+          ],
+          "unit_scopes": {
+            "ww2.cn.regiment30": {
+              "extent": "elements",
+              "scope": "来源确认预备第10师第30团在张家山方向防御；不把第10师指挥部或全衡阳守军并入。",
+              "evidence": [
+                {
+                  "source_id": "HY_LOCAL",
+                  "locator": "张家山：6月28日至7月14日预备10师30团防御"
+                }
+              ]
+            },
+            "ww2.jp.zhangjiashan_attack": {
+              "extent": "elements",
+              "scope": "来源确认日军张家山攻击部队参加局部攻防；下级番号未核，不把日军师团全建制物化。",
+              "evidence": [
+                {
+                  "source_id": "HY_LOCAL",
+                  "locator": "张家山：6月28日至7月14日预备10师30团防御"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "张家山方向",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "HY_LOCAL",
+                  "locator": "张家山：6月28日至7月14日预备10师30团防御"
+                }
+              ]
+            }
+          ],
+          "description": "1944年6月28日早间预备第10师第30团在张家山方向防御，日军攻击部队发起局部进攻；本窗口只绑定局部地面接战，不提前生成衡阳长期守城、援军或8月撤退。",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "张家山：6月28日至7月14日预备10师30团防御"
+            }
+          ],
+          "limitations": "仅绑定衡阳保卫战张家山开局局部窗口；未纳入炮兵、航空、衡阳城防全体系、援军、现员装备或战损。"
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ww2.cn.corps10",
+      "name": "第10军指挥部",
+      "team": "red",
+      "role": "command",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "HY_LOCAL",
+          "locator": "第10军预备10师30团所属关系"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "第10军预备10师30团所属关系"
+            }
+          ]
+        },
+        {
+          "phase_id": "zhangjiashan_june28",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "第10军预备10师30团所属关系"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "张家山资料在第10军下只登记预备第10师，其他师与军直属未列全。",
+        "evidence": [
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "第10军预备10师30团所属关系"
+          },
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "葛先才预备第10师"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.reserve_division10",
+      "name": "预备第10师指挥部",
+      "team": "red",
+      "role": "command",
+      "echelon": "师",
+      "parent_id": "ww2.cn.corps10",
+      "evidence": [
+        {
+          "source_id": "HY_LOCAL",
+          "locator": "葛先才预备第10师"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "葛先才预备第10师"
+            }
+          ]
+        },
+        {
+          "phase_id": "zhangjiashan_june28",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "葛先才预备第10师"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "本档只登记张家山所载第30团；师直属、其他团和不同日期的参战部分待核。",
+        "evidence": [
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "葛先才预备第10师"
+          },
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "6月28日至7月14日第30团守张家山"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.regiment30",
+      "name": "预备第10师第30团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.reserve_division10",
+      "evidence": [
+        {
+          "source_id": "HY_LOCAL",
+          "locator": "6月28日至7月14日第30团守张家山"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "6月28日至7月14日第30团守张家山"
+            }
+          ]
+        },
+        {
+          "phase_id": "zhangjiashan_june28",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "6月28日至7月14日第30团守张家山"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.zhangjiashan_attack",
+      "name": "日军张家山攻击部队（下级番号未核）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "攻击部队",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "HY_LOCAL",
+          "locator": "张家山连续遭日军攻击；材料未给该轴线逐日下级番号"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "张家山连续遭日军攻击；材料未给该轴线逐日下级番号"
+            }
+          ]
+        },
+        {
+          "phase_id": "zhangjiashan_june28",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "张家山连续遭日军攻击；材料未给该轴线逐日下级番号"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1"
+}

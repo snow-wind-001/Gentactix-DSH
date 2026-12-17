@@ -3,15 +3,14 @@
 // 保持一致；改这里必须同步对照 viz.py，两扇门共用同一套地图语言。
 
 import type { Engagement, Unit, WarState } from "./types";
-import unitProfiles from "../../gentactix/unit_types.json";
-
-export function classifyUnit(unitType: unknown) {
-  const text = String(unitType ?? "").trim().toLowerCase();
-  return unitProfiles.find((p) => p.keywords.some((k) => text.includes(k)));
-}
+import { classifyUnit } from "./unitTypes";
+import { unitMilitaryHtml } from "./militarySymbols";
+import { weaponLimits } from "./weaponRanges";
+import { personnelStrengthPct,unitInactive } from './personnelProjection';
+export { classifyUnit } from "./unitTypes";
 
 // 渲染器版本标记：界面上直接显示，用来区分「代码没生效」和「本回合确实没有交战」。
-export const RENDERER_VERSION = "sector-v3-vue";
+export const RENDERER_VERSION = "sector-v4-vue";
 export function escapeHtml(value: unknown): string {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]!));
 }
@@ -82,46 +81,33 @@ export function natoSymbol(unit: Unit): string {
   return symbol;
 }
 
-export function natoHtml(unit: Unit, team: "red" | "blue"): string {
-  const symbol = natoSymbol(unit);
-  const hp = toFloat(unit.hp ?? unit["兵力"]);
-  const inactive = hp !== null && hp <= 0;
-  const unitName = escapeHtml(unitNameOf(unit));
-  const frame = team === "red"
-    ? `<div style="position: relative; width: 30px; height: 30px;">
-        <div style="position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
-                    background: rgba(255, 180, 180, 0.85); border: 2px solid #cc0000;
-                    transform: rotate(45deg); box-shadow: 2px 2px 5px rgba(0,0,0,0.5);"></div>
-        <div style="position: absolute; top: 0; left: 0; width: 30px; height: 30px;
-                    display: flex; align-items: center; justify-content: center;
-                    color: black; font-weight: bold; font-size: 20px; font-family: sans-serif; z-index: 10;">
-            ${symbol}
-        </div>
-    </div>`
-    : `<div style="width: 36px; height: 22px;
-        background: rgba(180, 210, 255, 0.85); border: 2px solid #0044cc;
-        box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
-        display: flex; align-items: center; justify-content: center;
-        color: black; font-weight: bold; font-size: 20px; font-family: sans-serif;">
-        ${symbol}
-    </div>`;
-  return `<div class="${inactive ? "unit-inactive" : "unit-active"}" style="${inactive ? "filter: grayscale(1); opacity: .65;" : ""} display: flex; flex-direction: column; align-items: center; width: 120px; margin-left: -60px; margin-top: -15px;">
-    ${frame}
-    <div class="unit-name" style="background: rgba(0,0,0,0.7); color: #fff; font-size: 11px; padding: 2px 5px; border-radius: 3px; margin-top: 3px; font-family: sans-serif; white-space: nowrap; border: 1px solid rgba(255,255,255,0.2);">
-        ${unitName}${inactive ? " · 已失能" : ""}
-    </div>
-</div>`;
+export function natoHtml(unit: Unit, team: "red" | "blue", override?: string): string {
+  return unitMilitaryHtml(unit,team,override);
+}
+
+// Same read-only contract as gentactix.supply.index_value; old saves stay frozen.
+export function supplyIndex(unit: Unit): number | null {
+  if ('logistics' in unit) {
+    const stocks = unit.logistics;
+    if (!stocks || ![stocks.food, stocks.ammo].every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100)) return null;
+    return Math.min(stocks.food, stocks.ammo);
+  }
+  const raw=unit.supply;
+  const value=typeof raw==='number'?raw:typeof raw==='string'&&raw.trim()?Number(raw):NaN;
+  return Number.isFinite(value)&&value>=0&&value<=100?value:null;
 }
 
 export function unitPopup(unit: Unit): string {
   const hp = unit.hp ?? unit["兵力"] ?? "未知";
-  const morale = toFloat(unit.morale) ?? 100.0;
-  const supply = toFloat(unit.supply) ?? 100.0;
-  const moraleIcon = morale > 50 ? "🔥" : "⚠️";
-  const supplyIcon = supply > 50 ? "🔋" : "🪫";
-  return `<b>${escapeHtml(unitNameOf(unit))}</b><br>类型: ${escapeHtml(unitTypeOf(unit) || "?")}<br>HP: ❤️ ${escapeHtml(hp)}` +
-    ((toFloat(hp) ?? 1) <= 0 ? '<br>已失能：保留历史位置，不参与地面几何裁决' : '') +
-    `<br>士气: ${moraleIcon} ${morale}%<br>补给: ${supplyIcon} ${supply}%`;
+  const strength=personnelStrengthPct(unit);
+  const morale = toFloat(unit.morale);
+  const supply = supplyIndex(unit);
+  const moraleIcon = (morale ?? 0) > 50 ? "🔥" : "⚠️";
+  const supplyIcon = (supply ?? 0) > 50 ? "🔋" : "🪫";
+  return `<b>${escapeHtml(unitNameOf(unit))}</b><br>类型: ${escapeHtml(unitTypeOf(unit) || "?")}` +
+    (strength===null?`<br>HP: ❤️ ${escapeHtml(hp)}`:`<br>人员保有率: ${strength}%（现有/累计投入，非编制满员率）`) +
+    (unitInactive(unit) ? '<br>已失能：保留历史位置，不参与地面几何裁决' : '') +
+    `<br>士气: ${moraleIcon} ${morale == null ? "未记录" : morale+"%"}<br>补给指数: ${supplyIcon} ${supply == null ? "未记录" : supply+"%"}${supply!=null&&'logistics' in unit?'（粮弹工作量较低值）':''}`;
 }
 
 // ==========================================
@@ -224,6 +210,12 @@ export function resolveEngagementRadius(battle: Engagement, warState: WarState, 
     const unitName = String(unit.name ?? unit["名称"] ?? unit.unit_name ?? "攻击方");
     const unitType = unitTypeOf(unit);
     const attackRange = toFloat(unit.attack_range ?? unit["射程"] ?? unit["攻击范围"] ?? unit["打击范围"] ?? unit.range);
+    const action=String(battle.weapon_action??'fire'),limit=weaponLimits(warState,unit)[action];
+    if(limit&&limit.max_range_m>0){
+      const label=({fire:'直射',bombard:'炮击',suppress:'压制'} as Record<string,string>)[action]??action;
+      return {radius:clampRadius(limit.max_range_m*ENGAGEMENT_RADIUS_FACTOR),
+        basis:`${unitName} ${label}射程 ${limit.max_range_m}m × ${ENGAGEMENT_RADIUS_FACTOR}；射向示意，非杀伤半径或地形通视`};
+    }
     if (attackRange !== null && attackRange > 0) {
       return { radius: clampRadius(attackRange * ENGAGEMENT_RADIUS_FACTOR),
                basis: `${unitName} 射程 ${attackRange}m × ${ENGAGEMENT_RADIUS_FACTOR}` };
@@ -251,14 +243,16 @@ export function impactSectorVertices(
   originLat: number, originLng: number, targetLat: number, targetLng: number,
   radiusM: number, halfAngleDeg = 30.0, stepDeg = 5.0,
 ): [number, number][] {
-  const bearing = (Math.atan2(targetLng - originLng, targetLat - originLat) * 180) / Math.PI;
-  const rLat = radiusM / 111320.0;
-  const rLng = radiusM / (111320.0 * Math.max(0.1, Math.cos((Math.abs(originLat) * Math.PI) / 180)));
+  const phi=originLat*Math.PI/180,lam=originLng*Math.PI/180,phi2=targetLat*Math.PI/180,delta=(targetLng-originLng)*Math.PI/180;
+  const bearing=Math.atan2(Math.sin(delta)*Math.cos(phi2),Math.cos(phi)*Math.sin(phi2)-Math.sin(phi)*Math.cos(phi2)*Math.cos(delta))*180/Math.PI;
+  const angular=radiusM/6371000;
   const steps = Math.max(1, Math.round((2 * halfAngleDeg) / stepDeg));
   const pts: [number, number][] = [[originLat, originLng]];
   for (let i = 0; i <= steps; i++) {
     const angle = ((bearing - halfAngleDeg + i * stepDeg) * Math.PI) / 180;
-    pts.push([originLat + rLat * Math.cos(angle), originLng + rLng * Math.sin(angle)]);
+    const lat=Math.asin(Math.max(-1,Math.min(1,Math.sin(phi)*Math.cos(angular)+Math.cos(phi)*Math.sin(angular)*Math.cos(angle))));
+    const lng=lam+Math.atan2(Math.sin(angle)*Math.sin(angular)*Math.cos(phi),Math.cos(angular)-Math.sin(phi)*Math.sin(lat));
+    pts.push([lat*180/Math.PI,((lng*180/Math.PI+180)%360+360)%360-180]);
   }
   pts.push([originLat, originLng]);
   return pts;

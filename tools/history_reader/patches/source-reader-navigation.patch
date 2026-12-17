@@ -1,0 +1,65 @@
+--- a/frontend/src/App.vue
++++ b/frontend/src/App.vue
+@@ -282,5 +282,9 @@
+     ? sessionId.value : undefined);
+ const requestedArchiveCursor = ref<number>();
++const archiveRosterPhase = ref<string>();
+ watch(sessionId, () => { requestedArchiveCursor.value = undefined; });
++watch([sessionId, () => snap.value?.war_state?.historical_initial?.definition_hash], () => {
++  archiveRosterPhase.value = undefined;
++});
+ function openArchiveEvidence(cursor: number) {
+   if (!archiveBrowseSession.value || !replayArchive.value?.source_snapshot?.events[cursor]) return;
+@@ -808,5 +812,6 @@
+           :initial="snap.war_state?.historical_initial" :operation-bound="!!snap.war_state?.mission?.definition.historical_calculation"
+           :archive="archiveBrowseSession ? replayArchive : undefined" :archive-session-id="archiveBrowseSession"
+-          @open-archive="openArchiveEvidence" />
++          :archive-phase-id="sourceOnly ? archiveRosterPhase : undefined"
++          @open-archive="openArchiveEvidence" @phase-selected="archiveRosterPhase = $event" />
+         <BattlefieldPanel v-else-if="tab === 'battlefield'" :view="snap.battlefield" />
+         <AirOperationsPanel v-else-if="tab === 'air' && snap.war_state?.air_operations" :data="snap.war_state.air_operations" :availability="snap.aviation_availability" />
+--- a/frontend/src/components/HistoricalRosterPanel.vue
++++ b/frontend/src/components/HistoricalRosterPanel.vue
+@@ -11,6 +11,6 @@
+ 
+ const props=defineProps<{battle:string;initial?:HistoricalInitialSnapshot;operationBound?:boolean;
+-  archive?:HistoryReplay;archiveSessionId?:string}>();
+-const emit = defineEmits<{ 'open-archive': [cursor: number] }>();
++  archive?:HistoryReplay;archiveSessionId?:string;archivePhaseId?:string}>();
++const emit = defineEmits<{ 'open-archive': [cursor: number]; 'phase-selected': [phaseId: string] }>();
+ const profile=ref<HistoricalInitialSnapshot|null>(null),loading=ref(false),error=ref('');
+ const query=ref(''),team=ref('all'),phase=ref('');
+@@ -39,5 +39,10 @@
+   controller?.abort();controller=new AbortController();
+   error.value='';profile.value=null;loading.value=false;
+-  if(props.initial){profile.value=props.initial;phase.value=props.initial.phase_id;return;}
++  if(props.initial){
++    profile.value=props.initial;
++    const savedPhase = props.initial.definition.phases.find(item => item.id === props.archivePhaseId);
++    phase.value = savedPhase?.id ?? props.initial.phase_id;
++    return;
++  }
+   if(!props.battle)return;
+   loading.value=true;
+@@ -302,5 +307,5 @@
+       <div v-if="!selectedAppendix" class="counts" data-testid="historical-roster-counts"><strong>{{all.length}}</strong> 条编制登记 · 指挥机构 {{commandCount}} 条</div>
+       <p v-if="!selectedAppendix" class="scope">上级与下级并列登记，不能相加计算总兵力。缺载人数、装备、位置为未知，不是零。</p>
+-      <label>浏览参战阶段<select v-model="phase" aria-label="浏览参战阶段"><option v-for="p in profile.definition.phases" :value="p.id" :key="p.id">{{p.archive_only ? '附录 · ' : ''}}{{p.label}} · {{p.date.label}}</option></select></label>
++      <label>浏览参战阶段<select v-model="phase" aria-label="浏览参战阶段" @change="emit('phase-selected', phase)"><option v-for="p in profile.definition.phases" :value="p.id" :key="p.id">{{p.archive_only ? '附录 · ' : ''}}{{p.label}} · {{p.date.label}}</option></select></label>
+       <small>浏览阶段不会改变当前对局或证明单位在本帧到场。</small>
+       <section v-if="selectedAppendix" class="archive-stage" aria-label="本阶段固定史料">
+--- a/frontend/src/components/HistoryReplayPanel.vue
++++ b/frontend/src/components/HistoryReplayPanel.vue
+@@ -500,9 +500,9 @@
+       <p v-if="selectedArchivePhase" class="archive-phase-status muted" data-testid="archive-phase-status">
+         <strong>{{selectedArchivePhase.phase.label}}</strong>
+-        {{selectedArchivePhase.phase.date.label}} ·
++        阶段登记日期 {{selectedArchivePhase.phase.date.label}} ·
+         <template v-if="selectedArchivePhase.phase.archive_only">史料附录。</template>
+-        <template v-if="!selectedArchivePhase.phase.archive_only || selectedArchivePhase.phase.operations?.length || selectedArchivePhase.linked">已绑定 {{selectedArchivePhase.linked}} / 已登记 {{selectedArchivePhase.phase.operations?.length ?? 0}} 条事件。</template>
++        <template v-if="selectedArchivePhase.phase.operations?.length || selectedArchivePhase.linked">已绑定 {{selectedArchivePhase.linked}} / 已登记 {{selectedArchivePhase.phase.operations?.length ?? 0}} 条事件。</template>
++        <template v-else-if="!selectedArchivePhase.phase.archive_only">此版尚无此阶段的结构化事件。</template>
+         <template v-if="selectedArchivePhase.documents">关联文书 {{selectedArchivePhase.documents}} 条。</template>
+-        <template v-else-if="!selectedArchivePhase.phase.archive_only && !selectedArchivePhase.phase.operations?.length">此版尚无此阶段的结构化事件。</template>
+       </p>
+       <p class="archive-result-count muted" role="status">

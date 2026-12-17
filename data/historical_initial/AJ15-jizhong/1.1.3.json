@@ -1,0 +1,2875 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "AJ15-jizhong",
+  "version": "1.1.3",
+  "battle": "抗日战争-冀中五一反扫荡-1942.05.01至1942.06.20",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "按公开整理记录军分区、主力团、地区队与直属力量；不声称全部地方武装完整。",
+      "人数、装备、精确阵地缺载；地区范围不能换成每团同一坐标。",
+      "日军直接参战与配合部队分开记录；父级师团／旅团不与其分遣部队重复累计。",
+      "第41师团在第一阶段有铁路调动，不能把整师视为5月1日已在三角区展开。",
+      "1.1.0绑定来源局部操作，不补造缺载事实或历史战果。",
+      "1.1.1登记10个上级节点的直属下级资料范围，标注仅覆盖部分下级与完整范围待核。",
+      "1.1.2按所记日日期分组显示史料；保留同日顺序和原有日期精度。",
+      "1.1.3 增补冀中分期、掌史村后世记述、北疃采访及通电日期出处。"
+    ]
+  },
+  "sources": {
+    "JZ_OOB": {
+      "title": "冀中军区反五一大扫荡",
+      "url": "https://m.krzzjn.com/show-320-72570.html",
+      "publisher": "抗日战争纪念网／碣石钓叟整理",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开二手战史整理；内引《华北治安战》第141页等，原书与命令原件未核。网页有文字讹误，数量与战果未作为确证录入。"
+    },
+    "JZ_STUDY_PERIOD": {
+      "title": "抗战时期中共冀中地道战的战术演进与策略运用",
+      "url": "https://handandangshi.gov.cn/yaolun/2463.html",
+      "publisher": "《党的文献》，邯郸党史网转载",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读第一节所用日期范围和两组约数。转载页标注2025年8月25日为更新时间，统计底册未核。"
+    },
+    "JZ_CPC_CHRONICLE": {
+      "title": "中国共产党一百年大事记（1921年7月－2021年6月）",
+      "url": "https://www.qhrd.gov.cn/gzdt/ztzl/zxzt/srdxxjy/xxzl_343/202106/t20210629_16605.html",
+      "publisher": "中共中央党史和文献研究院，青海人大网转载",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "核读1942年5—6月冀中条目，不将月度汇总分配到某次记述或某天。"
+    },
+    "JZ_PEOPLES_CPPCC_2019": {
+      "title": "吕正操：平原防御模范战中歼敌五百",
+      "url": "https://www.zjzzgz.gov.cn/art/2019/4/4/art_1413013_32410255.html",
+      "publisher": "刘旭，《人民政协报》，浙江组织工作网转载",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读5月29日、6月1日夜及6月12日记述，战时记录和钟表记载未核。"
+    },
+    "JZ_PEOPLES_DAILY_2015": {
+      "title": "掌史突围战（军史钩沉·抗战经典回放）",
+      "url": "https://www.xinhuanet.com/politics/2015-07/19/c_128034160.htm",
+      "publisher": "张毅整理，《人民日报》，新华网转载",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读6月12日的日级记述及人员类别说明，不推定逐单位到场量。"
+    },
+    "JZ_FAMILY_RECOLLECTION_2015": {
+      "title": "重温父亲吕正操的冀中抗战故事",
+      "url": "https://www.xinhuanet.com/world/2015-07/23/c_128051427_2.htm",
+      "publisher": "《参考消息》网原载，新华网转载的家属回忆",
+      "evidence_kind": "published_memoir",
+      "original_archive_examined": false,
+      "limitations": "核读公开转载第3页的日期范围，与其他研究采用的结束日并列。"
+    },
+    "JZ_BEITUAN_INTERVIEW": {
+      "title": "“北疃惨案”亲历者：地道中800余人惨死日军毒气下",
+      "url": "https://www.chinanews.com/gn/2014/09-03/6560011.shtml",
+      "publisher": "新华网原载，中国新闻网转载",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读采访、死难范围和关于1942年年底纪念活动的记述。未核逐人名录或碑文原件。"
+    },
+    "JZ_BEITUAN_CHRONICLE_Q291": {
+      "title": "中国人民抗日战争历史知识问答（251–300）",
+      "url": "https://www.dswxyjy.org.cn/n1/2020/0825/c433628-31836390.html",
+      "publisher": "中共中央党史和文献研究院网站",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读第291问所列惨案日期和6月26日通电日期，未核通电原件。"
+    }
+  },
+  "phases": [
+    {
+      "id": "sweep_opening",
+      "label": "五月初反扫荡初期",
+      "date": {
+        "label": "1942-05-01",
+        "precision": "day",
+        "evidence": [
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战役前态势、战斗序列及第一阶段5月1日至10日"
+          }
+        ]
+      },
+      "scope": "本阶段参战与到场另行标注；不会把全战役累计名单视为同日到场",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战役前态势、战斗序列及第一阶段5月1日至10日"
+        }
+      ],
+      "operations": [
+        {
+          "id": "AJ15-JIZHONG-local-window-110",
+          "kind": "combat",
+          "date": {
+            "label": "1942-05-01至1942-05-10",
+            "precision": "range"
+          },
+          "unit_ids": [
+            "ww2.cn.jizhong.area6.reg1",
+            "ww2.cn.jizhong.area6.reg2",
+            "ww2.jp.ikegami_force",
+            "ww2.jp.shirataki_force"
+          ],
+          "unit_scopes": {
+            "ww2.cn.jizhong.area6.reg1": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与本局部窗口；未核本窗口人员、装备、阵位或战损。",
+              "evidence": [
+                {
+                  "source_id": "JZ_OOB",
+                  "locator": "战役前态势、战斗序列及第一阶段5月1日至10日"
+                }
+              ]
+            },
+            "ww2.cn.jizhong.area6.reg2": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与本局部窗口；未核本窗口人员、装备、阵位或战损。",
+              "evidence": [
+                {
+                  "source_id": "JZ_OOB",
+                  "locator": "战役前态势、战斗序列及第一阶段5月1日至10日"
+                }
+              ]
+            },
+            "ww2.jp.ikegami_force": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与本局部窗口；未核本窗口人员、装备、阵位或战损。",
+              "evidence": [
+                {
+                  "source_id": "JZ_OOB",
+                  "locator": "战役前态势、战斗序列及第一阶段5月1日至10日"
+                }
+              ]
+            },
+            "ww2.jp.shirataki_force": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与本局部窗口；未核本窗口人员、装备、阵位或战损。",
+              "evidence": [
+                {
+                  "source_id": "JZ_OOB",
+                  "locator": "战役前态势、战斗序列及第一阶段5月1日至10日"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "冀中第6军分区方向",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "JZ_OOB",
+                  "locator": "战役前态势、战斗序列及第一阶段5月1日至10日"
+                }
+              ]
+            }
+          ],
+          "description": "冀中第6军分区警备团与日军参战部在五一反扫荡第一阶段接触；其余军分区、航空和后续扫荡保持独立。",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战役前态势、战斗序列及第一阶段5月1日至10日"
+            }
+          ],
+          "limitations": "仅绑定第一阶段局部方向；未纳入全冀中扫荡、民众损失、后续阶段、现员装备或战损。"
+        }
+      ]
+    },
+    {
+      "id": "jizhong_periods_and_civilian_records",
+      "label": "冀中分期、统计范围与北疃文书",
+      "archive_only": true,
+      "date": {
+        "label": "1942年5月至7月及后世回顾",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "JZ_STUDY_PERIOD",
+            "locator": "第一节所列1942年5月1日至6月20日的段落及其数字"
+          },
+          {
+            "source_id": "JZ_CPC_CHRONICLE",
+            "locator": "1942年“5月－6月”冀中条目"
+          },
+          {
+            "source_id": "JZ_PEOPLES_CPPCC_2019",
+            "locator": "“积极开展反扫荡斗争”小节，含5月29日与6月1日两段"
+          },
+          {
+            "source_id": "JZ_PEOPLES_CPPCC_2019",
+            "locator": "掌史村小节开篇，6月12日及人员类别"
+          },
+          {
+            "source_id": "JZ_PEOPLES_DAILY_2015",
+            "locator": "导语及正文6月12日一段"
+          },
+          {
+            "source_id": "JZ_FAMILY_RECOLLECTION_2015",
+            "locator": "第3页，“与日军展开……”小节内所列5月1日至7月1日"
+          },
+          {
+            "source_id": "JZ_BEITUAN_INTERVIEW",
+            "locator": "导语、李庆祥采访及死难人数段"
+          },
+          {
+            "source_id": "JZ_BEITUAN_INTERVIEW",
+            "locator": "正文关于1942年年底纪念死难者和碑文的段落"
+          },
+          {
+            "source_id": "JZ_BEITUAN_CHRONICLE_Q291",
+            "locator": "第291问，5月27日惨案及6月26日通电所在段"
+          }
+        ]
+      },
+      "scope": "按史料保留日期、统计对象及不同来源的回顾范围。",
+      "evidence": [
+        {
+          "source_id": "JZ_STUDY_PERIOD",
+          "locator": "第一节所列1942年5月1日至6月20日的段落及其数字"
+        },
+        {
+          "source_id": "JZ_CPC_CHRONICLE",
+          "locator": "1942年“5月－6月”冀中条目"
+        },
+        {
+          "source_id": "JZ_PEOPLES_CPPCC_2019",
+          "locator": "“积极开展反扫荡斗争”小节，含5月29日与6月1日两段"
+        },
+        {
+          "source_id": "JZ_PEOPLES_CPPCC_2019",
+          "locator": "掌史村小节开篇，6月12日及人员类别"
+        },
+        {
+          "source_id": "JZ_PEOPLES_DAILY_2015",
+          "locator": "导语及正文6月12日一段"
+        },
+        {
+          "source_id": "JZ_FAMILY_RECOLLECTION_2015",
+          "locator": "第3页，“与日军展开……”小节内所列5月1日至7月1日"
+        },
+        {
+          "source_id": "JZ_BEITUAN_INTERVIEW",
+          "locator": "导语、李庆祥采访及死难人数段"
+        },
+        {
+          "source_id": "JZ_BEITUAN_INTERVIEW",
+          "locator": "正文关于1942年年底纪念死难者和碑文的段落"
+        },
+        {
+          "source_id": "JZ_BEITUAN_CHRONICLE_Q291",
+          "locator": "第291问，5月27日惨案及6月26日通电所在段"
+        }
+      ],
+      "archive_document_ids": [
+        "jizhong-study-may1-june20",
+        "jizhong-party-chronicle-may-june",
+        "jizhong-may29-june1-transfer-account",
+        "jizhong-zhangshi-june12-retrospective-time",
+        "jizhong-zhangshi-june12-day-scope",
+        "jizhong-family-may1-july1-scope",
+        "jizhong-beituan-may27-survivor-account",
+        "jizhong-beituan-june26-statement-citation"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ww2.cn.jizhong",
+      "name": "冀中军区司令部",
+      "team": "red",
+      "role": "command",
+      "echelon": "军区",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战役前态势：冀中军区序列"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战役前态势：冀中军区序列"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      },
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "来源段登记五个军分区和本版所列三支军区直属部队。其他直属机构及地方武装的隶属范围仍待核。",
+        "evidence": [
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战役前态势：冀中军区序列"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第6军分区"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第7军分区"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第8军分区"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第9军分区"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第10军分区"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：军区直属回民支队"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：军区直属骑兵团"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：军区直属教导团"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area6",
+      "name": "冀中军区第6军分区",
+      "team": "red",
+      "role": "command",
+      "echelon": "军分区",
+      "parent_id": "ww2.cn.jizhong",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第6军分区"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第6军分区"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      },
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本版据第6军分区条登记警备团和地区队；地方武装及其他直属单位的完整范围待核。",
+        "evidence": [
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第6军分区"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第6军分区的警备第1团"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第6军分区的警备第2团"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第6军分区第31地区队"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第6军分区第40地区队"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第6军分区第44地区队"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area6.reg1",
+      "name": "冀中军区第6军分区警备第1团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.jizhong.area6",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第6军分区的警备第1团"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第6军分区的警备第1团"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area6.reg2",
+      "name": "冀中军区第6军分区警备第2团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.jizhong.area6",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第6军分区的警备第2团"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第6军分区的警备第2团"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area6.district31",
+      "name": "冀中军区第6军分区第31地区队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "地区队",
+      "parent_id": "ww2.cn.jizhong.area6",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第6军分区第31地区队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第6军分区第31地区队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area6.district40",
+      "name": "冀中军区第6军分区第40地区队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "地区队",
+      "parent_id": "ww2.cn.jizhong.area6",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第6军分区第40地区队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第6军分区第40地区队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area6.district44",
+      "name": "冀中军区第6军分区第44地区队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "地区队",
+      "parent_id": "ww2.cn.jizhong.area6",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第6军分区第44地区队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第6军分区第44地区队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area7",
+      "name": "冀中军区第7军分区",
+      "team": "red",
+      "role": "command",
+      "echelon": "军分区",
+      "parent_id": "ww2.cn.jizhong",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第7军分区"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第7军分区"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      },
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本版据第7军分区条登记主力团和地区队；地方武装及其他直属单位的完整范围待核。",
+        "evidence": [
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第7军分区"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第7军分区的第17团"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第7军分区的第22团"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第7军分区第32地区队"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第7军分区第36地区队"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第7军分区第45地区队"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area7.reg17",
+      "name": "冀中军区第7军分区第17团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.jizhong.area7",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第7军分区的第17团"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第7军分区的第17团"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area7.reg22",
+      "name": "冀中军区第7军分区第22团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.jizhong.area7",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第7军分区的第22团"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第7军分区的第22团"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area7.district32",
+      "name": "冀中军区第7军分区第32地区队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "地区队",
+      "parent_id": "ww2.cn.jizhong.area7",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第7军分区第32地区队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第7军分区第32地区队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area7.district36",
+      "name": "冀中军区第7军分区第36地区队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "地区队",
+      "parent_id": "ww2.cn.jizhong.area7",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第7军分区第36地区队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第7军分区第36地区队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area7.district45",
+      "name": "冀中军区第7军分区第45地区队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "地区队",
+      "parent_id": "ww2.cn.jizhong.area7",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第7军分区第45地区队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第7军分区第45地区队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area8",
+      "name": "冀中军区第8军分区",
+      "team": "red",
+      "role": "command",
+      "echelon": "军分区",
+      "parent_id": "ww2.cn.jizhong",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第8军分区"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第8军分区"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      },
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本版据第8军分区条登记主力团和地区队；地方武装及其他直属单位的完整范围待核。",
+        "evidence": [
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第8军分区"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第8军分区的第30团"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第8军分区的第23团"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第8军分区第37地区队"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第8军分区第33地区队"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第8军分区第41地区队"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area8.reg30",
+      "name": "冀中军区第8军分区第30团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.jizhong.area8",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第8军分区的第30团"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第8军分区的第30团"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area8.reg23",
+      "name": "冀中军区第8军分区第23团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.jizhong.area8",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第8军分区的第23团"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第8军分区的第23团"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area8.district37",
+      "name": "冀中军区第8军分区第37地区队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "地区队",
+      "parent_id": "ww2.cn.jizhong.area8",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第8军分区第37地区队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第8军分区第37地区队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area8.district33",
+      "name": "冀中军区第8军分区第33地区队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "地区队",
+      "parent_id": "ww2.cn.jizhong.area8",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第8军分区第33地区队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第8军分区第33地区队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area8.district41",
+      "name": "冀中军区第8军分区第41地区队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "地区队",
+      "parent_id": "ww2.cn.jizhong.area8",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第8军分区第41地区队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第8军分区第41地区队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area9",
+      "name": "冀中军区第9军分区",
+      "team": "red",
+      "role": "command",
+      "echelon": "军分区",
+      "parent_id": "ww2.cn.jizhong",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第9军分区"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第9军分区"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      },
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本版据第9军分区条登记主力团和地区队；地方武装及其他直属单位的完整范围待核。",
+        "evidence": [
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第9军分区"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第9军分区的第18团"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第9军分区的第34团"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第9军分区第34地区队"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第9军分区第38地区队"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第9军分区第42地区队"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area9.reg18",
+      "name": "冀中军区第9军分区第18团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.jizhong.area9",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第9军分区的第18团"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第9军分区的第18团"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area9.reg34",
+      "name": "冀中军区第9军分区第34团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.jizhong.area9",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第9军分区的第34团"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第9军分区的第34团"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area9.district34",
+      "name": "冀中军区第9军分区第34地区队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "地区队",
+      "parent_id": "ww2.cn.jizhong.area9",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第9军分区第34地区队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第9军分区第34地区队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area9.district38",
+      "name": "冀中军区第9军分区第38地区队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "地区队",
+      "parent_id": "ww2.cn.jizhong.area9",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第9军分区第38地区队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第9军分区第38地区队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area9.district42",
+      "name": "冀中军区第9军分区第42地区队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "地区队",
+      "parent_id": "ww2.cn.jizhong.area9",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第9军分区第42地区队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第9军分区第42地区队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area10",
+      "name": "冀中军区第10军分区",
+      "team": "red",
+      "role": "command",
+      "echelon": "军分区",
+      "parent_id": "ww2.cn.jizhong",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第10军分区"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第10军分区"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      },
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本版据第10军分区条登记主力团和地区队；地方武装及其他直属单位的完整范围待核。",
+        "evidence": [
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第10军分区"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第10军分区的第29团"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第10军分区的第27团"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第10军分区第35地区队"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "战斗序列：第10军分区第43地区队"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area10.reg29",
+      "name": "冀中军区第10军分区第29团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.jizhong.area10",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第10军分区的第29团"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第10军分区的第29团"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area10.reg27",
+      "name": "冀中军区第10军分区第27团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.jizhong.area10",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第10军分区的第27团"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第10军分区的第27团"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area10.district35",
+      "name": "冀中军区第10军分区第35地区队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "地区队",
+      "parent_id": "ww2.cn.jizhong.area10",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第10军分区第35地区队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第10军分区第35地区队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.area10.district43",
+      "name": "冀中军区第10军分区第43地区队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "地区队",
+      "parent_id": "ww2.cn.jizhong.area10",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：第10军分区第43地区队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：第10军分区第43地区队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.hui",
+      "name": "冀中军区回民支队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "支队",
+      "parent_id": "ww2.cn.jizhong",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：军区直属回民支队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：军区直属回民支队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.cavalry",
+      "name": "冀中军区骑兵团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.jizhong",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：军区直属骑兵团"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：军区直属骑兵团"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jizhong.training",
+      "name": "冀中军区教导团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.jizhong",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "战斗序列：军区直属教导团"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "战斗序列：军区直属教导团"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.division110",
+      "name": "日军第110师团司令部",
+      "team": "blue",
+      "role": "command",
+      "echelon": "师团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "参战计划：第110师团部队及分遣部队的来源；非整师实到"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "参战计划：第110师团部队及分遣部队的来源；非整师实到"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "参战计划只在此档关联第110师团的白泷部队，师团其余下级编制和实到范围待核。",
+        "evidence": [
+          {
+            "source_id": "JZ_OOB",
+            "locator": "参战计划：第110师团部队及分遣部队的来源；非整师实到"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "直接参战计划：第110师团白泷部队"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.jp.division26",
+      "name": "日军第26师团司令部",
+      "team": "blue",
+      "role": "command",
+      "echelon": "师团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "参战计划：第26师团部队及分遣部队的来源；非整师实到"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "参战计划：第26师团部队及分遣部队的来源；非整师实到"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "参战计划只在此档关联第26师团由独立步兵第12联队长指挥的部分兵力，师团其余下级编制和实到范围待核。",
+        "evidence": [
+          {
+            "source_id": "JZ_OOB",
+            "locator": "参战计划：第26师团部队及分遣部队的来源；非整师实到"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "直接参战计划：第26师团独立步兵第12联队长指挥的部分兵力"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.jp.independent_brigade7",
+      "name": "日军独立混成第7旅团司令部",
+      "team": "blue",
+      "role": "command",
+      "echelon": "旅团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "参战计划：独立混成第7旅团部分兵力；非全旅团实到"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "参战计划：独立混成第7旅团部分兵力；非全旅团实到"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "参战计划只在此档关联第7旅团的小川部队，旅团其余下级编制和实到范围待核。",
+        "evidence": [
+          {
+            "source_id": "JZ_OOB",
+            "locator": "参战计划：独立混成第7旅团部分兵力；非全旅团实到"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "直接参战计划：独立混成第7旅团小川部队"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.jp.independent_brigade9",
+      "name": "日军独立混成第9旅团司令部",
+      "team": "blue",
+      "role": "command",
+      "echelon": "旅团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "参战计划：独立混成第9旅团部分兵力；非全旅团实到"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "参战计划：独立混成第9旅团部分兵力；非全旅团实到"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "参战计划只在此档关联第9旅团的池上部队，旅团其余下级编制和实到范围待核。",
+        "evidence": [
+          {
+            "source_id": "JZ_OOB",
+            "locator": "参战计划：独立混成第9旅团部分兵力；非全旅团实到"
+          },
+          {
+            "source_id": "JZ_OOB",
+            "locator": "直接参战计划：池上部队约2大队，非整个旅团"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.jp.division41",
+      "name": "日军第41师团主力",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "师团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "直接参战计划及第1期铁路佯动；主力而非全师精确实到"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "直接参战计划及第1期铁路佯动；主力而非全师精确实到"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.ikegami_force",
+      "name": "日军独立混成第9旅团参战部队",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "旅团部分",
+      "parent_id": "ww2.jp.independent_brigade9",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "直接参战计划：池上部队约2大队，非整个旅团"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "直接参战计划：池上部队约2大队，非整个旅团"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.shirataki_force",
+      "name": "日军白泷部队",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "分遣队",
+      "parent_id": "ww2.jp.division110",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "直接参战计划：第110师团白泷部队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "直接参战计划：第110师团白泷部队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.sakamoto_jizhong",
+      "name": "日军坂本支队（冀中）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "支队",
+      "parent_id": "ww2.jp.division26",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "直接参战计划：第26师团独立步兵第12联队长指挥的部分兵力"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "直接参战计划：第26师团独立步兵第12联队长指挥的部分兵力"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.cavalry13",
+      "name": "日军骑兵第13联队",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "联队",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "直接参战计划：骑兵第13联队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "直接参战计划：骑兵第13联队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.ogawa_force",
+      "name": "日军小川部队",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "分遣队",
+      "parent_id": "ww2.jp.independent_brigade7",
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "直接参战计划：独立混成第7旅团小川部队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "直接参战计划：独立混成第7旅团小川部队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.division27",
+      "name": "日军第27师团配合部队",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "师团部分",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "配合作战部队与冀中警备；参战时点和部分兵力待核"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "配合作战部队与冀中警备；参战时点和部分兵力待核"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.flight29",
+      "name": "日军第29独立飞行队",
+      "team": "blue",
+      "role": "aviation",
+      "echelon": "飞行队",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "JZ_OOB",
+          "locator": "配合作战部队：第29独立飞行队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "sweep_opening",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JZ_OOB",
+              "locator": "配合作战部队：第29独立飞行队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "jizhong-study-may1-june20",
+      "date": "2025-08-25",
+      "description": "《党的文献》文章将冀中五一大扫荡的日期范围写为5月1日至6月20日。该段分别给出日军出动约数和冀中军区主力约数，两项人群范围有别。条目日期取邯郸党史网转载页的更新时间。",
+      "evidence": [
+        {
+          "source_id": "JZ_STUDY_PERIOD",
+          "locator": "第一节所列1942年5月1日至6月20日的段落及其数字"
+        }
+      ]
+    },
+    {
+      "id": "jizhong-party-chronicle-may-june",
+      "date": "2021-06-29",
+      "description": "《中国共产党一百年大事记》按1942年5—6月记录冀中地区的反“扫荡”。其参战对象写作日、伪军合计，另列该时段的歼敌概数，原条目未将后者细分为死亡、负伤和被俘。条目日期取青海人大网转载日期。",
+      "evidence": [
+        {
+          "source_id": "JZ_CPC_CHRONICLE",
+          "locator": "1942年“5月－6月”冀中条目"
+        }
+      ]
+    },
+    {
+      "id": "jizhong-may29-june1-transfer-account",
+      "date": "2019-04-04",
+      "description": "《人民政协报》回顾分列5月29日的转移记述与6月1日夜的石德路记述。前者涉及冀中军区党政机关，后者叙及机关及主力。文中时段为后世报道记载，各单位到达时间和全过程仍缺。条目日期采用转载日期。",
+      "evidence": [
+        {
+          "source_id": "JZ_PEOPLES_CPPCC_2019",
+          "locator": "“积极开展反扫荡斗争”小节，含5月29日与6月1日两段"
+        }
+      ]
+    },
+    {
+      "id": "jizhong-zhangshi-june12-retrospective-time",
+      "date": "2019-04-04",
+      "description": "《人民政协报》回顾把6月12日进入掌史村的时间写为清晨5时，同时区分机关、后勤、学员和作战人员。原始时刻记录待核。条目日期为网页转载日期。",
+      "evidence": [
+        {
+          "source_id": "JZ_PEOPLES_CPPCC_2019",
+          "locator": "掌史村小节开篇，6月12日及人员类别"
+        }
+      ]
+    },
+    {
+      "id": "jizhong-zhangshi-june12-day-scope",
+      "date": "2015-07-19",
+      "description": "《人民日报》整理报道把掌史村事件系于6月12日，并说明在场叙述包括学员和行政后勤人员。报道提供日级节点，逐人名册与到场钟点未载。条目日期为新华网转载日。",
+      "evidence": [
+        {
+          "source_id": "JZ_PEOPLES_DAILY_2015",
+          "locator": "导语及正文6月12日一段"
+        }
+      ]
+    },
+    {
+      "id": "jizhong-family-may1-july1-scope",
+      "date": "2015-07-23",
+      "description": "吕正操家属回忆使用5月1日至7月1日的时段。它与专项研究所列6月20日收束分别展示。地方影响、组织转移和恢复过程还涉及所列时段之外的历史。条目日期采用新华网转载日期。",
+      "evidence": [
+        {
+          "source_id": "JZ_FAMILY_RECOLLECTION_2015",
+          "locator": "第3页，“与日军展开……”小节内所列5月1日至7月1日"
+        }
+      ]
+    },
+    {
+      "id": "jizhong-beituan-may27-survivor-account",
+      "date": "2014-09-03",
+      "description": "新华社2014年采访以5月27日记北疃惨案，记录幸存者李庆祥的经历。所列死难范围包括村民和受伤军人。报道另述当地抗日政府于1942年年底纪念死难者。条目日期为采访转载日，名录及碑文原件待核。",
+      "evidence": [
+        {
+          "source_id": "JZ_BEITUAN_INTERVIEW",
+          "locator": "导语、李庆祥采访、死难人数及1942年年底纪念段"
+        }
+      ]
+    },
+    {
+      "id": "jizhong-beituan-june26-statement-citation",
+      "date": "1942-06-26",
+      "description": "党史知识问答第291问记晋察冀军区司令部于6月26日就北疃惨案发出通电。通电日期与5月27日事发日期分别登记。本条依据公开问答的转述，电文原件与广播或刊发日期待核。",
+      "evidence": [
+        {
+          "source_id": "JZ_BEITUAN_CHRONICLE_Q291",
+          "locator": "第291问，5月27日惨案及6月26日通电所在段"
+        }
+      ]
+    }
+  ],
+  "archive_document_places": {
+    "jizhong-study-may1-june20": [
+      {
+        "name": "冀中",
+        "scope": "文章所述日期和统计涉及的地区。",
+        "source_ids": [
+          "JZ_STUDY_PERIOD"
+        ]
+      }
+    ],
+    "jizhong-party-chronicle-may-june": [
+      {
+        "name": "冀中",
+        "scope": "1942年5至6月汇总条目的地区。",
+        "source_ids": [
+          "JZ_CPC_CHRONICLE"
+        ]
+      }
+    ],
+    "jizhong-may29-june1-transfer-account": [
+      {
+        "name": "冀中",
+        "scope": "回顾所涉组织背景。",
+        "source_ids": [
+          "JZ_PEOPLES_CPPCC_2019"
+        ]
+      }
+    ],
+    "jizhong-zhangshi-june12-retrospective-time": [
+      {
+        "name": "掌史村",
+        "scope": "报道所涉村庄名称。",
+        "source_ids": [
+          "JZ_PEOPLES_CPPCC_2019"
+        ]
+      }
+    ],
+    "jizhong-zhangshi-june12-day-scope": [
+      {
+        "name": "掌史村",
+        "scope": "报道所涉村庄名称。",
+        "source_ids": [
+          "JZ_PEOPLES_DAILY_2015"
+        ]
+      }
+    ],
+    "jizhong-family-may1-july1-scope": [
+      {
+        "name": "冀中",
+        "scope": "家属回忆所述地区。",
+        "source_ids": [
+          "JZ_FAMILY_RECOLLECTION_2015"
+        ]
+      }
+    ],
+    "jizhong-beituan-may27-survivor-account": [
+      {
+        "name": "北疃",
+        "scope": "采访所指村庄与死难者纪念地点。",
+        "source_ids": [
+          "JZ_BEITUAN_INTERVIEW"
+        ]
+      }
+    ],
+    "jizhong-beituan-june26-statement-citation": [
+      {
+        "name": "北疃",
+        "scope": "通电所涉事件的地点。",
+        "source_ids": [
+          "JZ_BEITUAN_CHRONICLE_Q291"
+        ]
+      }
+    ]
+  },
+  "archive_context_links": [
+    {
+      "event_digest": "e0216185ef6e6e1a4d37c77c69aa5d1934a3260f674fcca65a3caecc32eb7ffc",
+      "document_id": "jizhong-study-may1-june20",
+      "source_id": "A25",
+      "document_source_id": "JZ_STUDY_PERIOD",
+      "note": "研究采用5月1日至6月20日。"
+    },
+    {
+      "event_digest": "e0216185ef6e6e1a4d37c77c69aa5d1934a3260f674fcca65a3caecc32eb7ffc",
+      "document_id": "jizhong-party-chronicle-may-june",
+      "source_id": "A25",
+      "document_source_id": "JZ_CPC_CHRONICLE",
+      "note": "大事记采用1942年5—6月汇总。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "e0216185ef6e6e1a4d37c77c69aa5d1934a3260f674fcca65a3caecc32eb7ffc",
+      "document_id": "jizhong-beituan-may27-survivor-account",
+      "source_id": "A25",
+      "document_source_id": "JZ_BEITUAN_INTERVIEW",
+      "note": "同一时期的北疃死难者采访另有日期与范围。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "87019a3f878dd5714ffd7519a2983ec52e4a0868aa4c4530c134bc17f75fc2be",
+      "document_id": "jizhong-may29-june1-transfer-account",
+      "source_id": "A26",
+      "document_source_id": "JZ_PEOPLES_CPPCC_2019",
+      "note": "回顾分列5月29日和6月1日夜。"
+    },
+    {
+      "event_digest": "baec01cc4ef675a8319053edcd41fdab8aed039996ad7e712a553cbafce84315",
+      "document_id": "jizhong-may29-june1-transfer-account",
+      "source_id": "A26",
+      "document_source_id": "JZ_PEOPLES_CPPCC_2019",
+      "note": "6月1日所述事件对象按该来源查阅。"
+    },
+    {
+      "event_digest": "6dcec8d735d535a9480c6ce6143205b8168bc58edd9759276be1dbec595dd54d",
+      "document_id": "jizhong-zhangshi-june12-retrospective-time",
+      "source_id": "A26",
+      "document_source_id": "JZ_PEOPLES_CPPCC_2019",
+      "note": "清晨时刻为报道所列，原记录待核。"
+    },
+    {
+      "event_digest": "6dcec8d735d535a9480c6ce6143205b8168bc58edd9759276be1dbec595dd54d",
+      "document_id": "jizhong-zhangshi-june12-day-scope",
+      "source_id": "A26",
+      "document_source_id": "JZ_PEOPLES_DAILY_2015",
+      "note": "另有整理报道采用日级记述。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "0d2ed37fc015ea847cf4ca96bd90ef67a5415c60b6178d60bffdb15d2823a0b6",
+      "document_id": "jizhong-study-may1-june20",
+      "source_id": "A25",
+      "document_source_id": "JZ_STUDY_PERIOD",
+      "note": "该研究采用6月20日为时段终点。"
+    },
+    {
+      "event_digest": "0d2ed37fc015ea847cf4ca96bd90ef67a5415c60b6178d60bffdb15d2823a0b6",
+      "document_id": "jizhong-family-may1-july1-scope",
+      "source_id": "A25",
+      "document_source_id": "JZ_FAMILY_RECOLLECTION_2015",
+      "note": "家属回忆使用到7月1日的时段。",
+      "relation": "comparison"
+    }
+  ],
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "jizhong-study-may1-june20",
+        "jizhong-party-chronicle-may-june"
+      ],
+      "note": "专项研究约数与5—6月日伪军合计按各自范围查读。",
+      "evidence": [
+        {
+          "document_id": "jizhong-study-may1-june20",
+          "source_id": "JZ_STUDY_PERIOD"
+        },
+        {
+          "document_id": "jizhong-party-chronicle-may-june",
+          "source_id": "JZ_CPC_CHRONICLE"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "jizhong-study-may1-june20",
+        "jizhong-family-may1-july1-scope"
+      ],
+      "note": "6月20日、7月1日分别为不同来源采用的时段边界。",
+      "evidence": [
+        {
+          "document_id": "jizhong-study-may1-june20",
+          "source_id": "JZ_STUDY_PERIOD"
+        },
+        {
+          "document_id": "jizhong-family-may1-july1-scope",
+          "source_id": "JZ_FAMILY_RECOLLECTION_2015"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "jizhong-may29-june1-transfer-account",
+        "jizhong-zhangshi-june12-day-scope"
+      ],
+      "note": "回顾的转移日期与6月12日掌史村记载分别查阅。",
+      "evidence": [
+        {
+          "document_id": "jizhong-may29-june1-transfer-account",
+          "source_id": "JZ_PEOPLES_CPPCC_2019"
+        },
+        {
+          "document_id": "jizhong-zhangshi-june12-day-scope",
+          "source_id": "JZ_PEOPLES_DAILY_2015"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "jizhong-zhangshi-june12-retrospective-time",
+        "jizhong-zhangshi-june12-day-scope"
+      ],
+      "note": "一处记清晨约时，另一处采用日期。",
+      "evidence": [
+        {
+          "document_id": "jizhong-zhangshi-june12-retrospective-time",
+          "source_id": "JZ_PEOPLES_CPPCC_2019"
+        },
+        {
+          "document_id": "jizhong-zhangshi-june12-day-scope",
+          "source_id": "JZ_PEOPLES_DAILY_2015"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "jizhong-beituan-may27-survivor-account",
+        "jizhong-beituan-june26-statement-citation"
+      ],
+      "note": "5月27日惨案、6月26日通电与后世采访发布时间分别登记。",
+      "evidence": [
+        {
+          "document_id": "jizhong-beituan-may27-survivor-account",
+          "source_id": "JZ_BEITUAN_INTERVIEW"
+        },
+        {
+          "document_id": "jizhong-beituan-june26-statement-citation",
+          "source_id": "JZ_BEITUAN_CHRONICLE_Q291"
+        }
+      ]
+    }
+  ],
+  "archive_figures": [
+    {
+      "id": "jz-study-japanese-personnel",
+      "side": "日本",
+      "metric": "研究所列日军出动约数",
+      "value": 17000,
+      "qualifier": "约（人）",
+      "scope": "1942年5月1日至6月20日；《党的文献》文章的日军范围。",
+      "note": "研究所列约数，底册和逐轮单位未核。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "JZ_STUDY_PERIOD",
+          "locator": "第一节所列1942年5月1日至6月20日的段落及其数字"
+        }
+      ]
+    },
+    {
+      "id": "jz-study-region-main-personnel",
+      "side": "中国",
+      "metric": "研究所列冀中军区主力约数",
+      "value": 14000,
+      "qualifier": "约（人）",
+      "scope": "1942年5月1日至6月20日；《党的文献》文章的冀中军区主力范围。",
+      "note": "地方武装及所有机关人员的合计未载。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "JZ_STUDY_PERIOD",
+          "locator": "第一节所列1942年5月1日至6月20日的段落及其数字"
+        }
+      ]
+    },
+    {
+      "id": "jz-chronicle-japanese-and-collaborating",
+      "side": "日伪军",
+      "metric": "大事记所列日伪军合计",
+      "value": 50000,
+      "qualifier": "余人",
+      "scope": "1942年5—6月；大事记的冀中地区日军与伪军合计。",
+      "note": "按大事记所列对象及月级时段查读，逐单位底册和轮次缺载。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "JZ_CPC_CHRONICLE",
+          "locator": "1942年“5月－6月”冀中条目"
+        }
+      ]
+    },
+    {
+      "id": "jz-chronicle-reported-loss",
+      "side": "日伪军",
+      "metric": "大事记所列歼敌概数",
+      "value": 10000,
+      "qualifier": "余人",
+      "scope": "1942年5—6月；大事记的冀中地区月级汇总。",
+      "note": "原文称歼敌，死亡、负伤、被俘等分项未载。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "JZ_CPC_CHRONICLE",
+          "locator": "1942年“5月－6月”冀中条目"
+        }
+      ]
+    },
+    {
+      "id": "jz-beituan-victims-may27",
+      "side": "北疃死难军民",
+      "metric": "采访报道所列遇难人数",
+      "value": 800,
+      "qualifier": "余人",
+      "scope": "1942年5月27日北疃惨案，报道所列村民与受伤军人。",
+      "note": "按死难事件查读，逐人名录未核。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "JZ_BEITUAN_INTERVIEW",
+          "locator": "导语、李庆祥采访及死难人数段"
+        }
+      ]
+    }
+  ],
+  "archive_figure_links": {
+    "jz-study-japanese-personnel": "jizhong-study-may1-june20",
+    "jz-study-region-main-personnel": "jizhong-study-may1-june20",
+    "jz-chronicle-japanese-and-collaborating": "jizhong-party-chronicle-may-june",
+    "jz-chronicle-reported-loss": "jizhong-party-chronicle-may-june",
+    "jz-beituan-victims-may27": "jizhong-beituan-may27-survivor-account"
+  }
+}

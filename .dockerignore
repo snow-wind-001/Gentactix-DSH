@@ -47,3 +47,6 @@ dist-backend
 build-backend
 frontend/node_modules
 .firecrawl
+
+# Local vendor installation, outside the source distribution.
+/afsim-2.9.0-kylin_v10_sp1_x86_64/

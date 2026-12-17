@@ -1,6 +1,7 @@
 """Program-owned simulation clock; pure standard library, no guessed historical dates."""
 import copy
 from datetime import datetime, timedelta
+from decimal import Decimal
 import re
 
 
@@ -20,7 +21,9 @@ def parse_timestamp(value):
         return None
     year, month, day, period, hour, minute, second, cn_minute = match.groups()
     hour = int(hour)
-    if period in ('下午', '傍晚', '晚上', '中午') and hour < 12:
+    if period in ('下午', '傍晚', '晚上', '夜间') and hour < 12:
+        hour += 12
+    elif period == '中午' and 1 <= hour <= 5:
         hour += 12
     if period == '凌晨' and hour == 12:
         hour = 0
@@ -36,8 +39,8 @@ def duration_seconds(label):
         raise ClockViolation('回合跨度须为明确正数，例如15分钟、6小时、1天')
     scales = {'分钟': 60, '分': 60, '小时': 3600, '钟头': 3600, '天': 86400,
               '日': 86400, '星期': 604800, '周': 604800, '个月': 2592000, '月': 2592000}
-    seconds = float(match[1]) * scales[match[2]]
-    if not 0 < seconds <= 315360000 or not seconds.is_integer():
+    seconds = Decimal(match[1]) * scales[match[2]]
+    if not 0 < seconds <= 315360000 or seconds != int(seconds):
         raise ClockViolation('回合跨度须精确到秒且大于零、不超过十年；月按30天计算')
     return int(seconds)
 
@@ -58,6 +61,13 @@ def _label(clock):
         return stamp.strftime('%Y-%m-%d %H:%M:%S' if stamp.second else '%Y-%m-%d %H:%M')
     minutes = clock['elapsed_seconds'] / 60
     return f"{clock['origin_label']} · T+{minutes:g}分钟"
+
+
+def instant(state):
+    """Current absolute instant from the program clock; relative clocks stay unknown."""
+    clock=_clock(state)
+    return (datetime.fromisoformat(clock['origin_iso'])+timedelta(seconds=clock['elapsed_seconds'])
+            if clock['origin_iso'] else None)
 
 
 def initialize(candidate):

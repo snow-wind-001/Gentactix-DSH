@@ -26,11 +26,14 @@ MODEL_FALLBACKS = {
 # 🧰 通用工具
 # ==========================================
 def to_float(value):
-    """安全数值转换：失败返回 None，避免坐标异常把整次推演拖崩。"""
-    try:
-        return float(value)
-    except (TypeError, ValueError):
+    """安全数值转换：失败或非有限数/布尔值返回 None，避免坐标异常把整次推演拖崩。"""
+    if isinstance(value, bool):
         return None
+    try:
+        out = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return out if math.isfinite(out) else None
 
 
 # 海军单位判定关键词（原先在 3 处重复实现，口径易漂移）

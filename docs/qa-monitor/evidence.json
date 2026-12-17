@@ -1,0 +1,956 @@
+{
+ "O1": {
+  "label": "Linux 构建依赖导入 10 项及预检。安装包未验收",
+  "verified": true,
+  "sources": {
+   "tools/build_linux.py": "19bff105b79847abaa3e9a342da1a2949b16685067ec35b5128485b97a9c028d",
+   "tools/appimage_integrity.py": "a470f36b5d58e7c9b8aa82a8ba800587a827df0aff4a35d204a480b2b3cdbe67",
+   "verify_build_dependencies.py": "568163d97eeea4bc9ac14d7478096497b47209b588edc62094c2983d9958c373"
+  },
+  "receipts": {
+   "commercial-2026-12-17/followup-audit/build-verified.log": "9dcef501dc9cb93f31f40b99582a4db7b8f28a1688b26fd16a82a744473ca68e",
+   "commercial-2026-12-17/followup-audit/package-preflight-clean.log": "8c4c8eb12ea1a3a47702e2dcfe8d53a9ab3506d555598033f575338bbe27c5c9",
+   "commercial-2026-12-17/followup-audit/package-preflight-module.log": "8c4c8eb12ea1a3a47702e2dcfe8d53a9ab3506d555598033f575338bbe27c5c9"
+  }
+ },
+ "O4": {
+  "label": "verify_command_recovery 全部 14 项通过。临时存档及模拟模型覆盖导入、冲突、进度、取消和写失败回滚",
+  "verified": true,
+  "sources": {
+   "verify_command_recovery.py": "b838a21b98f38a4a313d653104172afc31ae06168f0b178ac687f0301db257fe",
+   "backend/session_store.py": "81c0bd8d3884f8e6d69ca1b2940f9974309b126941d7b442747bc3da912468db",
+   "verify_command_backend.py": "26696aa3a15cddf02556fdd9662490aee91f74289dbb95fdd8e0f03db7424dbd",
+   "verify_mission_backend.py": "4a0bdb481d7765d11db4c671b86e2493f98a021fcfbee7c7c624a7a1001df05c",
+   "backend/main.py": "5f07a37e8d0b9e37fe32a5e4a7ab36361954425b51a62ec3d9d15683e62c7440",
+   "backend/command_routes.py": "7034e187b0078aac1e567ff20f2c36c81b507e579d841c4b7b68fe6309c28006",
+   "gentactix/state.py": "506b00558da215c5352168f0850cca353c7c31b104980478f3135608a1bfecd0",
+   "gentactix/commands.py": "0c85b9e1c9bd200a4922caaee2c06c5221573df24c19fd2939706e2feb1abe37"
+  },
+  "receipts": {
+   "monitor-20261217-ipv6/command-preview.log": "6ea48af14e61c4f3648b441ae5cb06551176eb2a4d56e64bc70712340eb8c5a6",
+   "monitor-20261217-evidence/recovery-final.log": "35b91cba3c62d6a1791796570037eedd71c3c0607e0fffca59affa7e615a7a83"
+  }
+ },
+ "O5": {
+  "label": "三项前端恢复契约检查",
+  "verified": true,
+  "sources": {
+   "frontend/src/App.vue": "a8135106cb4704a28ec35fdd4ddb2c8c4ce4722dc710ca20e06327fb485b8389",
+   "frontend/src/components/MapView.vue": "922bc496334b5f114b1275220244a4aeb9819a5dce363b0a75bf4c8206dc5f26",
+   "verify_frontend_restore_contract.py": "c826042c79c0e10eae7009d487c67b4332b3582c0152f789b90663920f70f2ea"
+  },
+  "receipts": {
+   "commercial-2026-12-17/session-followup/frontend-contract.log": "7d37813ada177d66f3f41ba43bf2eaa40bdcd31f3c69da77558f0d0a1ca69a30"
+  }
+ },
+ "O6": {
+  "label": "万家岭两个窗口均需人工复核，专项测试已核",
+  "verified": true,
+  "sources": {
+   "verify_campaign_readiness_audit.py": "93c2ece55e408c8896183a0e5a0f9261116840452ee2682141ae879c98d12550",
+   "tools/qa/campaign_readiness_audit.py": "204f5051e78f4010d1f1ad64bae3f039b7e41b58a038658b015c85d435183085"
+  },
+  "receipts": {
+   "commercial-2026-12-17/followup-audit/archival-binding-review.log": "068316d89105132d7c6e93206e4f2b7710783949f59f1739339171bd1f073905",
+   "audit-20261217-offline/logs/verify_campaign_readiness_audit.log": "3d5543b4fbb33a3c43df4b13fff6cdb96afc94456afdcfc33ae877810eb6640e"
+  }
+ },
+ "O7": {
+  "label": "发布边界脚本 455.97 秒，仅限内部教学",
+  "verified": true,
+  "sources": {
+   "verify_release_readiness.py": "264276755a535b5785177cc078ca063e1e339d8fe100e71de893d5ea2ab9d14b",
+   "tools/qa/frontend_periodic_probe.py": "7a9d9e8f8b41ba459346ecfa0d9535e9446dfc852776b5a655902a9a80ab4855",
+   "tools/qa/campaign_readiness_audit.py": "204f5051e78f4010d1f1ad64bae3f039b7e41b58a038658b015c85d435183085",
+   "tools/freeze_replay_sources.py": "436688f60eb375809c0ec57c67925dbb1e9a6885a1297179d57c346bf139c054"
+  },
+  "receipts": {
+   "commercial-2026-12-17/session-followup/release-readiness.log": "bee380fe5f5f1ca52b87e0a946a2187aa9b34f7adc2d8fb939d603d055bf0a19",
+   "audit-20261217-offline/o7-solo/logs/verify_release_readiness.log": "6eae680d229069a5932925c385c611393f7288f42a2b658463d86594bcf18bf2",
+   "audit-20261217-offline/results-o7-solo.json": "e4714aec0b25070672b3ef56d38dc5fb1b8c0e6e92bb868fefc36b5be436e212"
+  }
+ },
+ "O8": {
+  "label": "根目录异常文件已隔离，检查是否再现",
+  "verified": true,
+  "sources": {
+   "-": null
+  },
+  "receipts": {
+   "commercial-2026-12-17/followup-audit/workspace-cleanup.json": "1bf87332f73611c1f1b2bad5e57d19b4d8a2fd2e21b8c1ce4552912f6094d73d",
+   "commercial-2026-12-17/followup-audit/recovered-appimage-file-list.txt": "fbc4c7b806e3cb35f1059bebd873e710f19e7b338c576dd284a48f1c94970fdd"
+  }
+ },
+ "H12": {
+  "label": "固定档案分析及标注写保护、讲解标注保存和锁冲突已测。其他操作的写冲突回滚待核",
+  "verified": false,
+  "sources": {
+   "backend/main.py": "5f07a37e8d0b9e37fe32a5e4a7ab36361954425b51a62ec3d9d15683e62c7440",
+   "backend/plotting_routes.py": "3c8d1b59a7dabfdfe7f7db3c1b188f3117ea922fe51ada3dabe4075ba4cdac5d",
+   "backend/analysis_routes.py": "7bf0e51b630bf1ea4c5a495d929776a1df3d52b38688bc3a862ae745d4f1d295",
+   "backend/session_store.py": "81c0bd8d3884f8e6d69ca1b2940f9974309b126941d7b442747bc3da912468db",
+   "gentactix/military_symbols.py": "38e095d1c42fc6ee844fa93db1b42f42aa99e3337c65438947f7e35b0bcdc7f1",
+   "tools/qa/test_documentary_notes.py": "517da556dd41f002d276a7d410d824d2d7dc44c5b15b7cc32784d91b24d77514"
+  },
+  "receipts": {
+   "monitor-20261217-ipv6/notes/chrome/result.json": "875d3c6d5e9a767b649c3cc9900e0ea0819e9c95cc41e9c4b01562f873810264",
+   "monitor-20261217-ipv6/notes/firefox/result.json": "875d3c6d5e9a767b649c3cc9900e0ea0819e9c95cc41e9c4b01562f873810264",
+   "monitor-20261217-ipv6/notes/webkit/result.json": "875d3c6d5e9a767b649c3cc9900e0ea0819e9c95cc41e9c4b01562f873810264",
+   "monitor-20261217-ipv6/notes-full.log": "3c22100b340ec832879432757a31874a4891de86034c561196293e51efd72240",
+   "monitor-20261217-ipv6/launch-and-storage-final.log": "75b5966fa450ebd6dacac664105f0fd2fb2a785f2239dcd3165e188c0b29a9e9",
+   "monitor-20261217-ipv6/notices-after.log": "794da7ccecd650c0b3bd4f605babc3c69ea49eac1e53cfae61d67e3f0cc4c566"
+  }
+ },
+ "H15": {
+  "label": "通知与双后端档案测试通过，尚缺全路径并发证据",
+  "verified": false,
+  "sources": {
+   "backend/main.py": "5f07a37e8d0b9e37fe32a5e4a7ab36361954425b51a62ec3d9d15683e62c7440",
+   "backend/harness_engine.py": "a1565f2c6cf5cc32ab530bf321ade9d00192deea2efe77ae6b008d3637c13692",
+   "gentactix/notice_buffer.py": "28c6e3b7c4b05b4bd026d712f542b55a5059b7de24f053e478eba9b874fea77c",
+   "backend/command_routes.py": "7034e187b0078aac1e567ff20f2c36c81b507e579d841c4b7b68fe6309c28006",
+   "backend/phase_routes.py": "3ca5be9007f6a12bcdfd0ededf4bafd802668595d2d3b0e07b32915cfa29cfc1"
+  },
+  "receipts": {
+   "monitor-20261217-ipv6/lifecycle-after.log": "e798cb906cee89669b937a583b90128533287ff1e2cea1316312612167204ea7",
+   "monitor-20261217-ipv6/notices-after.log": "794da7ccecd650c0b3bd4f605babc3c69ea49eac1e53cfae61d67e3f0cc4c566",
+   "monitor-20261217-ipv6/concurrency-final.log": "2ce273562361e8f03a7c7a786014159562607c7d739803e3b7fc1e30791312d9"
+  }
+ },
+ "H20": {
+  "label": "Docker 双标签已在最终前端三引擎复测，使用已有 Core 镜像",
+  "verified": true,
+  "sources": {
+   "frontend/src/App.vue": "a8135106cb4704a28ec35fdd4ddb2c8c4ce4722dc710ca20e06327fb485b8389",
+   "docker/container-config.js": "de40d36b8ecec13f9de2a624c0c63e570491de09e0d057fc1e4291c3da5d031e",
+   "docker/qa/browser_resume_storage.mjs": "0921c62892d0e9bfde460ef217bef6dc09932315736db356f17c83171e28269c"
+  },
+  "receipts": {
+   "commercial-2026-12-17/session-followup/docker-final/result.json": "b6fb1581318756765edd15743fbadbd004c38d4c78dbc88c12275b6adf8904e4"
+  }
+ },
+ "H22": {
+  "label": "三个 Streamlit 版本控件通过，回放流程未验收",
+  "verified": false,
+  "sources": {
+   "app.py": "026ce96a0d29b97a40886c9ff521e69e0d2e4bec34a55df5fc4e1c748c6d4736",
+   "gentactix/prompts.py": "bb3569fa6c38d72bab31b7b616a7a339550daaa7e9906738a4dbf204a664814d",
+   "verify_streamlit_width.py": "05aaacc27c56463033195acb3376ea8a5079ffb6d6ba5f005bc5a0fcd2273829"
+  },
+  "receipts": {
+   "commercial-2026-12-17/followup-audit/streamlit140-verified.log": "dfa4b5f46520f06fb39f36bc98a0a61d1a2eddeb32485e34d2e4e2426a45844d",
+   "commercial-2026-12-17/followup-audit/streamlit148-verified.log": "9b11e02894b4b9780ba753e43c8575501ea652e9b7c3a1e99fe8dd84b423776d",
+   "commercial-2026-12-17/followup-audit/streamlit149-verified.log": "7f513ba288603543085e10ccdc478598fdf0015abbdb9a9cf445e3d314a16413"
+  }
+ },
+ "M11": {
+  "label": "并发开档、失败记录已复测，导入编号与存档目录异常见 N13、N14。其他配置和原子写入待核",
+  "verified": false,
+  "sources": {
+   "backend/main.py": "5f07a37e8d0b9e37fe32a5e4a7ab36361954425b51a62ec3d9d15683e62c7440",
+   "backend/extensions.py": "3f73ec33c09e687e64679191f905e743fdb1675a9fa241c68c57b0bf06660fb0",
+   "backend/llm_settings.py": "4ab3d8851e84682f58b90aa8dc7032c127c3258cddaf6d40240cc1559b5f8756",
+   "backend/scenario_builder.py": "97abb9a00f2760f9dad9c40765c13640c32a3e6b9272feb1dbe9585f976b988d"
+  },
+  "receipts": {
+   "monitor-20261217-cancel/launch-and-storage-final.log": "36d142ead4fb80f5c8fb3aa7ac45c9c75bcd86511dd3fa1cead77a5e1a004b70",
+   "monitor-20261217-cancel/progress-after.log": "2731e63f2b2fba5bb52bb7788211948d1c1e411421ec3ea0f2273f8cd317e28e",
+   "monitor-20261217-cancel/peer-final.log": "1e8e68e60dc05e45ebe03b6ebd2c14aa5aa98d85a18636d82fb68f87397a2b83",
+   "monitor-20261217-cancel/lifecycle-final.log": "a3ccb5bdf7fc0856cef9078b517fd68824b822c59fec4a3e7c3fbef63595cb88"
+  }
+ },
+ "M12": {
+  "label": "创建断连、Docker 配置和六面板异步竞态已专项核实。出处文本与链接见 N12。固定史料与讲解导入冲突见 N13。其他格式导入和旧版提交原子性待核",
+  "verified": false,
+  "sources": {
+   "frontend/src/App.vue": "a8135106cb4704a28ec35fdd4ddb2c8c4ce4722dc710ca20e06327fb485b8389",
+   "frontend/src/api.ts": "4206e5147bbf55ebdbf4950032869b223155a66504beec19e0e4f580a182da8f",
+   "docker-compose.yml": "3ba8ac100f00ee7a368b78a5cac8de2a2b9b53c473a8def944a36961ab3f51ae",
+   "backend/llm_settings.py": "4ab3d8851e84682f58b90aa8dc7032c127c3258cddaf6d40240cc1559b5f8756",
+   "frontend/src/components/CausalPanel.vue": "7f10daa4d42621832d1f91e04a37ba99cda12775751a6b539f2413bdcd0c6e6a",
+   "frontend/src/components/MilitaryPlottingPanel.vue": "e6c807b394e56877a1404a2141d4344c5d7754c6a11bed9ddd2c55d67d16ea87",
+   "frontend/src/components/PhaseContinuation.vue": "1c9f703013499c60f1f457c64a2543ddefc9bbfa6e7a02f8ef4506f5791138bf",
+   "frontend/src/components/MissionPanel.vue": "b0e99932215613f1a2742e7b54bc6b09d445a923905e0c2c3e94e3e10675a2cc",
+   "frontend/src/components/ScenarioComposer.vue": "70a6c75d702408466a6b07e4b9c2946be0b53f9eae65478cdc273843a29ddf5a",
+   "frontend/src/components/HistoricalScenarioComposer.vue": "e272bf594073c7d7f363c7af59ff166a041c0a66d3a27576e4b9484e857ca9fc",
+   "frontend/src/panelActivity.ts": "05cf3209022133233b30505c37153e66bcb8d71367673aec4d9ea5fde6de6992",
+   "tools/qa/panel_isolation_browser.js": "149673bbf0c2a1fb767186f689c96cdc577a7736b4a72a80ffb2d4ed0d30b4e7",
+   "frontend/src/historicalSourceLinks.ts": "edfe5ced16d543aa21307b30ebf1834dccf5edf127f1acfeb35e3a957b8daa24",
+   "frontend/src/components/HistoricalSourceLink.vue": "06b3d3c4216c669f490e0334c61028359c6f766c92922414b1f73e3650da3e60",
+   "gentactix/viz.py": "222f7c3d0328af4e5e22bf1705f9be9d2a3a0a7bfd1505c6f73a8fd6f8e3c0e1",
+   "gentactix/battlefield_viz.py": "1442821cf9c8577bc2a523265d4c3e219c5237f5eea6cda76dfc0ff9156772be",
+   "frontend/electron/main.cjs": "0fa47b19fa46e02fa321eeaed8b892bb7434751c4ae25fdea1a4c0cdefe9db39",
+   "app.py": "026ce96a0d29b97a40886c9ff521e69e0d2e4bec34a55df5fc4e1c748c6d4736",
+   "frontend/src/components/ImportSession.vue": "9eb47b3019e140d3f9eef2aef9b3ed804778fb1e933fd0d74e750b250876ec66"
+  },
+  "receipts": {
+   "commercial-2026-12-17/session-followup/docker-default-after.log": "69709f4e85aa310f802afce233648d514455e3353d048ea8f07172090f097e68",
+   "commercial-2026-12-17/session-followup/settings-after.log": "89b9fbbdae1cad4409273e15ef793c88bc2d361098ab3f91ca81eb55e638fc2f",
+   "monitor-20261217-links/legacy-after/chrome/result.json": "05b3e65f3f762e579afd3875419886fcc3c0837184ac98be902f2487b315eabe",
+   "monitor-20261217-links/legacy-after/firefox/result.json": "05b3e65f3f762e579afd3875419886fcc3c0837184ac98be902f2487b315eabe",
+   "monitor-20261217-links/legacy-after/webkit/result.json": "05b3e65f3f762e579afd3875419886fcc3c0837184ac98be902f2487b315eabe",
+   "monitor-20261217-ipv6/links/chrome/result.json": "dc394c35436f500e7e66024e3053009ba1c50e0c6187f655f146e7ac60768018",
+   "monitor-20261217-ipv6/links/firefox/result.json": "dc394c35436f500e7e66024e3053009ba1c50e0c6187f655f146e7ac60768018",
+   "monitor-20261217-ipv6/links/webkit/result.json": "dc394c35436f500e7e66024e3053009ba1c50e0c6187f655f146e7ac60768018",
+   "monitor-20261217-ipv6/create-chrome.json": "a2024089c80b7837e32f2782d56798a93c6191287785c05a8b539cb225086513",
+   "monitor-20261217-ipv6/create-firefox.json": "a2024089c80b7837e32f2782d56798a93c6191287785c05a8b539cb225086513",
+   "monitor-20261217-ipv6/create-webkit.json": "a2024089c80b7837e32f2782d56798a93c6191287785c05a8b539cb225086513",
+   "monitor-20261217-ipv6/browser-v3/chrome/fixed/result.json": "aae01cc85765ce58530e5fe3ab14bbfdabe3723c9139c15364a7ab49be9f986b",
+   "monitor-20261217-ipv6/browser-v3/chrome/commentary/result.json": "aae01cc85765ce58530e5fe3ab14bbfdabe3723c9139c15364a7ab49be9f986b",
+   "monitor-20261217-ipv6/browser-v3/firefox/fixed/result.json": "aae01cc85765ce58530e5fe3ab14bbfdabe3723c9139c15364a7ab49be9f986b",
+   "monitor-20261217-ipv6/browser-v3/firefox/commentary/result.json": "aae01cc85765ce58530e5fe3ab14bbfdabe3723c9139c15364a7ab49be9f986b",
+   "monitor-20261217-ipv6/browser-v3/webkit/fixed/result.json": "aae01cc85765ce58530e5fe3ab14bbfdabe3723c9139c15364a7ab49be9f986b",
+   "monitor-20261217-ipv6/browser-v3/webkit/commentary/result.json": "aae01cc85765ce58530e5fe3ab14bbfdabe3723c9139c15364a7ab49be9f986b",
+   "monitor-20261217-cancel/panels/chrome/result.json": "f7d8223ec30afa91ff82a0286d007aae58bb55632269838f03f586e0f73d91c4",
+   "monitor-20261217-cancel/panels/firefox/result.json": "f7d8223ec30afa91ff82a0286d007aae58bb55632269838f03f586e0f73d91c4",
+   "monitor-20261217-cancel/panels/webkit/result.json": "f7d8223ec30afa91ff82a0286d007aae58bb55632269838f03f586e0f73d91c4",
+   "monitor-20261217-cancel/ui-final/chrome/result.json": "5514a732c7c52316615f6c41a909a199d9c3298f0172e8d3af8cdefacb2324da",
+   "monitor-20261217-cancel/ui-final/firefox/result.json": "5514a732c7c52316615f6c41a909a199d9c3298f0172e8d3af8cdefacb2324da",
+   "monitor-20261217-cancel/ui-final/webkit/result.json": "5514a732c7c52316615f6c41a909a199d9c3298f0172e8d3af8cdefacb2324da",
+   "monitor-20261217-cancel/types-final.log": "c9614bff6d32430caa21e1e7466a5517dbedfe9d11cbf6b73036dcd026455260",
+   "monitor-20261217-cancel/build.log": "d6fb77fdefc200eeb39595f24024e8fc3cc6964fbbe646b25e81928b216256f0"
+  },
+  "reproductions": {
+   "commercial-2026-12-17/session-followup/docker-default-before.log": "d6d004f589697dd616805221ac56db396a89b8ef07d89c3b3b21a83dcac944b7"
+  }
+ },
+ "L01": {
+  "label": "0.07 小时等于 252 秒",
+  "verified": true,
+  "sources": {
+   "gentactix/sim_clock.py": "a26b0091866236aa1806b56fc13f2d57360c30e2a5820bfb6e1fbe9522410a56"
+  },
+  "receipts": {
+   "commercial-2026-12-17/session-followup/clock.log": "5384a18aada2b04609023ce4a3842703d018e8c15d2586a0e2f5a8ca8fea163c"
+  }
+ },
+ "L02": {
+  "label": "中午 11 时、夜间 10 时解析正确",
+  "verified": true,
+  "sources": {
+   "gentactix/sim_clock.py": "a26b0091866236aa1806b56fc13f2d57360c30e2a5820bfb6e1fbe9522410a56"
+  },
+  "receipts": {
+   "commercial-2026-12-17/session-followup/clock.log": "5384a18aada2b04609023ce4a3842703d018e8c15d2586a0e2f5a8ca8fea163c"
+  }
+ },
+ "L06": {
+  "label": "分页截断文书关联数字及统计时段，6 项通过",
+  "verified": true,
+  "sources": {
+   "gentactix/history_replay.py": "feb92c734e1a0f209842b4e922597256b220c07cfde5e265812a335006a0e05c",
+   "verify_history_commentary.py": "c09203743eae022d2c5f74437ea187956bf75512a16673797055b98a543913b4"
+  },
+  "receipts": {
+   "commercial-2026-12-17/session-followup/document-after.log": "cb0e14aea449604b0d17249fb87ea448030501bbdc10d20e4e86a964f052bef7"
+  },
+  "reproductions": {
+   "commercial-2026-12-17/session-followup/document-before.log": "bffef5557d00af116e94addbc99cc4b2e731cee87f1365f77eb4ad18073e6870"
+  }
+ },
+ "N1": {
+  "label": "并发创建讲解档案，内存与磁盘共四种情况",
+  "verified": true,
+  "sources": {
+   "backend/main.py": "5f07a37e8d0b9e37fe32a5e4a7ab36361954425b51a62ec3d9d15683e62c7440",
+   "verify_history_commentary.py": "c09203743eae022d2c5f74437ea187956bf75512a16673797055b98a543913b4"
+  },
+  "receipts": {
+   "monitor-20261217-ipv6/launch-and-storage-final.log": "75b5966fa450ebd6dacac664105f0fd2fb2a785f2239dcd3165e188c0b29a9e9"
+  },
+  "reproductions": {
+   "commercial-2026-12-17/session-followup/launch-before.log": "655705bd34a63c65692a7e377f82fed8254405667736a9b1494b4fe2ad3d7f15"
+  }
+ },
+ "N2": {
+  "label": "并发读取、失败请求和迟到回调的告警隔离",
+  "verified": true,
+  "sources": {
+   "backend/main.py": "5f07a37e8d0b9e37fe32a5e4a7ab36361954425b51a62ec3d9d15683e62c7440",
+   "backend/harness_engine.py": "a1565f2c6cf5cc32ab530bf321ade9d00192deea2efe77ae6b008d3637c13692",
+   "gentactix/notice_buffer.py": "28c6e3b7c4b05b4bd026d712f542b55a5059b7de24f053e478eba9b874fea77c",
+   "gentactix/geo.py": "d23723420791f3b0b9cbe3010fc20260e06cdfd5a39072be26443fa3fd1b9ce3",
+   "verify_archive_storage_reconnect.py": "e2caf9e1d86051f0223151389f9df8db0622eca750e7902c40df2e8543e93eb2"
+  },
+  "receipts": {
+   "monitor-20261217-evidence/notices-final.log": "722dcfe64d10e9a30b04da4948117e2de3a288f8bf43ae66849e35c87bf6fe62"
+  },
+  "reproductions": {
+   "commercial-2026-12-17/session-followup/notices-before.log": "d2ccd9a364378575ef048764f3ece4c323d027981b40987b2dfbf03fca6e1a7f"
+  }
+ },
+ "N3": {
+  "label": "保存失败即时警告，写锁冲突保留初始失败原因",
+  "verified": true,
+  "sources": {
+   "backend/main.py": "5f07a37e8d0b9e37fe32a5e4a7ab36361954425b51a62ec3d9d15683e62c7440",
+   "backend/extensions.py": "3f73ec33c09e687e64679191f905e743fdb1675a9fa241c68c57b0bf06660fb0",
+   "verify_archive_storage_reconnect.py": "e2caf9e1d86051f0223151389f9df8db0622eca750e7902c40df2e8543e93eb2",
+   "verify_operation_progress.py": "7d7b4c2d7ebde9f00d3d9307c10ee74c785e4a31f010404b8f16775281ca7e63"
+  },
+  "receipts": {
+   "monitor-20261217-ipv6/progress-after.log": "a54a43e404ccca6f69a4aba8ff6bee4abb19d2c0e5dde7b568d3ec3241c2c9d1",
+   "monitor-20261217-ipv6/notices-after.log": "794da7ccecd650c0b3bd4f605babc3c69ea49eac1e53cfae61d67e3f0cc4c566"
+  },
+  "reproductions": {
+   "commercial-2026-12-17/session-followup/failure-checkpoint-before.log": "ed2f8845243b94b53eb24e6d439b4008e13e5a09bf1ee2b9c766f1f93f868350"
+  }
+ },
+ "N4": {
+  "label": "讲解翻页丢回执、未送达及旧窗口恢复",
+  "verified": true,
+  "sources": {
+   "frontend/src/App.vue": "a8135106cb4704a28ec35fdd4ddb2c8c4ce4722dc710ca20e06327fb485b8389",
+   "frontend/src/api.ts": "4206e5147bbf55ebdbf4950032869b223155a66504beec19e0e4f580a182da8f",
+   "backend/main.py": "5f07a37e8d0b9e37fe32a5e4a7ab36361954425b51a62ec3d9d15683e62c7440",
+   "tools/qa/document_commentary_receipt_browser.js": "5c07a8298ade97d82c2832222fe90f5f5b499c988c3f18019e798d1fa34f3cc9"
+  },
+  "receipts": {
+   "monitor-20261217-ipv6/receipt-v3/result.json": "c81e8a874250a7d410750a3068bc35a1653b0e4c4620ac1d713b163970f2204b"
+  }
+ },
+ "N5": {
+  "label": "双后端共享讲解档案并发 6 项",
+  "verified": true,
+  "sources": {
+   "backend/main.py": "5f07a37e8d0b9e37fe32a5e4a7ab36361954425b51a62ec3d9d15683e62c7440",
+   "backend/session_store.py": "81c0bd8d3884f8e6d69ca1b2940f9974309b126941d7b442747bc3da912468db",
+   "verify_documentary_concurrency.py": "72fd9d1eded18940f7989929f2149c72f3cb741e706cbaf8a6a089f89f30f257"
+  },
+  "receipts": {
+   "monitor-20261217-ipv6/concurrency-final.log": "2ce273562361e8f03a7c7a786014159562607c7d739803e3b7fc1e30791312d9"
+  }
+ },
+ "N6": {
+  "label": "普通创建和初始化断连、错档、超时，三个浏览器模拟传输",
+  "verified": true,
+  "sources": {
+   "frontend/src/App.vue": "a8135106cb4704a28ec35fdd4ddb2c8c4ce4722dc710ca20e06327fb485b8389",
+   "frontend/src/api.ts": "4206e5147bbf55ebdbf4950032869b223155a66504beec19e0e4f580a182da8f",
+   "tools/qa/session_disconnect_browser.js": "eb7d7ef4000ae71edcd45b4b15b2b62bb3b3ef7eec5e4a1a8a9cd9914cad3330"
+  },
+  "receipts": {
+   "monitor-20261217-ipv6/create-chrome.json": "a2024089c80b7837e32f2782d56798a93c6191287785c05a8b539cb225086513",
+   "monitor-20261217-ipv6/create-firefox.json": "a2024089c80b7837e32f2782d56798a93c6191287785c05a8b539cb225086513",
+   "monitor-20261217-ipv6/create-webkit.json": "a2024089c80b7837e32f2782d56798a93c6191287785c05a8b539cb225086513"
+  },
+  "reproductions": {
+   "commercial-2026-12-17/session-followup/create-before.json": "105b6d2b011c644200fb5045aeeca92d81f6664dc5f998c698ba2adac42d0ef9"
+  }
+ },
+ "N7": {
+  "label": "Linux 源码桌面强退讲解后端再重连，两种场景",
+  "verified": true,
+  "sources": {
+   "frontend/src/App.vue": "a8135106cb4704a28ec35fdd4ddb2c8c4ce4722dc710ca20e06327fb485b8389",
+   "backend/main.py": "5f07a37e8d0b9e37fe32a5e4a7ab36361954425b51a62ec3d9d15683e62c7440",
+   "tools/qa/desktop_documentary_backend_reconnect.mjs": "2691728420207a5c49cb43b0843b805c063b6b742d3144b75f503faeefc9a3d1"
+  },
+  "receipts": {
+   "monitor-20261217-ipv6/desktop-reconnect-v3/result.json": "950c624952150c8d09730aa10e92886db152adc1a1bdc704b24e32aed1d99c1e",
+   "monitor-20261217-ipv6/desktop-identity-v3/result.json": "d9e6c2385b9a6d7ae7879cd55933feea031455636366967199cfb4083ee6f1e1"
+  }
+ },
+ "M10": {
+  "label": "临时会话清理及原生停止、异常退出后子进程消失已测。规划中断和长时间资源占用待核",
+  "verified": false,
+  "sources": {
+   "backend/harness_engine.py": "a1565f2c6cf5cc32ab530bf321ade9d00192deea2efe77ae6b008d3637c13692",
+   "backend/runtime_bridge.py": "90ca473ec2543a18916761a88a2804a92e9e13081791cac657daeee494826fd7",
+   "backend/unit_planning.py": "2c518112548aeb5fef28e3c17b434090c8683a9e4422fe20774016d26290af80",
+   "verify_harness_engine.py": "f75f1524d61629b436feefb53275263bbf9a0e6138fcbd9767cb0c9467667877",
+   "tools/qa/campus_shuttle.py": "34d4440097f6e5deef41949a5ee51dd171059e62ecd6cd472a5064d794a759bb",
+   "tools/qa/campus_readback.py": "f293755aa2aa69bd025002a3e445790a8e1fb1d83625f021bb5749add1aef6c0"
+  },
+  "receipts": {
+   "monitor-20261217-0800/lifecycle-after.log": "2073ce655c7c46c5aa2f7e5018ba1f677e951cb1bcb9f77ba2e5a211775fca9d",
+   "monitor-20261217-shuttle/lifecycle/result.json": "2b97b65080f805049e90faa8c58c7b1a581bc98b6c74c43648fe8f7c33655988",
+   "monitor-20261217-shuttle/readback/result.json": "564831d9c01af2a4fc2889443f8843518184e62c3cb7ea21a9499d9a2fb1073a"
+  },
+  "reproductions": {
+   "commercial-2026-12-17/session-followup/lifecycle-before.log": "c8d6bce26b99c7ea30741951f17cf635288b221b0dcd9e3e73bdf7fe795610bf"
+  }
+ },
+ "N8": {
+  "label": "插件临时会话释放异常导致重复响应及 Node 退出，初始化失败遗留句柄。本地 HTTP 和模拟注册表 9 组通过，含 50 次连续释放",
+  "verified": true,
+  "sources": {
+   "plugins/dsh-gentactix/index.mjs": "a63da68388c6021b395f5ce9fd1d8bdcd18927f2be7c71caa8bf830fd6618974",
+   "plugins/dsh-gentactix/tool-visibility.mjs": "45863c368b13a02872af6e3c9b98f14b047896764ccf1d5f47242b692f0c2abc",
+   "plugins/dsh-gentactix/bridge-json.mjs": "3ef6354279e0c25ba5cbd077f2d98dc28c6d5b1bf7f34e4c3e1b21b7d304c437",
+   "tools/qa/plugin_cleanup.mjs": "33a2c478b34ad4111845902cabc59cfba4b93185c381bfefa782ff8474cc91ce"
+  },
+  "receipts": {
+   "monitor-20261217-storage/plugin.log": "7defa868b6c1ff0ece19e2898f7511508c8288118268dcab594b8facba84b897"
+  },
+  "reproductions": {
+   "monitor-20261217-0800/plugin-before.log": "9fc377b6a27323065cc4843139ecb1f4b2bfcbd518be9d5544dfe7dcea980486",
+   "monitor-20261217-0800/plugin-retry-before.log": "4555a60463b0e98a71e039359cd93e64d82aff994ef5a28713ed4ff863f19aa5"
+  }
+ },
+ "N9": {
+  "label": "监测器误受理无结果和格式异常的回执，统一回执移除告警曾丢失。28 项隔离测试通过",
+  "verified": true,
+  "sources": {
+   "tools/qa/defect_monitor.py": "7b489660b52b7e17459825540e848420ab26bddd264eced0c7dd93bc7cdb173c",
+   "tools/qa/test_defect_monitor.py": "1a6b321dd57902430fa77be702afc3f9625c1b247b2c3a39e51d5d29195a829b"
+  },
+  "receipts": {
+   "monitor-20261217-evidence/monitor.log": "5efbc7bd23e52043cf4ccb88ead524109e0710af2564cb6f24a700617338179c"
+  },
+  "reproductions": {
+   "monitor-20261217-0800/monitor-before.log": "8de244d0df2d0fed822020ed37be9a063c1f35d5d30e15f3ecd04ec52490204b",
+   "monitor-20261217-links/monitor-before.log": "aebe9f3642fd7ce4f2dec5a6d0fd68b36fa24bfa6ece934dc803408475443210",
+   "monitor-20261217-import/monitor-before.log": "d1e0d2162e9db5dc956bcb5cf8d19f692c0ad717c9fb057be5c827fee8648833",
+   "monitor-20261217-import/typecheck-initial.log": "96a134f4007555a2c8a71f80156e3c3eb9f3313741227fb9d7bd3671d0faf6f0",
+   "monitor-20261217-import/browser-before/chrome/fixed/browser.log": "9197a34a25f6f29fbb8390f2cd7fa1b09dff24282a1f8dab1b724df2075c90ff",
+   "monitor-20261217-dates/monitor-before.log": "e71c982f1c56bccfc5a32aab728800c41f30c34534486a0a0f3c84430eaaef28",
+   "monitor-20261217-evidence/monitor-before.log": "a54349d69b4c41afb1322e7b39ff9e0737344c0ae1cd653639ea1f71b8a6236a"
+  }
+ },
+ "L07": {
+  "label": "本机 JSON 双向收发按 UTF-8 字节校验，控制请求 400 万、回调 200 万。已测上限、超 1 字节、中文分块与非法编码",
+  "verified": true,
+  "sources": {
+   "backend/runtime_bridge.py": "90ca473ec2543a18916761a88a2804a92e9e13081791cac657daeee494826fd7",
+   "plugins/dsh-gentactix/index.mjs": "a63da68388c6021b395f5ce9fd1d8bdcd18927f2be7c71caa8bf830fd6618974",
+   "plugins/dsh-gentactix/bridge-json.mjs": "3ef6354279e0c25ba5cbd077f2d98dc28c6d5b1bf7f34e4c3e1b21b7d304c437",
+   "tools/qa/bridge_payloads.mjs": "60ce079bad0672bd8e4bf7036ba88f6b833421b191623dc1197255de8a08b0fe",
+   "tools/qa/test_bridge_payloads.py": "b722bfd1e194e1ae8de99e77001b844535d2948ff2d8d1149729aa60333b9e53"
+  },
+  "receipts": {
+   "monitor-20261217-0800/bridge-after.log": "9949444cee9d5eea57a35750546abb427186e3f238669b09d3efb7e5d21fae90"
+  },
+  "reproductions": {
+   "monitor-20261217-0800/bridge-before.log": "d75685980603ea8420f76fd4b62649bd37b7c18972fbc53da9d00ba602066757"
+  }
+ },
+ "H19": {
+  "label": "额外事件日志默认关闭并已实测。原有记录保留。临时会话清理见 N8，诊断与日志见 N15。长期资源占用与其余代码生成问题未验收",
+  "verified": false,
+  "sources": {
+   "tools/qa/empty_clock_logs.py": "664611961c4f21b3421efbf0a83ea52b2a9ec1d157f0b4697f4f84fca5c47500",
+   "backend/afsim_world.py": "f3bec65b6a938ce614b2a04d3515c2cfd2facfec0266d8199ab27748bb163858",
+   "plugins/dsh-gentactix/index.mjs": "a63da68388c6021b395f5ce9fd1d8bdcd18927f2be7c71caa8bf830fd6618974",
+   "plugins/dsh-gentactix/tool-visibility.mjs": "45863c368b13a02872af6e3c9b98f14b047896764ccf1d5f47242b692f0c2abc",
+   "tools/qa/plugin_cleanup.mjs": "33a2c478b34ad4111845902cabc59cfba4b93185c381bfefa782ff8474cc91ce"
+  },
+  "receipts": {
+   "monitor-20261217-storage/plugin.log": "7defa868b6c1ff0ece19e2898f7511508c8288118268dcab594b8facba84b897",
+   "monitor-20261217-storage/clock-final/result.json": "a409894979b7ec3256e482c4936a0030811877c9ff760d441563e08b2818cfbf",
+   "monitor-20261217-storage/diagnostics-final.log": "297ea65bb63d1a6e880efc55fd499ff1120e66791c5d843f773d7c3b6fd99fd2"
+  }
+ },
+ "N10": {
+  "label": "六面板曾串档提交、遗留旧内容、锁死按钮或丢失手稿。三种浏览器各 23 个隔离场景通过，使用受控接口回复",
+  "verified": true,
+  "sources": {
+   "frontend/src/components/CausalPanel.vue": "7f10daa4d42621832d1f91e04a37ba99cda12775751a6b539f2413bdcd0c6e6a",
+   "frontend/src/components/MilitaryPlottingPanel.vue": "e6c807b394e56877a1404a2141d4344c5d7754c6a11bed9ddd2c55d67d16ea87",
+   "frontend/src/components/PhaseContinuation.vue": "1c9f703013499c60f1f457c64a2543ddefc9bbfa6e7a02f8ef4506f5791138bf",
+   "frontend/src/components/MissionPanel.vue": "b0e99932215613f1a2742e7b54bc6b09d445a923905e0c2c3e94e3e10675a2cc",
+   "frontend/src/components/ScenarioComposer.vue": "70a6c75d702408466a6b07e4b9c2946be0b53f9eae65478cdc273843a29ddf5a",
+   "frontend/src/components/HistoricalScenarioComposer.vue": "e272bf594073c7d7f363c7af59ff166a041c0a66d3a27576e4b9484e857ca9fc",
+   "frontend/src/panelActivity.ts": "05cf3209022133233b30505c37153e66bcb8d71367673aec4d9ea5fde6de6992",
+   "tools/qa/panel_isolation_browser.js": "149673bbf0c2a1fb767186f689c96cdc577a7736b4a72a80ffb2d4ed0d30b4e7"
+  },
+  "receipts": {
+   "monitor-20261217-cancel/panels/chrome/result.json": "f7d8223ec30afa91ff82a0286d007aae58bb55632269838f03f586e0f73d91c4",
+   "monitor-20261217-cancel/panels/firefox/result.json": "f7d8223ec30afa91ff82a0286d007aae58bb55632269838f03f586e0f73d91c4",
+   "monitor-20261217-cancel/panels/webkit/result.json": "f7d8223ec30afa91ff82a0286d007aae58bb55632269838f03f586e0f73d91c4",
+   "monitor-20261217-cancel/types-final.log": "c9614bff6d32430caa21e1e7466a5517dbedfe9d11cbf6b73036dcd026455260",
+   "monitor-20261217-cancel/build.log": "d6fb77fdefc200eeb39595f24024e8fc3cc6964fbbe646b25e81928b216256f0"
+  },
+  "reproductions": {
+   "monitor-20261217-panels/before/result.json": "c00644f0b6262a0b2f9798a586f27be08ab4ccecbbbaf09471256aae9401ce43",
+   "monitor-20261217-panels/composer-before/result.json": "aa7ad7ecb69229440193beb137cdb6066f396540e76294883e89ab50cf709377",
+   "monitor-20261217-panels/refresh-before/result.json": "6943c532c58410bb8a039fed328d05e530dd90c99962b5852c63b829d893d357",
+   "monitor-20261217-panels/select-before/result.json": "7b5205ce6810259ce765bad9372e807f4143eb3fe340a684389c7cec00513862"
+  }
+ },
+ "N11": {
+  "label": "讲解档案同编号重导后拒绝旧标注、跨进程读取更新、写锁与落盘失败保护。5 组后端专项及三浏览器双标签页通过",
+  "verified": true,
+  "sources": {
+   "backend/main.py": "5f07a37e8d0b9e37fe32a5e4a7ab36361954425b51a62ec3d9d15683e62c7440",
+   "backend/plotting_routes.py": "3c8d1b59a7dabfdfe7f7db3c1b188f3117ea922fe51ada3dabe4075ba4cdac5d",
+   "backend/session_store.py": "81c0bd8d3884f8e6d69ca1b2940f9974309b126941d7b442747bc3da912468db",
+   "gentactix/military_symbols.py": "38e095d1c42fc6ee844fa93db1b42f42aa99e3337c65438947f7e35b0bcdc7f1",
+   "frontend/src/api.ts": "4206e5147bbf55ebdbf4950032869b223155a66504beec19e0e4f580a182da8f",
+   "frontend/src/components/MilitaryPlottingPanel.vue": "e6c807b394e56877a1404a2141d4344c5d7754c6a11bed9ddd2c55d67d16ea87",
+   "frontend/src/panelActivity.ts": "05cf3209022133233b30505c37153e66bcb8d71367673aec4d9ea5fde6de6992",
+   "tools/qa/test_documentary_notes.py": "517da556dd41f002d276a7d410d824d2d7dc44c5b15b7cc32784d91b24d77514",
+   "tools/qa/documentary_notes_browser.py": "ba5eb10ebb12e2f5c86c7e1fd6a4a3be4de94196528310aa82f821d6d3ed4c62",
+   "tools/qa/documentary_notes_browser.js": "7078d59d70cb38d9aa97193fa59a24baf31d781d80f7e2d3c76935d3e0f173ad",
+   "tools/qa/document_commentary_receipt.py": "a69d30c2991ff9153ee2a4a82e4890d450f3eef7c67b99b6c588ae7667b54bb9",
+   "verify_documentary_concurrency.py": "72fd9d1eded18940f7989929f2149c72f3cb741e706cbaf8a6a089f89f30f257"
+  },
+  "receipts": {
+   "monitor-20261217-ipv6/notes/chrome/result.json": "875d3c6d5e9a767b649c3cc9900e0ea0819e9c95cc41e9c4b01562f873810264",
+   "monitor-20261217-ipv6/notes/firefox/result.json": "875d3c6d5e9a767b649c3cc9900e0ea0819e9c95cc41e9c4b01562f873810264",
+   "monitor-20261217-ipv6/notes/webkit/result.json": "875d3c6d5e9a767b649c3cc9900e0ea0819e9c95cc41e9c4b01562f873810264",
+   "monitor-20261217-ipv6/notes-full.log": "3c22100b340ec832879432757a31874a4891de86034c561196293e51efd72240"
+  },
+  "reproductions": {
+   "monitor-20261217-panels/notes-before.log": "8dfda99d3f502102edab581edc8192aab906e5da9d08d143bf71d15255cefa09",
+   "monitor-20261217-panels/paired-notes-2/chrome/result.json": "5c5499b5467c2059e059c227897f8c751b9d840dd941c94c1bb3d4083681d5a5",
+   "monitor-20261217-panels/paired-notes-3/chrome/result.json": "948beb6de4c6bed41fd1542837ed9025000aefefeaaf418126ecbbe6504a22ed"
+  }
+ },
+ "L08": {
+  "label": "Electron 主进程与预加载脚本端口判定统一。9 组有效输入、12 组无效输入及 Linux 源码桌面两次重连通过",
+  "verified": true,
+  "sources": {
+   "frontend/electron/preload.cjs": "3a44bddf4e7766e92d3fe46b431a74f47720f63e8cf8dae584277572f5e16f1f",
+   "frontend/electron/main.cjs": "0fa47b19fa46e02fa321eeaed8b892bb7434751c4ae25fdea1a4c0cdefe9db39",
+   "tools/qa/desktop_link_boundary.mjs": "dd75ddf99859aab2708cbf15c6be8a47ca9ceb3ecbfcbed3e0271475596c1ef9",
+   "tools/qa/desktop_documentary_backend_reconnect.mjs": "2691728420207a5c49cb43b0843b805c063b6b742d3144b75f503faeefc9a3d1"
+  },
+  "receipts": {
+   "monitor-20261217-links/desktop-after.log": "9010fd74b5f85642ef1568ae9375ec5b4016711b70143b8bcf2656ec43c08e08",
+   "monitor-20261217-links/host-contracts.log": "2b92fb63145fc5f16cd9be2886af542dff3f02623e55ded367276a79b651c8c9",
+   "monitor-20261217-links/desktop-reconnect-v2/result.json": "4768a6daba35394e75d61faa50eec55c2a4234c8f0750c8ee632b5d1863f9027",
+   "monitor-20261217-links/desktop-identity-v2/result.json": "98c07f2cfb480caa7805ada155a0d625133901635ec798d2ffdb2855b1723084"
+  },
+  "reproductions": {
+   "monitor-20261217-links/desktop-before.log": "5ea3e2f8615a682d4c899f7828ba34154b2657b23683eb1febd8bafee0a2dec6"
+  }
+ },
+ "L09": {
+  "label": "从 IPv4 页面跨端口直连 [::1] 在三种浏览器仍被拦截。同源恢复与重启续读见 N16。代理环境下 Firefox 同源也曾失败，尚未复验",
+  "verified": false,
+  "sources": {
+   "frontend/index.html": "7d6f978c881e6f03bdf767219c8d7ef0930f7a8736698ff51dc6250f4905dde9",
+   "frontend/public/startup-reload.js": "98d7af34151fd95a1b2acdae0989a9c8d9d12aa747a92c73985be20bb8184ced",
+   "tools/qa/source_link_browser.py": "a9176464523d9222442ea158fff803892a2c215aede48443d97d797e9bd34ca8",
+   "tools/qa/source_link_browser.js": "34953c9d5e331df0ab2167fada6ec316bd914d3a95afa7fdfc09241b7e15f30a"
+  },
+  "receipts": {
+   "monitor-20261217-ipv6/links/chrome/result.json": "dc394c35436f500e7e66024e3053009ba1c50e0c6187f655f146e7ac60768018",
+   "monitor-20261217-ipv6/links/firefox/result.json": "dc394c35436f500e7e66024e3053009ba1c50e0c6187f655f146e7ac60768018",
+   "monitor-20261217-ipv6/links/webkit/result.json": "dc394c35436f500e7e66024e3053009ba1c50e0c6187f655f146e7ac60768018"
+  },
+  "reproductions": {
+   "monitor-20261217-links/warning-before/chrome/result.json": "ec74d0c015ed9841ba59a3abb5cc154d69b792b22a3b7378d3248663ce327426",
+   "monitor-20261217-links/warning-before/firefox/result.json": "ec74d0c015ed9841ba59a3abb5cc154d69b792b22a3b7378d3248663ce327426",
+   "monitor-20261217-links/warning-before/webkit/result.json": "ec74d0c015ed9841ba59a3abb5cc154d69b792b22a3b7378d3248663ce327426",
+   "monitor-20261217-links/real/firefox/result.json": "8d5e08d951404ae2e890fd8d2f9221a233efddb8e756d06bb6287e53b2165a89"
+  }
+ },
+ "N12": {
+  "label": "出处误生成链接、旧版弹窗丢字或报错。三种浏览器各 14 组引用和 2 组弹窗通过。桌面外链反馈用系统接口替身验证",
+  "verified": true,
+  "sources": {
+   "frontend/src/historicalSourceLinks.ts": "edfe5ced16d543aa21307b30ebf1834dccf5edf127f1acfeb35e3a957b8daa24",
+   "frontend/src/components/HistoricalSourceLink.vue": "06b3d3c4216c669f490e0334c61028359c6f766c92922414b1f73e3650da3e60",
+   "frontend/electron/main.cjs": "0fa47b19fa46e02fa321eeaed8b892bb7434751c4ae25fdea1a4c0cdefe9db39",
+   "gentactix/viz.py": "222f7c3d0328af4e5e22bf1705f9be9d2a3a0a7bfd1505c6f73a8fd6f8e3c0e1",
+   "gentactix/battlefield_viz.py": "1442821cf9c8577bc2a523265d4c3e219c5237f5eea6cda76dfc0ff9156772be",
+   "tools/qa/desktop_link_boundary.mjs": "dd75ddf99859aab2708cbf15c6be8a47ca9ceb3ecbfcbed3e0271475596c1ef9",
+   "tools/qa/legacy_text_browser.py": "51b2a8005cdd1a1611f9794f7baac6a46a0cfdf6aea0c35b22547853ed16e2cd",
+   "tools/qa/legacy_text_browser.js": "2f0a8c31054be66a34fb7e6e4e5e2fdde35ec4d70f758356177cd21d62d70a3e",
+   "tools/qa/source_link_browser.py": "a9176464523d9222442ea158fff803892a2c215aede48443d97d797e9bd34ca8",
+   "tools/qa/source_link_browser.js": "34953c9d5e331df0ab2167fada6ec316bd914d3a95afa7fdfc09241b7e15f30a"
+  },
+  "receipts": {
+   "monitor-20261217-links/warning-after/chrome/result.json": "dc394c35436f500e7e66024e3053009ba1c50e0c6187f655f146e7ac60768018",
+   "monitor-20261217-links/warning-after/firefox/result.json": "dc394c35436f500e7e66024e3053009ba1c50e0c6187f655f146e7ac60768018",
+   "monitor-20261217-links/warning-after/webkit/result.json": "dc394c35436f500e7e66024e3053009ba1c50e0c6187f655f146e7ac60768018",
+   "monitor-20261217-links/legacy-after/chrome/result.json": "05b3e65f3f762e579afd3875419886fcc3c0837184ac98be902f2487b315eabe",
+   "monitor-20261217-links/legacy-after/firefox/result.json": "05b3e65f3f762e579afd3875419886fcc3c0837184ac98be902f2487b315eabe",
+   "monitor-20261217-links/legacy-after/webkit/result.json": "05b3e65f3f762e579afd3875419886fcc3c0837184ac98be902f2487b315eabe",
+   "monitor-20261217-links/desktop-after.log": "9010fd74b5f85642ef1568ae9375ec5b4016711b70143b8bcf2656ec43c08e08",
+   "monitor-20261217-links/legacy-ui.log": "416606f600f4263e729c045c8f8dc8b4de674e34fe1c677960f3cf71c058b5bb",
+   "monitor-20261217-links/host-contracts.log": "2b92fb63145fc5f16cd9be2886af542dff3f02623e55ded367276a79b651c8c9"
+  },
+  "reproductions": {
+   "monitor-20261217-links/before/chrome/result.json": "e3558ffab5dcaf48cbd71e822f4f1e82390e157f150644c5ef77499a878a2a25",
+   "monitor-20261217-links/before/firefox/result.json": "e3558ffab5dcaf48cbd71e822f4f1e82390e157f150644c5ef77499a878a2a25",
+   "monitor-20261217-links/before/webkit/result.json": "e3558ffab5dcaf48cbd71e822f4f1e82390e157f150644c5ef77499a878a2a25",
+   "monitor-20261217-links/legacy-before/chrome/result.json": "baf823e3042bcc7786ac6ed0ec6e74b8f5f3c63e5852ef1c992bc28cec3b8122",
+   "monitor-20261217-links/legacy-before/firefox/result.json": "baf823e3042bcc7786ac6ed0ec6e74b8f5f3c63e5852ef1c992bc28cec3b8122",
+   "monitor-20261217-links/legacy-before/webkit/result.json": "baf823e3042bcc7786ac6ed0ec6e74b8f5f3c63e5852ef1c992bc28cec3b8122",
+   "monitor-20261217-links/legacy-literal-before/chrome/result.json": "29d46a594e068ca07a2526b911af18ea7cc9e9f5f585091a5661443dc37ffc22",
+   "monitor-20261217-links/legacy-literal-before/firefox/result.json": "29d46a594e068ca07a2526b911af18ea7cc9e9f5f585091a5661443dc37ffc22",
+   "monitor-20261217-links/legacy-literal-before/webkit/result.json": "29d46a594e068ca07a2526b911af18ea7cc9e9f5f585091a5661443dc37ffc22",
+   "monitor-20261217-links/desktop-before.log": "5ea3e2f8615a682d4c899f7828ba34154b2657b23683eb1febd8bafee0a2dec6"
+  }
+ },
+ "N13": {
+  "label": "两进程共用存档库时，删除后误报编号占用、冲突后不能重试、数字编号报 500。两种阅读模式在三种浏览器均完成重新校验、防覆盖及恢复第 2 条",
+  "verified": true,
+  "sources": {
+   "backend/main.py": "5f07a37e8d0b9e37fe32a5e4a7ab36361954425b51a62ec3d9d15683e62c7440",
+   "backend/session_store.py": "81c0bd8d3884f8e6d69ca1b2940f9974309b126941d7b442747bc3da912468db",
+   "frontend/src/components/ImportSession.vue": "9eb47b3019e140d3f9eef2aef9b3ed804778fb1e933fd0d74e750b250876ec66",
+   "frontend/src/api.ts": "4206e5147bbf55ebdbf4950032869b223155a66504beec19e0e4f580a182da8f",
+   "tools/qa/test_archive_import_peer.py": "6e94e186e66808de733924f2d12ae0ee0545a94f5391a09ab3f15e9df6895ef8",
+   "tools/qa/archive_peer_browser.py": "de62c1fcf09f093efdd2b454f413f9379f5eed12d26cf44273575c6ab120d45f",
+   "tools/qa/archive_peer_browser.js": "27a278e772175a8ab491030a55efee45c9f87f7e67322edf312e972a560b1839",
+   "verify_documentary_concurrency.py": "72fd9d1eded18940f7989929f2149c72f3cb741e706cbaf8a6a089f89f30f257"
+  },
+  "receipts": {
+   "monitor-20261217-ipv6/browser-v3/chrome/fixed/result.json": "aae01cc85765ce58530e5fe3ab14bbfdabe3723c9139c15364a7ab49be9f986b",
+   "monitor-20261217-ipv6/browser-v3/chrome/commentary/result.json": "aae01cc85765ce58530e5fe3ab14bbfdabe3723c9139c15364a7ab49be9f986b",
+   "monitor-20261217-ipv6/browser-v3/firefox/fixed/result.json": "aae01cc85765ce58530e5fe3ab14bbfdabe3723c9139c15364a7ab49be9f986b",
+   "monitor-20261217-ipv6/browser-v3/firefox/commentary/result.json": "aae01cc85765ce58530e5fe3ab14bbfdabe3723c9139c15364a7ab49be9f986b",
+   "monitor-20261217-ipv6/browser-v3/webkit/fixed/result.json": "aae01cc85765ce58530e5fe3ab14bbfdabe3723c9139c15364a7ab49be9f986b",
+   "monitor-20261217-ipv6/browser-v3/webkit/commentary/result.json": "aae01cc85765ce58530e5fe3ab14bbfdabe3723c9139c15364a7ab49be9f986b",
+   "monitor-20261217-ipv6/peer-final.log": "5b5afc6fe923963eec8ec425072893ded3f7a1e5f88c83c4a6076f9e8c8574e4",
+   "monitor-20261217-ipv6/reader-imports.log": "7765bfc499ecfa85efd21847adba4f679f450c3fd2ed56306d35a82b6d68176d",
+   "monitor-20261217-ipv6/typecheck.log": "c9614bff6d32430caa21e1e7466a5517dbedfe9d11cbf6b73036dcd026455260",
+   "monitor-20261217-ipv6/build.log": "aaf4d69dce1e396ec271e3fd346ff30d872773e3a407ebaf35343830db7037fe"
+  },
+  "reproductions": {
+   "monitor-20261217-import/api-before.log": "6d42d61d9e20c84ca94e70338d50a477ca53d7eb3c66b6adf1fdf413936da901",
+   "monitor-20261217-import/browser-before2/chrome/fixed/result.json": "f149b1738aead04403ce384605cca78c90f7e4a7f81e0289cb34772a6b089f4b",
+   "monitor-20261217-import/browser-before2/chrome/commentary/result.json": "f149b1738aead04403ce384605cca78c90f7e4a7f81e0289cb34772a6b089f4b",
+   "monitor-20261217-import/browser-before2/firefox/fixed/result.json": "f149b1738aead04403ce384605cca78c90f7e4a7f81e0289cb34772a6b089f4b",
+   "monitor-20261217-import/browser-before2/firefox/commentary/result.json": "f149b1738aead04403ce384605cca78c90f7e4a7f81e0289cb34772a6b089f4b",
+   "monitor-20261217-import/browser-before2/webkit/fixed/result.json": "f149b1738aead04403ce384605cca78c90f7e4a7f81e0289cb34772a6b089f4b",
+   "monitor-20261217-import/browser-before2/webkit/commentary/result.json": "f149b1738aead04403ce384605cca78c90f7e4a7f81e0289cb34772a6b089f4b"
+  }
+ },
+ "N14": {
+  "label": "原存档目录在预览后断开，曾另建空库报导入成功。临时目录移走时拒绝保存，接回后原请求可重试。断开时退出与重启后阅读位置已验证",
+  "verified": true,
+  "sources": {
+   "backend/main.py": "5f07a37e8d0b9e37fe32a5e4a7ab36361954425b51a62ec3d9d15683e62c7440",
+   "backend/session_store.py": "81c0bd8d3884f8e6d69ca1b2940f9974309b126941d7b442747bc3da912468db",
+   "tools/qa/test_archive_import_peer.py": "6e94e186e66808de733924f2d12ae0ee0545a94f5391a09ab3f15e9df6895ef8",
+   "verify_archive_storage_reconnect.py": "e2caf9e1d86051f0223151389f9df8db0622eca750e7902c40df2e8543e93eb2"
+  },
+  "receipts": {
+   "monitor-20261217-ipv6/peer-final.log": "5b5afc6fe923963eec8ec425072893ded3f7a1e5f88c83c4a6076f9e8c8574e4",
+   "monitor-20261217-ipv6/launch-and-storage-final.log": "75b5966fa450ebd6dacac664105f0fd2fb2a785f2239dcd3165e188c0b29a9e9",
+   "monitor-20261217-ipv6/concurrency-final.log": "2ce273562361e8f03a7c7a786014159562607c7d739803e3b7fc1e30791312d9"
+  },
+  "reproductions": {
+   "monitor-20261217-import/detached-before.log": "e486f5b89a18f90a8078a70effef297fffed9dd53907b9e9c18351edb28fd529",
+   "monitor-20261217-import/shutdown-before.log": "d0501f05f03b2c73ca06381bc02c41b4262cd9c4b536b3197fce4ee81201b9f5"
+  }
+ },
+ "N15": {
+  "label": "默认额外日志、失败日志整文件读取、预先取消残留与命令行忽略超时配置。Linux 空计时场景 3 组、计时替身短测 11 组和 122 秒长测 3 组、30 项专项通过",
+  "verified": true,
+  "sources": {
+   "backend/afsim_world.py": "f3bec65b6a938ce614b2a04d3515c2cfd2facfec0266d8199ab27748bb163858",
+   "tools/afsim/mission_proxy.py": "adf7b718050f13cc8487300850cf2982543561d461f7751576ca9f2807435488",
+   "tools/desktop_backend.py": "2a27e39861a3e7ff6b412aa925c21ede98002e33a2488c11f753283a1c9610c0",
+   "tools/afsim/launch.py": "2f1a7621700ab9655f65f1a575792cedbc19c608b5e50bd7cba2c8e76004cce8",
+   "tools/qa/empty_clock_logs.py": "664611961c4f21b3421efbf0a83ea52b2a9ec1d157f0b4697f4f84fca5c47500",
+   "tools/qa/process_limits.py": "740b806a9381561599dc7388aae91eb3b0221e660141fbd6fe469e1adb624a74",
+   "tools/qa/test_job_logging.py": "67328e6ce76270e77b9fdbd9d7b01019f1fb72560331b711cea56f207000afac",
+   "verify_afsim_timeout.py": "4d839d2833dd949e21faa3cad0541554f2482e73c12c3bc1a48b129d214d1f92",
+   "verify_afsim_execution_errors.py": "f7b49660a975d624e19322ae8a12e5afbf21dbcc3d679ea375a834070b0bff05",
+   "verify_afsim_components.py": "d74c3b31511121360110bddd993e02291275ba93f539e3591be4edf913595001",
+   "verify_audit_backend_fixes.py": "0d5a91f77df54deeb52a489bc953a1ab1c5771435c5c9afcb6db98dd429b4212"
+  },
+  "receipts": {
+   "monitor-20261217-storage/diagnostics-final.log": "297ea65bb63d1a6e880efc55fd499ff1120e66791c5d843f773d7c3b6fd99fd2",
+   "monitor-20261217-storage/proxy-after/result.json": "3a00e5aa7c2c007f1c966cfbf2d140fa1526dd7dacd4ae91d6c4b6395d6f50a4",
+   "monitor-20261217-storage/proxy-long/result.json": "e707df8c71f9e676349b3a4544c7f2949238e70fe1d91899c29c214782414eec",
+   "monitor-20261217-storage/clock-final/result.json": "a409894979b7ec3256e482c4936a0030811877c9ff760d441563e08b2818cfbf"
+  },
+  "reproductions": {
+   "monitor-20261217-storage/cancel-before.log": "03d5e82801a7d8204014272d93b95687d28dce6f25d45687bbfa420fe5e2ccf2",
+   "monitor-20261217-storage/diagnostics-before.log": "80e8bef74ea04df56ddb13660d3fb4d07aea1260f4be099a57b33669ce79abdf",
+   "monitor-20261217-storage/clock-before/result.json": "d6f04b3efde263eba7449f5920f713d3c4dea2f0f86fdcc48d90cdf3d2752258",
+   "monitor-20261217-storage/proxy-before/result.json": "796db1ca1a008ffda42e8cbdf6a834e1d91c2b6d025e449d4bfda4510841a613"
+  }
+ },
+ "H17": {
+  "label": "Linux 下原生 DSH 调用 AFSIM，180 秒上限、进程暂停 122.204 秒后完成。此前三个入口通过计时子进程测试。打包环境长任务待验",
+  "verified": false,
+  "sources": {
+   "backend/afsim_world.py": "f3bec65b6a938ce614b2a04d3515c2cfd2facfec0266d8199ab27748bb163858",
+   "tools/afsim/mission_proxy.py": "adf7b718050f13cc8487300850cf2982543561d461f7751576ca9f2807435488",
+   "tools/desktop_backend.py": "2a27e39861a3e7ff6b412aa925c21ede98002e33a2488c11f753283a1c9610c0",
+   "tools/afsim/launch.py": "2f1a7621700ab9655f65f1a575792cedbc19c608b5e50bd7cba2c8e76004cce8",
+   "tools/qa/process_limits.py": "740b806a9381561599dc7388aae91eb3b0221e660141fbd6fe469e1adb624a74",
+   "tools/qa/test_job_logging.py": "67328e6ce76270e77b9fdbd9d7b01019f1fb72560331b711cea56f207000afac",
+   "verify_afsim_timeout.py": "4d839d2833dd949e21faa3cad0541554f2482e73c12c3bc1a48b129d214d1f92",
+   "verify_afsim_execution_errors.py": "f7b49660a975d624e19322ae8a12e5afbf21dbcc3d679ea375a834070b0bff05",
+   "tools/qa/campus_shuttle.py": "34d4440097f6e5deef41949a5ee51dd171059e62ecd6cd472a5064d794a759bb"
+  },
+  "receipts": {
+   "monitor-20261217-storage/diagnostics-final.log": "297ea65bb63d1a6e880efc55fd499ff1120e66791c5d843f773d7c3b6fd99fd2",
+   "monitor-20261217-storage/proxy-after/result.json": "3a00e5aa7c2c007f1c966cfbf2d140fa1526dd7dacd4ae91d6c4b6395d6f50a4",
+   "monitor-20261217-storage/proxy-long/result.json": "e707df8c71f9e676349b3a4544c7f2949238e70fe1d91899c29c214782414eec",
+   "monitor-20261217-shuttle/long/result.json": "0ed359fa46392192cb497029d23fa93469628450b7bdc599d9c6358c177964c0"
+  }
+ },
+ "H9": {
+  "label": "公开史料的阶段日期校验。480 份档案中 11 条跨年范围逐日及相邻日期验证通过，含同月简写、混合精度和旧档兼容专项。未验证实际推演",
+  "verified": true,
+  "sources": {
+   "gentactix/historical_operations.py": "885077684915534f4e73369a894b4550a0f01b1e43e6b5ae1cad3d15d1f18c2f",
+   "gentactix/history_replay.py": "feb92c734e1a0f209842b4e922597256b220c07cfde5e265812a335006a0e05c",
+   "tools/qa/test_phase_calendar.py": "58efad1c58a58ab35b48f4c0893273e888417cd019dc380f638a4131639a92d8",
+   "data/historical_initial": "a235fdaeda7f287b07367dee033f12fb36db665c870c74239347c4effe16a3ad",
+   "verify_archive_document_date_roles.py": "f232d11b7dbcc2eaff470e4315ee2b94b7fd5117aac32b432a8302c3ccbf26e9",
+   "verify_history_window_boundary_audit.py": "d156ecaec2228ef580594f108344b85b8c062fe41f341416002afa5a2986e6fa"
+  },
+  "receipts": {
+   "monitor-20261217-dates/calendar-final.log": "633120fddfd9b4820310236b56185cfdc7eee6e6a77236aad2d82e7f1d9a787d",
+   "monitor-20261217-dates/public-date-final.log": "8e4b28e672ad9b5a8da22a27879ffab497ea4c77956ddc7ecc512b917e268529"
+  },
+  "reproductions": {
+   "monitor-20261217-dates/calendar-before.log": "b2b1277311337f1e908c88b4733cd67cff98204d621233b6e63aa1df4699b993",
+   "monitor-20261217-dates/calendar-baseline.log": "746f76af416a7ae91255ad1c51cd0802b8e66fa1dde6e0558a0553002c101603"
+  }
+ },
+ "O3": {
+  "label": "直罗镇原失败用例与万家岭公开统计用例通过，完整脚本未运行",
+  "verified": false,
+  "sources": {
+   "gentactix/combat_effects.py": "3ea19c2f0f5caf0c5cb21cb71be41c558f1171ab0a5205cd1d07e40e4dfb6620",
+   "verify_combat_effects.py": "ed6a33765656ae60e0e7f47c78b3971440b7bcd6b0153ba16cd0e5707e3329c6",
+   "data/long_march/scenarios.json": "6feab4c8c0e549e0a6ff947df7bb6a13d4a400a2d935091dc966f0c99650b709",
+   "data/long_march/sources.json": "85f4912e2b87c1e6c28636dbc1651356f685ad4dd933f3df4659ca27ef2abbb7",
+   "data/anti_japanese_war/scenarios.json": "412307ed5614525bc177dbb10ef64af167bace4ee5f017319a90ebecdfd728d8",
+   "data/anti_japanese_war/sources.json": "efc6e04bc6b8514afc8a93adad2a095d49e8c078e7ac7d586300cc57e30f5c7b"
+  },
+  "receipts": {
+   "monitor-20261217-dates/references.log": "cf7d8b58897f17d224af56582bd2865ee039a730afacefc4d8245a408f0d3cb7"
+  }
+ },
+ "N16": {
+  "label": "源码版曾提示改用同源工作台但入口返回 404。新增入口后，无代理 Chrome、Firefox、Linux WebKit 均从拦截页打开指定后端，第 3 条重启后恢复且无重复写入，按 Enter 继续至第 4 条",
+  "verified": true,
+  "sources": {
+   "backend/main.py": "5f07a37e8d0b9e37fe32a5e4a7ab36361954425b51a62ec3d9d15683e62c7440",
+   "frontend/index.html": "7d6f978c881e6f03bdf767219c8d7ef0930f7a8736698ff51dc6250f4905dde9",
+   "frontend/public/startup-reload.js": "98d7af34151fd95a1b2acdae0989a9c8d9d12aa747a92c73985be20bb8184ced",
+   "frontend/src/api.ts": "4206e5147bbf55ebdbf4950032869b223155a66504beec19e0e4f580a182da8f",
+   "frontend/src/App.vue": "a8135106cb4704a28ec35fdd4ddb2c8c4ce4722dc710ca20e06327fb485b8389",
+   "tools/qa/test_web_workbench.py": "158021d5f907fe5ea9291a7e3ab402b0aef95e06535117656ff553839053ce28",
+   "tools/qa/ipv6_workbench_browser.py": "19a149c437fbff5846a5eaaadf09e5a1f3e6e40384373ca84dac18748c3719bb",
+   "tools/qa/ipv6_workbench_browser.js": "5ba46971487a68ca54dd4f247be91cc8b2c3dff60a3cd2f3b9d211f31b8f6327"
+  },
+  "receipts": {
+   "monitor-20261217-ipv6/web-api-final.log": "1e467a4be19f6b4d38e2b223d7dede3b9de24ccff64641b17e7524194ffccb63",
+   "monitor-20261217-ipv6/build.log": "aaf4d69dce1e396ec271e3fd346ff30d872773e3a407ebaf35343830db7037fe",
+   "monitor-20261217-ipv6/dist-build.log": "cb08cfe2806f9b8c36093f69addcb7895f28454ad47cbb990569ecb566b73902",
+   "monitor-20261217-ipv6/typecheck.log": "c9614bff6d32430caa21e1e7466a5517dbedfe9d11cbf6b73036dcd026455260",
+   "monitor-20261217-ipv6/recovery/chrome/result.json": "aaf4b75757e4c9bd3c1bcbf66dba86f52ab2f07b8e2c8884eb7a12a2e17ce75c",
+   "monitor-20261217-ipv6/recovery/firefox/result.json": "fabb0d5f7b335472960d604686829f1809aa0f9e195ae649de0a57f6e3f2e687",
+   "monitor-20261217-ipv6/recovery/webkit/result.json": "a62e683174fcfd032d68506a17450aa6dbeee6c1440d70cab518315569bee810"
+  },
+  "reproductions": {
+   "monitor-20261217-ipv6/workbench-before.log": "4da89b2d674b484437f54d5f38b6d72bd57a0ad8f406687922deabf0bc1d88f4",
+   "monitor-20261217-ipv6/web-api.log": "3fc7250f3301a40140e53085c5fce1da929d16a2607b0275a03f0c80386c0801",
+   "monitor-20261217-ipv6/live/chrome/initial.log": "9197a34a25f6f29fbb8390f2cd7fa1b09dff24282a1f8dab1b724df2075c90ff",
+   "monitor-20261217-ipv6/live.log": "6143233a511a7659d0ff4a4e78166ee13ecb56e7cf22f810154593c0d8fbf43c",
+   "monitor-20261217-ipv6/live2.log": "93274b6a0f6ccfb6bc7800bca3d742c86e0ac79b7cc53d76e7215a1c7966e741",
+   "monitor-20261217-ipv6/live3.log": "343f5d2b1969b6bde566d47a6b6a27282f4330d39b38dc31a2842505c6c5e4f4",
+   "monitor-20261217-ipv6/live2/chrome/result.json": "02b0e30b73d1dc6fdd58e2936c016f7d2b97af063011741434d3806afc7c49d6",
+   "monitor-20261217-ipv6/live3/chrome/result.json": "1b37e40f8360d5b1a87b04f9a13bde2e586d75a44c8c749cd955734cb23002e7"
+  }
+ },
+ "L10": {
+  "label": "7 条草稿接口在资料读取期按同一编号查询和取消，原请求以 409 结束。其余会话和原生运行时的取消与超时待验",
+  "verified": false,
+  "sources": {
+   "backend/main.py": "5f07a37e8d0b9e37fe32a5e4a7ab36361954425b51a62ec3d9d15683e62c7440",
+   "backend/scenario_builder.py": "97abb9a00f2760f9dad9c40765c13640c32a3e6b9272feb1dbe9585f976b988d",
+   "backend/harness_engine.py": "a1565f2c6cf5cc32ab530bf321ade9d00192deea2efe77ae6b008d3637c13692",
+   "frontend/src/components/LaunchScreen.vue": "adc4361173d064a401aa5bafe5c46288e2dca1b34c77002ed4a97c09461b494c",
+   "frontend/src/components/ScenarioComposer.vue": "70a6c75d702408466a6b07e4b9c2946be0b53f9eae65478cdc273843a29ddf5a",
+   "frontend/src/components/HistoricalScenarioComposer.vue": "e272bf594073c7d7f363c7af59ff166a041c0a66d3a27576e4b9484e857ca9fc",
+   "frontend/src/api.ts": "4206e5147bbf55ebdbf4950032869b223155a66504beec19e0e4f580a182da8f",
+   "tools/qa/test_draft_lifecycle.py": "1153a9560d1acfb30a922e0cf97c17d1687a547f83cc2f169ea6816f5181704f",
+   "tools/qa/draft_cancel_browser.py": "cf8cee2440ba5c5dfb799c5281ddd30152bed39e83eb90e0595d5abbdb2475de",
+   "tools/qa/draft_cancel_browser.js": "5ea3c1ee78614a11920f6614e6f1d212b42dcf8d38373348cd7295a5e960038c"
+  },
+  "receipts": {
+   "monitor-20261217-cancel/lifecycle-final.log": "a3ccb5bdf7fc0856cef9078b517fd68824b822c59fec4a3e7c3fbef63595cb88",
+   "monitor-20261217-cancel/repeat.log": "a0b1719b0b49d6068ec720720792e2896c9e269776f189ecd869a9729efd685d",
+   "monitor-20261217-cancel/ui-final/chrome/result.json": "5514a732c7c52316615f6c41a909a199d9c3298f0172e8d3af8cdefacb2324da",
+   "monitor-20261217-cancel/ui-final/firefox/result.json": "5514a732c7c52316615f6c41a909a199d9c3298f0172e8d3af8cdefacb2324da",
+   "monitor-20261217-cancel/ui-final/webkit/result.json": "5514a732c7c52316615f6c41a909a199d9c3298f0172e8d3af8cdefacb2324da"
+  }
+ },
+ "N17": {
+  "label": "已确认取消仍覆盖旧草稿、重复点击重复请求、迟到的准备成功回执仍触发启动。临时文件提交边界与三浏览器启动页验证通过，未调用模型或实际推演",
+  "verified": true,
+  "sources": {
+   "backend/scenario_builder.py": "97abb9a00f2760f9dad9c40765c13640c32a3e6b9272feb1dbe9585f976b988d",
+   "backend/harness_engine.py": "a1565f2c6cf5cc32ab530bf321ade9d00192deea2efe77ae6b008d3637c13692",
+   "frontend/src/components/LaunchScreen.vue": "adc4361173d064a401aa5bafe5c46288e2dca1b34c77002ed4a97c09461b494c",
+   "frontend/src/components/ScenarioComposer.vue": "70a6c75d702408466a6b07e4b9c2946be0b53f9eae65478cdc273843a29ddf5a",
+   "frontend/src/components/HistoricalScenarioComposer.vue": "e272bf594073c7d7f363c7af59ff166a041c0a66d3a27576e4b9484e857ca9fc",
+   "frontend/src/api.ts": "4206e5147bbf55ebdbf4950032869b223155a66504beec19e0e4f580a182da8f",
+   "tools/qa/test_draft_lifecycle.py": "1153a9560d1acfb30a922e0cf97c17d1687a547f83cc2f169ea6816f5181704f",
+   "tools/qa/draft_cancel_browser.py": "cf8cee2440ba5c5dfb799c5281ddd30152bed39e83eb90e0595d5abbdb2475de",
+   "tools/qa/draft_cancel_browser.js": "5ea3c1ee78614a11920f6614e6f1d212b42dcf8d38373348cd7295a5e960038c"
+  },
+  "receipts": {
+   "monitor-20261217-cancel/lifecycle-final.log": "a3ccb5bdf7fc0856cef9078b517fd68824b822c59fec4a3e7c3fbef63595cb88",
+   "monitor-20261217-cancel/repeat.log": "a0b1719b0b49d6068ec720720792e2896c9e269776f189ecd869a9729efd685d",
+   "monitor-20261217-cancel/types-final.log": "c9614bff6d32430caa21e1e7466a5517dbedfe9d11cbf6b73036dcd026455260",
+   "monitor-20261217-cancel/build.log": "d6fb77fdefc200eeb39595f24024e8fc3cc6964fbbe646b25e81928b216256f0",
+   "monitor-20261217-cancel/ui-final/chrome/result.json": "5514a732c7c52316615f6c41a909a199d9c3298f0172e8d3af8cdefacb2324da",
+   "monitor-20261217-cancel/ui-final/firefox/result.json": "5514a732c7c52316615f6c41a909a199d9c3298f0172e8d3af8cdefacb2324da",
+   "monitor-20261217-cancel/ui-final/webkit/result.json": "5514a732c7c52316615f6c41a909a199d9c3298f0172e8d3af8cdefacb2324da"
+  },
+  "reproductions": {
+   "monitor-20261217-cancel/before.log": "3db925667c0fd44be5dbad9b15a0881892d6ebac22710e5dc52fe49b09f3b66a",
+   "monitor-20261217-cancel/ui-before.log": "42635fd5bfa5188e899bc7856ca918b77bc69c13374bfe84748b2f04d0870d05",
+   "monitor-20261217-cancel/ui-before/chrome/result.json": "0152dec23a4e09ffd076df12c502ea85cb42a21cfe54a979c4261e619e76b183"
+  }
+ },
+ "O2": {
+  "label": "20 项生成目录与当前源数据一致，仅验证产物同步",
+  "sources": {
+   "gentactix/missions.json": "fba2d81807c7d0a3e729a6c07d387212817e4e82794d6b698a009c17cf67c436",
+   "tools/render_missions.py": "55a1e216d52ccd1b29f7554ba44834ce5fb673925648478ec00e330b357ae046",
+   "verify_missions.py": "546f2cfda0f6543fe82c1122553c84ae5efc8d20ea3850ce2742b959cba780b3",
+   "data/anti_japanese_war/scenarios.json": "412307ed5614525bc177dbb10ef64af167bace4ee5f017319a90ebecdfd728d8",
+   "gentactix/anti_japanese_war_anchors.json": "48a210924db2c6136b1cec4d5856c9aaccfc351c7517587c09cc92c782d0aa9a"
+  },
+  "receipts": {
+   "monitor-20261217-evidence/catalog.log": "248a3a18bb71da8a2c1a495b0cc640b591fc79b7338dbdd213dd8afada93538f",
+   "monitor-20261217-evidence/selected-final.log": "4301f9acfd4c2dc1b1de31c5a1cb888c2b3487fc21c5d6dc4432e8f01e8a3403"
+  },
+  "verified": true
+ },
+ "C1": {
+  "label": "经度错误专项复测通过。四处沿海样本均在原点附近，二次校验结果稳定。仅限坐标函数",
+  "sources": {
+   "gentactix/geo.py": "d23723420791f3b0b9cbe3010fc20260e06cdfd5a39072be26443fa3fd1b9ce3",
+   "verify_audit_core_fixes.py": "c6cef6c7a51d481c37a23dfcfe30c16aabe036cf2a9dfac24417d7999e41f68e",
+   "gentactix/config.py": "e93c6146480e10edf899e7ef9aa7b2dd8f761b0c4a4e9994208a0dbe90251a5a",
+   "tools/qa/test_coordinate_inputs.py": "da6e54660a43c0312e6ac7d5756099e0d2b5865328d106d23e6c1c1a1fbd40e2",
+   "verify_features.py": "db3032da049175374b4e0fda65a3d1fdcfe753b320f4136203d8cf6ad91a0b48"
+  },
+  "receipts": {
+   "monitor-20261217-evidence/selected-final.log": "4301f9acfd4c2dc1b1de31c5a1cb888c2b3487fc21c5d6dc4432e8f01e8a3403",
+   "monitor-20261217-evidence/state-final.log": "e21cf6af1207f5dfa662185dcc4234613394bb8c502e164a7acfe5e498b7ab8e"
+  },
+  "verified": true
+ },
+ "H7": {
+  "label": "布尔值、非有限值、超大整数、越界、非法步长已测。尚缺真实模型异常输入重试全流程",
+  "sources": {
+   "gentactix/geo.py": "d23723420791f3b0b9cbe3010fc20260e06cdfd5a39072be26443fa3fd1b9ce3",
+   "gentactix/config.py": "e93c6146480e10edf899e7ef9aa7b2dd8f761b0c4a4e9994208a0dbe90251a5a",
+   "tools/qa/test_coordinate_inputs.py": "da6e54660a43c0312e6ac7d5756099e0d2b5865328d106d23e6c1c1a1fbd40e2",
+   "verify_audit_core_fixes.py": "c6cef6c7a51d481c37a23dfcfe30c16aabe036cf2a9dfac24417d7999e41f68e"
+  },
+  "receipts": {
+   "monitor-20261217-evidence/selected-final.log": "4301f9acfd4c2dc1b1de31c5a1cb888c2b3487fc21c5d6dc4432e8f01e8a3403",
+   "monitor-20261217-evidence/state-final.log": "e21cf6af1207f5dfa662185dcc4234613394bb8c502e164a7acfe5e498b7ab8e"
+  },
+  "verified": false,
+  "reproductions": {
+   "monitor-20261217-evidence/geo-before.log": "99021f56fddb95c3578bed52907f5158e243069af181c24c8b25107c33b6a1fd"
+  }
+ },
+ "H1": {
+  "label": "单侧 60 条记录的长摘要及非有限数输入专项通过，仅覆盖原崩溃",
+  "sources": {
+   "gentactix/adjudicator.py": "eabf7569a1c25787ca83b51c027ce995b143deca2ca184724d0dd7f787b2fc98",
+   "verify_audit_core_fixes.py": "c6cef6c7a51d481c37a23dfcfe30c16aabe036cf2a9dfac24417d7999e41f68e"
+  },
+  "receipts": {
+   "monitor-20261217-evidence/selected-final.log": "4301f9acfd4c2dc1b1de31c5a1cb888c2b3487fc21c5d6dc4432e8f01e8a3403"
+  },
+  "verified": true
+ },
+ "C2": {
+  "label": "拆合后跨阶段静默重置的保护性拒绝已复测。复杂状态完整继承仍待验",
+  "sources": {
+   "gentactix/phase_continuity.py": "3bd4f93f686e256137ec189667367a27eefc16155e4b22f275ae661f4d731281",
+   "verify_audit_core_fixes.py": "c6cef6c7a51d481c37a23dfcfe30c16aabe036cf2a9dfac24417d7999e41f68e",
+   "gentactix/formation_runtime.py": "6fcc332c07d32df367524cdffa453d2c25171f52626e50c14f0f93f11ea00836",
+   "gentactix/formation_conversion.py": "0dcf68a402c730f0388809ecb8ae7844ebe299295656d5b5c32a543a809db1f4"
+  },
+  "receipts": {
+   "monitor-20261217-evidence/selected-final.log": "4301f9acfd4c2dc1b1de31c5a1cb888c2b3487fc21c5d6dc4432e8f01e8a3403"
+  },
+  "verified": false
+ },
+ "H8": {
+  "label": "缺失、空值与零值区分已复测，其他来源记录待核",
+  "sources": {
+   "gentactix/commands.py": "0c85b9e1c9bd200a4922caaee2c06c5221573df24c19fd2939706e2feb1abe37",
+   "gentactix/state.py": "506b00558da215c5352168f0850cca353c7c31b104980478f3135608a1bfecd0",
+   "verify_audit_core_fixes.py": "c6cef6c7a51d481c37a23dfcfe30c16aabe036cf2a9dfac24417d7999e41f68e"
+  },
+  "receipts": {
+   "monitor-20261217-evidence/selected-final.log": "4301f9acfd4c2dc1b1de31c5a1cb888c2b3487fc21c5d6dc4432e8f01e8a3403"
+  },
+  "verified": false
+ },
+ "H11": {
+  "label": "稀疏更新时不补回过期地标或冲突的旧别名。五种拼法双向组合、零值及名单回填通过",
+  "sources": {
+   "gentactix/integrity.py": "ee4d87d07388a01e5472e9bba6d4e0ea2499bd1cd191b11dc84e11ee55a622fe",
+   "gentactix/state.py": "506b00558da215c5352168f0850cca353c7c31b104980478f3135608a1bfecd0",
+   "tools/qa/test_state_aliases.py": "1fdb6f49137fbb28612b92694e8ccd8371332b28d0beecdb2c70ccc3f98ea9f4",
+   "verify_integrity.py": "b78b6defc2aeec414538a8547bdd8f4549d7d830ae385db6cc7eabda5b579fd1",
+   "verify_audit_core_fixes.py": "c6cef6c7a51d481c37a23dfcfe30c16aabe036cf2a9dfac24417d7999e41f68e"
+  },
+  "receipts": {
+   "monitor-20261217-evidence/selected-final.log": "4301f9acfd4c2dc1b1de31c5a1cb888c2b3487fc21c5d6dc4432e8f01e8a3403",
+   "monitor-20261217-evidence/integrity.log": "6bafc181c75354389070595d559bcab864b0caf9e4f3d6a2fe946181e4432abe",
+   "monitor-20261217-evidence/degradation.log": "e22b6186659d460f59dc1dd2a9bb17ac2f6f644ea62b36c855f4f244c401d416",
+   "monitor-20261217-evidence/aliases-after.log": "fc381868e69f99ee827ae22b97f3bd7bd6515a9290f6d6a0019268e4215b9664"
+  },
+  "verified": true,
+  "reproductions": {
+   "monitor-20261217-evidence/aliases-before.log": "f027adf43ba66685817e39f6a4bdc509daa9a875951452e91265cab4cf03b2df"
+  }
+ },
+ "L05": {
+  "label": "空坐标回退及兵力值别名已修复并实测。部分合并重名仍待核",
+  "sources": {
+   "gentactix/state.py": "506b00558da215c5352168f0850cca353c7c31b104980478f3135608a1bfecd0",
+   "gentactix/integrity.py": "ee4d87d07388a01e5472e9bba6d4e0ea2499bd1cd191b11dc84e11ee55a622fe",
+   "gentactix/formation_conversion.py": "0dcf68a402c730f0388809ecb8ae7844ebe299295656d5b5c32a543a809db1f4",
+   "tools/qa/test_state_aliases.py": "1fdb6f49137fbb28612b92694e8ccd8371332b28d0beecdb2c70ccc3f98ea9f4"
+  },
+  "receipts": {
+   "monitor-20261217-evidence/selected-final.log": "4301f9acfd4c2dc1b1de31c5a1cb888c2b3487fc21c5d6dc4432e8f01e8a3403",
+   "monitor-20261217-evidence/state-final.log": "e21cf6af1207f5dfa662185dcc4234613394bb8c502e164a7acfe5e498b7ab8e"
+  },
+  "verified": false
+ },
+ "R03": {
+  "label": "民用接驳车三站路线经原生 DSH 和 AFSIM 实测。完成、进程暂停继续、停止、异常退出、重查和新任务已测。应用界面和断点续跑未验收",
+  "sources": {
+   "tools/qa/campus_shuttle.py": "34d4440097f6e5deef41949a5ee51dd171059e62ecd6cd472a5064d794a759bb",
+   "tools/qa/campus_readback.py": "f293755aa2aa69bd025002a3e445790a8e1fb1d83625f021bb5749add1aef6c0",
+   "tools/qa/test_campus_shuttle.py": "5848a8075e40fc5f9fe42c3c53f8bbbf92272cf721e4c43f85645fd54fda8216",
+   "backend/afsim_world.py": "f3bec65b6a938ce614b2a04d3515c2cfd2facfec0266d8199ab27748bb163858",
+   "backend/harness_engine.py": "a1565f2c6cf5cc32ab530bf321ade9d00192deea2efe77ae6b008d3637c13692",
+   "backend/runtime_bridge.py": "90ca473ec2543a18916761a88a2804a92e9e13081791cac657daeee494826fd7",
+   "plugins/dsh-afsim/protocol.mjs": "cdb6b6a62c9468de34ac1f95237a8316a374b48b4066ab2150ef1bd772e317a2",
+   "tools/afsim/launch.py": "2f1a7621700ab9655f65f1a575792cedbc19c608b5e50bd7cba2c8e76004cce8",
+   "tools/afsim/mission_proxy.py": "adf7b718050f13cc8487300850cf2982543561d461f7751576ca9f2807435488"
+  },
+  "receipts": {
+   "monitor-20261217-shuttle/lifecycle/result.json": "2b97b65080f805049e90faa8c58c7b1a581bc98b6c74c43648fe8f7c33655988",
+   "monitor-20261217-shuttle/long/result.json": "0ed359fa46392192cb497029d23fa93469628450b7bdc599d9c6358c177964c0",
+   "monitor-20261217-shuttle/readback/result.json": "564831d9c01af2a4fc2889443f8843518184e62c3cb7ea21a9499d9a2fb1073a",
+   "monitor-20261217-shuttle/readback/model.json": "fc51d43feda47ecdee289b8fc0812098c8966d2685193c97251ca4d5f6b14abc",
+   "monitor-20261217-shuttle/afsim/state/mcp/processes/668b2306-844c-4e40-9c58-b1af463be562.stdout.txt": "9b7aca90e5a3c9bb993c39214effea7992ebf430037e24270012b19736079b05",
+   "monitor-20261217-shuttle/afsim/workspace/jobs/7f230f26133e432496668fea778394e6/scene.afsim": "24ba78d68d6da130380b8f88381e5eeb87fa7f8f8de2e290da28c54677291463",
+   "monitor-20261217-shuttle/afsim/state/mcp/processes/714c25d7-dbc8-4562-a643-1e6956579cc5.stdout.txt": "24c57b7f9b685bc39840ac7d9b1301f34237fc07ceda7a8af94d5f9c51860090",
+   "monitor-20261217-shuttle/afsim/workspace/jobs/865ba0783e6a4501b44e59137d463cdb/scene.afsim": "24ba78d68d6da130380b8f88381e5eeb87fa7f8f8de2e290da28c54677291463",
+   "monitor-20261217-shuttle/afsim/state/mcp/processes/7d0aba32-344e-4791-8326-149e2208f93b.stdout.txt": "2fedec0a8394e298d700d5925a06aff92cfc5622b5a22d85fddbe550666a948d",
+   "monitor-20261217-shuttle/afsim/workspace/jobs/5b7d7c93440d4bc9b1ee0e7d88711965/scene.afsim": "24ba78d68d6da130380b8f88381e5eeb87fa7f8f8de2e290da28c54677291463",
+   "monitor-20261217-shuttle/afsim/state/mcp/processes/1d187121-41c9-4399-ace9-fa25b24734c3.stdout.txt": "9cef39db3713dc8e2f508fdb1f2b9ab6f1bf43f140ff300b313929b5207ae5ce",
+   "monitor-20261217-shuttle/afsim/workspace/jobs/a0d84601e944476fb24cc3adedd59448/scene.afsim": "24ba78d68d6da130380b8f88381e5eeb87fa7f8f8de2e290da28c54677291463",
+   "monitor-20261217-shuttle/afsim/state/mcp/processes/0790e1a2-b5e2-4b52-9fdb-2b50d7c1e78e.stdout.txt": "fa62290aa27ae3b0158b2f2a45c8d4977fbf2ebccfd4c128b2dd2956001bda64",
+   "monitor-20261217-shuttle/afsim/workspace/jobs/408545b4bed9456bbbf6e74b89577acd/scene.afsim": "24ba78d68d6da130380b8f88381e5eeb87fa7f8f8de2e290da28c54677291463",
+   "monitor-20261217-shuttle/afsim/state/mcp/processes/3afc1c03-4baa-4c05-be79-c1ba0d7b0939.stdout.txt": "d124a7c32c1d4a1c8e2352b4b3b73540e8195e18357cc52b9df2ef2ca3afc32a",
+   "monitor-20261217-shuttle/afsim/workspace/jobs/be12ab23482f466599e64fde40327037/scene.afsim": "24ba78d68d6da130380b8f88381e5eeb87fa7f8f8de2e290da28c54677291463",
+   "monitor-20261217-shuttle/afsim/state/mcp/processes/d511d0ad-d594-4e2a-a7f9-186aa6bd6018.stdout.txt": "59a0c21e4536f5784a186fbf60ecb314b2940cf7085b58535712182f2e85eae8",
+   "monitor-20261217-shuttle/afsim/workspace/jobs/a86cfb741817480abcff938e55e822fc/scene.afsim": "24ba78d68d6da130380b8f88381e5eeb87fa7f8f8de2e290da28c54677291463",
+   "monitor-20261217-evidence/route-validation.log": "ad9d1893f55a9c35ba8aa52e15dcf5fcf032a6136418187cefc76ed9d763c784"
+  },
+  "verified": false
+ }
+}

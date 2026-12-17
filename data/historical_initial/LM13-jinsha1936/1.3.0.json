@@ -1,0 +1,607 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "LM13-jinsha1936",
+  "version": "1.3.0",
+  "battle": "红军长征-红二六军团抢渡金沙江-1936.04.25至1936.04.28",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "仅红4师第12团首夜起渡；公开叙述指出新筑碉堡无人驻守。其他渡口、后续军团和场外追兵不生成在场敌军；不是全军四天渡江复原。",
+      "仅绑定已核身份与阶段；实到人数、装备和阵地未载，保持null。",
+      "时钟、河线、岸点、容量、投入及后勤值须独立声明计算假设；没有核定的在场对手不虚构蓝方。",
+      "仅本地渡运，不覆盖场外追阻、其他渡口、后续增援、江流、沉船或全军分批调度与历史战损标定。",
+      "1.1.0绑定来源局部操作；未补造人员、装备、阵位或战果数字。",
+      "1.2.0补四条时间线出处，分别记录前卫到达、主力已渡和后卫续渡，保留27日与28日的记述差别。"
+    ]
+  },
+  "sources": {
+    "JS36_MCT": {
+      "title": "彩旗飘扬迎红军 红旗直指金沙江",
+      "url": "https://zhuanti.mct.gov.cn/history_detail/776.html",
+      "publisher": "文化和旅游部，2021-09-29",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "机构公开历史回顾，未核战时原始命令及逐时名册；文内统计不作为局部人数、船舶容量或战损配额。"
+    },
+    "JS36_YN": {
+      "title": "追寻红色记忆 传承革命精神",
+      "url": "https://www.ynrd.gov.cn/html/2021/bainiandangshi_0512/12435.html",
+      "publisher": "云南日报／云南人大网，2021-05-12",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "机构公开历史回顾，未核战时原始命令及逐时名册；文内统计不作为局部人数、船舶容量或战损配额。；红4师抵石鼓时段与另一来源有差异，不据此编造准确钟点。"
+    },
+    "GEO": {
+      "title": "Shigu，GeoNames 1280006",
+      "url": "https://www.geonames.org/1280006/",
+      "publisher": "GeoNames",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "沿用已登记现代石鼓地名；未核木瓜寨具体历史泊岸，不能把镇中心当作渡口阵地。"
+    },
+    "JS36_WENLV_2021": {
+      "title": "追寻长征足迹 重走丽江石鼓红军渡口",
+      "url": "http://m.wenlvnews.com/p/527691.html",
+      "publisher": "文旅头条",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "地方公开报道的网页留存文本。所述人数为阶段总量的概数，未查各渡口名册和分日记录。"
+    }
+  },
+  "phases": [
+    {
+      "id": "campaign_reference",
+      "label": "累计参战及关联部队参考（非同时到场）",
+      "date": {
+        "label": "1936.04.25至1936.04.28",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "JS36_MCT",
+            "locator": "第30—35段；红4师12团起渡与守备撤离"
+          }
+        ]
+      },
+      "scope": "保留其他方向和先后参战关系，不能整表部署。",
+      "evidence": [
+        {
+          "source_id": "JS36_MCT",
+          "locator": "第30—35段；红4师12团起渡与守备撤离"
+        }
+      ],
+      "measurements": [
+        {
+          "id": "LM13-M-crossing-total",
+          "date": {
+            "label": "1936年4月下旬，四天三夜渡江阶段",
+            "precision": "range"
+          },
+          "unit_ids": [
+            "lm.red.command26"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "approx",
+            "lower": 18000,
+            "upper": 18000,
+            "unit": "persons"
+          },
+          "statistic": "reported_participants",
+          "population": "红二、六军团经石鼓一带各渡口完成渡江的全阶段合计人数。总指挥部节点仅关联两个军团的共同档案身份。",
+          "evidence": [
+            {
+              "source_id": "JS36_WENLV_2021",
+              "locator": "以4月25日占领丽江起述、叙述四天三夜后两军团全部渡完的段落"
+            }
+          ],
+          "limitations": "按“1.8万人”保留约数。未载总指挥部人数、红12团首夜实到人数及分渡口人数，不能由此反推。"
+        }
+      ]
+    },
+    {
+      "id": "regiment12_apr25_night",
+      "label": "红12团木瓜寨首夜渡运（局部）",
+      "date": {
+        "label": "1936年4月25日至26日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "JS36_MCT",
+            "locator": "第30—35段；红4师12团起渡与守备撤离"
+          }
+        ]
+      },
+      "scope": "仅红4师第12团首夜起渡；公开叙述指出新筑碉堡无人驻守。其他渡口、后续军团和场外追兵不生成在场敌军；不是全军四天渡江复原。",
+      "evidence": [
+        {
+          "source_id": "JS36_MCT",
+          "locator": "第30—35段；红4师12团起渡与守备撤离"
+        }
+      ],
+      "interaction": {
+        "kind": "non_contact_transfer",
+        "active_teams": [
+          "red"
+        ],
+        "scope": "仅红4师第12团首夜起渡；公开叙述指出新筑碉堡无人驻守。其他渡口、后续军团和场外追兵不生成在场敌军；不是全军四天渡江复原。",
+        "evidence": [
+          {
+            "source_id": "JS36_MCT",
+            "locator": "第30—35段；红4师12团起渡与守备撤离"
+          }
+        ]
+      },
+      "execution_window": {
+        "start": "1936-04-25T18:00",
+        "end": "1936-04-26T00:00",
+        "kind": "model_scope_limit",
+        "note": "夜间六小时为局部计算假设；起止钟点不是史实准确命令或渡完时刻。",
+        "evidence": [
+          {
+            "source_id": "JS36_MCT",
+            "locator": "第30—35段；红4师12团起渡与守备撤离"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 26.86852,
+          "lng": 99.95628
+        },
+        "radius_km": 8,
+        "kind": "model_scope_limit",
+        "note": "沿用已登记现代地名的8公里计算范围假设；不是历史岸线、渡口或单位阵地。",
+        "evidence": [
+          {
+            "source_id": "GEO",
+            "locator": "已有地名索引及其不确定度"
+          }
+        ]
+      },
+      "process_requirements": [
+        {
+          "kind": "formation_crossing",
+          "scope": "须有渡运过程；不能以无河流占点冒充过江。",
+          "evidence": [
+            {
+              "source_id": "JS36_MCT",
+              "locator": "第30—35段；红4师12团起渡与守备撤离"
+            }
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "id": "LM13-JINSHA1936-regiment12-crossing-0425",
+          "kind": "movement",
+          "date": {
+            "label": "1936-04-25 18时至24时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "lm.red.regiment12.corps2",
+            "lm.kmt.jinsha1936_pursuit"
+          ],
+          "unit_scopes": {
+            "lm.red.regiment12.corps2": {
+              "extent": "elements",
+              "scope": "来源确认红4师第12团首夜起渡；未核船只、渡运容量和现员",
+              "evidence": [
+                {
+                  "source_id": "JS36_MCT",
+                  "locator": "第30—35段；红4师12团起渡与守备撤离"
+                }
+              ]
+            },
+            "lm.kmt.jinsha1936_pursuit": {
+              "extent": "elements",
+              "scope": "仅登记来源所指追击部队方向；当地番号未载，保持未知",
+              "evidence": [
+                {
+                  "source_id": "JS36_MCT",
+                  "locator": "第30—35段；红4师12团起渡与守备撤离"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "金沙江木瓜寨方向",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "JS36_MCT",
+                  "locator": "第30—35段；红4师12团起渡与守备撤离"
+                }
+              ]
+            }
+          ],
+          "description": "红4师第12团于木瓜寨方向首夜起渡，追击部队保持方向性记录。",
+          "evidence": [
+            {
+              "source_id": "JS36_MCT",
+              "locator": "第30—35段；红4师12团起渡与守备撤离"
+            }
+          ],
+          "limitations": "未纳入后续主力渡江、五处渡口、船工与全程损失。"
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "lm.red.command26",
+      "name": "红二、六军团总指挥部",
+      "team": "red",
+      "role": "command",
+      "echelon": "指挥机关",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "JS36_MCT",
+          "locator": "第29、36段；统一指挥"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JS36_MCT",
+              "locator": "第29、36段；统一指挥"
+            }
+          ]
+        },
+        {
+          "phase_id": "regiment12_apr25_night",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "JS36_MCT",
+              "locator": "第29、36段；统一指挥"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本窗本单位实到数；全军总数不是局部开局人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本窗分类可用装备及库存；不由名称自动配发。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；现代地名和计算岸点不是部队坐标。"
+        }
+      }
+    },
+    {
+      "id": "lm.red.corps2",
+      "name": "红2军团指挥部",
+      "team": "red",
+      "role": "command",
+      "echelon": "军团",
+      "parent_id": "lm.red.command26",
+      "evidence": [
+        {
+          "source_id": "JS36_MCT",
+          "locator": "第27、30段；红4师先遣"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JS36_MCT",
+              "locator": "第27、30段；红4师先遣"
+            }
+          ]
+        },
+        {
+          "phase_id": "regiment12_apr25_night",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "JS36_MCT",
+              "locator": "第27、30段；红4师先遣"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本窗本单位实到数；全军总数不是局部开局人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本窗分类可用装备及库存；不由名称自动配发。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；现代地名和计算岸点不是部队坐标。"
+        }
+      }
+    },
+    {
+      "id": "lm.red.division4.corps2",
+      "name": "红2军团第4师指挥部",
+      "team": "red",
+      "role": "command",
+      "echelon": "师",
+      "parent_id": "lm.red.corps2",
+      "evidence": [
+        {
+          "source_id": "JS36_MCT",
+          "locator": "第30—32段；卢冬生指挥"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JS36_MCT",
+              "locator": "第30—32段；卢冬生指挥"
+            }
+          ]
+        },
+        {
+          "phase_id": "regiment12_apr25_night",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "JS36_MCT",
+              "locator": "第30—32段；卢冬生指挥"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本窗本单位实到数；全军总数不是局部开局人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本窗分类可用装备及库存；不由名称自动配发。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；现代地名和计算岸点不是部队坐标。"
+        }
+      }
+    },
+    {
+      "id": "lm.red.regiment12.corps2",
+      "name": "红2军团第4师第12团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "lm.red.division4.corps2",
+      "evidence": [
+        {
+          "source_id": "JS36_MCT",
+          "locator": "第32段；木瓜寨起渡"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JS36_MCT",
+              "locator": "第32段；木瓜寨起渡"
+            }
+          ]
+        },
+        {
+          "phase_id": "regiment12_apr25_night",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "JS36_MCT",
+              "locator": "第32段；木瓜寨起渡"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本窗本单位实到数；全军总数不是局部开局人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本窗分类可用装备及库存；不由名称自动配发。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；现代地名和计算岸点不是部队坐标。"
+        }
+      }
+    },
+    {
+      "id": "lm.red.corps6",
+      "name": "红6军团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "JS36_YN",
+          "locator": "云南人大第46段；后续到场"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JS36_YN",
+              "locator": "云南人大第46段；后续到场"
+            }
+          ]
+        },
+        {
+          "phase_id": "regiment12_apr25_night",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "JS36_YN",
+              "locator": "云南人大第46段；后续到场"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本窗本单位实到数；全军总数不是局部开局人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本窗分类可用装备及库存；不由名称自动配发。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；现代地名和计算岸点不是部队坐标。"
+        }
+      }
+    },
+    {
+      "id": "lm.red.division5.corps2",
+      "name": "红2军团第5师",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": "lm.red.corps2",
+      "evidence": [
+        {
+          "source_id": "JS36_MCT",
+          "locator": "第33段；士可渡口的另一路过程"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JS36_MCT",
+              "locator": "第33段；士可渡口的另一路过程"
+            }
+          ]
+        },
+        {
+          "phase_id": "regiment12_apr25_night",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "JS36_MCT",
+              "locator": "第33段；士可渡口的另一路过程"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本窗本单位实到数；全军总数不是局部开局人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本窗分类可用装备及库存；不由名称自动配发。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；现代地名和计算岸点不是部队坐标。"
+        }
+      }
+    },
+    {
+      "id": "lm.kmt.jinsha1936_pursuit",
+      "name": "追击红二、六军团的部队（本来源未载当地番号）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "场外追击部队",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "JS36_MCT",
+          "locator": "第35—36段；追兵未列入首夜渡口"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "JS36_MCT",
+              "locator": "第35—36段；追兵未列入首夜渡口"
+            }
+          ]
+        },
+        {
+          "phase_id": "regiment12_apr25_night",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "JS36_MCT",
+              "locator": "第35—36段；追兵未列入首夜渡口"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本窗本单位实到数；全军总数不是局部开局人数。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本窗分类可用装备及库存；不由名称自动配发。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；现代地名和计算岸点不是部队坐标。"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1"
+}

@@ -1,5 +1,6 @@
 """Regression for interrupted commands and import recovery; all model calls are fixtures."""
 import copy
+import json
 import unittest
 from unittest.mock import patch
 
@@ -16,6 +17,27 @@ class RecoveryTests(unittest.TestCase):
     put = fixture.CommandAPITests.put
     all_hold = fixture.CommandAPITests.all_hold
     request = fixture.CommandAPITests.request
+
+    def test_progress_exposes_a_committed_operation_even_without_a_model_call(self):
+        session=main._SESSIONS[self.sid]
+        session['engine_last_meta']={'operation_id':'finished-op','label':'原生人工命令','finish_reason':None}
+        response=self.client.get(self.path+'/progress');self.assertEqual(response.status_code,200)
+        value=response.json()
+        self.assertFalse(value['active'])
+        self.assertEqual(value['completed_operation']['operation_id'],'finished-op')
+        self.assertIsNone(value['failed_operation'])
+
+    def test_progress_exposes_failed_operation_identity_and_cancellation_without_full_trace(self):
+        from backend import extensions
+        session=main._SESSIONS[self.sid];session['cancel_requested']=True
+        observer=h.RunObserver('推演取消')
+        with patch.object(extensions,'persist_artifact',return_value='failure-id'):
+            extensions.record_failure(session,observer,'next',RuntimeError('用户已取消，候选战局不提交'))
+        value=self.client.get(self.path+'/progress').json()
+        failed=value['failed_operation']
+        self.assertEqual(failed['operation_id'],observer.operation_id)
+        self.assertTrue(failed['cancelled']);self.assertIn('取消',failed['error'])
+        self.assertNotIn('runs',failed);self.assertNotIn('events',failed)
 
     def ordinary(self):
         session = main._SESSIONS[self.sid]
@@ -112,16 +134,38 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         return response.json()
 
+    def test_raw_json_import_preserves_numeric_lexemes_in_combined_definition(self):
+        from gentactix import missions
+        session=main._SESSIONS[self.sid]
+        session.update(mission_id='CA-AJ18-v1',execution_backend='afsim',war_state=missions.initial('CA-AJ18-v1'))
+        session.pop('command_state',None)
+        original=self.client.get(self.path+'/export').text
+        preview=self.client.post('/api/sessions/import/preview',json={'document_json':original})
+        self.assertEqual(preview.status_code,200,preview.text)
+        self.assertTrue(preview.json()['conflict'])
+        main._SESSIONS.pop(self.sid);session_store.remove(self.sid)
+        restored=self.client.post('/api/sessions/import',json={'document_json':original})
+        self.assertEqual(restored.status_code,200,restored.text)
+        self.assertEqual(main._SESSIONS[self.sid]['war_state'],session['war_state'])
+
+    def test_raw_json_import_rejects_invalid_json_and_changed_definition(self):
+        invalid=self.client.post('/api/sessions/import/preview',json={'document_json':'{invalid'})
+        self.assertEqual(invalid.status_code,422)
+        document=self.exported()
+        document['session']['war_state']['mission']['definition']['rules']['damage']=999
+        changed=self.client.post('/api/sessions/import/preview',json={'document_json':json.dumps(document)})
+        self.assertEqual(changed.status_code,422)
+
     def test_import_preview_is_readonly_and_reports_collision(self):
         document = self.exported()
-        before = {p.name: p.read_bytes() for p in session_store.directory().glob('*')}
+        before = {p.name: p.read_bytes() for p in session_store.directory().glob('*') if p.is_file()}
         preview = self.client.post('/api/sessions/import/preview', json=document)
         self.assertEqual(preview.status_code, 200, preview.text)
         data = preview.json()
         self.assertTrue(data['conflict'])
         self.assertEqual(data['session_id'], self.sid)
         self.assertEqual(data['unit_count'], 6)
-        self.assertEqual(before, {p.name: p.read_bytes() for p in session_store.directory().glob('*')})
+        self.assertEqual(before, {p.name: p.read_bytes() for p in session_store.directory().glob('*') if p.is_file()})
 
     def test_preview_then_import_preserves_commands_and_rejects_repeat(self):
         self.all_hold()

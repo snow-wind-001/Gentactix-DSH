@@ -1,5 +1,5 @@
 {
-  "checked": "2026-10-22",
+  "checked": "2026-10-29",
   "display_crs": "WGS84",
   "precision_note": "仅现代聚落参考，不是战术点或射界数据。",
   "sources": {
@@ -9,6 +9,20 @@
       "attribution": "GeoNames (https://www.geonames.org/)",
       "accessed": "2026-10-22",
       "download_sha256": "a545f52444c6d2f2883e7a3ad112a0f26fc17947e10360e0ab8d8202d9d73716"
+    },
+    "osm-moxi-node": {
+      "url": "https://api.openstreetmap.org/api/0.6/node/3182886774.json",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
+      "accessed": "2026-10-28",
+      "node_version": 4
+    },
+    "geonames-cn-20261029": {
+      "url": "https://download.geonames.org/export/dump/CN.zip",
+      "license": "CC BY 4.0",
+      "attribution": "GeoNames (https://www.geonames.org/)",
+      "accessed": "2026-10-29",
+      "download_sha256": "c081fa1888e7bd150aaaae740a841cc8d05ba70b241132eb7a01bf8360d86bed"
     }
   },
   "points": {
@@ -581,6 +595,158 @@
         "A35"
       ],
       "note": "坐标身份仅为现代聚落；误差圈是工作估计，不涵盖整个会战，不表示阵地测量精度。地域选择参见对应史料卡。"
+    },
+    "moxi": {
+      "name": "抗日战争-磨溪乡",
+      "coordinates": [
+        29.365246,
+        115.581335
+      ],
+      "kind": "现代乡镇参考点（非战术阵地）",
+      "source": "osm-moxi-node",
+      "source_url": "https://api.openstreetmap.org/api/0.6/node/3182886774.json",
+      "source_label": "OpenStreetMap node 3182886774 v4",
+      "source_name": "磨溪乡 Moxi",
+      "osm_node_id": 3182886774,
+      "osm_node_version": 4,
+      "feature_code": "place=town",
+      "uncertainty_km": 8,
+      "identity_sources": [
+        "A44_WJL_LOCATION"
+      ],
+      "note": "磨溪乡现代行政地名参考，非万家岭具体高地、村庄或1938年阵地；县城纪念园另处，不将两者混同。8公里是工作误差圈，不是测量置信区间。"
+    },
+    "wanjialing": {
+      "name": "抗日战争-万家岭",
+      "coordinates": [
+        29.338261,
+        115.766269
+      ],
+      "kind": "现代行政地名参考点（非战术阵地）",
+      "source": "geonames-cn",
+      "geoname_id": 7643684,
+      "source_url": "https://www.geonames.org/7643684/",
+      "source_name": "Hedong Township, De'an County",
+      "feature_code": "ADM3",
+      "uncertainty_km": 8,
+      "identity_sources": [
+        "A45_WJL_HEDONG"
+      ],
+      "note": "河东乡现代行政中心参考；公开资料称万家岭位于河东乡上畈村。该点只用于解析万家岭事件的现代地域，不代表1938年高地、村落、工事或部队部署。"
+    },
+    "xinkou": {
+      "name": "抗日战争-忻口",
+      "coordinates": [
+        38.6025,
+        112.73333
+      ],
+      "kind": "现代地名参考点（非战术阵地）",
+      "source": "geonames-cn-20261029",
+      "geoname_id": 1788753,
+      "source_url": "https://www.geonames.org/1788753/",
+      "source_name": "Xinkou",
+      "feature_code": "PPL",
+      "uncertainty_km": 5,
+      "identity_sources": [
+        "A04",
+        "A05"
+      ],
+      "note": "现代聚落或关隘参考，5公里是工作误差估计；不是部队坐标、堡垒位置或完整战场边界。松山仅指龙陵附近聚落，不把河南同名山体用于滇西。"
+    },
+    "xinqiang": {
+      "name": "抗日战争-新墙",
+      "coordinates": [
+        29.1275,
+        113.20222
+      ],
+      "kind": "现代地名参考点（非战术阵地）",
+      "source": "geonames-cn-20261029",
+      "geoname_id": 1788687,
+      "source_url": "https://www.geonames.org/1788687/",
+      "source_name": "Xinqiang",
+      "feature_code": "PPL",
+      "uncertainty_km": 5,
+      "identity_sources": [
+        "A13",
+        "A14",
+        "A15"
+      ],
+      "note": "现代聚落或关隘参考，5公里是工作误差估计；不是部队坐标、堡垒位置或完整战场边界。松山仅指龙陵附近聚落，不把河南同名山体用于滇西。"
+    },
+    "kunlun_guan": {
+      "name": "抗日战争-昆仑关",
+      "coordinates": [
+        23.08333,
+        108.7
+      ],
+      "kind": "现代地名参考点（非战术阵地）",
+      "source": "geonames-cn-20261029",
+      "geoname_id": 1804653,
+      "source_url": "https://www.geonames.org/1804653/",
+      "source_name": "Kunlun Guan",
+      "feature_code": "PASS",
+      "uncertainty_km": 5,
+      "identity_sources": [
+        "A16",
+        "A17"
+      ],
+      "note": "现代聚落或关隘参考，5公里是工作误差估计；不是部队坐标、堡垒位置或完整战场边界。松山仅指龙陵附近聚落，不把河南同名山体用于滇西。"
+    },
+    "gaogou": {
+      "name": "抗日战争-高沟",
+      "coordinates": [
+        34.0175,
+        119.18861
+      ],
+      "kind": "现代地名参考点（非战术阵地）",
+      "source": "geonames-cn-20261029",
+      "geoname_id": 1810553,
+      "source_url": "https://www.geonames.org/1810553/",
+      "source_name": "Gaogou",
+      "feature_code": "PPLA4",
+      "uncertainty_km": 5,
+      "identity_sources": [
+        "A27"
+      ],
+      "note": "现代聚落或关隘参考，5公里是工作误差估计；不是部队坐标、堡垒位置或完整战场边界。松山仅指龙陵附近聚落，不把河南同名山体用于滇西。"
+    },
+    "yangkou": {
+      "name": "抗日战争-杨口",
+      "coordinates": [
+        34.0481,
+        119.1463
+      ],
+      "kind": "现代地名参考点（非战术阵地）",
+      "source": "geonames-cn-20261029",
+      "geoname_id": 1549881,
+      "source_url": "https://www.geonames.org/1549881/",
+      "source_name": "Yangkou",
+      "feature_code": "PPL",
+      "uncertainty_km": 5,
+      "identity_sources": [
+        "A27"
+      ],
+      "note": "现代聚落或关隘参考，5公里是工作误差估计；不是部队坐标、堡垒位置或完整战场边界。松山仅指龙陵附近聚落，不把河南同名山体用于滇西。"
+    },
+    "songshan": {
+      "name": "抗日战争-松山（龙陵）",
+      "coordinates": [
+        24.7508,
+        98.8899
+      ],
+      "kind": "现代地名参考点（非战术阵地）",
+      "source": "geonames-cn-20261029",
+      "geoname_id": 9939748,
+      "source_url": "https://www.geonames.org/9939748/",
+      "source_name": "Songshan",
+      "feature_code": "PPL",
+      "uncertainty_km": 5,
+      "identity_sources": [
+        "A18",
+        "A33",
+        "A38"
+      ],
+      "note": "现代聚落或关隘参考，5公里是工作误差估计；不是部队坐标、堡垒位置或完整战场边界。松山仅指龙陵附近聚落，不把河南同名山体用于滇西。"
     }
   },
   "campaigns": {
@@ -593,7 +759,8 @@
       "points": [
         "taiyuan",
         "yangquan",
-        "lingqiu"
+        "lingqiu",
+        "xinkou"
       ]
     },
     "抗日战争-平型关伏击战-1937.09.25": {
@@ -623,31 +790,37 @@
     },
     "抗日战争-万家岭战役-1938.09下旬至1938.10": {
       "points": [
-        "dean"
+        "dean",
+        "moxi",
+        "wanjialing"
       ]
     },
     "抗日战争-第一次长沙会战-1939.09.14至1939.10": {
       "points": [
         "changsha",
-        "yueyang"
+        "yueyang",
+        "xinqiang"
       ]
     },
     "抗日战争-第二次长沙会战-1941.09.07至1941.10.09": {
       "points": [
         "changsha",
-        "yueyang"
+        "yueyang",
+        "xinqiang"
       ]
     },
     "抗日战争-第三次长沙会战-1941.12.24至1942.01.16": {
       "points": [
         "changsha",
-        "yueyang"
+        "yueyang",
+        "xinqiang"
       ]
     },
     "抗日战争-桂南会战与昆仑关攻坚-1939.11至1940.01": {
       "points": [
         "nanning",
-        "binyang"
+        "binyang",
+        "kunlun_guan"
       ]
     },
     "抗日战争-豫湘桂战役总览-1944.04至1944.12": {
@@ -681,7 +854,9 @@
     "抗日战争-敌后局部反攻总览-1944": {
       "points": [
         "shijiazhuang",
-        "huaian"
+        "huaian",
+        "gaogou",
+        "yangkou"
       ]
     },
     "抗日战争-车桥战役-1944.03.05至1944.03.06": {
@@ -699,7 +874,8 @@
     "抗日战争-缅北滇西反攻总览-1943.10至1945.03": {
       "points": [
         "tengchong",
-        "longling"
+        "longling",
+        "songshan"
       ]
     },
     "抗日战争-全面反攻与受降总览-1945.08至1945.09": {

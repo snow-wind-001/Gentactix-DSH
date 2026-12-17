@@ -3,12 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:*; font-src 'self' data:; object-src 'none'; base-uri 'self'" />
-    <link rel="icon" type="image/png" href="./icons/gentactix.png" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' http://127.0.0.1:* http://localhost:* http://[::1]:* ws://127.0.0.1:* ws://localhost:* ws://[::1]:*; font-src 'self' data:; object-src 'none'; base-uri 'self'" />
+    <link rel="icon" type="image/png" href="%BASE_URL%icons/gentactix.png" />
     <title>GenTactix-DSH · 历史战役推演工作台</title>
+    <!-- gentactix:container-bootstrap -->
+    <!-- gentactix:same-origin-workbench -->
+    <script defer src="%BASE_URL%startup-reload.js"></script>
+    <style>
+      .startup-fallback { position: fixed; inset: 0; box-sizing: border-box; display: grid; align-content: center; justify-items: start; padding: 24px max(24px, 12vw); overflow: auto; background: #091b2a; color: #e1edf5; font: 16px/1.6 system-ui, sans-serif; }
+      .startup-fallback h1, .startup-fallback p { margin: 0 0 12px; }
+      .startup-fallback a { color: #a5e2dc; }
+      #ipv6-connection-warning:not([hidden]) {
+        position: fixed; z-index: 9999; inset: auto 16px 16px; margin-inline: auto;
+        box-sizing: border-box; max-width: 40rem; max-height: 75vh; overflow: auto;
+        color: #f5f2e9; background: #162935; border: 1px solid #d3a456; border-radius: 8px;
+        padding: 14px 18px; font: 15px/1.6 system-ui, sans-serif;
+      }
+      #ipv6-connection-warning p { margin: 6px 0 12px; }
+      #ipv6-connection-warning a { display: inline-block; margin: 0 16px 10px 0; color: #a5e2dc; overflow-wrap: anywhere; }
+      #ipv6-connection-warning button { padding: 7px 16px; color: #102431; background: #a5e2dc; border: 0; border-radius: 4px; cursor: pointer; }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <aside id="ipv6-connection-warning" role="alert" hidden>
+      <strong>浏览器阻止了跨端口的 IPv6 本机连接</strong>
+      <p>请核对地址，在新标签页打开同源工作台，再从「已保存战局」核对原档案和进度。不同地址的阅读记录各自保存。请勿直接重提未收到回执的操作。</p>
+      <p>若后端版本过旧，请先更新。只有已确认 localhost 指向同一份存档库时，才可手动改用该地址。</p>
+      <a target="_blank" rel="noopener noreferrer" hidden></a>
+      <button type="button">知道了</button>
+    </aside>
+    <div id="app">
+      <main class="startup-fallback" data-testid="startup-fallback">
+        <h1>GenTactix</h1>
+        <p>正在载入工作台。若重新载入链接未出现，可使用浏览器刷新，或重新打开桌面应用。</p>
+        <a href="" hidden>重新载入页面</a>
+      </main>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

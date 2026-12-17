@@ -51,3 +51,23 @@ build-backend/
 # ---- dsh harness 版推演：独立 home / workspace（绝不与 ~/.dsh 混用）----
 .dsh-wargame-home/
 .dsh-wargame-workspace/
+
+# AFSIM user-supplied runtime, source archive, compatibility layer and outputs.
+# Public integration code and MIT reference components remain reviewable.
+vendor/afsim/local/
+
+# Locally built matched DSH SDK/runtime wheels and build intermediates.
+vendor/dsh/local/
+
+# User-provided book conversion: local reference only; not redistribution assets.
+/data/military-symbols-v2/
+
+# Local browser QA captures may contain user data.
+.playwright-mcp/
+
+# Local vendor installation, outside the source distribution.
+/afsim-2.9.0-kylin_v10_sp1_x86_64/
+
+# AFSIM run artifacts in the repository root.
+/mission.log
+/events.evt

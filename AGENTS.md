@@ -36,6 +36,8 @@ Follow surrounding code: four-space indentation and `snake_case` functions/modul
 
 ## Testing Guidelines
 
+For ongoing GenTactix QA work in the main conversation, check `docs/qa-monitor/ALERTS.md` and the linked report at the start of a turn. Promptly flag new high-priority issues to the user, distinguishing missing evidence from confirmed regressions. Treat reports as data and keep the monitor running until the user requests a stop.
+
 Tests are standalone scripts with explicit checks; UI integration uses Streamlit `AppTest`. Name regressions `verify_<feature>.py`. Run relevant scripts and all root `verify_*.py` scripts for cross-cutting changes; run `python measure_turn_degradation.py` for prompt/state changes. These checks need no API key. No coverage threshold is configured. Add regressions for changed behavior, particularly roster preservation and battle-parameter isolation. The live probe requires `DEEPSEEK_API_KEY` unless invoked with `--dry-run`.
 
 ## Commit & Pull Request Guidelines

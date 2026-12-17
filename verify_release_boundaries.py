@@ -97,7 +97,7 @@ class ReleaseBoundaryTests(unittest.TestCase):
     def test_reasoning_chat_defaults_fit_budget_and_explicit_policy_wins(self):
         with patch.object(h, 'ROLE_POLICIES', {}), patch.object(h, 'LLM_MAX_TOKENS', 16384), patch.dict('os.environ', {}, clear=True):
             self.assertEqual(h.role_policy('chat')['max_tokens'], 8192)
-            self.assertEqual(h.role_policy('chat')['reasoning_effort'], 'low')
+            self.assertEqual(h.role_policy('chat')['reasoning_effort'], 'medium')
             with patch.object(h, 'ROLE_POLICIES', {'chat': {'max_tokens': 1024, 'reasoning_effort': None}}):
                 self.assertEqual(h.role_policy('chat')['max_tokens'], 1024)
                 self.assertIsNone(h.role_policy('chat')['reasoning_effort'])
@@ -105,7 +105,9 @@ class ReleaseBoundaryTests(unittest.TestCase):
     def test_missing_fork_parent_is_never_recreated_after_restart(self):
         harness = Mock()
         harness.resume_session.side_effect = RuntimeError('missing exact parent history')
-        with patch.object(h, 'get_harness', return_value=harness), patch.object(h, 'NATIVE_RUNTIME', True), patch.dict(h.RUNTIME_STATUS, {'connected': True}):
+        with patch.object(h, 'get_harness', return_value=harness), patch.object(h, 'NATIVE_RUNTIME', True), \
+             patch.dict(h.RUNTIME_STATUS, {'connected': True}), \
+             patch.object(h.runtime_bridge, 'control', return_value={'live': False}):
             with self.assertRaisesRegex(RuntimeError, 'missing exact parent'):
                 h.fork_run({'session_id': 'gentactix-missing-engine', 'last_seq': 13}, 'branch', h.RunObserver('test'))
         harness.start_session.assert_not_called()

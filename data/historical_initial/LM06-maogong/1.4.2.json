@@ -1,0 +1,1380 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "LM06-maogong",
+  "version": "1.4.2",
+  "battle": "红军长征-懋功会师与雪山草地转移-1935.06.12至1935.09.12",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "有出处的阶段参战身份，不是完整战斗序列。未知实到人数、装备与部队坐标留空；计算值必须单独说明估计依据。",
+      "战役总伤亡、出发兵力和战后残部不能替代阶段初态；不得按回合平摊伤亡或固定史实结局。",
+      "只支持右路军过草地的非接敌运输片段。懋功会师、左路军路线与9月分途保留史料总览，不能混放到同一地点。",
+      "已按1935年8月番号称红1军、红3军；与原军团的对应不产生重复兵力。",
+      "1.1.0补充右路军四个军的行政来源、临时指挥参考和出发/抵达集体节点；不登记无法核定的师团下级、左路军同期部署或全方面军人数。",
+      "8月27日抵达巴西是右路军集体记述，不是四军逐一到达的精确时刻。8月29日包座战斗在本窗口之外；不移用该网页有争议的后续战果。",
+      "方面军与右路军为指挥参考，不生成步兵实体。已列四军不能代表右路军全部机关、红军大学及军委纵队人员。",
+      "1.2.0为右路军计划、8月21日出发和8月27日巴西节点补充来源范围声明；仅表示集体行动或指挥关联，不填充人员、装备、坐标、损失或逐军路线。",
+      "1.4.1登记可由同版出处核对的历史文书参照。",
+      "1.4.2 增加毛儿盖至俄界会议文书附录，分别登记通过日、通报署日和对应出处。"
+    ]
+  },
+  "sources": {
+    "PLAN": {
+      "title": "党史上的今天：1935年8月3日夏洮战役计划",
+      "url": "https://www.forestry.gov.cn/c/www/dszl/9451.jhtml",
+      "publisher": "国家林草局转载党史学习教育官网，2022-08-03",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开回顾，未核原始名册、逐时命令及实到兵力；仅支持所列身份与过程。"
+    },
+    "CROSS": {
+      "title": "1935年8月21日，红一、四方面军开始穿越草地",
+      "url": "https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11735370.html",
+      "publisher": "盐田档案与史志信息网",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "只采用右路军过草地至班佑的转移日期，文末包座战果另有口径，不并入本初态。"
+    },
+    "GEO_baxi": {
+      "title": "红军长征-巴西",
+      "url": "https://www.geonames.org/1816836/",
+      "publisher": "GeoNames；项目2026-10-22地名核验",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "现代聚落点。不是历史渡口、桥面或阵地；计算半径与部署是模型假设。"
+    },
+    "S_MAOGONG_1935": {
+      "title": "中国共产党大事记·1935年",
+      "publisher": "中国共产党新闻网资料中心",
+      "url": "https://cpc.people.com.cn/GB/64162/64164/4415983.html",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开记述支持事件日期与参与范围，实力与逐部队部署另核。"
+    },
+    "LM06_SHAWO_RESOLUTION": {
+      "title": "中央关于一、四方面军会合后的政治形势与任务的决议",
+      "publisher": "上海党史网",
+      "url": "https://www.ccphistory.org.cn/shds/czzdzwt/content/6b74262c-13b1-4da1-a20e-ac27c1996dc9.html",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开记述支持事件日期与参与范围，实力与逐部队部署另核。"
+    },
+    "LM06_SHAWO_HEADQUARTERS": {
+      "title": "长征前后红军中为什么有两个总政治部？",
+      "publisher": "人民网党史频道",
+      "url": "https://dangshi.people.com.cn/n/2015/0225/c85037-26595445.html",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开记述支持事件日期与参与范围，实力与逐部队部署另核。"
+    },
+    "LM06_JINGNING_GAZETTEER": {
+      "title": "红军长征过静宁",
+      "publisher": "静宁县县志办",
+      "url": "https://www.gsjn.gov.cn/zjjn/jnfz/art/2022/art_f50ab4aff934446c8967070a69859278.html",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "地方史志回顾。总兵力为两方面军会师后的概数，未附同期点名册或分部实力表。"
+    },
+    "S26": {
+      "title": "中国共产党历史（第一卷）上册·第十二章 遵义会议和红军长征的胜利",
+      "url": "https://www.qstheory.cn/books/2019-07/31/c_1119408590_12.htm",
+      "publisher": "中共中央党史研究室／求是网",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "据公开党史章节定位会议、到达和文书的关系。文书题名及署日另核刊本。"
+    },
+    "LM06_AUG20_PRINT_543": {
+      "title": "中央政治局关于目前战略方针之补充决定（毛儿盖会议）",
+      "url": "https://www.marxists.org/chinese/pdf/ccp/2/1-10a.pdf#page=563",
+      "publisher": "中央档案馆编《中共中央文件选集》第十册，公开扫描",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "facsimile_review": "核读印刷第543页（PDF第563页）的题名、日期行及正文开头。",
+      "limitations": "所见为公开刊本影像。文书通过或署日按题名下日期行登记。会议起止时刻、原稿及文件送达情形另核。"
+    },
+    "LM06_AUG24_PRINT_547": {
+      "title": "中央关于对目前战略方针之补充决定给左路军的通报",
+      "url": "https://www.marxists.org/chinese/pdf/ccp/2/1-10a.pdf#page=567",
+      "publisher": "中央档案馆编《中共中央文件选集》第十册，公开扫描",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "facsimile_review": "核读印刷第547页（PDF第567页）的题名、日期行及正文开头。",
+      "limitations": "所见为公开刊本影像。文书通过或署日按题名下日期行登记。会议起止时刻、原稿及文件送达情形另核。"
+    },
+    "LM06_SEPT12_PRINT_556": {
+      "title": "中央关于张国焘同志的错误的决定（俄界会议）",
+      "url": "https://www.marxists.org/chinese/pdf/ccp/2/1-10a.pdf#page=576",
+      "publisher": "中央档案馆编《中共中央文件选集》第十册，公开扫描",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "facsimile_review": "核读印刷第556页（PDF第576页）的题名、日期行及正文开头。",
+      "limitations": "所见为公开刊本影像。文书通过或署日按题名下日期行登记。会议起止时刻、原稿及文件送达情形另核。"
+    }
+  },
+  "phases": [
+    {
+      "id": "campaign_reference",
+      "label": "会师、计划与分途参考",
+      "date": {
+        "label": "1935年6月12日至9月12日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "PLAN",
+            "locator": "夏洮计划中两路军的编成；不是6月在场表"
+          }
+        ]
+      },
+      "scope": "会师、计划与分途参考",
+      "evidence": [
+        {
+          "source_id": "PLAN",
+          "locator": "夏洮计划中两路军的编成；不是6月在场表"
+        }
+      ],
+      "operations": [
+        {
+          "id": "LM06-Aug3-right-plan",
+          "kind": "command",
+          "date": {
+            "label": "1935-08-03",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "mg.red.army1",
+            "mg.red.army3",
+            "mg.red.army4",
+            "mg.red.army30",
+            "mg.red.right_column"
+          ],
+          "places": [],
+          "description": "夏洮计划规定右路军由两方面军所列四个军等组成，向北经草地行动。",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ],
+          "limitations": "计划编组不能证明当日各军全部到场；机关、大学和纵队未量化，不拆出虚构师团。",
+          "unit_scopes": {
+            "mg.red.army1": {
+              "extent": "elements",
+              "scope": "来源明确提及该军在计划或转移阶段的集体行动；未声明完整现员、下级、精确路线、装备或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "PLAN",
+                  "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+                }
+              ]
+            },
+            "mg.red.army3": {
+              "extent": "elements",
+              "scope": "来源明确提及该军在计划或转移阶段的集体行动；未声明完整现员、下级、精确路线、装备或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "PLAN",
+                  "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+                }
+              ]
+            },
+            "mg.red.army4": {
+              "extent": "elements",
+              "scope": "来源明确提及该军在计划或转移阶段的集体行动；未声明完整现员、下级、精确路线、装备或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "PLAN",
+                  "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+                }
+              ]
+            },
+            "mg.red.army30": {
+              "extent": "elements",
+              "scope": "来源明确提及该军在计划或转移阶段的集体行动；未声明完整现员、下级、精确路线、装备或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "PLAN",
+                  "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+                }
+              ]
+            },
+            "mg.red.right_column": {
+              "extent": "reference",
+              "scope": "来源记录临时指挥或右路军编组关系；不作为独立步兵实体、整建制人数、装备或库存计算。",
+              "evidence": [
+                {
+                  "source_id": "PLAN",
+                  "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "LM06-Jun12-dawei-reunion",
+          "kind": "movement",
+          "date": {
+            "label": "1935-06-12",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "mg.red.front1",
+            "mg.red.front4"
+          ],
+          "places": [
+            {
+              "name": "达维",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "S_MAOGONG_1935",
+                  "locator": "1935年6月段，6月12日达维前锋会师"
+                }
+              ]
+            }
+          ],
+          "description": "红一、红四方面军先头部队在达维地区会师。",
+          "evidence": [
+            {
+              "source_id": "S_MAOGONG_1935",
+              "locator": "1935年6月段，6月12日达维前锋会师"
+            }
+          ],
+          "limitations": "日级会合记录，范围限于先头部队；18日机关及主力到达另列。",
+          "unit_scopes": {
+            "mg.red.front1": {
+              "extent": "reference",
+              "scope": "先头部队所属方面军，作为身份参考。",
+              "evidence": [
+                {
+                  "source_id": "S_MAOGONG_1935",
+                  "locator": "1935年6月段，6月12日达维前锋会师"
+                }
+              ]
+            },
+            "mg.red.front4": {
+              "extent": "reference",
+              "scope": "先头部队所属方面军，作为身份参考。",
+              "evidence": [
+                {
+                  "source_id": "S_MAOGONG_1935",
+                  "locator": "1935年6月段，6月12日达维前锋会师"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "LM06-Jun18-maogong-arrival",
+          "kind": "movement",
+          "date": {
+            "label": "1935-06-18",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "mg.red.front1"
+          ],
+          "places": [
+            {
+              "name": "懋功",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "S_MAOGONG_1935",
+                  "locator": "1935年6月段，6月18日机关及主力到达懋功"
+                }
+              ]
+            }
+          ],
+          "description": "中共中央、中革军委及红一方面军主力到达懋功地区。",
+          "evidence": [
+            {
+              "source_id": "S_MAOGONG_1935",
+              "locator": "1935年6月段，6月18日机关及主力到达懋功"
+            }
+          ],
+          "limitations": "地区级到达。未载各军在场时点、人数、装备与阵位。",
+          "unit_scopes": {
+            "mg.red.front1": {
+              "extent": "reference",
+              "scope": "该方面军主力到达的组织层级参考；未列实到名册。",
+              "evidence": [
+                {
+                  "source_id": "S_MAOGONG_1935",
+                  "locator": "1935年6月段，6月18日机关及主力到达懋功"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "LM06-Aug4-shawo-headquarters",
+          "kind": "command",
+          "date": {
+            "label": "1935-08-04至1935-08-06",
+            "precision": "range"
+          },
+          "unit_ids": [
+            "mg.red.front1"
+          ],
+          "places": [
+            {
+              "name": "沙窝",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "LM06_SHAWO_RESOLUTION",
+                  "locator": "选编说明，8月4—6日沙窝会议"
+                },
+                {
+                  "source_id": "LM06_SHAWO_HEADQUARTERS",
+                  "locator": "8月5日决定与8月8日正式恢复总部段"
+                }
+              ]
+            }
+          ],
+          "description": "沙窝会议讨论恢复红一方面军总部，正式恢复及指挥任命见随后记载。",
+          "evidence": [
+            {
+              "source_id": "LM06_SHAWO_RESOLUTION",
+              "locator": "选编说明，8月4—6日沙窝会议"
+            },
+            {
+              "source_id": "LM06_SHAWO_HEADQUARTERS",
+              "locator": "8月5日决定与8月8日正式恢复总部段"
+            }
+          ],
+          "limitations": "会址仅代表会议地域。8月8日的正式组织变化保留独立日期，未用于定位总部或完整部队。",
+          "unit_scopes": {
+            "mg.red.front1": {
+              "extent": "reference",
+              "scope": "恢复的总部属于此组织层级，地点只关联会议本身。",
+              "evidence": [
+                {
+                  "source_id": "LM06_SHAWO_RESOLUTION",
+                  "locator": "选编说明，8月4—6日沙窝会议"
+                },
+                {
+                  "source_id": "LM06_SHAWO_HEADQUARTERS",
+                  "locator": "8月5日决定与8月8日正式恢复总部段"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "measurements": [
+        {
+          "id": "LM06-M-after-reunion",
+          "date": {
+            "label": "1935年6月，红一、四方面军会师后",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "mg.red.front1",
+            "mg.red.front4"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 100000,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_strength",
+          "population": "县志办叙述中，懋功会师后红一、四方面军的合计兵力。关联节点是两方面军的指挥参考。",
+          "evidence": [
+            {
+              "source_id": "LM06_JINGNING_GAZETTEER",
+              "locator": "叙述懋功会师后两军总兵力及其后岷江两岸分布的段落"
+            }
+          ],
+          "limitations": "保留“十余万人”口径；无同一集合地点或统计确日。不分摊到两个方面军和下级，不作为8月右路军过草地的人数。"
+        }
+      ]
+    },
+    {
+      "id": "right_column_grassland",
+      "label": "右路军穿越草地至巴西",
+      "date": {
+        "label": "1935年8月21日至27日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "CROSS",
+            "locator": "8月21日出发、8月下旬到达班佑方向"
+          }
+        ]
+      },
+      "scope": "只计算右路军四个军的非接敌转移；机关和其他部队不作虚构战斗实体。毛儿盖—巴西为来源方向，湿地可通行路线及逐军实到未知。",
+      "evidence": [
+        {
+          "source_id": "CROSS",
+          "locator": "8月21日出发、8月下旬到达班佑方向"
+        }
+      ],
+      "geographic_scope": {
+        "center": {
+          "lat": 33.60697,
+          "lng": 103.23396
+        },
+        "radius_km": 160,
+        "kind": "model_scope_limit",
+        "note": "以现代地名为地域检索中心；半径为模型边界，所有单位位置另填，不是实测历史阵地。",
+        "evidence": [
+          {
+            "source_id": "GEO_baxi",
+            "locator": "现代地名记录及项目long_march_anchors.json"
+          }
+        ]
+      },
+      "execution_window": {
+        "start": "1935-08-21T00:00",
+        "end": "1935-08-28T00:00",
+        "kind": "model_scope_limit",
+        "note": "8月21—27日来源过程的计算范围；零时和末日边界为离散化估计，不是逐军出发/抵达钟点。开放模式按目标可延伸，不能据此补造包座敌军或战果。",
+        "evidence": [
+          {
+            "source_id": "CROSS",
+            "locator": "8月21日出发、8月下旬到达班佑方向"
+          }
+        ]
+      },
+      "interaction": {
+        "kind": "non_contact_transfer",
+        "active_teams": [
+          "red"
+        ],
+        "scope": "只计算所列红军转移、集结与供给；不表示全战区无敌军，不生成虚构对手。",
+        "evidence": [
+          {
+            "source_id": "CROSS",
+            "locator": "8月21日出发、8月下旬到达班佑方向"
+          }
+        ]
+      },
+      "relations": [
+        {
+          "id": "LM06-right-command-1",
+          "kind": "operational_command",
+          "parent_id": "mg.red.right_column",
+          "child_id": "mg.red.army1",
+          "scope": "夏洮计划的临时右路军指挥，不改变两方面军行政隶属；不自动创建本局任务群或命令。",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ]
+        },
+        {
+          "id": "LM06-right-command-2",
+          "kind": "operational_command",
+          "parent_id": "mg.red.right_column",
+          "child_id": "mg.red.army3",
+          "scope": "夏洮计划的临时右路军指挥，不改变两方面军行政隶属；不自动创建本局任务群或命令。",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ]
+        },
+        {
+          "id": "LM06-right-command-3",
+          "kind": "operational_command",
+          "parent_id": "mg.red.right_column",
+          "child_id": "mg.red.army4",
+          "scope": "夏洮计划的临时右路军指挥，不改变两方面军行政隶属；不自动创建本局任务群或命令。",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ]
+        },
+        {
+          "id": "LM06-right-command-4",
+          "kind": "operational_command",
+          "parent_id": "mg.red.right_column",
+          "child_id": "mg.red.army30",
+          "scope": "夏洮计划的临时右路军指挥，不改变两方面军行政隶属；不自动创建本局任务群或命令。",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "id": "LM06-Aug21-depart",
+          "kind": "movement",
+          "date": {
+            "label": "1935-08-21",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "mg.red.army1",
+            "mg.red.army3",
+            "mg.red.army4",
+            "mg.red.army30",
+            "mg.red.right_column"
+          ],
+          "places": [
+            {
+              "name": "毛儿盖",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "CROSS",
+                  "locator": "8月21日自毛儿盖出发进入草地段"
+                }
+              ]
+            },
+            {
+              "name": "草地",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "CROSS",
+                  "locator": "8月21日自毛儿盖出发进入草地段"
+                }
+              ]
+            }
+          ],
+          "description": "右路军从毛儿盖方向出发进入草地。",
+          "evidence": [
+            {
+              "source_id": "CROSS",
+              "locator": "8月21日自毛儿盖出发进入草地段"
+            }
+          ],
+          "limitations": "集体方向与日级节点；不证明各军同时过同一点、逐时行军路线或具体损失。位置、人数和库存仍须独立估计。",
+          "unit_scopes": {
+            "mg.red.army1": {
+              "extent": "elements",
+              "scope": "来源明确提及该军在计划或转移阶段的集体行动；未声明完整现员、下级、精确路线、装备或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "CROSS",
+                  "locator": "8月21日自毛儿盖出发进入草地段"
+                }
+              ]
+            },
+            "mg.red.army3": {
+              "extent": "elements",
+              "scope": "来源明确提及该军在计划或转移阶段的集体行动；未声明完整现员、下级、精确路线、装备或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "CROSS",
+                  "locator": "8月21日自毛儿盖出发进入草地段"
+                }
+              ]
+            },
+            "mg.red.army4": {
+              "extent": "elements",
+              "scope": "来源明确提及该军在计划或转移阶段的集体行动；未声明完整现员、下级、精确路线、装备或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "CROSS",
+                  "locator": "8月21日自毛儿盖出发进入草地段"
+                }
+              ]
+            },
+            "mg.red.army30": {
+              "extent": "elements",
+              "scope": "来源明确提及该军在计划或转移阶段的集体行动；未声明完整现员、下级、精确路线、装备或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "CROSS",
+                  "locator": "8月21日自毛儿盖出发进入草地段"
+                }
+              ]
+            },
+            "mg.red.right_column": {
+              "extent": "reference",
+              "scope": "来源记录临时指挥或右路军编组关系；不作为独立步兵实体、整建制人数、装备或库存计算。",
+              "evidence": [
+                {
+                  "source_id": "CROSS",
+                  "locator": "8月21日自毛儿盖出发进入草地段"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "LM06-Aug27-baxi",
+          "kind": "movement",
+          "date": {
+            "label": "1935-08-27",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "mg.red.army1",
+            "mg.red.army3",
+            "mg.red.army4",
+            "mg.red.army30",
+            "mg.red.right_column"
+          ],
+          "places": [
+            {
+              "name": "草地",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "CROSS",
+                  "locator": "8月27日走出草地到达巴西段；不采用次段包座战果"
+                }
+              ]
+            },
+            {
+              "name": "巴西",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "CROSS",
+                  "locator": "8月27日走出草地到达巴西段；不采用次段包座战果"
+                }
+              ]
+            }
+          ],
+          "description": "右路军走出草地到达巴西方向，等待左路军。",
+          "evidence": [
+            {
+              "source_id": "CROSS",
+              "locator": "8月27日走出草地到达巴西段；不采用次段包座战果"
+            }
+          ],
+          "limitations": "集体方向与日级节点；不证明各军同时过同一点、逐时行军路线或具体损失。位置、人数和库存仍须独立估计。",
+          "unit_scopes": {
+            "mg.red.army1": {
+              "extent": "elements",
+              "scope": "来源明确提及该军在计划或转移阶段的集体行动；未声明完整现员、下级、精确路线、装备或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "CROSS",
+                  "locator": "8月27日走出草地到达巴西段；不采用次段包座战果"
+                }
+              ]
+            },
+            "mg.red.army3": {
+              "extent": "elements",
+              "scope": "来源明确提及该军在计划或转移阶段的集体行动；未声明完整现员、下级、精确路线、装备或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "CROSS",
+                  "locator": "8月27日走出草地到达巴西段；不采用次段包座战果"
+                }
+              ]
+            },
+            "mg.red.army4": {
+              "extent": "elements",
+              "scope": "来源明确提及该军在计划或转移阶段的集体行动；未声明完整现员、下级、精确路线、装备或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "CROSS",
+                  "locator": "8月27日走出草地到达巴西段；不采用次段包座战果"
+                }
+              ]
+            },
+            "mg.red.army30": {
+              "extent": "elements",
+              "scope": "来源明确提及该军在计划或转移阶段的集体行动；未声明完整现员、下级、精确路线、装备或同刻到场。",
+              "evidence": [
+                {
+                  "source_id": "CROSS",
+                  "locator": "8月27日走出草地到达巴西段；不采用次段包座战果"
+                }
+              ]
+            },
+            "mg.red.right_column": {
+              "extent": "reference",
+              "scope": "来源记录临时指挥或右路军编组关系；不作为独立步兵实体、整建制人数、装备或库存计算。",
+              "evidence": [
+                {
+                  "source_id": "CROSS",
+                  "locator": "8月27日走出草地到达巴西段；不采用次段包座战果"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "maoergai_ejie_documents",
+      "label": "毛儿盖至俄界会议文书",
+      "archive_only": true,
+      "date": {
+        "label": "1935-08-20至1935-09-12",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "LM06_AUG20_PRINT_543",
+            "locator": "印刷第543页（PDF第563页），题名、日期行和正文首段"
+          },
+          {
+            "source_id": "LM06_SEPT12_PRINT_556",
+            "locator": "印刷第556页（PDF第576页），题名、日期行和正文首段"
+          }
+        ]
+      },
+      "scope": "查阅毛儿盖会议补充决定、后续通报及俄界会议决定的通过或署日。",
+      "evidence": [
+        {
+          "source_id": "LM06_AUG20_PRINT_543",
+          "locator": "印刷第543页（PDF第563页），题名、日期行和正文首段"
+        },
+        {
+          "source_id": "LM06_AUG24_PRINT_547",
+          "locator": "印刷第547页（PDF第567页），题名、日期行和正文首段"
+        },
+        {
+          "source_id": "LM06_SEPT12_PRINT_556",
+          "locator": "印刷第556页（PDF第576页），题名、日期行和正文首段"
+        }
+      ],
+      "archive_document_ids": [
+        "maogong-maoergai-decision-aug20",
+        "maogong-maoergai-notice-aug24",
+        "maogong-ejie-decision-sept12"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "mg.red.army1",
+      "name": "红一方面军第1军",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": "mg.red.front1",
+      "evidence": [
+        {
+          "source_id": "PLAN",
+          "locator": "右路军四个军的编成"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ]
+        },
+        {
+          "phase_id": "right_column_grassland",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "mg.red.army3",
+      "name": "红一方面军第3军",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": "mg.red.front1",
+      "evidence": [
+        {
+          "source_id": "PLAN",
+          "locator": "右路军四个军的编成"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ]
+        },
+        {
+          "phase_id": "right_column_grassland",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "mg.red.army4",
+      "name": "红四方面军第4军",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": "mg.red.front4",
+      "evidence": [
+        {
+          "source_id": "PLAN",
+          "locator": "右路军四个军的编成"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ]
+        },
+        {
+          "phase_id": "right_column_grassland",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "mg.red.army30",
+      "name": "红四方面军第30军",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": "mg.red.front4",
+      "evidence": [
+        {
+          "source_id": "PLAN",
+          "locator": "右路军四个军的编成"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ]
+        },
+        {
+          "phase_id": "right_column_grassland",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "右路军四个军的编成"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "mg.red.front1",
+      "name": "红一方面军指挥参考",
+      "team": "red",
+      "role": "command",
+      "echelon": "方面军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "PLAN",
+          "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ]
+        },
+        {
+          "phase_id": "right_column_grassland",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ],
+          "scope": "仅指挥层级参考，人数、装备、机关所在地未核定；不转换为战斗部队。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ],
+          "scope": "仅指挥层级参考，人数、装备、机关所在地未核定；不转换为战斗部队。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ],
+          "scope": "仅指挥层级参考，人数、装备、机关所在地未核定；不转换为战斗部队。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "仅列本窗口可核身份，不表示完整方面军或右路军的下级覆盖。",
+        "evidence": [
+          {
+            "source_id": "PLAN",
+            "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mg.red.front4",
+      "name": "红四方面军指挥参考",
+      "team": "red",
+      "role": "command",
+      "echelon": "方面军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "PLAN",
+          "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ]
+        },
+        {
+          "phase_id": "right_column_grassland",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ],
+          "scope": "仅指挥层级参考，人数、装备、机关所在地未核定；不转换为战斗部队。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ],
+          "scope": "仅指挥层级参考，人数、装备、机关所在地未核定；不转换为战斗部队。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ],
+          "scope": "仅指挥层级参考，人数、装备、机关所在地未核定；不转换为战斗部队。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "仅列本窗口可核身份，不表示完整方面军或右路军的下级覆盖。",
+        "evidence": [
+          {
+            "source_id": "PLAN",
+            "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mg.red.right_column",
+      "name": "右路军临时指挥参考",
+      "team": "red",
+      "role": "command",
+      "echelon": "路军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "PLAN",
+          "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ]
+        },
+        {
+          "phase_id": "right_column_grassland",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ],
+          "scope": "仅指挥层级参考，人数、装备、机关所在地未核定；不转换为战斗部队。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ],
+          "scope": "仅指挥层级参考，人数、装备、机关所在地未核定；不转换为战斗部队。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "PLAN",
+              "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+            }
+          ],
+          "scope": "仅指挥层级参考，人数、装备、机关所在地未核定；不转换为战斗部队。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "仅列本窗口可核身份，不表示完整方面军或右路军的下级覆盖。",
+        "evidence": [
+          {
+            "source_id": "PLAN",
+            "locator": "1935年8月3日夏洮计划，右路军组成及两方面军的行政来源"
+          }
+        ]
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "lianghekou-decision-june28",
+      "event_digest": "0a1f3b239b2ed9bb77dd51e529beae404365d0700b2e6cfad0121cb24c251013"
+    },
+    {
+      "id": "maogong-maoergai-decision-aug20",
+      "date": "1935-08-20",
+      "evidence": [
+        {
+          "source_id": "LM06_AUG20_PRINT_543",
+          "locator": "印刷第543页（PDF第563页），题名、日期行和正文首段"
+        },
+        {
+          "source_id": "S26",
+          "locator": "第十二章「北上与南下战略方针的争论」部分，8月20日毛儿盖会议段"
+        }
+      ],
+      "description": "《中共中央文件选集》第十册所收毛儿盖会议补充决定，题名下标明8月20日由政治局通过。开头注明系对6月28日决定的补充。此日为决定通过日，8月24日的后续通报另列。"
+    },
+    {
+      "id": "maogong-maoergai-notice-aug24",
+      "date": "1935-08-24",
+      "evidence": [
+        {
+          "source_id": "LM06_AUG24_PRINT_547",
+          "locator": "印刷第547页（PDF第567页），题名、日期行和正文首段"
+        }
+      ],
+      "description": "同册所收关于补充决定的通报署于8月24日，开头转述政治局的补充决定。刊本所载为文书日期，送达时间及收件情况另核。"
+    },
+    {
+      "id": "maogong-ejie-decision-sept12",
+      "date": "1935-09-12",
+      "evidence": [
+        {
+          "source_id": "LM06_SEPT12_PRINT_556",
+          "locator": "印刷第556页（PDF第576页），题名、日期行和正文首段"
+        },
+        {
+          "source_id": "S26",
+          "locator": "第十二章，9月11日晚到达俄界及次日扩大会议段"
+        }
+      ],
+      "description": "同册所收《中央关于张国焘同志的错误的决定（俄界会议）》题名下署9月12日。公开党史记载政治局扩大会议在俄界通过该决定，前一晚到达俄界另列。"
+    }
+  ],
+  "archive_context_links": [
+    {
+      "event_digest": "72a479a89a97f65ba1a2b7dd78850deab189273b77c5b29896384ba53fd9e9b5",
+      "document_id": "lianghekou-decision-june28",
+      "source_id": "LM06_LIANGHEKOU_DATES",
+      "note": "党史大事记将6月26日讨论与6月28日通过决定分别登记，两个日期各按本条史料查阅。"
+    },
+    {
+      "event_digest": "531f88aa0a32e8f3ada7f9a232100878c2065a8f33db5090a9b067bb13604c04",
+      "document_id": "maogong-maoergai-decision-aug20",
+      "source_id": "S26",
+      "note": "党史回顾记8月20日会议。刊本另载决定题名和通过日期，分别保留会议叙述和文书。"
+    },
+    {
+      "event_digest": "b7097499b1b6553babd3b3776bea0dc7ef1e7a0521071214eff2a8848ee44ff5",
+      "document_id": "maogong-ejie-decision-sept12",
+      "source_id": "S26",
+      "note": "党史回顾记9月12日俄界会议及通过决定。文书预览另给出刊本页码。"
+    }
+  ],
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "lianghekou-decision-june28",
+        "maogong-maoergai-decision-aug20"
+      ],
+      "note": "8月20日补充决定首段回指6月28日决定。按两份文书各自所记日期查阅。",
+      "evidence": [
+        {
+          "document_id": "lianghekou-decision-june28",
+          "source_id": "LM06_LIANGHEKOU_1935"
+        },
+        {
+          "document_id": "maogong-maoergai-decision-aug20",
+          "source_id": "LM06_AUG20_PRINT_543"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "maogong-maoergai-decision-aug20",
+        "maogong-maoergai-notice-aug24"
+      ],
+      "note": "8月20日为补充决定通过日，8月24日为转述该决定的通报署日。",
+      "evidence": [
+        {
+          "document_id": "maogong-maoergai-decision-aug20",
+          "source_id": "LM06_AUG20_PRINT_543"
+        },
+        {
+          "document_id": "maogong-maoergai-notice-aug24",
+          "source_id": "LM06_AUG24_PRINT_547"
+        }
+      ]
+    }
+  ],
+  "archive_document_places": {
+    "maogong-maoergai-decision-aug20": [
+      {
+        "name": "毛儿盖",
+        "scope": "刊本题名所指会议名称。",
+        "source_ids": [
+          "LM06_AUG20_PRINT_543"
+        ]
+      }
+    ],
+    "maogong-ejie-decision-sept12": [
+      {
+        "name": "俄界",
+        "scope": "刊本题名和党史章节所记会议地点。",
+        "source_ids": [
+          "LM06_SEPT12_PRINT_556"
+        ]
+      }
+    ]
+  }
+}

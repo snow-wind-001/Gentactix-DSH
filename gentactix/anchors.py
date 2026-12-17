@@ -81,6 +81,72 @@ for _dataset in (KOREAN_ANCHORS, LONG_MARCH_ANCHORS, ANTI_JAPANESE_WAR_ANCHORS):
         }
 
 
+def _place_key(value):
+    """Normalize a place label for exact/suffix catalog matching only."""
+    return ''.join(str(value or '').strip().lower().replace('－', '-').replace('—', '-').split())
+
+
+def _place_alias_key(value):
+    """Remove common modern-place qualifiers without doing fuzzy geocoding."""
+    key = _place_key(value)
+    # Sourced operation labels sometimes qualify an already registered
+    # place, for example ``涟川山口`` or ``铁原交通线``.  This remains a
+    # bounded alias lookup: the resolver still requires one unique catalog
+    # candidate and never geocodes a new point.
+    for suffix in (
+        '及周边接应地域', '周边接应地域', '交通线', '山口',
+        '西侧', '东侧', '南侧', '北侧', '以南', '以北', '以东', '以西',
+        '地域', '地区', '县城', '文庙', '镇', '乡', '城',
+    ):
+        if key.endswith(suffix) and len(key) > len(suffix) + 1:
+            key = key[:-len(suffix)]
+            break
+    return key
+
+
+def resolve_place_reference(place_name, battle=None, *, reference_points=None):
+    """Resolve a place only when the scoped anchor catalog names it explicitly.
+
+    This deliberately avoids fuzzy geocoding.  A returned point is a modern
+    reference anchor with the metadata uncertainty already declared by the
+    source catalog; it is never a tactical deployment or an inferred position.
+    The suffix rule supports labels such as ``全州`` → ``红军长征-全州`` while
+    requiring a unique match and at least two characters.
+
+    Archived replay can supply its own frozen points instead of reading the
+    current catalog. An empty snapshot intentionally has no matches.
+    """
+    label = str(place_name or '').strip()
+    key = _place_key(label)
+    if len(key) < 2:
+        return None
+    frozen = {point['name']: point for point in reference_points} if reference_points is not None else None
+    candidates = ({name: [point['lat'], point['lng']] for name, point in frozen.items()}
+                  if frozen is not None else STRATEGIC_NODES.get(battle, {}))
+    matches = []
+    for name, coordinates in candidates.items():
+        anchor_key = _place_key(name)
+        if anchor_key == key:
+            matches.append((name, coordinates, 'exact'))
+        elif anchor_key.endswith(key):
+            matches.append((name, coordinates, 'scoped_suffix'))
+        elif (_place_alias_key(name).endswith(_place_alias_key(label))
+              and len(_place_alias_key(label)) >= 2):
+            matches.append((name, coordinates, 'scoped_alias'))
+    if len(matches) != 1:
+        return None
+    name, coordinates, match = matches[0]
+    metadata = frozen[name]['metadata'] if frozen is not None else node_metadata(name)
+    return {
+        'name': name,
+        'coordinates': list(coordinates),
+        'metadata': dict(metadata),
+        'match': match,
+        'scope': 'catalog_reference_only',
+        'deployment_claim': False,
+    }
+
+
 def node_metadata(name):
     """无资料时返回空；不把旧库未注明的精度伪装成已核定数据。"""
     return NODE_METADATA.get(name, {})

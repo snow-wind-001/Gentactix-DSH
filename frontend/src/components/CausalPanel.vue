@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import { usePanelActivity } from '../panelActivity';
 import { api } from '../api';
 import type { CausalAnalysis, CounterfactualResult, GeometryEffect, MetricContrast, Snapshot } from '../types';
 
@@ -7,7 +8,8 @@ const props = defineProps<{ sessionId: string; snap: Snapshot; busy: string }>()
 const emit = defineEmits<{ busy: [label: string] }>();
 const data = ref<CausalAnalysis | null>(null);
 const error = ref('');
-const localBusy = ref('');
+const scope = [() => props.sessionId, () => props.snap.turn_count, () => props.snap.causal?.latest_trace_id];
+const { pending, label: localBusy, start } = usePanelActivity(scope, label => emit('busy', label));
 const selectedTurn = ref(1);
 const instruction = ref('');
 const samples = ref(1);
@@ -15,35 +17,67 @@ const result = ref<CounterfactualResult | null>(null);
 const verification = ref<Record<number, string>>({});
 const turns = computed(() => data.value?.timeline.filter(t => t.turn > 0) ?? []);
 const current = computed(() => data.value?.attributions.find(t => t.turn === Number(selectedTurn.value)));
-const disabled = computed(() => !!props.busy || !!localBusy.value);
+const disabled = computed(() => !!props.busy || pending.value);
 
+const checks = new Map<number, symbol>();
+onBeforeUnmount(() => checks.clear());
 async function load() {
-  if (!props.sessionId) return;
+  const sid = props.sessionId;
+  if (!sid) return;
+  const request = start();
+  if (!request) return;
+  error.value = '';
+  checks.clear();
+  verification.value = {};
+  try {
+    const fetched = await api.analysis(sid);
+    if (!request.current()) return;
+    data.value = fetched;
+    selectedTurn.value = turns.value.at(-1)?.turn ?? 1;
+  } catch (e) {
+    if (request.current()) error.value = String(e);
+  } finally { request.finish(); }
+}
+watch(scope, ([sid], previous) => {
+  checks.clear();
+  data.value = null;
+  result.value = null;
+  verification.value = {};
+  selectedTurn.value = 1;
+  error.value = '';
+  if (sid !== previous?.[0]) { instruction.value = ''; samples.value = 1; }
+  void load();
+}, { immediate: true });
+
+async function operation<T>(label: string, action: () => Promise<T>, accept: (value: T) => void) {
+  if (disabled.value || !data.value) return;
+  const request = start(label);
+  if (!request) return;
   error.value = '';
   try {
-    data.value = await api.analysis(props.sessionId);
-    selectedTurn.value = turns.value.at(-1)?.turn ?? 1;
-  } catch (e) { error.value = String(e); }
+    const response = await action();
+    if (request.current()) accept(response);
+  } catch (e) {
+    if (request.current()) error.value = String(e);
+  } finally { request.finish(); }
 }
-watch(() => [props.sessionId, props.snap.turn_count, props.snap.causal?.latest_trace_id], load, { immediate: true });
-
-async function operation(label: string, action: () => Promise<void>) {
-  localBusy.value = label; error.value = ''; emit('busy', label);
-  try { await action(); } catch (e) { error.value = String(e); }
-  finally { localBusy.value = ''; emit('busy', ''); }
-}
-const explain = () => operation('正在核对轨迹并生成归因假说…', async () => { data.value = await api.explain(props.sessionId); });
-const undo = (effect: GeometryEffect) => operation('正在重算撤销位移后的几何状态…', async () => {
-  result.value = await api.counterfactual(props.sessionId, { turn: effect.turn, mode: 'geometry', undo: [{ team: effect.team, name: effect.name }] });
-});
-const branch = () => operation(`正在运行 ${samples.value} 组成对DSH分支…`, async () => {
-  result.value = await api.counterfactual(props.sessionId, { turn: Number(selectedTurn.value), mode: 'model', instruction: instruction.value, samples: Number(samples.value) });
-});
+const explain = () => operation('正在核对轨迹并生成归因假说…',
+  () => api.explain(props.sessionId), value => { data.value = value; });
+const undo = (effect: GeometryEffect) => operation('正在重算撤销位移后的几何状态…',
+  () => api.counterfactual(props.sessionId, { turn: effect.turn, mode: 'geometry', undo: [{ team: effect.team, name: effect.name }] }),
+  value => { result.value = value; });
+const branch = () => operation(`正在运行 ${samples.value} 组成对DSH分支…`,
+  () => api.counterfactual(props.sessionId, { turn: Number(selectedTurn.value), mode: 'model', instruction: instruction.value, samples: Number(samples.value) }),
+  value => { result.value = value; });
 async function verify(turn: number) {
+  const token = Symbol();
+  checks.set(turn, token);
   try {
     const value = await api.trace(props.sessionId, turn);
+    if (checks.get(turn) !== token) return;
     verification.value[turn] = value.persistence.length ? value.persistence.map(r => `${r.status}（${r.found_events ?? 0}/${r.expected_events ?? 0}个事件）`).join('；') : '没有可核验的DSH事件序号';
-  } catch (e) { verification.value[turn] = String(e); }
+  } catch (e) { if (checks.get(turn) === token) verification.value[turn] = String(e); }
+  finally { if (checks.get(turn) === token) checks.delete(turn); }
 }
 const metricName = (key: string) => key.replace('red.', '红方 · ').replace('blue.', '蓝方 · ')
   .replace('retreat_blocked', '退路已断').replace('encircled', '被围').replace('contact', '机动可接触').replace('cut', '几何补给截断');
@@ -60,6 +94,7 @@ const delta = (m: MetricContrast) => m.delta > 0 ? `+${m.delta}` : String(m.delt
     <p class="scope">{{ data?.scope ?? '新开局后，每个已提交回合将保留决策前后快照和DSH执行事件。' }}</p>
     <p v-if="!snap.adjudication.enabled" class="muted">本局未开启确定性裁决；本页几何结果是独立只读试算，不代表正式回合由内核结算。</p>
     <p v-if="error" class="warnbox" role="alert">{{ error }}</p>
+    <button v-if="!data && error" :disabled="disabled" @click="load">重新读取证据</button>
     <template v-if="data">
       <div class="toolbar"><label>分析回合 <select v-model="selectedTurn" :disabled="disabled || !turns.length"><option v-for="t in turns" :key="t.turn" :value="t.turn">T+{{ t.turn }}</option></select></label>
         <button @click="load" :disabled="disabled">刷新证据</button>
@@ -82,12 +117,13 @@ const delta = (m: MetricContrast) => m.delta > 0 ? `+${m.delta}` : String(m.delt
       <p v-for="(pair, i) in current?.interactions.filter(p => p.nonadditive) ?? []" :key="i" class="muted">{{ pair.units.join(' + ') }}：联合撤销改变{{ pair.joint_status_changes }}项，单项合计{{ pair.single_counts_sum }}项，存在非加性。</p>
 
       <p v-if="snap.war_state?.mission" class="muted">本局采用固定命令规则，可在地图上方的目标面板对照红方待命决策；下方模型改写状态分支不适用。</p>
+      <p v-if="snap.settings?.execution_backend === 'afsim'" class="muted">AFSIM战局请在单位指挥面板使用只读命令对照，由AFSIM重新执行。直接让模型改写世界的成对分支不适用；本页位移归因仍为独立几何试算。</p>
       <p v-if="snap.settings?.simulation_mode === 'replay'" class="muted">历史回放不用于反事实验收，请创建开放推演会话。</p>
       <h4>改变决策 · 成对模型重演</h4>
       <p class="muted">从选定决策之前的同一DSH事件前缀分出对照与干预两条原生子会话。每组调用模型2次，原战局保持不变；随机采样未受控，差异属于推演证据。</p>
       <label class="instruction">替代决策<textarea v-model="instruction" :disabled="disabled" maxlength="3000" placeholder="例如：红方先保持原位，延后一回合再实施侧翼机动；其他条件不变。"></textarea></label>
       <div class="toolbar"><label>重演组数 <select v-model="samples" :disabled="disabled"><option :value="1">1组</option><option :value="2">2组</option><option :value="3">3组</option></select></label>
-        <button :disabled="disabled || !!snap.war_state?.mission || snap.settings?.simulation_mode === 'replay' || !turns.length || !instruction.trim()" @click="branch">运行成对反事实（{{ samples * 2 }}次调用）</button></div>
+        <button :disabled="disabled || !!snap.war_state?.mission || snap.settings?.execution_backend === 'afsim' || snap.settings?.simulation_mode === 'replay' || !turns.length || !instruction.trim()" @click="branch">运行成对反事实（{{ samples * 2 }}次调用）</button></div>
       <p v-if="localBusy" role="status">{{ localBusy }}</p>
       <article v-if="result" class="branch-result" data-testid="counterfactual-result"><b>{{ result.mode === 'controlled_geometry' ? '单步几何反事实' : '成对模型反事实' }} · T+{{ result.turn }} · {{ result.read_only ? '只读' : '状态未确认' }}</b><p>{{ result.scope }}</p>
         <ul v-if="result.status_changes?.length"><li v-for="(change, i) in result.status_changes.slice(0, 12)" :key="i">{{ change.name }} · {{ fieldName(change.field) }}：{{ valueName(change.factual) }} → {{ valueName(change.alternative) }}</li></ul>

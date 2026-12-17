@@ -15,7 +15,8 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from gentactix import causal
+from gentactix import causal, missions
+from gentactix.json_numbers import canonical_numbers
 
 ROOT = Path(__file__).resolve().parent.parent
 SECRET = re.compile(r'\bsk-[A-Za-z0-9_-]{16,}\b')
@@ -69,7 +70,10 @@ def _store(context):
     fd, temp = tempfile.mkstemp(prefix='.commit-', suffix='.json', dir=directory)
     try:
         with os.fdopen(fd, 'w', encoding='utf-8') as stream:
-            json.dump(record, stream, ensure_ascii=False, indent=2, allow_nan=False)
+            if context.get('source_archive'):
+                stream.write(json.dumps(record, ensure_ascii=False, allow_nan=False, separators=(',', ':')))
+            else:
+                json.dump(record, stream, ensure_ascii=False, indent=2, allow_nan=False)
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(temp, path)
@@ -94,9 +98,13 @@ def prepare_record(session, *, before, after, turn, epoch=None, params=None,
                    prompt='', result=None, observer=None, report='', guards=None, recover_orphan=False):
     epoch = session.get('role_epoch', 0) if epoch is None else epoch
     trace_id = f'{session["id"]}:e{epoch}:t{turn}'
+    source_archive = session.get('history_source_only') is True
+    # Fixed archive frames are JSON trees. The safe projection below already
+    # detaches both frames before a record leaves this function.
+    before_record, after_record = (before, after) if source_archive else (copy.deepcopy(before), copy.deepcopy(after))
     record = {'version': causal.VERSION, 'id': trace_id, 'turn': turn, 'epoch': epoch,
               'time': datetime.now(timezone.utc).isoformat(), 'time_step': session['time_step'],
-              'before': copy.deepcopy(before), 'after': copy.deepcopy(after),
+              'before': before_record, 'after': after_record,
               'params': copy.deepcopy(params or {}), 'prompt': prompt,
               'report': report, 'geometry_enabled': session['use_adjudicator'],
               'guards': copy.deepcopy(guards or {}),
@@ -104,8 +112,21 @@ def prepare_record(session, *, before, after, turn, epoch=None, params=None,
               'decisions': causal.decisions_from(result or {}, before, after, trace_id),
               'runs': copy.deepcopy(observer.runs if observer is not None else []),
               'tool_executions': copy.deepcopy(observer.tool_executions if observer is not None else [])}
+    if session.get('force_organization') is not None:
+        from gentactix import force_organization
+        organization=force_organization.state(session)
+        record['force_organization']={k:copy.deepcopy(organization[k]) for k in ('version','revision','groups')}
+        record['force_organization_hash']=missions.digest(record['force_organization'])
     if (result or {}).get('command_context') is not None:
         record['command_context'] = copy.deepcopy(result['command_context'])
+    if (result or {}).get('force_task_execution') is not None:
+        record['force_task_execution']=copy.deepcopy(result['force_task_execution'])
+    command_state=session.get('command_state') or {}
+    tasks={o.get('task_context',{}).get('task_id') for o in command_state.get('orders',[])}-{None}
+    if tasks:
+        record['force_task_plans']={k:copy.deepcopy(v) for k,v in command_state.get('task_plans',{}).items() if k in tasks}
+    if (result or {}).get('external_execution') is not None:
+        record['external_execution'] = copy.deepcopy(result['external_execution'])
     refs = [{'session_id': run['session_id'], 'seq': event.get('seq')}
             for run in record['runs'] for event in run.get('events', [])
             if event.get('type') == 'assistant/message' and isinstance(event.get('seq'), int)]
@@ -119,6 +140,7 @@ def prepare_record(session, *, before, after, turn, epoch=None, params=None,
     record['clock'] = prepared.get('clock-audit') if before else {'status': 'initial'}
     record = safe(record)
     registry.emit('before_commit', {'record': record, 'session_id': session['id'],
+        **({'source_archive': True} if source_archive else {}),
         'recover_orphan': recover_orphan, 'committed_ids': [r['id'] for r in session.get('trajectory', [])]})
     return record
 
@@ -139,9 +161,23 @@ def persist_artifact(session, kind, value):
     # Each analysis/branch is immutable and linked back to its source trace.
     identifier = uuid.uuid4().hex
     path = directory / (identifier + '.json')
-    with path.open('x', encoding='utf-8') as stream:
-        json.dump(artifact, stream, ensure_ascii=False, indent=2, allow_nan=False)
+    tmp = directory / (identifier + '.tmp')
+    try:
+        with tmp.open('w', encoding='utf-8') as stream:
+            json.dump(artifact, stream, ensure_ascii=False, indent=2, allow_nan=False)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
     return identifier
+
+
+def discard_artifact(session, kind, identifier):
+    """Remove a newly generated audit whose parent checkpoint did not commit."""
+    directory = Path(os.environ.get('GENTACTIX_TRACE_DIR', str(ROOT / '.cache' / 'trajectories')))
+    path = directory / session['id'] / f'epoch-{session.get("role_epoch", 0)}' / kind / (identifier + '.json')
+    path.unlink(missing_ok=True)
 
 
 def analyze(records):
@@ -154,12 +190,33 @@ def analyze(records):
 def record_failure(session, observer, phase, error):
     if observer is None:
         return
+    clock=observer.clock_snapshot()
     value = {'phase': phase, 'turn': session.get('turn_count'), 'status': 'not_committed',
+             'label':observer.label,**clock,
              'error': safe(str(error)[:700]), 'runs': observer.runs,
              'events': list(observer._events.values())}
     identifier = persist_artifact(session, 'failed-operations', value)
     session.setdefault('failed_operations', []).append({'id': identifier, 'phase': phase,
-        'turn': session.get('turn_count'), 'status': 'not_committed', 'runs': observer.runs})
+        'turn': session.get('turn_count'), 'status': 'not_committed', 'runs': observer.runs,
+        'operation_id':observer.operation_id,'error':value['error'],
+        'cancelled':observer.cancel_requested or bool(session.get('cancel_requested')),'label':observer.label,**clock})
+    # Do not depend on graceful shutdown to preserve a rejected operation.
+    from . import session_store
+    try:
+        candidate = {**session, 'cancel_requested': False}
+        session_store.save(candidate)
+        if session_store.is_documentary(session):
+            stamp = candidate.get(session_store.CHECKPOINT_STAMP)
+            if stamp is not None:
+                session[session_store.CHECKPOINT_STAMP] = stamp
+            else:
+                session.pop(session_store.CHECKPOINT_STAMP, None)
+            sync_flag = session_store.ARCHIVE_DIRECTORY_UNCONFIRMED
+            if sync_flag in candidate:
+                session[sync_flag] = candidate[sync_flag]
+    except (OSError, ValueError, TypeError, session_store.ArchiveWriterBusy):
+        from .harness_engine import notice_sink
+        notice_sink().append(dict(level='warning',message='失败记录检查点写入未成功；内存记录和原战局保留，请导出战局。'))
 
 
 def event_summary(event, session_id):
@@ -180,3 +237,48 @@ def event_summary(event, session_id):
             if key in data:
                 out[key] = safe(data[key])
     return safe(out)
+
+
+def public_tool_results(observer, name, *, start=0):
+    """Read paired public tool I/O from this operation, excluding private text.
+
+    Domain validators must still verify the current snapshot and candidate
+    digest. A successful runtime/tool result is never a battle commit.
+    """
+    calls = {}; seen = set()
+    for run in observer.runs[start:]:
+        for event in run.get('events', []):
+            sid = event.get('session_id'); seq = event.get('seq')
+            if not isinstance(sid, str) or not sid or type(seq) is not int:
+                continue
+            stamp = (sid, seq, event.get('type'))
+            if stamp in seen:
+                continue
+            seen.add(stamp)
+            if event.get('type') == 'tool/call' and event.get('name') == name:
+                call_id = event.get('callId'); args = event.get('arguments')
+                if not isinstance(call_id, str) or not call_id:
+                    continue
+                try:
+                    args = json.loads(args) if isinstance(args, str) else args
+                except json.JSONDecodeError:
+                    continue
+                calls[(sid, call_id)] = (seq, args)
+            elif event.get('type') == 'tool/result':
+                message = event.get('message')
+                if not isinstance(message, dict):
+                    continue
+                key = (sid, message.get('toolCallId'))
+                if key not in calls or event.get('isError') or message.get('isError'):
+                    continue
+                call_seq, args = calls[key]
+                if seq <= call_seq:
+                    continue
+                text = '\n'.join(b.get('text', '') for b in (message.get('content') or [])
+                                 if isinstance(b, dict) and b.get('type') == 'text' and isinstance(b.get('text'), str))
+                try:
+                    reply = json.loads(text)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(reply, dict) and reply.get('ok') is True and reply.get('readonly') is True:
+                    yield args, reply, dict(session_id=sid, call_id=key[1])

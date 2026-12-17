@@ -36,15 +36,24 @@ class DeploymentTests(unittest.TestCase):
                                      headers={'Content-Type': 'application/json'}), timeout=4) as response:
                     return json.load(response)
             def start():
-                process = subprocess.Popen([sys.executable, '-m', 'uvicorn', 'backend.main:app',
-                    '--host', '127.0.0.1', '--port', str(port)], cwd=ROOT, env=env,
-                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                for _ in range(100):
-                    if process.poll() is not None: self.fail('Isolated QA backend exited early')
+                # Importing the land mask in both the parent and fresh worker
+                # can exceed ten seconds on a busy machine. Keep a wall-clock
+                # bound and actual startup evidence instead of hiding stderr.
+                log_path = Path(directory)/'startup.log'
+                with log_path.open('w') as log:
+                    process = subprocess.Popen([sys.executable, '-m', 'uvicorn', 'backend.main:app',
+                        '--host', '127.0.0.1', '--port', str(port)], cwd=ROOT, env=env,
+                        stdout=log, stderr=log)
+                deadline = time.monotonic() + 45
+                last_error = 'not ready'
+                while time.monotonic() < deadline and process.poll() is None:
                     try: return process, request('/api/health')
-                    except OSError: time.sleep(.1)
-                process.terminate(); process.wait(timeout=10)
-                self.fail('Isolated QA backend failed to start')
+                    except OSError as exc:
+                        last_error = str(exc)
+                        time.sleep(.1)
+                if process.poll() is None:
+                    process.terminate(); process.wait(timeout=10)
+                self.fail('Isolated QA backend failed to start: ' + last_error + '\n' + log_path.read_text()[-1800:])
             try:
                 process, first = start()
                 restored = request('/api/sessions/import', {'format': 'gentactix-session-v1', 'session': fixture})

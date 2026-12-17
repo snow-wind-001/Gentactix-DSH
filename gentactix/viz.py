@@ -4,6 +4,7 @@
 均由 app.py 显式传入，便于缓存与单测。
 """
 
+import html
 import math
 
 import streamlit as st
@@ -14,7 +15,10 @@ from .config import to_float, is_naval
 from .state import get_unit_field, extract_lat_lng
 from .unit_types import classify_unit, unit_symbol
 from .battlefield import build_battlefield_view
-from .battlefield_viz import draw_overlays
+from .battlefield_viz import draw_overlays, escape_map_text
+from . import military_symbols
+from . import combined_arms
+from . import supply as supply_view
 
 # ==========================================
 # 1.1 🗺️ 底图图层组（按实测可达性排序）
@@ -28,7 +32,7 @@ from .battlefield_viz import draw_overlays
 # 渲染器版本标记：界面上直接显示，用来区分「代码没生效」和「本回合确实没有交战」。
 # 排查过一轮「改了代码但看不到效果」，根因是浏览器跑的是旧模块 / 旧 iframe，
 # 有了这个标记就不必再靠猜。
-RENDERER_VERSION = "sector-v3"
+RENDERER_VERSION = "sector-v4"
 
 TILE_LAYERS = [
     dict(name="🛰️ 天眼卫星实景", show=True,
@@ -63,72 +67,8 @@ TILE_LAYERS = [
 # 🌟 核心升级：北约 APP-6 标准军标渲染引擎
 # ==========================================
 def get_nato_html(unit, color_theme):
-    unit_type = str(get_unit_field(unit, 'type', '类型', '兵种', 'unit_type', 'class')).lower()
-    # 🐛 修复：原先只认 unit.get('name')，AI 一旦按中文键名（"名称"/"单位名称"）输出，
-    #          所有铭牌就集体退化成 "未知单位"。这里补上中文别名，杜绝半坏状态。
-    unit_name = str(get_unit_field(
-        unit, 'name', '名称', '单位名称', '部队名称', 'unit_name', default='未知单位'))
-
-    # 1. 判定内部战术核心符号
-    symbol = "?"
-    font_size = "20px"
-    if unit_symbol(unit_type) is not None:
-        symbol = unit_symbol(unit_type)
-    elif any(k in unit_type for k in ['步兵', '陆战', '军团', '师', '旅', 'infantry', 'marine', 'troop', 'army']):
-        symbol = "X"  # 交叉带，代表步兵
-        font_size = "20px"
-    elif any(k in unit_type for k in ['坦克', '装甲', '战车', '机动', '骑兵', 'tank', 'armor', 'vehicle', 'cavalry']):
-        # 履带/椭圆，代表装甲与高机动部队
-        symbol = "<div style='width: 14px; height: 6px; border: 2px solid black; border-radius: 50%;'></div>"
-    elif any(k in unit_type for k in ['炮', '防空', '导弹', '火力', 'artillery', 'missile', 'anti-air']):
-        symbol = "●"  # 炮弹落点，代表炮兵/远程打击
-        font_size = "20px"
-    elif any(k in unit_type for k in ['机', '轰炸', '航空', '飞行', 'plane', 'fighter', 'bomber', 'air']):
-        symbol = "∞"  # 螺旋桨/无限符号，代表航空兵
-        font_size = "20px"
-    elif any(k in unit_type for k in ['舰', '船', '航母', '潜艇', '巡洋', '驱逐', 'ship', 'carrier', 'submarine', 'destroyer', 'cruiser', 'fleet']):
-        symbol = "⚓"  # 船锚，通用海军符号
-        font_size = "20px"
-    elif any(k in unit_type for k in ['指挥', '基地', '总部', '阵地', 'hq', 'base', 'command', 'center']):
-        symbol = "★"  # 星号，代表各级指挥所
-        font_size = "20px"
-
-    # 2. 判定外部阵营边框 (红方敌军为菱形，蓝方友军为矩形)
-    if color_theme == 'red':
-        # 绘制菱形边框并灌入淡红色底漆
-        frame_html = f"""
-        <div style="position: relative; width: 30px; height: 30px;">
-            <div style="position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
-                        background: rgba(255, 180, 180, 0.85); border: 2px solid #cc0000;
-                        transform: rotate(45deg); box-shadow: 2px 2px 5px rgba(0,0,0,0.5);"></div>
-            <div style="position: absolute; top: 0; left: 0; width: 30px; height: 30px;
-                        display: flex; align-items: center; justify-content: center;
-                        color: black; font-weight: bold; font-size: {font_size}; font-family: sans-serif; z-index: 10;">
-                {symbol}
-            </div>
-        </div>
-        """
-    else:
-        # 绘制矩形边框并灌入淡蓝色底漆
-        frame_html = f"""
-        <div style="width: 36px; height: 22px;
-                    background: rgba(180, 210, 255, 0.85); border: 2px solid #0044cc;
-                    box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
-                    display: flex; align-items: center; justify-content: center;
-                    color: black; font-weight: bold; font-size: {font_size}; font-family: sans-serif;">
-            {symbol}
-        </div>
-        """
-
-    # 3. 组装：将几何军标与底部的深色半透明铭牌合并
-    return f"""
-    <div style="display: flex; flex-direction: column; align-items: center; width: 120px; margin-left: -60px; margin-top: -15px;">
-        {frame_html}
-        <div style="background: rgba(0,0,0,0.7); color: #fff; font-size: 11px; padding: 2px 5px; border-radius: 3px; margin-top: 3px; font-family: sans-serif; white-space: nowrap; border: 1px solid rgba(255,255,255,0.2);">
-            {unit_name}
-        </div>
-    </div>
-    """
+    from .military_symbols import unit_html
+    return unit_html(unit, color_theme)
 
 
 def draw_units_and_trails(m, current_units, color, team_key, last_war_state):
@@ -148,15 +88,21 @@ def draw_units_and_trails(m, current_units, color, team_key, last_war_state):
             unit, 'name', '名称', '单位名称', '部队名称', 'unit_name', default='未知单位')
         # 🐛 修复：AI 可能把 morale/supply 写成字符串，原代码直接比较会 TypeError
         morale = to_float(unit.get('morale', 100))
-        supply = to_float(unit.get('supply', 100))
+        supply = supply_view.index_value(unit)
         morale = 100.0 if morale is None else morale
-        supply = 100.0 if supply is None else supply
 
         morale_icon = "🔥" if morale > 50 else "⚠️"
-        supply_icon = "🔋" if supply > 50 else "🪫"
+        supply_icon = "🔋" if supply is not None and supply > 50 else "🪫"
 
         # 鼠标点击后的浮动详细情报
-        popup_text = f"<b>{unit_name}</b><br>类型: {unit_type}<br>HP: ❤️ {hp}<br>士气: {morale_icon} {morale}%<br>补给: {supply_icon} {supply}%"
+        supply_text = f'{supply:g}%' if supply is not None else '未记录'
+        from .personnel_projection import strength_pct
+        strength=strength_pct(unit)
+        strength_text=f'人员保有率: {strength:g}%（现有/累计投入，非编制满员率）' if strength is not None else f'HP: ❤️ {escape_map_text(str(hp))}'
+        safe_name = escape_map_text(str(unit_name))
+        safe_type = escape_map_text(str(unit_type))
+        safe_morale = html.escape(str(morale))
+        popup_text = f"<b>{safe_name}</b><br>类型: {safe_type}<br>{strength_text}<br>士气: {morale_icon} {safe_morale}%<br>补给指数: {supply_icon} {supply_text}"
 
         # 🌟 调用纯手工编写的 CSS 北约军标
         html_icon = get_nato_html(unit, color)
@@ -165,7 +111,7 @@ def draw_units_and_trails(m, current_units, color, team_key, last_war_state):
         folium.Marker(
             curr_pos,
             popup=folium.Popup(popup_text, max_width=200),
-            icon=folium.DivIcon(html=html_icon)
+            icon=folium.DivIcon(html=html_icon, icon_size=(36,36), icon_anchor=tuple(v*1.5 for v in military_symbols.symbol(military_symbols.unit_symbol(unit))["anchor"]))
         ).add_to(m)
 
         if last_war_state:
@@ -177,9 +123,8 @@ def draw_units_and_trails(m, current_units, color, team_key, last_war_state):
                 last_name = get_unit_field(
                     last_unit, 'name', '名称', '单位名称', '部队名称', 'unit_name')
                 if last_name == unit_name:
-                    # 🐛 修复：上一回合坐标同样需要数值校验，否则行军轨迹线不渲染
-                    last_lat = to_float(last_unit.get('lat'))
-                    last_lng = to_float(last_unit.get('lng'))
+                    # 🐛 修复：上一回合坐标同样需要数值校验并支持别名键，否则行军轨迹线不渲染
+                    last_lat, last_lng = extract_lat_lng(last_unit)
                     if last_lat is None or last_lng is None:
                         break
                     last_pos = [last_lat, last_lng]
@@ -190,7 +135,7 @@ def draw_units_and_trails(m, current_units, color, team_key, last_war_state):
                             weight=2,
                             opacity=0.6,
                             dash_array='5, 5',
-                            tooltip=f"{unit_name} 的行军路线"
+                            tooltip=f"{safe_name} 的行军路线"
                         ).add_to(m)
 
                         plugins.PolyLineTextPath(
@@ -330,6 +275,15 @@ def resolve_engagement_radius(battle, war_state, lat, lng):
         attack_range = to_float(get_unit_field(
             unit, 'attack_range', '射程', '攻击范围', '打击范围', 'range'))
 
+        if combined_arms.is_combined(war_state):
+            action=battle.get('weapon_action','fire')
+            limit=combined_arms.weapon_limits(war_state,unit).get(action)
+            if limit and to_float(limit['max_range_m']) and limit['max_range_m']>0:
+                maximum=limit['max_range_m']
+                label={'fire':'直射','bombard':'炮击','suppress':'压制'}.get(action,action)
+                return (_clamp_engagement_radius(maximum*ENGAGEMENT_RADIUS_FACTOR),
+                        f'{unit_name} {label}射程 {maximum:g}m × {ENGAGEMENT_RADIUS_FACTOR:g}；射向示意，非杀伤半径或地形通视')
+
         if attack_range is not None and attack_range > 0:
             radius = _clamp_engagement_radius(attack_range * ENGAGEMENT_RADIUS_FACTOR)
             return radius, f"{unit_name} 射程 {attack_range:g}m × {ENGAGEMENT_RADIUS_FACTOR:g}"
@@ -357,24 +311,22 @@ def impact_sector_vertices(origin_lat, origin_lng, target_lat, target_lng,
     设计取舍（替代原先的正圆）：
       1. 圆心是**攻击方位置**，不是交战点 —— 扇区回答的是「谁朝哪个方向能打到」，
          交战点只是打击落点。用交战点当圆心会让方向信息彻底消失。
-      2. 方位角从正北顺时针计（a=0 → 北，a=90 → 东），与 atan2(Δlng, Δlat) 一致。
+      2. 从正北顺时针的球面初始方位角，不把经纬度差直接当作平面坐标。
       3. 半角取 ±30°：冷兵器/线列交战是正面接触，不是全向覆盖；
          真正的"全向"场景请用空心环（调用方会在无 attack 方向时降级）。
-      4. 东西向按 cos(lat) 修正，避免高纬度扇区被压扁。战场尺度下这是必要且足够的近似。
+      4. 用球面终点公式生成边界，高纬度不再按经纬度差直接猜方位。
     """
-    bearing = math.degrees(math.atan2(target_lng - origin_lng, target_lat - origin_lat))
-
-    r_lat = radius_m / 111320.0
-    r_lng = radius_m / (111320.0 * max(0.1, math.cos(math.radians(abs(origin_lat)))))
-
-    steps = max(1, int(round(2 * half_angle_deg / step_deg)))
+    phi,lam=math.radians(origin_lat),math.radians(origin_lng)
+    phi2,delta=math.radians(target_lat),math.radians(target_lng-origin_lng)
+    bearing=math.degrees(math.atan2(math.sin(delta)*math.cos(phi2),math.cos(phi)*math.sin(phi2)-math.sin(phi)*math.cos(phi2)*math.cos(delta)))
+    angular=radius_m/6371000.0
+    steps = max(1, math.floor(2 * half_angle_deg / step_deg+.5))
     pts = [[origin_lat, origin_lng]]
     for i in range(steps + 1):
         angle = math.radians(bearing - half_angle_deg + i * step_deg)
-        pts.append([
-            origin_lat + r_lat * math.cos(angle),
-            origin_lng + r_lng * math.sin(angle),
-        ])
+        lat=math.asin(max(-1,min(1,math.sin(phi)*math.cos(angular)+math.cos(phi)*math.sin(angular)*math.cos(angle))))
+        lng=lam+math.atan2(math.sin(angle)*math.sin(angular)*math.cos(phi),math.cos(angular)-math.sin(phi)*math.sin(lat))
+        pts.append([math.degrees(lat),(math.degrees(lng)+180)%360-180])
     pts.append([origin_lat, origin_lng])
     return pts
 
@@ -531,8 +483,10 @@ def build_tactical_map(war_state, last_war_state, turn_count, battlefield_view=N
         # 形状自身的 tooltip 必须带上交战描述：
         # 原实现把描述放在 marker 上，而 marker 被整片圆盖住，hover 命中的永远是圆，
         # 于是「谁打谁」这条最关键的信息在界面上等于不存在。
-        shape_tooltip = (f"💥 <b>{desc}</b><br>交战示意范围 ≈ {impact_radius:.0f} 米（非杀伤半径）"
-                         f"<br><span style='color:#8a8a8a'>依据：{radius_basis}</span>"
+        safe_desc = escape_map_text(str(desc))
+        safe_basis = escape_map_text(str(radius_basis))
+        shape_tooltip = (f"💥 <b>{safe_desc}</b><br>交战示意范围 ≈ {impact_radius:.0f} 米（非杀伤半径）"
+                         f"<br><span style='color:#8a8a8a'>依据：{safe_basis}</span>"
                          + ("" if use_sector else "<br>（未提供攻击方位，仅显示范围）"))
 
         if use_sector:
@@ -550,7 +504,7 @@ def build_tactical_map(war_state, last_war_state, turn_count, battlefield_view=N
             ).add_to(m)
 
         folium.Marker(battle_pos, icon=folium.Icon(color=icon_color, icon='fire', prefix='fa'),
-                      tooltip=f"💥 <b>交战发生 (示意 {impact_radius:.0f} 米，非杀伤半径)</b><br>{desc}").add_to(m)
+                      tooltip=f"💥 <b>交战发生 (示意 {impact_radius:.0f} 米，非杀伤半径)</b><br>{safe_desc}").add_to(m)
 
         # 火力打击轨迹：扇区已经表达了方向，这里的动画只负责指向落点，故压细压淡
         if use_sector:

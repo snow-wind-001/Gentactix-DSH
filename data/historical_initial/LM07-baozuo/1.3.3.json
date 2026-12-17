@@ -1,0 +1,2141 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "LM07-baozuo",
+  "version": "1.3.3",
+  "battle": "红军长征-包座战役-1935.08.29至1935.09.01",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "本版保留有出处的团级身份与两个守备地域，不是完整名册、实到数量或战时地图。12个不重叠地面计算实体；指挥机关、师军父级不再重复成兵。",
+      "采用2016年叙述的六个红军团号和49师三个团号。2025/2026年叙述中264团师级归属及49师两个主力团口径有异文；不静默校正、不补造缺失团。264团仅登记明确的30军归属。",
+      "求吉寺“歼敌后追逃”与“停止进攻转围困”叙述不同，不能在严格回放中强制统一结局；还需原始战报交叉核验。",
+      "第49师在所选窗口中后期到场，不把 reported_present 理解成29日18时已在前沿；计算必须绑定入场参考，早到或初态瞬移须拒绝。",
+      "58小时边界、30公里包络及南侧接敌区域是明确的计算假设。未核上/下包座、寺院、桥头、林地和河谷阵地的逐点坐标。",
+      "4000余毙伤与800余被俘是来源中的战役口径，不作为每轮伤亡配额；原始人数、装备、地形射界和隐蔽侦察未完成标定。",
+      "本版使用当前联合目标、到场、工事、火力与补给机制；不宣称已模拟真实林地视线、隐蔽发现、夜暗、桥头阻断和全部师部/C2行为。",
+      "1.1.0将包座1935年8月29日至9月1日攻点—打援窗口绑定到来源操作；其他团、后续增援和异文战果保持独立。",
+      "1.2.0补齐地方记载与军网回顾的三处定位，保留命令与收束日期差异。",
+      "1.3.1登记6个上级节点的直属下级资料范围，按局部记载与完整范围待核标明。",
+      "1.3.2 新增包座事件日期、文书日期及战后活动的只读出处对读。"
+    ]
+  },
+  "sources": {
+    "BZ_PLA2025": {
+      "title": "包座战役",
+      "url": "https://www.81.cn/yljnt_208627/lsda_208656/16421653.html",
+      "publisher": "中国军网／中国国防报，2025-11-13",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开军史回顾；非原始作战命令。第264团师级隶属及战斗日期/收束过程须保留其他叙述，不能由全文统计推定各单位开局人数。"
+    },
+    "BZ_PLA2026": {
+      "title": "强军文化专刊·军史发现丨包座战斗",
+      "url": "https://www.81.cn/yw_208727/16491657.html",
+      "publisher": "中国军网／解放军报，2026-10-09",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开回顾；49师师部及两个主力团与另一来源三个团的描述范围不同。求吉寺结果、精确天气及人物细节未独立核定。"
+    },
+    "BZ_PEOPLE2016": {
+      "title": "第十七章　过草地",
+      "url": "http://dangshi.people.com.cn/n1/2016/0826/c406330-28669055.html",
+      "publisher": "人民网党史频道，2016-08-26",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "长征叙述节选，非原始日记/名册。本版本采用其团级身份及30日至31日过程；师团隶属、求吉寺结果和其他来源异文不作静默合并。"
+    },
+    "BZ_XIN2026": {
+      "title": "红军过草地后的包座作战与北上通路回顾",
+      "url": "https://www.xinhuanet.com/20261008/9a5d1d00899e49abade1cca01d1d7c97/c.html",
+      "publisher": "新华网，2026-10-08",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "用于9月3日后续增援的范围排除；不证明本战役初态部署。"
+    },
+    "BZ_GEO": {
+      "title": "GeoNames 6958366：Baozuo",
+      "url": "https://www.geonames.org/6958366/",
+      "publisher": "GeoNames；项目2026-10-22地名数据",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "现代聚落点33.47460,103.36714，非大戒寺、求吉寺、包座桥或伏击阵地。30公里范围仅是计算包络。"
+    },
+    "BZ_RUOERGAI_SITES": {
+      "title": "长征革命遗址、遗迹",
+      "url": "https://www.ruoergai.gov.cn/regxrmzf/c105376/202303/f66ee6ab86f044019bfbc9170a6fe707.shtml",
+      "publisher": "若尔盖县人民政府",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读达金寺、上包座与俄若塘遗址说明。网页标注2025年3月12日，所述战时命令的原件未核。"
+    },
+    "BZ_XU_BIOGRAPHY": {
+      "title": "徐向前（3）",
+      "url": "https://cpc.people.com.cn/GB/67481/71472/4844495.html",
+      "publisher": "人民网中国共产党新闻网",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读“以团结为重”一节。前一段写第四十七师，后一段写第四十九师，须保留前后用字差异。"
+    },
+    "BZ_XU_CHRONOLOGY": {
+      "title": "徐向前大事年表（1931年——1940年）",
+      "url": "https://cpc.people.com.cn/GB/67481/71472/4844772.html",
+      "publisher": "人民网中国共产党新闻网",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "1935年栏采用8月29日至31日概括包座战斗，未按不同地点逐项排定收束时刻。"
+    },
+    "BZ_XU_SELECTED_SEP1": {
+      "title": "《徐向前军事文选》所收九月一日电报",
+      "url": "https://www.marxists.org/chinese/pdf/ccp/112558.pdf",
+      "publisher": "国防大学第二编研室、《徐向前传》编写组编",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开刊本PDF第13页的分题、正文相关句及编者注①，原电报及收报记录待核。"
+    },
+    "BZ_MUSEUM_EXCERPT": {
+      "title": "《读懂长征》摘录",
+      "url": "https://wenhui.whb.cn/third/jinri/202105/19/405372.html",
+      "publisher": "中国人民革命军事博物馆编《读懂长征》，文汇报客户端摘载",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "核读摘载的8月29日包座段，按日记述，未列确切钟点。"
+    }
+  },
+  "phases": [
+    {
+      "id": "campaign_reference",
+      "label": "战役及后续增援参考（不是同一时刻的初始部署）",
+      "date": {
+        "label": "1935-08-29至1935-09-03",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "BZ_PLA2025",
+            "locator": "作战部署、攻点与援军过程"
+          },
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "29日晚至9月1日的包座作战叙述"
+          }
+        ]
+      },
+      "scope": "中央红军预备队和9月3日后续增援只作范围说明；本阶段不可直接生成全军初态。",
+      "evidence": [
+        {
+          "source_id": "BZ_PLA2025",
+          "locator": "作战部署、攻点与援军过程"
+        },
+        {
+          "source_id": "BZ_PEOPLE2016",
+          "locator": "29日晚至9月1日的包座作战叙述"
+        }
+      ]
+    },
+    {
+      "id": "baozuo_core",
+      "label": "包座攻点—打援核心窗口（采用2016年叙述的团级身份，异文保留）",
+      "date": {
+        "label": "1935-08-29至1935-09-01",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "BZ_PLA2025",
+            "locator": "作战部署、攻点与援军过程"
+          },
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "29日晚至9月1日的包座作战叙述"
+          }
+        ]
+      },
+      "scope": "分别处理大戒寺、求吉寺守备与49师增援；原文各阶段不强制成为开放推演结果。到场时段、地图与装备估计由独立计算参数填写，不能按战役累计数初始化所有单位。",
+      "evidence": [
+        {
+          "source_id": "BZ_PLA2025",
+          "locator": "作战部署、攻点与援军过程"
+        },
+        {
+          "source_id": "BZ_PEOPLE2016",
+          "locator": "29日晚至9月1日的包座作战叙述"
+        }
+      ],
+      "execution_window": {
+        "start": "1935-08-29T18:00",
+        "end": "1935-09-01T04:00",
+        "kind": "model_scope_limit",
+        "note": "将29日黄昏至1日凌晨离散为58小时计算窗口；18:00和04:00为边界假设，不是确证钟点，不强制发生历史投降或攻克。",
+        "evidence": [
+          {
+            "source_id": "BZ_PLA2025",
+            "locator": "作战部署、攻点与援军过程"
+          },
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "29日晚至9月1日的包座作战叙述"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 33.4746,
+          "lng": 103.36714
+        },
+        "radius_km": 30,
+        "kind": "model_scope_limit",
+        "note": "现代包座聚落点及30公里计算包络，不是伏击圈中心；寺院、桥梁、山道与双方阵地尚未逐点配准。",
+        "evidence": [
+          {
+            "source_id": "BZ_GEO",
+            "locator": "项目既有地名条目及不确定度说明"
+          }
+        ]
+      },
+      "process_requirements": [
+        {
+          "kind": "combined_operation",
+          "scope": "守备据点与援军入场分别建模，截止窗口同时检查通路控制和保有兵力，不以预设歼敌数判胜。",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "作战部署、攻点与援军过程"
+            },
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "29日晚至9月1日的包座作战叙述"
+            }
+          ]
+        }
+      ],
+      "input_constraints": {
+        "version": "historical-input-2",
+        "personnel": [],
+        "entries": [
+          {
+            "id": "bz49-reg289-entry",
+            "unit_id": "lm.blue.regiment289",
+            "label": "第289团援军前沿入场参考",
+            "reference_kind": "contact",
+            "earliest": "1935-08-30T19:00",
+            "latest": "1935-08-31T15:00",
+            "region": {
+              "center": {
+                "lat": 33.43,
+                "lng": 103.38
+              },
+              "radius_km": 4
+            },
+            "assumption": "采用所选叙述30日19时首次接战至31日15时展开作为有界建模时段；30日16:30仅记为尚距上包座约15公里，不能作已接敌。并非各团都在19时到场。位置为现代包座点以南的示意前沿区，不是已核松林口/大戒寺坐标，须显示估计。不同到场时刻允许改变推演。",
+            "evidence": [
+              {
+                "source_id": "BZ_PEOPLE2016",
+                "locator": "30日16:30、19时/20时及31日15时的援军过程；团号分列"
+              },
+              {
+                "source_id": "BZ_PLA2026",
+                "locator": "30日夜援军及31日打援记述，兵力范围异文保留"
+              }
+            ]
+          },
+          {
+            "id": "bz49-reg291-entry",
+            "unit_id": "lm.blue.regiment291",
+            "label": "第291团援军前沿入场参考",
+            "reference_kind": "contact",
+            "earliest": "1935-08-30T19:00",
+            "latest": "1935-08-31T15:00",
+            "region": {
+              "center": {
+                "lat": 33.43,
+                "lng": 103.38
+              },
+              "radius_km": 4
+            },
+            "assumption": "采用所选叙述30日19时首次接战至31日15时展开作为有界建模时段；30日16:30仅记为尚距上包座约15公里，不能作已接敌。并非各团都在19时到场。位置为现代包座点以南的示意前沿区，不是已核松林口/大戒寺坐标，须显示估计。不同到场时刻允许改变推演。",
+            "evidence": [
+              {
+                "source_id": "BZ_PEOPLE2016",
+                "locator": "30日16:30、19时/20时及31日15时的援军过程；团号分列"
+              },
+              {
+                "source_id": "BZ_PLA2026",
+                "locator": "30日夜援军及31日打援记述，兵力范围异文保留"
+              }
+            ]
+          },
+          {
+            "id": "bz49-reg294-entry",
+            "unit_id": "lm.blue.regiment294",
+            "label": "第294团援军前沿入场参考",
+            "reference_kind": "contact",
+            "earliest": "1935-08-30T19:00",
+            "latest": "1935-08-31T15:00",
+            "region": {
+              "center": {
+                "lat": 33.43,
+                "lng": 103.38
+              },
+              "radius_km": 4
+            },
+            "assumption": "采用所选叙述30日19时首次接战至31日15时展开作为有界建模时段；30日16:30仅记为尚距上包座约15公里，不能作已接敌。并非各团都在19时到场。位置为现代包座点以南的示意前沿区，不是已核松林口/大戒寺坐标，须显示估计。不同到场时刻允许改变推演。",
+            "evidence": [
+              {
+                "source_id": "BZ_PEOPLE2016",
+                "locator": "30日16:30、19时/20时及31日15时的援军过程；团号分列"
+              },
+              {
+                "source_id": "BZ_PLA2026",
+                "locator": "30日夜援军及31日打援记述，兵力范围异文保留"
+              }
+            ]
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "LM07-BAOZUO-encircle-relief-0829-0901",
+          "kind": "combat",
+          "date": {
+            "label": "1935-08-29 18时至1935-09-01 04时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "lm.red.regiment263",
+            "lm.red.regiment264",
+            "lm.blue.dajie_garrison",
+            "lm.blue.qiuji_garrison",
+            "lm.blue.regiment289"
+          ],
+          "unit_scopes": {
+            "lm.red.regiment263": {
+              "extent": "elements",
+              "scope": "来源确认红30军第263团参加包座方向攻点与打援；未核本窗口现员和精确阵位。",
+              "evidence": [
+                {
+                  "source_id": "BZ_PLA2025",
+                  "locator": "作战部署、攻点与援军过程"
+                },
+                {
+                  "source_id": "BZ_PEOPLE2016",
+                  "locator": "29日晚至9月1日的包座作战叙述"
+                }
+              ]
+            },
+            "lm.red.regiment264": {
+              "extent": "elements",
+              "scope": "来源确认红30军第264团攻击大戒寺外围据点；不把红30军其他团自动并入。",
+              "evidence": [
+                {
+                  "source_id": "BZ_PLA2025",
+                  "locator": "作战部署、攻点与援军过程"
+                },
+                {
+                  "source_id": "BZ_PEOPLE2016",
+                  "locator": "29日晚至9月1日的包座作战叙述"
+                }
+              ]
+            },
+            "lm.blue.dajie_garrison": {
+              "extent": "elements",
+              "scope": "仅登记大戒寺守备部；番号与现员未核，保持未知事实。",
+              "evidence": [
+                {
+                  "source_id": "BZ_PLA2025",
+                  "locator": "作战部署、攻点与援军过程"
+                },
+                {
+                  "source_id": "BZ_PEOPLE2016",
+                  "locator": "29日晚至9月1日的包座作战叙述"
+                }
+              ]
+            },
+            "lm.blue.qiuji_garrison": {
+              "extent": "elements",
+              "scope": "仅登记求吉寺守备部；与大戒寺守备分开记账。",
+              "evidence": [
+                {
+                  "source_id": "BZ_PLA2025",
+                  "locator": "作战部署、攻点与援军过程"
+                },
+                {
+                  "source_id": "BZ_PEOPLE2016",
+                  "locator": "29日晚至9月1日的包座作战叙述"
+                }
+              ]
+            },
+            "lm.blue.regiment289": {
+              "extent": "elements",
+              "scope": "来源确认第49师第289团作为援军方向参战；不把第49师全师或其他援军预置到包座据点。",
+              "evidence": [
+                {
+                  "source_id": "BZ_PLA2025",
+                  "locator": "作战部署、攻点与援军过程"
+                },
+                {
+                  "source_id": "BZ_PEOPLE2016",
+                  "locator": "29日晚至9月1日的包座作战叙述"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "包座—大戒寺—求吉寺方向",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "BZ_PLA2025",
+                  "locator": "作战部署、攻点与援军过程"
+                },
+                {
+                  "source_id": "BZ_PEOPLE2016",
+                  "locator": "29日晚至9月1日的包座作战叙述"
+                }
+              ]
+            }
+          ],
+          "description": "红军第263、264团对包座方向守备实施攻点并组织打援，第49师第289团作为援军方向记录；本窗口不强制攻克、投降或战果数字。",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "作战部署、攻点与援军过程"
+            },
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "29日晚至9月1日的包座作战叙述"
+            }
+          ],
+          "limitations": "仅绑定包座攻点—打援局部窗口；未纳入红军其他团、李铁军旅后续增援、全部第49师序列、现员装备或异文战果。"
+        }
+      ]
+    },
+    {
+      "id": "baozuo_stage_date_witnesses",
+      "label": "包座战役日期差异与战后文书",
+      "archive_only": true,
+      "date": {
+        "label": "1935年8月下旬至9月上旬",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "BZ_RUOERGAI_SITES",
+            "locator": "第17项，上包座主战场遗址，8月24日获报、25日与30日命令段"
+          },
+          {
+            "source_id": "BZ_MUSEUM_EXCERPT",
+            "locator": "“沙窝、毛尔盖会议，决定兵分两路”小节中8月29日包座段"
+          },
+          {
+            "source_id": "BZ_XU_BIOGRAPHY",
+            "locator": "“以团结为重”小节中8月29日至31日叙述两段"
+          },
+          {
+            "source_id": "BZ_RUOERGAI_SITES",
+            "locator": "第17项，8月31日所载时点及回顾性历时"
+          },
+          {
+            "source_id": "BZ_RUOERGAI_SITES",
+            "locator": "第16项，达金寺遗址，8月29日及31日晚记载"
+          },
+          {
+            "source_id": "BZ_XU_CHRONOLOGY",
+            "locator": "1935年栏8月29日至31日条"
+          },
+          {
+            "source_id": "BZ_XU_SELECTED_SEP1",
+            "locator": "PDF第13页，“九月一日电报”，正文第一部分及编者注①"
+          },
+          {
+            "source_id": "BZ_RUOERGAI_SITES",
+            "locator": "第19项，俄若塘庆功会场遗址，1935年9月7日段"
+          }
+        ]
+      },
+      "scope": "查阅命令、到达记述、地名、战役分期与后续活动的出处及时间精度。",
+      "evidence": [
+        {
+          "source_id": "BZ_RUOERGAI_SITES",
+          "locator": "第17项，上包座主战场遗址，8月24日获报、25日与30日命令段"
+        },
+        {
+          "source_id": "BZ_MUSEUM_EXCERPT",
+          "locator": "“沙窝、毛尔盖会议，决定兵分两路”小节中8月29日包座段"
+        },
+        {
+          "source_id": "BZ_XU_BIOGRAPHY",
+          "locator": "“以团结为重”小节中8月29日至31日叙述两段"
+        },
+        {
+          "source_id": "BZ_RUOERGAI_SITES",
+          "locator": "第17项，8月31日所载时点及回顾性历时"
+        },
+        {
+          "source_id": "BZ_RUOERGAI_SITES",
+          "locator": "第16项，达金寺遗址，8月29日及31日晚记载"
+        },
+        {
+          "source_id": "BZ_XU_CHRONOLOGY",
+          "locator": "1935年栏8月29日至31日条"
+        },
+        {
+          "source_id": "BZ_XU_SELECTED_SEP1",
+          "locator": "PDF第13页，“九月一日电报”，正文第一部分及编者注①"
+        },
+        {
+          "source_id": "BZ_RUOERGAI_SITES",
+          "locator": "第19项，俄若塘庆功会场遗址，1935年9月7日段"
+        }
+      ],
+      "archive_document_ids": [
+        "baozuo-orders-local-retrospective",
+        "baozuo-aug29-museum-day-scope",
+        "baozuo-aug30-biography-reported-arrival",
+        "baozuo-aug31-local-time-wording",
+        "baozuo-dajin-temple-local-closure",
+        "baozuo-xu-chronology-date-range",
+        "baozuo-sep1-selected-telegram",
+        "baozuo-sep7-eruotang-commemoration"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "lm.red.front4",
+      "name": "红四方面军",
+      "team": "red",
+      "role": "command",
+      "echelon": "方面军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "BZ_PLA2025",
+          "locator": "参战组织与指挥"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "参战组织与指挥"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "参战组织与指挥"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "本档只登记包座相关资料中的红30军与红4军，方面军完整序列待核。",
+        "evidence": [
+          {
+            "source_id": "BZ_PLA2025",
+            "locator": "参战组织与指挥"
+          },
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "红30军军长程世才与政治委员李先念的部署"
+          },
+          {
+            "source_id": "BZ_PLA2026",
+            "locator": "求吉寺方向"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lm.red.army30",
+      "name": "红30军",
+      "team": "red",
+      "role": "command",
+      "echelon": "军",
+      "parent_id": "lm.red.front4",
+      "evidence": [
+        {
+          "source_id": "BZ_PEOPLE2016",
+          "locator": "红30军军长程世才与政治委员李先念的部署"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "红30军军长程世才与政治委员李先念的部署"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "红30军军长程世才与政治委员李先念的部署"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      },
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "红88、红89师以及来源所列各团均保留在军级目录。团与两师的具体隶属存在异文，不能把名单当作互相独立的直属单位。",
+        "evidence": [
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "红30军军长程世才与政治委员李先念的部署"
+          },
+          {
+            "source_id": "BZ_PLA2025",
+            "locator": "两师投入部与设伏部署；师下团号隶属不由编号推定"
+          },
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "第263团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+          },
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "第264团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+          },
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "第265团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+          },
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "第266团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+          },
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "第267团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+          },
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "第268团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lm.red.division88",
+      "name": "红88师",
+      "team": "red",
+      "role": "command",
+      "echelon": "师",
+      "parent_id": "lm.red.army30",
+      "evidence": [
+        {
+          "source_id": "BZ_PLA2025",
+          "locator": "两师投入部与设伏部署；师下团号隶属不由编号推定"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "两师投入部与设伏部署；师下团号隶属不由编号推定"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "两师投入部与设伏部署；师下团号隶属不由编号推定"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.red.division89",
+      "name": "红89师",
+      "team": "red",
+      "role": "command",
+      "echelon": "师",
+      "parent_id": "lm.red.army30",
+      "evidence": [
+        {
+          "source_id": "BZ_PLA2025",
+          "locator": "两师投入部与设伏部署；师下团号隶属不由编号推定"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "两师投入部与设伏部署；师下团号隶属不由编号推定"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "两师投入部与设伏部署；师下团号隶属不由编号推定"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.red.regiment263",
+      "name": "红30军第263团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "lm.red.army30",
+      "evidence": [
+        {
+          "source_id": "BZ_PEOPLE2016",
+          "locator": "第263团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "第263团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "第263团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.red.regiment264",
+      "name": "红30军第264团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "lm.red.army30",
+      "evidence": [
+        {
+          "source_id": "BZ_PEOPLE2016",
+          "locator": "第264团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "第264团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "第264团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.red.regiment265",
+      "name": "红30军第265团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "lm.red.army30",
+      "evidence": [
+        {
+          "source_id": "BZ_PEOPLE2016",
+          "locator": "第265团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "第265团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "第265团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.red.regiment266",
+      "name": "红30军第266团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "lm.red.army30",
+      "evidence": [
+        {
+          "source_id": "BZ_PEOPLE2016",
+          "locator": "第266团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "第266团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "第266团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.red.regiment267",
+      "name": "红30军第267团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "lm.red.army30",
+      "evidence": [
+        {
+          "source_id": "BZ_PEOPLE2016",
+          "locator": "第267团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "第267团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "第267团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.red.regiment268",
+      "name": "红30军第268团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "lm.red.army30",
+      "evidence": [
+        {
+          "source_id": "BZ_PEOPLE2016",
+          "locator": "第268团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "第268团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "第268团攻点或打援任务；师级隶属异文保留，按已明确的军级归属登记"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.red.army4",
+      "name": "红4军",
+      "team": "red",
+      "role": "command",
+      "echelon": "军",
+      "parent_id": "lm.red.front4",
+      "evidence": [
+        {
+          "source_id": "BZ_PLA2026",
+          "locator": "求吉寺方向"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2026",
+              "locator": "求吉寺方向"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2026",
+              "locator": "求吉寺方向"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "本档仅登记红4军第10师在求吉寺方向的参战部分；整师及红4军的其余直属待核。",
+        "evidence": [
+          {
+            "source_id": "BZ_PLA2026",
+            "locator": "求吉寺方向"
+          },
+          {
+            "source_id": "BZ_PLA2026",
+            "locator": "第10师攻击求吉寺；不把全师人数自动视为局部投入"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lm.red.division10",
+      "name": "红4军第10师求吉寺方向投入部",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师之一部",
+      "parent_id": "lm.red.army4",
+      "evidence": [
+        {
+          "source_id": "BZ_PLA2026",
+          "locator": "第10师攻击求吉寺；不把全师人数自动视为局部投入"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2026",
+              "locator": "第10师攻击求吉寺；不把全师人数自动视为局部投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2026",
+              "locator": "第10师攻击求吉寺；不把全师人数自动视为局部投入"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.red.army1",
+      "name": "中央红军第1军",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "BZ_PLA2025",
+          "locator": "中央红军后卫/预备与休整背景，非本版本直接攻点实体"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "中央红军后卫/预备与休整背景，非本版本直接攻点实体"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "中央红军后卫/预备与休整背景，非本版本直接攻点实体"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.red.army3",
+      "name": "中央红军第3军",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "BZ_PLA2025",
+          "locator": "中央红军后卫/预备与休整背景，非本版本直接攻点实体"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "中央红军后卫/预备与休整背景，非本版本直接攻点实体"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "中央红军后卫/预备与休整背景，非本版本直接攻点实体"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.blue.hu_zongnan",
+      "name": "胡宗南部指挥机构",
+      "team": "blue",
+      "role": "command",
+      "echelon": "纵队",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "BZ_PLA2025",
+          "locator": "守备包座与调49师增援"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "守备包座与调49师增援"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "守备包座与调49师增援"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      },
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "名单含守备单位及不同日期的增援条目，增援的组织层级、编入时间与完整直属待核。",
+        "evidence": [
+          {
+            "source_id": "BZ_PLA2025",
+            "locator": "守备包座与调49师增援"
+          },
+          {
+            "source_id": "BZ_PLA2025",
+            "locator": "包座守备1个团；下分两个据点，不再同时生成父级兵力"
+          },
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "伍诚仁部增援；不与下属团实体重复计数"
+          },
+          {
+            "source_id": "BZ_XIN2026",
+            "locator": "9月3日到达包座以南后撤回，晚于本计算窗口"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lm.blue.garrison",
+      "name": "包座守备团级部队（番号未核）",
+      "team": "blue",
+      "role": "command",
+      "echelon": "团",
+      "parent_id": "lm.blue.hu_zongnan",
+      "evidence": [
+        {
+          "source_id": "BZ_PLA2025",
+          "locator": "包座守备1个团；下分两个据点，不再同时生成父级兵力"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "包座守备1个团；下分两个据点，不再同时生成父级兵力"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2025",
+              "locator": "包座守备1个团；下分两个据点，不再同时生成父级兵力"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      },
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本档在团级守备条目下列大戒寺和求吉寺两个据点的守备记载；具体番号和两者在同一时点的建制关系待核。",
+        "evidence": [
+          {
+            "source_id": "BZ_PLA2025",
+            "locator": "包座守备1个团；下分两个据点，不再同时生成父级兵力"
+          },
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "29日晚上包座守备及后续围困；战末200余不是开局人数"
+          },
+          {
+            "source_id": "BZ_PLA2026",
+            "locator": "求吉寺守备；与2016年围困收束叙述有异文"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lm.blue.dajie_garrison",
+      "name": "大戒寺守备部（胡宗南部，下级番号未核）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "守备分队",
+      "parent_id": "lm.blue.garrison",
+      "evidence": [
+        {
+          "source_id": "BZ_PEOPLE2016",
+          "locator": "29日晚上包座守备及后续围困；战末200余不是开局人数"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "29日晚上包座守备及后续围困；战末200余不是开局人数"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "29日晚上包座守备及后续围困；战末200余不是开局人数"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.blue.qiuji_garrison",
+      "name": "求吉寺守备部（胡宗南部，下级番号未核）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "守备分队",
+      "parent_id": "lm.blue.garrison",
+      "evidence": [
+        {
+          "source_id": "BZ_PLA2026",
+          "locator": "求吉寺守备；与2016年围困收束叙述有异文"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2026",
+              "locator": "求吉寺守备；与2016年围困收束叙述有异文"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PLA2026",
+              "locator": "求吉寺守备；与2016年围困收束叙述有异文"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.blue.division49",
+      "name": "国民党军第49师",
+      "team": "blue",
+      "role": "command",
+      "echelon": "师",
+      "parent_id": "lm.blue.hu_zongnan",
+      "evidence": [
+        {
+          "source_id": "BZ_PEOPLE2016",
+          "locator": "伍诚仁部增援；不与下属团实体重复计数"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "伍诚仁部增援；不与下属团实体重复计数"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "伍诚仁部增援；不与下属团实体重复计数"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "资料列第289、第291和第294团的身份，整团实到范围与第49师直属序列待核。",
+        "evidence": [
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "伍诚仁部增援；不与下属团实体重复计数"
+          },
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "所选叙述第289团身份及30/31日作战；整团实到范围待核"
+          },
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "所选叙述第291团身份及30/31日作战；整团实到范围待核"
+          },
+          {
+            "source_id": "BZ_PEOPLE2016",
+            "locator": "所选叙述第294团身份及30/31日作战；整团实到范围待核"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lm.blue.regiment289",
+      "name": "国民党军第49师第289团",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "lm.blue.division49",
+      "evidence": [
+        {
+          "source_id": "BZ_PEOPLE2016",
+          "locator": "所选叙述第289团身份及30/31日作战；整团实到范围待核"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "所选叙述第289团身份及30/31日作战；整团实到范围待核"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "所选叙述第289团身份及30/31日作战；整团实到范围待核"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.blue.regiment291",
+      "name": "国民党军第49师第291团",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "lm.blue.division49",
+      "evidence": [
+        {
+          "source_id": "BZ_PEOPLE2016",
+          "locator": "所选叙述第291团身份及30/31日作战；整团实到范围待核"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "所选叙述第291团身份及30/31日作战；整团实到范围待核"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "所选叙述第291团身份及30/31日作战；整团实到范围待核"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.blue.regiment294",
+      "name": "国民党军第49师第294团",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "lm.blue.division49",
+      "evidence": [
+        {
+          "source_id": "BZ_PEOPLE2016",
+          "locator": "所选叙述第294团身份及30/31日作战；整团实到范围待核"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "所选叙述第294团身份及30/31日作战；整团实到范围待核"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "BZ_PEOPLE2016",
+              "locator": "所选叙述第294团身份及30/31日作战；整团实到范围待核"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    },
+    {
+      "id": "lm.blue.li_tiejun",
+      "name": "李铁军旅后续增援部",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "旅",
+      "parent_id": "lm.blue.hu_zongnan",
+      "evidence": [
+        {
+          "source_id": "BZ_XIN2026",
+          "locator": "9月3日到达包座以南后撤回，晚于本计算窗口"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_XIN2026",
+              "locator": "9月3日到达包座以南后撤回，晚于本计算窗口"
+            }
+          ]
+        },
+        {
+          "phase_id": "baozuo_core",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "BZ_XIN2026",
+              "locator": "9月3日到达包座以南后撤回，晚于本计算窗口"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本阶段本单位实到人数；不以战后残部、全师或全战役减员反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位逐类装备实到量和库存；估计另填，不从所属时代自动生成飞机、坦克或火炮。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "未核本单位战时阵地坐标；历史地名与现代聚落参考不等于精确部署。"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "baozuo-orders-local-retrospective",
+      "date": "2025-03-12",
+      "description": "若尔盖县遗址说明分列8月24日获报、25日所记第49师增援命令和30日所记另一次增援命令。25日与既有条目中的24日深夜记载并列。30日命令的确切传达和部队到达情况仍待核。条目日期为网页发布时间。",
+      "evidence": [
+        {
+          "source_id": "BZ_RUOERGAI_SITES",
+          "locator": "第17项，上包座主战场遗址，8月24日获报、25日与30日命令段"
+        }
+      ]
+    },
+    {
+      "id": "baozuo-aug29-museum-day-scope",
+      "date": "2021-05-19",
+      "description": "中国人民革命军事博物馆编写的《读懂长征》摘载以8月29日记包座战斗发起。这是一条日级综述，具体黄昏记载仍查原条目所引军网回顾。条目日期采用摘载日。",
+      "evidence": [
+        {
+          "source_id": "BZ_MUSEUM_EXCERPT",
+          "locator": "“沙窝、毛尔盖会议，决定兵分两路”小节中8月29日包座段"
+        }
+      ]
+    },
+    {
+      "id": "baozuo-aug30-biography-reported-arrival",
+      "date": "2006-09-21",
+      "description": "人民网刊载的徐向前传记回顾记一部增援先头人员于30日夜到达。县遗址说明另列30日的命令，传记的到达记述不能核定该道命令的落实情况。传记相邻两段对师番号分别写作第四十七师与第四十九师，按原文留待核验。",
+      "evidence": [
+        {
+          "source_id": "BZ_XU_BIOGRAPHY",
+          "locator": "“以团结为重”小节中8月29日至31日叙述两段"
+        }
+      ]
+    },
+    {
+      "id": "baozuo-aug31-local-time-wording",
+      "date": "2025-03-12",
+      "description": "县遗址说明将8月31日主战场事件记为下午3时10分，另记其持续约8小时。档案并列军网回顾所载15时。两份回顾的时刻精度不同，原始计时记录待核。",
+      "evidence": [
+        {
+          "source_id": "BZ_RUOERGAI_SITES",
+          "locator": "第17项，8月31日所载时点及回顾性历时"
+        }
+      ]
+    },
+    {
+      "id": "baozuo-dajin-temple-local-closure",
+      "date": "2025-03-12",
+      "description": "县遗址说明第16项叙述达金寺，于8月31日晚记寺内局部收束，另述此前8月29日。既有军网条目中的9月1日凌晨涉及后山余部。两条记载按各自事件对象查读。遗址名称采用该页写法。",
+      "evidence": [
+        {
+          "source_id": "BZ_RUOERGAI_SITES",
+          "locator": "第16项，达金寺遗址，8月29日及31日晚记载"
+        }
+      ]
+    },
+    {
+      "id": "baozuo-xu-chronology-date-range",
+      "date": "2006-09-21",
+      "description": "徐向前年表以8月29日至31日概括包座战斗。年表没有逐处细分结束时刻，档案另保留其他来源所记9月1日凌晨事项。",
+      "evidence": [
+        {
+          "source_id": "BZ_XU_CHRONOLOGY",
+          "locator": "1935年栏8月29日至31日条"
+        }
+      ]
+    },
+    {
+      "id": "baozuo-sep1-selected-telegram",
+      "date": "1935-09-01",
+      "description": "《徐向前军事文选》编者注列9月1日14时为徐向前、陈昌浩、毛泽东联合致朱德、张国焘的发报时刻。正文提及第49师，属于当时发报者的说法。该电报用于阅读战后通报和后续议题，其发报时刻与战斗收束时刻分别查核。",
+      "evidence": [
+        {
+          "source_id": "BZ_XU_SELECTED_SEP1",
+          "locator": "PDF第13页，“九月一日电报”，正文第一部分及编者注①"
+        }
+      ]
+    },
+    {
+      "id": "baozuo-sep7-eruotang-commemoration",
+      "date": "2025-03-12",
+      "description": "县遗址说明第19项记1935年9月7日于俄若塘举行庆功大会，并记述散发捷报。这条纪念活动的日期单独查读。公开遗址说明未附捷报原件。",
+      "evidence": [
+        {
+          "source_id": "BZ_RUOERGAI_SITES",
+          "locator": "第19项，俄若塘庆功会场遗址，1935年9月7日段"
+        }
+      ]
+    }
+  ],
+  "archive_document_places": {
+    "baozuo-orders-local-retrospective": [
+      {
+        "name": "上包座",
+        "scope": "第17项遗址说明所涉地区。",
+        "source_ids": [
+          "BZ_RUOERGAI_SITES"
+        ]
+      }
+    ],
+    "baozuo-aug29-museum-day-scope": [
+      {
+        "name": "包座",
+        "scope": "博物馆编著的日级记述范围。",
+        "source_ids": [
+          "BZ_MUSEUM_EXCERPT"
+        ]
+      }
+    ],
+    "baozuo-aug30-biography-reported-arrival": [
+      {
+        "name": "包座",
+        "scope": "传记叙述所涉地区。",
+        "source_ids": [
+          "BZ_XU_BIOGRAPHY"
+        ]
+      }
+    ],
+    "baozuo-aug31-local-time-wording": [
+      {
+        "name": "上包座",
+        "scope": "第17项对主战场事件的文字定位。",
+        "source_ids": [
+          "BZ_RUOERGAI_SITES"
+        ]
+      }
+    ],
+    "baozuo-dajin-temple-local-closure": [
+      {
+        "name": "达金寺",
+        "scope": "第16项遗址说明所指地点。",
+        "source_ids": [
+          "BZ_RUOERGAI_SITES"
+        ]
+      }
+    ],
+    "baozuo-sep7-eruotang-commemoration": [
+      {
+        "name": "俄若塘",
+        "scope": "遗址说明所据庆功会场地名。",
+        "source_ids": [
+          "BZ_RUOERGAI_SITES"
+        ]
+      }
+    ]
+  },
+  "archive_context_links": [
+    {
+      "event_digest": "3bc1ae07dafa22206abe3dd589dd3286f87e28ae28f48b498686d8647471669b",
+      "document_id": "baozuo-orders-local-retrospective",
+      "source_id": "S12",
+      "document_source_id": "BZ_RUOERGAI_SITES",
+      "note": "遗址说明分列获报日及两次命令日。24日深夜的异文仍见原条目。"
+    },
+    {
+      "event_digest": "65b9635659228eea76a66547ee19f6e4dfbe461699b84dabbda9ade0505e9938",
+      "document_id": "baozuo-aug29-museum-day-scope",
+      "source_id": "S27",
+      "document_source_id": "BZ_MUSEUM_EXCERPT",
+      "note": "博物馆摘载采用日级记述；黄昏是原条目引用的精度。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "7789f007d7465a45eb7823fefd13233cf29268efa4e19e28452edaeba204eb82",
+      "document_id": "baozuo-orders-local-retrospective",
+      "source_id": "S12",
+      "document_source_id": "BZ_RUOERGAI_SITES",
+      "note": "原条目所列30日命令与同份说明的25日记载分别阅读。"
+    },
+    {
+      "event_digest": "7789f007d7465a45eb7823fefd13233cf29268efa4e19e28452edaeba204eb82",
+      "document_id": "baozuo-aug30-biography-reported-arrival",
+      "source_id": "S12",
+      "document_source_id": "BZ_XU_BIOGRAPHY",
+      "note": "传记另有30日夜先头到达记述，事件对象待核。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "175a8231b86a9c758d614c583e0b5e1b41ffb129533c2549b97899b33f71aef0",
+      "document_id": "baozuo-aug31-local-time-wording",
+      "source_id": "S27",
+      "document_source_id": "BZ_RUOERGAI_SITES",
+      "note": "县遗址说明写下午3时10分，军网回顾写15时。原始计时未核。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "7ac7674516795e1aaa588701c35eec11164a0fb211e19ff1dc0674973d0db1d3",
+      "document_id": "baozuo-dajin-temple-local-closure",
+      "source_id": "S12",
+      "document_source_id": "BZ_RUOERGAI_SITES",
+      "note": "达金寺局部收束按遗址说明所载范围查阅。"
+    },
+    {
+      "event_digest": "cfd283298f9f6ca52d45bb9174257c934921e8f7a527b6026fc0bb97544d7757",
+      "document_id": "baozuo-xu-chronology-date-range",
+      "source_id": "S27",
+      "document_source_id": "BZ_XU_CHRONOLOGY",
+      "note": "年表概括为8月29日至31日，未逐处登记夜间与次日事件。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "cfd283298f9f6ca52d45bb9174257c934921e8f7a527b6026fc0bb97544d7757",
+      "document_id": "baozuo-sep1-selected-telegram",
+      "source_id": "S27",
+      "document_source_id": "BZ_XU_SELECTED_SEP1",
+      "note": "9月1日14时为刊本编者注所列发报时刻。",
+      "relation": "comparison"
+    }
+  ],
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "baozuo-orders-local-retrospective",
+        "baozuo-aug30-biography-reported-arrival"
+      ],
+      "note": "8月30日命令与先头人员到达分别查阅，同一日期不足以建立执行对应关系。",
+      "evidence": [
+        {
+          "document_id": "baozuo-orders-local-retrospective",
+          "source_id": "BZ_RUOERGAI_SITES"
+        },
+        {
+          "document_id": "baozuo-aug30-biography-reported-arrival",
+          "source_id": "BZ_XU_BIOGRAPHY"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "baozuo-dajin-temple-local-closure",
+        "baozuo-xu-chronology-date-range"
+      ],
+      "note": "地方遗址说明的达金寺收束与人物年表所用范围分别查阅。",
+      "evidence": [
+        {
+          "document_id": "baozuo-dajin-temple-local-closure",
+          "source_id": "BZ_RUOERGAI_SITES"
+        },
+        {
+          "document_id": "baozuo-xu-chronology-date-range",
+          "source_id": "BZ_XU_CHRONOLOGY"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "baozuo-xu-chronology-date-range",
+        "baozuo-sep1-selected-telegram"
+      ],
+      "note": "年表的战斗概括与9月1日发报时间分别查阅。",
+      "evidence": [
+        {
+          "document_id": "baozuo-xu-chronology-date-range",
+          "source_id": "BZ_XU_CHRONOLOGY"
+        },
+        {
+          "document_id": "baozuo-sep1-selected-telegram",
+          "source_id": "BZ_XU_SELECTED_SEP1"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "baozuo-sep1-selected-telegram",
+        "baozuo-sep7-eruotang-commemoration"
+      ],
+      "note": "战后通报与9月7日庆功大会各有独立出处。",
+      "evidence": [
+        {
+          "document_id": "baozuo-sep1-selected-telegram",
+          "source_id": "BZ_XU_SELECTED_SEP1"
+        },
+        {
+          "document_id": "baozuo-sep7-eruotang-commemoration",
+          "source_id": "BZ_RUOERGAI_SITES"
+        }
+      ]
+    }
+  ],
+  "archive_reference_documents": {
+    "campaign_reference": {
+      "baozuo-xu-chronology-date-range": "徐向前年表用8月29日至31日概括。它没有分地点列结束时刻，不能排除其他记述所列9月1日凌晨事项。",
+      "baozuo-dajin-temple-local-closure": "若尔盖遗址说明所记8月31日晚是达金寺局部收束，不能替代后山余部或所有后续记载。"
+    }
+  }
+}

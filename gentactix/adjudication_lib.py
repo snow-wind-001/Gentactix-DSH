@@ -294,11 +294,15 @@ def _prefer_library(hits, warnings):
     return chosen
 
 
+def _aliases(raw):
+    return tuple(alias.strip() for alias in str(raw.get("aliases") or "").split("|")
+                 if alias.strip())
+
+
 def battle_aliases(path):
     """读取平面 frontmatter 的别名；不把简称扩散为额外的战役条目。"""
     raw, _ = parse_frontmatter(path)
-    return tuple(alias.strip() for alias in str(raw.get("aliases") or "").split("|")
-                 if alias.strip())
+    return _aliases(raw)
 
 
 def _pick(items, scenario_text, battle, warnings):
@@ -399,8 +403,12 @@ def list_battle_details(library_dir=None, corpus_dir=None):
         raw, _errors = parse_frontmatter(path)
         hint = str(raw.get("time_step") or "")
         # library 排在前面：同名战役以裁决库那份的提示为准
-        if name not in details or not details[name]["time_step"]:
-            details[name] = {"name": name, "time_step": hint}
+        item = details.setdefault(name, {"name": name, "time_step": "", "aliases": []})
+        if not item["time_step"]:
+            item["time_step"] = hint
+        for alias in _aliases(raw):
+            if alias not in item["aliases"]:
+                item["aliases"].append(alias)
     return [details[k] for k in sorted(details)]
 
 

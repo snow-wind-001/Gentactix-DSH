@@ -38,10 +38,16 @@ def state_changes(before, after):
     for key in sorted(old.keys() | new.keys()):
         a, b = old.get(key), new.get(key)
         fields = {}
-        for field in ('lat', 'lng', 'hp', 'supply', 'morale', 'personnel', 'equipment'):
+        for field in ('lat', 'lng', 'hp', 'supply', 'morale', 'personnel', 'equipment', 'logistics', 'formation','crossing'):
             av, bv = (a or {}).get(field), (b or {}).get(field)
             if av != bv:
                 fields[field] = {'before': av, 'after': bv}
+        if a and b and ('unit_participation' in before or 'unit_participation' in after):
+            from . import unit_participation
+            selected=('status','pending','transition_count','readiness')
+            av={k:v for k,v in unit_participation.unit_view(before,a,key[0]).items() if k in selected}
+            bv={k:v for k,v in unit_participation.unit_view(after,b,key[0]).items() if k in selected}
+            if av!=bv:fields['participation']={'before':av,'after':bv}
         moved = distance(extract_lat_lng(a), extract_lat_lng(b)) if a and b else None
         if fields or a is None or b is None:
             rows.append({'team': key[0], 'name': key[1], 'fields': fields,
@@ -83,6 +89,8 @@ def geometry(state, record):
 
 
 def clock_check(before, after, time_step):
+    if (after or {}).get('history_replay'):
+        return {'status': 'source_event_clock', 'note': '按史料事件推进，保留原始精度；不作固定回合时差验证'}
     from . import sim_clock
     if (before or {}).get('simulation_clock'):
         try:
@@ -135,7 +143,7 @@ def decisions_from(result, before, after, trace_id):
                           'rationale': str(item.get('rationale') or '')[:500],
                           'expected_effect': str(item.get('expected_effect') or '')[:500],
                           'basis': item.get('source', 'model_declared'), 'evidence_ids': [trace_id],
-                          **{k: copy.deepcopy(item[k]) for k in ('source', 'unit_id', 'run_ids', 'history_refs') if k in item}})
+                          **{k: copy.deepcopy(item[k]) for k in ('source', 'unit_id', 'run_ids', 'history_refs', 'proposal') if k in item}})
     return decisions
 
 
@@ -185,8 +193,25 @@ def geometry_counterfactual(record, undo=(), changes=()):
 def record_summary(record):
     result = {k: copy.deepcopy(record.get(k)) for k in ('id', 'turn', 'epoch', 'time', 'time_step',
         'report', 'changes', 'decisions', 'runs', 'tool_executions', 'clock', 'geometry_enabled', 'guards')}
+    stage=(record.get('after') or {}).get('campaign_lifecycle')
+    if stage:
+        old=(record.get('before') or {}).get('campaign_lifecycle')
+        phases=record['after']['mission']['definition']['campaign_lifecycle']['phases']
+        result['campaign_lifecycle']={'version':stage['version'],'phase_before':None if not old else old['phase_index']+1,
+            'phase_after':stage['phase_index']+1,'current_label':phases[stage['phase_index']]['label'],
+            'status':stage['status'],'last_changes':copy.deepcopy(stage['last_changes']),
+            'definition_hash':stage['definition_hash'],'scope':'同一世界阶段里程碑变化，不是新战果或重编账。'}
     if record.get('before'):
         result['clock'] = clock_check(record['before'], record['after'], record['time_step'])
+    if record.get('force_task_execution'):
+        tasks=record['force_task_execution'];old=tasks['before'];new=tasks['after']
+        changed=[i for i in new if i not in old or old[i]['execution']['state_hash']!=new[i]['execution']['state_hash']]
+        result['force_task_execution']={'version':tasks['version'],'changed_count':len(changed),
+            'items':[{'task_id':i,'label':new[i]['execution']['definition']['label'],
+                'before_status':old.get(i,{}).get('execution',{}).get('status'),
+                'after_status':new[i]['execution']['status'],'reason':new[i]['execution']['reason'],
+                'definition_hash':new[i]['execution']['definition_hash']} for i in changed[:16]],
+            'scope':'前16项任务变化；完整定义和承担者由get_force_tasks分页读取，原始前后任务快照保留在轨迹文件。'}
     return result
 
 

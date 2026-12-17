@@ -596,7 +596,12 @@
       "profile": "assault",
       "source_ids": [
         "A05",
-        "A06"
+        "A06",
+        "A_PXG_DEPLOY",
+        "A_PXG_JAPAN",
+        "A_PXG_SITE",
+        "PXG_PLA_CASUALTIES",
+        "PXG_QIUSHI_CASUALTIES"
       ],
       "assumptions": "教学合成初态：人数、库存、局部坐标、钟点与系数均为假设，非历史实际部署；未完成历史地图配准",
       "time_step": "30分钟",
@@ -637,7 +642,7 @@
           39.46799,
           114.14843
         ],
-        "current_time": "1937-09-25 08:00",
+        "current_time": "1937-09-23 08:00",
         "era": "抗日战争局部教学假设",
         "current_terrain": "城市地带",
         "red_units": [
@@ -1474,7 +1479,9 @@
       "profile": "delay",
       "source_ids": [
         "A10",
-        "A11"
+        "A11",
+        "WH_ZX_DABIE7",
+        "WH_ZX_DABIE8"
       ],
       "assumptions": "教学合成初态：人数、库存、局部坐标、钟点与系数均为假设，非历史实际部署；未完成历史地图配准",
       "time_step": "30分钟",
@@ -1766,7 +1773,9 @@
       "profile": "assault",
       "source_ids": [
         "A10",
-        "A12"
+        "A12",
+        "A_WJL_GUO",
+        "A45_WJL_HEDONG"
       ],
       "assumptions": "教学合成初态：人数、库存、局部坐标、钟点与系数均为假设，非历史实际部署；未完成历史地图配准",
       "time_step": "30分钟",
@@ -1807,7 +1816,7 @@
           29.32997,
           115.75574
         ],
-        "current_time": "1938-10-07 08:00",
+        "current_time": "1938-10-06 08:00",
         "era": "抗日战争局部教学假设",
         "current_terrain": "城市地带",
         "red_units": [
@@ -4981,7 +4990,8 @@
       "profile": "air",
       "source_ids": [
         "A31",
-        "A32"
+        "A32",
+        "AJ18_SAAC_APRIL24"
       ],
       "assumptions": "教学合成初态：人数、库存、局部坐标、钟点与系数均为假设，非历史实际部署；未完成历史地图配准",
       "time_step": "30分钟",
@@ -5567,7 +5577,14 @@
       "source_ids": [
         "A01",
         "A34",
-        "A35"
+        "A35",
+        "AJ20_NDL_RESCRIPT",
+        "AJ20_UN_SURRENDER",
+        "AJ20_NARA_SURRENDER",
+        "AJ20_SAAC_NANJING",
+        "AJ20_SAAC_DISTRICTS",
+        "AJ20_STATEMENT_19450809",
+        "AJ20_ZJK_REGIONAL"
       ],
       "assumptions": "教学合成初态：人数、库存、局部坐标、钟点与系数均为假设，非历史实际部署；未完成历史地图配准",
       "time_step": "30分钟",

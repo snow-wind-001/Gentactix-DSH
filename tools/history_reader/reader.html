@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>GenTactix 史料阅读</title>
+<style>
+:root{color-scheme:light;font:16px/1.65 system-ui,sans-serif;background:#f3f0e9;color:#262922}
+body{margin:0}main{max-width:50rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+h1{font-family:"Noto Serif CJK SC",serif;margin:0 0 1rem;line-height:1.3}
+label{display:block;margin:.8rem 0 .3rem;font-weight:600}
+input,select,button{font:inherit;padding:.45rem .65rem;min-height:2.65rem;box-sizing:border-box}
+select,#query{width:100%;color:inherit} button{cursor:pointer;border:1px solid #5a6556;background:#fbfaf6;color:#263b2d}
+button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #235d83;outline-offset:2px}
+article{background:#fbfaf6;margin:1.2rem 0;border-top:3px solid #4a6147;padding:1rem 1.4rem;overflow-wrap:anywhere}
+#text{white-space:pre-wrap}h2{font-size:1.35rem;margin:.35rem 0}h3{margin:1rem 0 .3rem}
+a{color:#235d52}small,#identity,#status,#progress{color:#4a5042}nav{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+nav label{margin:0}#entry{width:5rem}summary{cursor:pointer}#status{min-height:1.65em}
+</style>
+</head>
+<body>
+<main>
+<h1>GenTactix 史料阅读</h1>
+<label for="query">筛选档案</label>
+<input id="query" type="search" placeholder="输入战役名称">
+<label for="catalog">选择档案</label>
+<select id="catalog"></select>
+<p id="identity"></p>
+<article id="document" aria-labelledby="date">
+<p id="progress" aria-live="polite"></p>
+<h2 id="date" tabindex="-1"></h2>
+<p id="text"></p>
+<details id="citations">
+<summary>文献出处</summary>
+<ul id="sources"></ul>
+</details>
+</article>
+<nav aria-label="阅读进度">
+<button id="previous" type="button">上一条</button>
+<button id="next" type="button">下一条</button>
+<label for="entry">条号</label> <input id="entry" type="number" min="1" step="1" inputmode="numeric">
+<button id="jump" type="button">跳转</button>
+<button id="save" type="button">保存进度</button>
+</nav>
+<p id="status" role="status"></p>
+<small>阅读进度保存在当前浏览器配置中。联网时可打开所列出处。</small>
+</main>
+<script id="archive-data" type="application/json"><!-- ARCHIVE_DATA --></script>
+<script>
+"use strict";
+const element = id => document.getElementById(id);
+const archives = JSON.parse(element("archive-data").textContent);
+const byId = new Map(archives.map(archive => [archive.id, archive]));
+const store = "gentactix.history-reader.v1";
+const precision = {minute:"分钟", hour:"小时", day:"日", period:"时段", range:"日期范围"};
+function readBookmarks() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(store));
+    if (stored && typeof stored === "object" && !Array.isArray(stored)) return stored;
+  } catch {}
+  return {};
+}
+let bookmarks = readBookmarks();
+const key = archive => archive.id + "/" + archive.digest;
+let active;
+let cursor;
+function setStatus(message) { element("status").textContent = message; }
+function buildCatalog() {
+  const query = element("query").value.trim().toLowerCase();
+  const options = archives.filter(item => (item.title + " " + item.id).toLowerCase().includes(query));
+  element("catalog").replaceChildren(...options.map(item => new Option(item.title, item.id)));
+  const match = options.find(item => item.id === active.id);
+  element("catalog").value = match ? match.id : "";
+  setStatus(options.length ? "" : "没有匹配的档案。");
+}
+function render() {
+  const entry = active.entries[cursor];
+  element("identity").textContent = active.title + " · 档案 " + active.version + " · " + active.digest.slice(0, 12);
+  element("progress").textContent = `第 ${cursor + 1} / ${active.entries.length} 条`;
+  element("date").textContent = entry.date + " · " + (precision[entry.precision] || entry.precision);
+  element("text").textContent = entry.text;
+  element("citations").open = false;
+  element("sources").replaceChildren(...entry.sources.map(source => {
+    const item = document.createElement("li");
+    const title = document.createElement(source.url ? "a" : "span");
+    title.textContent = source.title;
+    if (source.url) {
+      title.href = source.url;
+      title.target = "_blank";
+      title.rel = "noopener noreferrer";
+    }
+    const detail = document.createElement("p");
+    detail.textContent = [source.publisher, source.locator, source.caveat].filter(Boolean).join(" · ");
+    item.append(title, detail);
+    return item;
+  }));
+  if (!entry.sources.length) {
+    const item = document.createElement("li");
+    item.textContent = "本条未登记出处。";
+    element("sources").append(item);
+  }
+  element("entry").max = active.entries.length;
+  element("entry").value = cursor + 1;
+  element("previous").disabled = cursor === 0;
+  element("next").disabled = cursor + 1 === active.entries.length;
+}
+function move(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= active.entries.length) {
+    setStatus("请输入有效条号。");
+    return;
+  }
+  cursor = index;
+  render();
+  setStatus("");
+  element("date").focus();
+}
+function openArchive(archive) {
+  active = archive;
+  const saved = bookmarks[key(archive)];
+  cursor = Number.isSafeInteger(saved) && saved >= 0 && saved < archive.entries.length ? saved : 0;
+  render();
+  setStatus(cursor ? "已恢复保存的进度。" : "");
+}
+element("query").addEventListener("input", buildCatalog);
+element("catalog").addEventListener("change", event => {
+  const selected = byId.get(event.target.value);
+  if (selected) openArchive(selected);
+});
+element("previous").addEventListener("click", () => move(cursor - 1));
+element("next").addEventListener("click", () => move(cursor + 1));
+element("jump").addEventListener("click", () => move(element("entry").valueAsNumber - 1));
+element("entry").addEventListener("keydown", event => {
+  if (event.key === "Enter") move(element("entry").valueAsNumber - 1);
+});
+element("save").addEventListener("click", () => {
+  try {
+    const updated = {...readBookmarks(), [key(active)]: cursor, last: active.id};
+    localStorage.setItem(store, JSON.stringify(updated));
+    bookmarks = updated;
+    setStatus("已保存第 " + (cursor + 1) + " 条。");
+  } catch { setStatus("当前浏览器无法保存阅读进度。"); }
+});
+openArchive(byId.get(bookmarks.last) || archives[0]);
+const resume = element("status").textContent;
+buildCatalog();
+setStatus(resume);
+</script>
+</body>
+</html>

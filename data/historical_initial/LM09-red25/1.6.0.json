@@ -1,0 +1,1277 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "LM09-red25",
+  "version": "1.6.0",
+  "battle": "红军长征-红二十五军长征-1934.11.16至1935.09.16",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "有出处的阶段参战身份，不是完整战斗序列。未知实到人数、装备与部队坐标留空；计算值必须单独说明估计依据。",
+      "战役总伤亡、出发兵力和战后残部不能替代阶段初态；不得按回合平摊伤亡或固定史实结局。",
+      "独树镇13时前梯队与后梯队后续到场分开；不从出发2900余人推算各团当日人数。",
+      "庾家河、四坡等中途过程仍需独立配置，独树镇与永坪不能同图按小时交战。",
+      "1.1.0绑定来源局部操作；未补造人员、装备、阵位或战果数字。",
+      "补证何家冲出发和永坪阶段，分列抵达、会师、合编决定和庆祝，保留回顾口径。",
+      "1.3.0补四条回放出处，新增12月10日传单展项，会议和文书落款分别展示。"
+    ]
+  },
+  "sources": {
+    "DUSHU": {
+      "title": "红二十五军鏖战独树镇",
+      "url": "https://cpc.people.com.cn/n1/2024/1126/c443712-40369199.html",
+      "publisher": "人民政协报，胡遵远，2024-11-26",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开回顾，未核原始名册、逐时命令及实到兵力；仅支持所列身份与过程。"
+    },
+    "REUNION": {
+      "title": "红军长征中的会师",
+      "url": "https://www.mod.gov.cn/gfbw/gfjy_index/jt_214147/16418520.html",
+      "publisher": "中国国防报／国防部",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开回顾，未核原始名册、逐时命令及实到兵力；仅支持所列身份与过程。"
+    },
+    "GEO_dushu": {
+      "title": "红军长征-独树镇",
+      "url": "https://www.geonames.org/1811783/",
+      "publisher": "GeoNames；项目2026-10-22地名核验",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "现代聚落点。不是历史渡口、桥面或阵地；计算半径与部署是模型假设。"
+    },
+    "GEO_yongping": {
+      "title": "红军长征-永坪",
+      "url": "https://www.geonames.org/1786276/",
+      "publisher": "GeoNames；项目2026-10-22地名核验",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "现代聚落点。不是历史渡口、桥面或阵地；计算半径与部署是模型假设。"
+    },
+    "RED25_FLYER_YUNXI": {
+      "title": "《什么是红军》油印传单展项",
+      "url": "https://www.hbda.gov.cn/info/3547.jspx",
+      "publisher": "湖北档案信息网，郧西县档案馆藏",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读档案著录及说明，传单影像未逐字校读。落款日不证明印制或散发的具体钟点。"
+    },
+    "RED25_CPPCC_2026": {
+      "title": "“中央红军之向导”——回望红二十五军的长征",
+      "url": "https://www.hljzx.gov.cn/contents/68/14160.html",
+      "publisher": "人民政协网／人民政协报，陈劲松，黑龙江省政协网转载",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开回顾的转载文本。保留出发全军数的“余人”口径，未查出发原始名册。"
+    },
+    "RED25_NCHA_2026": {
+      "title": "长征：四支队伍，行程不止二万五千里",
+      "url": "http://www.ncha.gov.cn/art/2026/8/10/art_2868_204248.html",
+      "publisher": "国家文物局网站",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开综述的网页留存文本。出发数与抵达数均为概数，未查行军沿途名册或永坪现场清册。"
+    }
+  },
+  "phases": [
+    {
+      "id": "campaign_reference",
+      "label": "红25军全程参考",
+      "date": {
+        "label": "1934年11月16日至1935年9月16日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "REUNION",
+            "locator": "红25军转移及永坪会师"
+          }
+        ]
+      },
+      "scope": "红25军全程参考",
+      "evidence": [
+        {
+          "source_id": "REUNION",
+          "locator": "红25军转移及永坪会师"
+        }
+      ],
+      "measurements": [
+        {
+          "id": "LM09-M-departure-cppcc",
+          "date": {
+            "label": "1934年11月16日，何家冲出发时",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "r25.red.army25"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 2980,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_existing_strength",
+          "population": "从何家冲出发时的红二十五军全军人数。单位链接指向档案中的军级身份。",
+          "evidence": [
+            {
+              "source_id": "RED25_CPPCC_2026",
+              "locator": "记述11月16日从罗山县何家冲出发的段落及紧随其后的全军实有人数段"
+            }
+          ],
+          "limitations": "保留“2980余人”。与另一来源的出发数是同一对象，不得相加，也不能分摊至独树镇各团。"
+        },
+        {
+          "id": "LM09-M-departure-ncha",
+          "date": {
+            "label": "1934年11月16日，何家冲出发时",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "r25.red.army25"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 2900,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_existing_strength",
+          "population": "从何家冲出发时的红二十五军全军人数，按国家文物局网页综述的精度。",
+          "evidence": [
+            {
+              "source_id": "RED25_NCHA_2026",
+              "locator": "红二十五军段，叙述出发与抵达陕北两个兵力数的同一段"
+            }
+          ],
+          "limitations": "保留“2900余人”的概述口径。与“2980余人”统计对象相同，不得相加或求均值。"
+        },
+        {
+          "id": "LM09-M-arrival-ncha",
+          "date": {
+            "label": "1935年9月，抵达陕北时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "r25.red.army25"
+          ],
+          "metric": "personnel",
+          "quantity": {
+            "relation": "gt",
+            "lower": 3400,
+            "upper": null,
+            "unit": "persons"
+          },
+          "statistic": "reported_strength",
+          "population": "国家文物局网页综述所报抵达陕北时期的红二十五军全军兵力，不含会师友军。",
+          "evidence": [
+            {
+              "source_id": "RED25_NCHA_2026",
+              "locator": "红二十五军段，叙述出发与抵达陕北两个兵力数的同一段"
+            }
+          ],
+          "limitations": "来源没有把数值绑定到永坪某一天的现场点名。不得由两个约数相减生成精确补员数。"
+        }
+      ]
+    },
+    {
+      "id": "dushu_first_contact",
+      "label": "独树镇前梯队初遇",
+      "date": {
+        "label": "1934年11月26日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "DUSHU",
+            "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+          }
+        ]
+      },
+      "scope": "仅先头224团与已据公路的115旅、骑兵团。14时为限制援军未绑定的保守计算边界，不断言后续部队准确到场钟点。",
+      "evidence": [
+        {
+          "source_id": "DUSHU",
+          "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+        }
+      ],
+      "geographic_scope": {
+        "center": {
+          "lat": 33.32543,
+          "lng": 113.15969
+        },
+        "radius_km": 25,
+        "kind": "model_scope_limit",
+        "note": "以现代地名为地域检索中心；半径为模型边界，所有单位位置另填，不是实测历史阵地。",
+        "evidence": [
+          {
+            "source_id": "GEO_dushu",
+            "locator": "现代地名记录及项目long_march_anchors.json"
+          }
+        ]
+      },
+      "execution_window": {
+        "start": "1934-11-26T13:00",
+        "end": "1934-11-26T14:00",
+        "kind": "model_scope_limit",
+        "note": "限制本地计算片段；钟点为离散化假设，除明确引用时刻外不称历史时刻。开放推演不强制历史结果。",
+        "evidence": [
+          {
+            "source_id": "DUSHU",
+            "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "LM09-RED25-dushu-first-contact-1126",
+          "kind": "combat",
+          "date": {
+            "label": "1934-11-26 13时至14时",
+            "precision": "hour"
+          },
+          "unit_ids": [
+            "r25.red.reg224",
+            "r25.red.reg225",
+            "r25.blue.brig115"
+          ],
+          "unit_scopes": {
+            "r25.red.reg224": {
+              "extent": "elements",
+              "scope": "来源确认第224团13时接敌；未核现员装备",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+                }
+              ]
+            },
+            "r25.red.reg225": {
+              "extent": "elements",
+              "scope": "来源确认第225团随后赶到；不提前加入第223团",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+                }
+              ]
+            },
+            "r25.blue.brig115": {
+              "extent": "elements",
+              "scope": "来源确认第115旅当面方向；未核具体投入",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "独树镇",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+                }
+              ]
+            }
+          ],
+          "description": "红25军第224团于13时接敌，第225团随后赶到，第223团保持后续状态。",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "26日13时第224团接敌，第225团随后赶到，第223团更晚到达"
+            }
+          ],
+          "limitations": "仅绑定独树镇前梯队初遇，不纳入黄昏突围和永坪会师。"
+        },
+        {
+          "id": "LM09-RED25-dushu-evening-breakout-1126",
+          "kind": "withdrawal",
+          "date": {
+            "label": "1934-11-26 18时至1934-11-27 06时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "r25.red.reg223",
+            "r25.red.reg224",
+            "r25.red.reg225",
+            "r25.blue.brig115",
+            "r25.blue.cavalry"
+          ],
+          "unit_scopes": {
+            "r25.red.reg223": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与独树镇黄昏脱离或当面阻截；未核现员装备",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+                }
+              ]
+            },
+            "r25.red.reg224": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与独树镇黄昏脱离或当面阻截；未核现员装备",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+                }
+              ]
+            },
+            "r25.red.reg225": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与独树镇黄昏脱离或当面阻截；未核现员装备",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+                }
+              ]
+            },
+            "r25.blue.brig115": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与独树镇黄昏脱离或当面阻截；未核现员装备",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+                }
+              ]
+            },
+            "r25.blue.cavalry": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与独树镇黄昏脱离或当面阻截；未核现员装备",
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "独树镇及突围通道",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "DUSHU",
+                  "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+                }
+              ]
+            }
+          ],
+          "description": "红25军各团在独树镇黄昏脱离与夜间突围中重新组织，敌方旅和骑兵团保持当面阻截范围。",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+            }
+          ],
+          "limitations": "不把突围结果改写为确定损失，不纳入后续长征。"
+        },
+        {
+          "id": "LM09-RED25-yongping-reunion-0916",
+          "kind": "command",
+          "date": {
+            "label": "1935-09-16至1935-09-17",
+            "precision": "range"
+          },
+          "unit_ids": [
+            "r25.red.army25",
+            "r25.red.army26",
+            "r25.red.army27"
+          ],
+          "unit_scopes": {
+            "r25.red.army25": {
+              "extent": "elements",
+              "scope": "来源确认会师集结阶段的方面军单位；不把会师自动转成满编恢复",
+              "evidence": [
+                {
+                  "source_id": "REUNION",
+                  "locator": "红25、26、27军会师后编成15军团"
+                }
+              ]
+            },
+            "r25.red.army26": {
+              "extent": "elements",
+              "scope": "来源确认会师集结阶段的方面军单位；不把会师自动转成满编恢复",
+              "evidence": [
+                {
+                  "source_id": "REUNION",
+                  "locator": "红25、26、27军会师后编成15军团"
+                }
+              ]
+            },
+            "r25.red.army27": {
+              "extent": "elements",
+              "scope": "来源确认会师集结阶段的方面军单位；不把会师自动转成满编恢复",
+              "evidence": [
+                {
+                  "source_id": "REUNION",
+                  "locator": "红25、26、27军会师后编成15军团"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "永坪",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "REUNION",
+                  "locator": "红25、26、27军会师后编成15军团"
+                }
+              ]
+            }
+          ],
+          "description": "红25、26、27军在永坪完成会师集结并编成15军团，单位库存和人员不自动恢复。",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "红25、26、27军会师后编成15军团"
+            }
+          ],
+          "limitations": "仅绑定会师集结事件，不推算会师人数或后续战损。"
+        }
+      ]
+    },
+    {
+      "id": "dushu_evening",
+      "label": "独树镇黄昏脱离与夜间突围",
+      "date": {
+        "label": "1934年11月26日至27日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "DUSHU",
+            "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+          }
+        ]
+      },
+      "scope": "三个团已投入后的夜间脱离；18时和06时为时段模型边界，不能称确证钟点。",
+      "evidence": [
+        {
+          "source_id": "DUSHU",
+          "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+        }
+      ],
+      "geographic_scope": {
+        "center": {
+          "lat": 33.32543,
+          "lng": 113.15969
+        },
+        "radius_km": 25,
+        "kind": "model_scope_limit",
+        "note": "以现代地名为地域检索中心；半径为模型边界，所有单位位置另填，不是实测历史阵地。",
+        "evidence": [
+          {
+            "source_id": "GEO_dushu",
+            "locator": "现代地名记录及项目long_march_anchors.json"
+          }
+        ]
+      },
+      "execution_window": {
+        "start": "1934-11-26T18:00",
+        "end": "1934-11-27T06:00",
+        "kind": "model_scope_limit",
+        "note": "限制本地计算片段；钟点为离散化假设，除明确引用时刻外不称历史时刻。开放推演不强制历史结果。",
+        "evidence": [
+          {
+            "source_id": "DUSHU",
+            "locator": "223团到达后、黄昏三次冲击未成，改由间隙绕行"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yongping_reunion",
+      "label": "永坪会师集结",
+      "date": {
+        "label": "1935年9月16日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "REUNION",
+            "locator": "红25、26、27军会师后编成15军团"
+          }
+        ]
+      },
+      "scope": "采用会师整编前的三个军身份，不与整编后75、78、81师重复。无本地敌军战斗。",
+      "evidence": [
+        {
+          "source_id": "REUNION",
+          "locator": "红25、26、27军会师后编成15军团"
+        }
+      ],
+      "geographic_scope": {
+        "center": {
+          "lat": 37.00444,
+          "lng": 109.81278
+        },
+        "radius_km": 25,
+        "kind": "model_scope_limit",
+        "note": "以现代地名为地域检索中心；半径为模型边界，所有单位位置另填，不是实测历史阵地。",
+        "evidence": [
+          {
+            "source_id": "GEO_yongping",
+            "locator": "现代地名记录及项目long_march_anchors.json"
+          }
+        ]
+      },
+      "execution_window": {
+        "start": "1935-09-16T00:00",
+        "end": "1935-09-17T00:00",
+        "kind": "model_scope_limit",
+        "note": "限制本地计算片段；钟点为离散化假设，除明确引用时刻外不称历史时刻。开放推演不强制历史结果。",
+        "evidence": [
+          {
+            "source_id": "REUNION",
+            "locator": "红25、26、27军会师后编成15军团"
+          }
+        ]
+      },
+      "interaction": {
+        "kind": "non_contact_transfer",
+        "active_teams": [
+          "red"
+        ],
+        "scope": "只计算所列红军转移、集结与供给；不表示全战区无敌军，不生成虚构对手。",
+        "evidence": [
+          {
+            "source_id": "REUNION",
+            "locator": "红25、26、27军会师后编成15军团"
+          }
+        ]
+      }
+    }
+  ],
+  "units": [
+    {
+      "id": "r25.red.reg224",
+      "name": "红25军第224团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "DUSHU",
+          "locator": "独树镇梯队编成、接敌及后续投入"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "r25.red.reg225",
+      "name": "红25军第225团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "DUSHU",
+          "locator": "独树镇梯队编成、接敌及后续投入"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "r25.red.reg223",
+      "name": "红25军第223团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "DUSHU",
+          "locator": "独树镇梯队编成、接敌及后续投入"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "独树镇梯队编成、接敌及后续投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "r25.blue.brig115",
+      "name": "国民党第40军第115旅",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "旅",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "DUSHU",
+          "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "r25.blue.cavalry",
+      "name": "国民党第40军骑兵团",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "DUSHU",
+          "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "DUSHU",
+              "locator": "第115旅和骑兵团据七里岗等地堵击；不与尾追骑5师混同"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "r25.red.army25",
+      "name": "红25军永坪会师部队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "REUNION",
+          "locator": "9月16日会师及后续整编"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "r25.red.army26",
+      "name": "红26军永坪会师部队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "REUNION",
+          "locator": "9月16日会师及后续整编"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "r25.red.army27",
+      "name": "红27军永坪会师部队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "REUNION",
+          "locator": "9月16日会师及后续整编"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_first_contact",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "dushu_evening",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        },
+        {
+          "phase_id": "yongping_reunion",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "REUNION",
+              "locator": "9月16日会师及后续整编"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "red25-what-is-red-army-flyer",
+      "date": "1934-12-10",
+      "description": "郧西县档案馆所藏手写油印传单《什么是红军》落款为1934年12月10日，署红军北上抗日先遣队政治部。此条记文书落款和馆藏说明。",
+      "evidence": [
+        {
+          "source_id": "RED25_FLYER_YUNXI",
+          "locator": "省档案馆珍档荟萃展项的传单题名、落款日期、发文名义及馆藏说明"
+        }
+      ]
+    }
+  ]
+}

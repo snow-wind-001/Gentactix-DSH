@@ -1,0 +1,679 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "AJ10-changsha3",
+  "version": "1.1.3",
+  "battle": "抗日战争-第三次长沙会战-1941.12.24至1942.01.16",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "仅长沙南郊地面轴线；新墙河20、58军及外围合围不作为城内额外部队。",
+      "仅提供有来源的具名参战框架。人数、分类装备、库存和逐单位阵地缺载，保持null；参数化配置须独立说明估计。",
+      "阶段时钟、区域半径和胜负阈值是计算假设；不代表已完成全会战复现、航空舰炮/后续增援或历史战损标定。",
+      "1.1.0将第三次长沙会战1942年1月1日06—14时城市开局地面攻防绑定到来源操作；外围军和后续反攻保持独立。",
+      "1.1.1按所记日日期分组显示史料；保留同日顺序和原有日期精度。",
+      "1.1.2 为四条原叙述增加分期、具名单位地域与同期外部回顾。"
+    ]
+  },
+  "sources": {
+    "CS_STUDY": {
+      "title": "试论长沙会战的历史意义",
+      "url": "https://css.hunan.gov.cn/css/tslm/hxws/wssy/201503/hxwhyj_3/201609/t20160905_3253202.html",
+      "publisher": "湖南省文史研究馆",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "CS_PREFACE": {
+      "title": "《湖南战场史料》前言",
+      "url": "https://css.hunan.gov.cn/css/tslm/hxws/wssy/201204/sxrj_52819_13/201609/t20160905_3253626.html",
+      "publisher": "湖南省文史研究馆",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "CS3_XINHUA_2025": {
+      "title": "三次长沙会战：烽火淬炼的抗战精神丰碑",
+      "url": "https://www.news.cn/politics/20250813/2ffbf218584248c781e58991e48ec465/c.html",
+      "publisher": "新华社，谢樱，2025-08-13",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读第三次长沙会战小节纪念报道。所列单位按该段具名范围查阅。"
+    },
+    "CS3_FRUS_HORNBECK": {
+      "title": "霍恩贝克致韦尔斯备忘录",
+      "url": "https://history.state.gov/historicaldocuments/frus1942China/d23",
+      "publisher": "美国国务院历史办公室《美国对外关系文件》1942年中国卷，第23件",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开转录。备忘录系外交讨论中的回顾，按作者判断引述。"
+    }
+  },
+  "phases": [
+    {
+      "id": "reference",
+      "label": "全战役参战参考（非同日部署）",
+      "date": {
+        "label": "1941.12.24至1942.01.16",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "CS_STUDY",
+            "locator": "第三次会战段：1月1日3师团抵长沙南郊与10军守城"
+          }
+        ]
+      },
+      "scope": "保留累计参战身份；不宣称所有单位在战役开端同时到场。",
+      "evidence": [
+        {
+          "source_id": "CS_STUDY",
+          "locator": "第三次会战段：1月1日3师团抵长沙南郊与10军守城"
+        }
+      ]
+    },
+    {
+      "id": "city_jan1",
+      "label": "1月1日长沙南郊攻防",
+      "date": {
+        "label": "1942-01-01",
+        "precision": "day",
+        "evidence": [
+          {
+            "source_id": "CS_STUDY",
+            "locator": "第三次会战段：1月1日3师团抵长沙南郊与10军守城"
+          }
+        ]
+      },
+      "scope": "仅长沙南郊地面轴线；新墙河20、58军及外围合围不作为城内额外部队。",
+      "evidence": [
+        {
+          "source_id": "CS_STUDY",
+          "locator": "第三次会战段：1月1日3师团抵长沙南郊与10军守城"
+        }
+      ],
+      "execution_window": {
+        "start": "1942-01-01T06:00",
+        "end": "1942-01-01T14:00",
+        "kind": "model_scope_limit",
+        "note": "本日局部计算假设窗口，钟点不作史实命令；超窗须另核后续部队与兵种，不能自动继承为全会战。",
+        "evidence": [
+          {
+            "source_id": "CS_STUDY",
+            "locator": "第三次会战段：1月1日3师团抵长沙南郊与10军守城"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 28.19874,
+          "lng": 112.97087
+        },
+        "radius_km": 18,
+        "kind": "model_scope_limit",
+        "note": "地名附近的计算区域假设，以现代参考点或文字地域为中心；不是已测绘的历史阵地、战线或射界。",
+        "evidence": [
+          {
+            "source_id": "CS_STUDY",
+            "locator": "第三次会战段：1月1日3师团抵长沙南郊与10军守城"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "AJ10-CHANGSHA3-city-opening-Jan01-0600",
+          "kind": "combat",
+          "date": {
+            "label": "1942-01-01 06时至14时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "ww2.cn.corps10",
+            "ww2.jp.division3"
+          ],
+          "unit_scopes": {
+            "ww2.cn.corps10": {
+              "extent": "elements",
+              "scope": "来源确认第10军在长沙南郊承担城市防御；不把第20军、第58军或全战区后续反击并入。",
+              "evidence": [
+                {
+                  "source_id": "CS_STUDY",
+                  "locator": "第三次会战段：1月1日3师团抵长沙南郊与10军守城"
+                }
+              ]
+            },
+            "ww2.jp.division3": {
+              "extent": "elements",
+              "scope": "来源确认日军第3师团于1月1日抵长沙南郊方向进攻；未核现员、装备和精确阵地。",
+              "evidence": [
+                {
+                  "source_id": "CS_STUDY",
+                  "locator": "第三次会战段：1月1日3师团抵长沙南郊与10军守城"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "长沙南郊",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "CS_STUDY",
+                  "locator": "第三次会战段：1月1日3师团抵长沙南郊与10军守城"
+                }
+              ]
+            }
+          ],
+          "description": "1942年1月1日早间日军第3师团向长沙南郊推进，第10军承担城市防御；本窗口只绑定局部地面接战，不提前生成第20军、第58军和外围反击。",
+          "evidence": [
+            {
+              "source_id": "CS_STUDY",
+              "locator": "第三次会战段：1月1日3师团抵长沙南郊与10军守城"
+            }
+          ],
+          "limitations": "仅绑定第三次长沙会战城市开局局部窗口；未纳入空军、炮兵、外围军、后续反攻、现员装备或战损。"
+        }
+      ]
+    },
+    {
+      "id": "cs3_periods_archive",
+      "label": "第三次长沙会战分期与外交回顾",
+      "archive_only": true,
+      "date": {
+        "label": "1941-12-24至1942-02-16",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "CS_PREFACE",
+            "locator": "第一节“第三次长沙会战”段，起止日期及所述地域"
+          },
+          {
+            "source_id": "CS3_XINHUA_2025",
+            "locator": "第三次长沙会战回顾，12月下旬新墙河段及1月初长沙的两个时段"
+          },
+          {
+            "source_id": "CS3_FRUS_HORNBECK",
+            "locator": "第23件文首日期及印刷第21页讨论长沙结果一段"
+          }
+        ]
+      },
+      "scope": "按所涉事件和外交记录的时段归档。各件文书的刊载与署日分别保留。",
+      "evidence": [
+        {
+          "source_id": "CS_PREFACE",
+          "locator": "第一节“第三次长沙会战”段，起止日期及所述地域"
+        },
+        {
+          "source_id": "CS3_XINHUA_2025",
+          "locator": "第三次长沙会战回顾，12月下旬新墙河段及1月初长沙的两个时段"
+        },
+        {
+          "source_id": "CS3_FRUS_HORNBECK",
+          "locator": "第23件文首日期及印刷第21页讨论长沙结果一段"
+        }
+      ],
+      "archive_document_ids": [
+        "cs3-hunan-preface-periods",
+        "cs3-xinhua-river-and-city-periods",
+        "cs3-hornbeck-changsha-retrospective-feb16"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ww2.cn.corps10",
+      "name": "第10军",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "CS_STUDY",
+          "locator": "李玉堂第10军长沙守城"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CS_STUDY",
+              "locator": "李玉堂第10军长沙守城"
+            }
+          ]
+        },
+        {
+          "phase_id": "city_jan1",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CS_STUDY",
+              "locator": "李玉堂第10军长沙守城"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.division3",
+      "name": "日军第3师团",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "CS_STUDY",
+          "locator": "1月1日第3师团到达长沙南郊"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CS_STUDY",
+              "locator": "1月1日第3师团到达长沙南郊"
+            }
+          ]
+        },
+        {
+          "phase_id": "city_jan1",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CS_STUDY",
+              "locator": "1月1日第3师团到达长沙南郊"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.corps20",
+      "name": "第20军",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "CS_STUDY",
+          "locator": "新墙河与外围防御序列，不等于本日长沙南郊到场"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CS_STUDY",
+              "locator": "新墙河与外围防御序列，不等于本日长沙南郊到场"
+            }
+          ]
+        },
+        {
+          "phase_id": "city_jan1",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CS_STUDY",
+              "locator": "新墙河与外围防御序列，不等于本日长沙南郊到场"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.corps58",
+      "name": "第58军",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "CS_STUDY",
+          "locator": "新墙河与外围防御序列，不等于本日长沙南郊到场"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CS_STUDY",
+              "locator": "新墙河与外围防御序列，不等于本日长沙南郊到场"
+            }
+          ]
+        },
+        {
+          "phase_id": "city_jan1",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CS_STUDY",
+              "locator": "新墙河与外围防御序列，不等于本日长沙南郊到场"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "cs3-hunan-preface-periods",
+      "date": "2015-03-05",
+      "description": "刘歌宁、陈义的前言分列1941年12月24日开始进攻、1942年1月4日全线反击及16日退过新墙河。条目日期为馆方网页所列时间。",
+      "evidence": [
+        {
+          "source_id": "CS_PREFACE",
+          "locator": "第一节“第三次长沙会战”段，起止日期及所述地域"
+        }
+      ]
+    },
+    {
+      "id": "cs3-xinhua-river-and-city-periods",
+      "date": "2025-08-13",
+      "description": "报道将12月下旬新墙河方向第20军、第58军的阻击，与1942年1月初长沙第10军的城防分开叙述。条目日期为稿件发布日期。",
+      "evidence": [
+        {
+          "source_id": "CS3_XINHUA_2025",
+          "locator": "第三次长沙会战回顾，12月下旬新墙河段及1月初长沙的两个时段"
+        }
+      ]
+    },
+    {
+      "id": "cs3-hornbeck-changsha-retrospective-feb16",
+      "date": "1942-02-16",
+      "description": "霍恩贝克在2月16日备忘录中回顾长沙近期守势结果，对中外评价差别作出判断。日期为备忘录署日；该段未列反击日、退过新墙河日或可对应的损失明细。",
+      "evidence": [
+        {
+          "source_id": "CS3_FRUS_HORNBECK",
+          "locator": "第23件文首日期及印刷第21页讨论长沙结果一段"
+        }
+      ]
+    }
+  ],
+  "archive_document_places": {
+    "cs3-xinhua-river-and-city-periods": [
+      {
+        "name": "新墙河",
+        "scope": "报道所述1941年12月下旬方向。",
+        "source_ids": [
+          "CS3_XINHUA_2025"
+        ],
+        "unit_mentions": [
+          {
+            "name": "第20军",
+            "scope": "报道在新墙河一段具名。",
+            "source_ids": [
+              "CS3_XINHUA_2025"
+            ],
+            "roster_unit_id": "ww2.cn.corps20"
+          },
+          {
+            "name": "第58军",
+            "scope": "报道在新墙河一段具名。",
+            "source_ids": [
+              "CS3_XINHUA_2025"
+            ],
+            "roster_unit_id": "ww2.cn.corps58"
+          }
+        ]
+      },
+      {
+        "name": "长沙",
+        "scope": "报道所述1942年1月初局部城防。",
+        "source_ids": [
+          "CS3_XINHUA_2025"
+        ],
+        "unit_mentions": [
+          {
+            "name": "第10军",
+            "scope": "报道在长沙城防一段具名。",
+            "source_ids": [
+              "CS3_XINHUA_2025"
+            ],
+            "roster_unit_id": "ww2.cn.corps10"
+          }
+        ]
+      }
+    ]
+  },
+  "archive_context_links": [
+    {
+      "event_digest": "77c2e71c87ba14c6ff9356d025d1e0ac232d98374d15bffec9077269cf56b4c1",
+      "document_id": "cs3-hunan-preface-periods",
+      "source_id": "A13",
+      "document_source_id": "CS_PREFACE",
+      "note": "前言记录前沿抵抗与主力转移外线，没有各单位同日到场名册。"
+    },
+    {
+      "event_digest": "6164cdaf084a679fa638a84d69c268ff5ef80b33372616855f820c5676d4d363",
+      "document_id": "cs3-hunan-preface-periods",
+      "source_id": "A13",
+      "document_source_id": "CS_PREFACE",
+      "note": "前言所载岳阳至长沙方向日级起点。"
+    },
+    {
+      "event_digest": "96216e05697cdd712f793eac26b521c6640d2b2368b5ad47bcd6055ca7221eae",
+      "document_id": "cs3-hunan-preface-periods",
+      "source_id": "A13",
+      "document_source_id": "CS_PREFACE",
+      "note": "前言所列反击开始和北撤按日查阅。"
+    },
+    {
+      "event_digest": "80f1ec3130602f8d29b5f29670ff2076ec9e2c8ab1b8c9d3ae744dcc0994574b",
+      "document_id": "cs3-hunan-preface-periods",
+      "source_id": "A13",
+      "document_source_id": "CS_PREFACE",
+      "note": "前言以退过新墙河作为恢复战前态势的标志。"
+    },
+    {
+      "event_digest": "77c2e71c87ba14c6ff9356d025d1e0ac232d98374d15bffec9077269cf56b4c1",
+      "document_id": "cs3-xinhua-river-and-city-periods",
+      "source_id": "A14",
+      "document_source_id": "CS3_XINHUA_2025",
+      "note": "同篇报道将新墙河的20、58军与1月城防的第10军分开，两段按各自时段读取。"
+    }
+  ],
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "cs3-hunan-preface-periods",
+        "cs3-hornbeck-changsha-retrospective-feb16"
+      ],
+      "note": "前言提供行动日期，2月外交备忘录提供当时的后评。备忘录的成文日期不用于确定会战日期。",
+      "evidence": [
+        {
+          "document_id": "cs3-hunan-preface-periods",
+          "source_id": "CS_PREFACE"
+        },
+        {
+          "document_id": "cs3-hornbeck-changsha-retrospective-feb16",
+          "source_id": "CS3_FRUS_HORNBECK"
+        }
+      ]
+    }
+  ],
+  "archive_document_reported_dates": {
+    "cs3-hunan-preface-periods": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1941-12-24",
+          "1941-12-24"
+        ],
+        "scope": "前言所列第三次长沙会战开端日期。",
+        "evidence": [
+          {
+            "source_id": "CS_PREFACE",
+            "locator": "第一节“第三次长沙会战”段，起止日期及所述地域"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1942-01-01",
+          "1942-01-03"
+        ],
+        "scope": "前言记长沙城一段自元旦起连续三天，按其所载时段查阅。",
+        "evidence": [
+          {
+            "source_id": "CS_PREFACE",
+            "locator": "第一节“第三次长沙会战”段，起止日期及所述地域"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1942-01-04",
+          "1942-01-04"
+        ],
+        "scope": "前言所列全线反击日期。",
+        "evidence": [
+          {
+            "source_id": "CS_PREFACE",
+            "locator": "第一节“第三次长沙会战”段，起止日期及所述地域"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1942-01-16",
+          "1942-01-16"
+        ],
+        "scope": "前言所列退过新墙河及恢复战前态势的日期。",
+        "evidence": [
+          {
+            "source_id": "CS_PREFACE",
+            "locator": "第一节“第三次长沙会战”段，起止日期及所述地域"
+          }
+        ]
+      }
+    ],
+    "cs3-xinhua-river-and-city-periods": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1941-12-21",
+          "1941-12-31"
+        ],
+        "scope": "新华社回顾把新墙河方向的记载放在12月下旬，日历范围保留旬级精度。",
+        "evidence": [
+          {
+            "source_id": "CS3_XINHUA_2025",
+            "locator": "第三次长沙会战回顾，12月下旬新墙河段及1月初长沙的两个时段"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1942-01-01",
+          "1942-01-01"
+        ],
+        "scope": "同一回顾所列长沙南郊节点。",
+        "evidence": [
+          {
+            "source_id": "CS3_XINHUA_2025",
+            "locator": "第三次长沙会战回顾，12月下旬新墙河段及1月初长沙的两个时段"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1942-01-04",
+          "1942-01-04"
+        ],
+        "scope": "同一回顾所列全线反击日期。",
+        "evidence": [
+          {
+            "source_id": "CS3_XINHUA_2025",
+            "locator": "第三次长沙会战回顾，12月下旬新墙河段及1月初长沙的两个时段"
+          }
+        ]
+      }
+    ]
+  }
+}

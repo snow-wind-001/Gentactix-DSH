@@ -1,0 +1,2094 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "LM03-chishui",
+  "version": "1.4.12",
+  "battle": "红军长征-四渡赤水-1935.01.19至1935.03.22",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "有出处的阶段参战身份，不是完整战斗序列。未知实到人数、装备与部队坐标留空；计算值必须单独说明估计依据。",
+      "战役总伤亡、出发兵力和战后残部不能替代阶段初态；不得按回合平摊伤亡或固定史实结局。",
+      "一渡命令与实际渡河次序有差异；禁止按03时电文重置已过河部队。",
+      "四次渡河各有河段和方向，不能将多个渡口放到土城同一桥；二、四渡尚缺独立渡口测绘，地域范围不是桥位置。",
+      "渡河局部使用中央红军整体编组，土城使用红3、5军团及红2师参战部；两种层级不同时累计。",
+      "1.1.0将土城接战及四次渡河窗口绑定到固定来源事件；渡口战术坐标、部队现员、装备与战损仍未知，不能宣称完整历史会战复原。",
+      "分列遵义会议、扎西常委分工与决议审议，分别标明文献形成和会议日期。",
+      "1.3.0补齐1月20日计划、2月下旬阶段和3月22日主力收束的出处。",
+      "1.4.1将既有扎西会议通过遵义会议决议的记载登记为可检索文书，保留日级精度，分别展示委托起草与通过。",
+      "1.4.2根据已留存的发布机构网页正文补齐4处逐项出处定位，保留原条目和异文。",
+      "1.4.3登记文书地点的名称、记载范围及出处。",
+      "1.4.4登记可由同版出处核对的历史文书参照。",
+      "1.4.5登记成稿日期待核的传达提纲考辨条目。",
+      "1.4.6登记可在同版文献中定位的叙述与文书参照。",
+      "1.4.7补入出处明确的文书校读资料。",
+      "1.4.8 加入四渡赤水电报与机构文书出处，区分文件署日、计划和后出日期范围。"
+    ]
+  },
+  "sources": {
+    "MUSEUM": {
+      "title": "一封迟了的电报——军委纵队土城一渡赤水考",
+      "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202011/8237be70a5a82828.shtml",
+      "publisher": "四渡赤水纪念馆，2020-11-12",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "公开电报与日记整理；01月29日03时命令有部分未执行，不能将计划自动当到场实况。"
+    },
+    "HISTORY": {
+      "title": "四渡赤水战役（1935年）",
+      "url": "https://www.81.mil.cn/2018byzt/2018-07/31/content_9238267.htm",
+      "publisher": "中国军网，2018-07-31",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开回顾，未核原始名册、逐时命令及实到兵力；仅支持所列身份与过程。"
+    },
+    "TUCHENG": {
+      "title": "第八章 四渡赤水（上）",
+      "url": "https://dangshi.people.com.cn/n1/2016/0814/c406330-28634764.html",
+      "publisher": "人民网《长征记》，曲爱国、张从田",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开回顾，未核原始名册、逐时命令及实到兵力；仅支持所列身份与过程。"
+    },
+    "GEO_tucheng": {
+      "title": "红军长征-土城",
+      "url": "https://www.geonames.org/1792435/",
+      "publisher": "GeoNames；项目2026-10-22地名核验",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "现代聚落点。不是历史渡口、桥面或阵地；计算半径与部署是模型假设。"
+    },
+    "GEO_maotai": {
+      "title": "红军长征-茅台",
+      "url": "https://www.geonames.org/1801143/",
+      "publisher": "GeoNames；项目2026-10-22地名核验",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "现代聚落点。不是历史渡口、桥面或阵地；计算半径与部署是模型假设。"
+    },
+    "LM_ZUNYI_PROVENANCE": {
+      "title": "我所经历的“遵义政治局扩大会议传达提纲”认定过程及对相关问题的辨析",
+      "url": "https://www.dswxyjy.org.cn/n1/2025/0613/c427167-40500001.html",
+      "publisher": "中央党史和文献研究院网站",
+      "original_archive_examined": false,
+      "evidence_kind": "published_secondary",
+      "limitations": "公开文献考辨引录并讨论提纲手稿，成稿时间及原件需另行核对。"
+    },
+    "LM_YN_ZHAXI_CHRONICLE": {
+      "title": "红军长征过扎西记略",
+      "url": "https://www.ynds.yn.gov.cn/html/zhongyanghongjunqiaodujinshajiang/2016/8/8/36d240f5-f8fb-4a6a-8413-c2d37a6aba6a.html",
+      "publisher": "中共云南党史网，转载《云南史志》2002年第1期",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "后出记略，正文将2月7日审查通过与2月8日发布纲要分列；未核对同期会议原件。"
+    },
+    "CS_COLLECTION_VOL12": {
+      "title": "《建党以来重要文献选编》第十二册所收朱德电报和中革军委文书",
+      "url": "https://www.marxists.org/chinese/pdf/ccp/3/12.pdf",
+      "publisher": "中共中央文献研究室、中央档案馆编，中央文献出版社",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开刊本目录及印页29、41、88、112、124、131、133。电报所列任务和计划时限各归所载文书，原始收发簿待核。",
+      "facsimile_review": "核读公开刊本相应印页的标题、署日和指定段落，3月4日命令另核正文签署行。"
+    },
+    "CS_ZHU_SELECTED_JAN29": {
+      "title": "《朱德选集》收录一渡赤水河的行动部署",
+      "url": "https://ebook.theorychina.org.cn/ebook/upload/storage/files/2022/07/28/5b8abcca5875aedc5339244ebc7958ff50461/files/basic-html/page32.html",
+      "publisher": "《朱德选集》，理论中国网公开电子刊本",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读印页20的第一分题、署时与开头回述。书面署时和实际过河时间分别查阅。"
+    },
+    "CS_GOUBA_MUSEUM_RESEARCH": {
+      "title": "苟坝会议与中共军事领导体制的形成",
+      "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202102/6b90f34527d415e2.shtml",
+      "publisher": "四渡赤水纪念馆",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读3月12日苟坝会议与军事小组的研究回顾。原始会议记录暂未核。"
+    },
+    "CS_MOD_COMPLETION_REVIEW": {
+      "title": "四渡赤水：高超指挥艺术的生动体现",
+      "url": "http://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4849498.html",
+      "publisher": "国防部网站刊载，作者单位为军事科学院",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读回顾所列3月21夜至22日15时及其主力范围。本文是后出的军史解释。"
+    },
+    "CS_CCDI_CROSSING_DATES": {
+      "title": "镜头·长征路上：四渡赤水出奇兵",
+      "url": "https://m.ccdi.gov.cn/content/99/2d/12373.html",
+      "publisher": "中央纪委网站",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读二、三、四渡赤水的多日概述，未见各军团的逐日收发记录。"
+    },
+    "CS_STUDY_JAN28_29": {
+      "title": "1935：生死攸关大转折——中国共产党领导红军主力胜利完成长征",
+      "publisher": "学习时报供稿，应急管理部网站2021年3月29日转载",
+      "url": "https://www.mem.gov.cn/xw/ztzl/2021/dsxxjy/xxfd/202103/t20210329_382216.shtml",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "文章先记1月28日土城，接记29日一渡赤水。只作叙事顺序出处，不核定各单位完成钟点或交接状态。"
+    },
+    "CS_GZ_JAN28_29": {
+      "title": "四渡赤水，用兵如神的光辉战例",
+      "publisher": "姚启勇，贵州日报2025年1月15日第7版",
+      "url": "https://szb.eyesnews.cn/pc/att/202501/15/466596db-92cf-4bd3-8771-586c24bd7c48.pdf#page=1",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开报刊「一渡赤水」小节分列28日与29日，仅用于核对日级先后。报刊所述时段不作为单一单位实际钟点或过河完成证明。"
+    }
+  },
+  "phases": [
+    {
+      "id": "campaign_reference",
+      "label": "全程序列参考",
+      "date": {
+        "label": "1935年1月19日至3月22日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "HISTORY",
+            "locator": "四次渡河及遵义作战总述"
+          }
+        ]
+      },
+      "scope": "全程序列参考",
+      "evidence": [
+        {
+          "source_id": "HISTORY",
+          "locator": "四次渡河及遵义作战总述"
+        }
+      ]
+    },
+    {
+      "id": "tucheng_jan28",
+      "label": "土城青杠坡局部接战",
+      "date": {
+        "label": "1935年1月28日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "TUCHENG",
+            "locator": "红3、5军团与郭勋祺部；红2师投入"
+          }
+        ]
+      },
+      "scope": "红军攻击后发现敌情规模超出预判；局部脱离与保存兵力，不能默认完成围歼。",
+      "evidence": [
+        {
+          "source_id": "TUCHENG",
+          "locator": "红3、5军团与郭勋祺部；红2师投入"
+        }
+      ],
+      "geographic_scope": {
+        "center": {
+          "lat": 28.2925,
+          "lng": 105.99389
+        },
+        "radius_km": 25,
+        "kind": "model_scope_limit",
+        "note": "以现代地名为地域检索中心；半径为模型边界，所有单位位置另填，不是实测历史阵地。",
+        "evidence": [
+          {
+            "source_id": "GEO_tucheng",
+            "locator": "现代地名记录及项目long_march_anchors.json"
+          }
+        ]
+      },
+      "execution_window": {
+        "start": "1935-01-28T06:00",
+        "end": "1935-01-29T00:00",
+        "kind": "model_scope_limit",
+        "note": "限制本地计算片段；钟点为离散化假设，除明确引用时刻外不称历史时刻。开放推演不强制历史结果。",
+        "evidence": [
+          {
+            "source_id": "TUCHENG",
+            "locator": "红3、5军团与郭勋祺部；红2师投入"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "LM03-CS-tucheng-contact-Jan28",
+          "kind": "combat",
+          "date": {
+            "label": "1935-01-28",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "cs.red.r3",
+            "cs.red.r5",
+            "cs.red.r2div",
+            "cs.blue.guo"
+          ],
+          "unit_scopes": {
+            "cs.red.r3": {
+              "extent": "elements",
+              "scope": "来源只确认该参战部在本阶段承担所述接战或渡运任务；未核同日现员、装备、精确阵位或整建制到场。",
+              "evidence": [
+                {
+                  "source_id": "TUCHENG",
+                  "locator": "红3、5军团与郭勋祺部；红2师投入"
+                }
+              ]
+            },
+            "cs.red.r5": {
+              "extent": "elements",
+              "scope": "来源只确认该参战部在本阶段承担所述接战或渡运任务；未核同日现员、装备、精确阵位或整建制到场。",
+              "evidence": [
+                {
+                  "source_id": "TUCHENG",
+                  "locator": "红3、5军团与郭勋祺部；红2师投入"
+                }
+              ]
+            },
+            "cs.red.r2div": {
+              "extent": "elements",
+              "scope": "来源只确认该参战部在本阶段承担所述接战或渡运任务；未核同日现员、装备、精确阵位或整建制到场。",
+              "evidence": [
+                {
+                  "source_id": "TUCHENG",
+                  "locator": "红3、5军团与郭勋祺部；红2师投入"
+                }
+              ]
+            },
+            "cs.blue.guo": {
+              "extent": "elements",
+              "scope": "来源只确认该参战部在本阶段承担所述接战或渡运任务；未核同日现员、装备、精确阵位或整建制到场。",
+              "evidence": [
+                {
+                  "source_id": "TUCHENG",
+                  "locator": "红3、5军团与郭勋祺部；红2师投入"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "土城",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "TUCHENG",
+                  "locator": "红3、5军团与郭勋祺部；红2师投入"
+                }
+              ]
+            },
+            {
+              "name": "青杠坡",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "TUCHENG",
+                  "locator": "红3、5军团与郭勋祺部；红2师投入"
+                }
+              ]
+            }
+          ],
+          "description": "土城青杠坡接战。红3、红5军团土城参战部及红1军团第2师参战部与郭勋祺旅接触，红军发现敌情规模超出预判后调整行动；不把局部接战写成全歼。",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "红3、5军团与郭勋祺部；红2师投入"
+            },
+            {
+              "source_id": "CS_STUDY_JAN28_29",
+              "locator": "四渡赤水叙述段，1月28日事项"
+            },
+            {
+              "source_id": "CS_GZ_JAN28_29",
+              "locator": "第7版「一渡赤水」小节，1月28日段"
+            }
+          ],
+          "limitations": "仅绑定公开过程叙述到固定阶段；未把现代聚落中心当作渡口或阵地，未知人数、装备、战损和战术坐标保持未知。"
+        }
+      ]
+    },
+    {
+      "id": "crossing_one",
+      "label": "一渡赤水：土城渡河片段",
+      "date": {
+        "label": "1935年1月29日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "HISTORY",
+            "locator": "四次渡河的方向、地域和日期"
+          }
+        ]
+      },
+      "scope": "所选河段的运输片段；敌主力在外围追堵，不推定在本渡口接敌。二、四渡需在太平渡、二郎滩一带另绘通道，不能以土城镇点充作渡口。",
+      "evidence": [
+        {
+          "source_id": "HISTORY",
+          "locator": "四次渡河的方向、地域和日期"
+        }
+      ],
+      "geographic_scope": {
+        "center": {
+          "lat": 28.2925,
+          "lng": 105.99389
+        },
+        "radius_km": 100,
+        "kind": "model_scope_limit",
+        "note": "以现代地名为地域检索中心；半径为模型边界，所有单位位置另填，不是实测历史阵地。",
+        "evidence": [
+          {
+            "source_id": "GEO_tucheng",
+            "locator": "现代地名记录及项目long_march_anchors.json"
+          }
+        ]
+      },
+      "execution_window": {
+        "start": "1935-01-29T00:00",
+        "end": "1935-01-30T00:00",
+        "kind": "model_scope_limit",
+        "note": "限制本地计算片段；钟点为离散化假设，除明确引用时刻外不称历史时刻。开放推演不强制历史结果。",
+        "evidence": [
+          {
+            "source_id": "HISTORY",
+            "locator": "四次渡河的方向、地域和日期"
+          }
+        ]
+      },
+      "interaction": {
+        "kind": "non_contact_transfer",
+        "active_teams": [
+          "red"
+        ],
+        "scope": "只计算所列红军转移、集结与供给；不表示全战区无敌军，不生成虚构对手。",
+        "evidence": [
+          {
+            "source_id": "HISTORY",
+            "locator": "四次渡河的方向、地域和日期"
+          }
+        ]
+      },
+      "process_requirements": [
+        {
+          "kind": "formation_crossing",
+          "scope": "须以有限河线、可用通道、容量、排队和编组渡完量检验渡河，不能只占领目标点。",
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "四次渡河的方向、地域和日期"
+            }
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "id": "LM03-CS-crossing-one-Jan29",
+          "kind": "movement",
+          "date": {
+            "label": "1935-01-29",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "cs.red.crossing"
+          ],
+          "unit_scopes": {
+            "cs.red.crossing": {
+              "extent": "elements",
+              "scope": "来源只确认该参战部在本阶段承担所述接战或渡运任务；未核同日现员、装备、精确阵位或整建制到场。",
+              "evidence": [
+                {
+                  "source_id": "HISTORY",
+                  "locator": "四次渡河的方向、地域和日期"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "土城",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "HISTORY",
+                  "locator": "四次渡河的方向、地域和日期"
+                }
+              ]
+            },
+            {
+              "name": "元厚",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "HISTORY",
+                  "locator": "四次渡河的方向、地域和日期"
+                }
+              ]
+            }
+          ],
+          "description": "一渡赤水。中央红军渡河集合由土城、元厚等处西渡并向扎西集结；渡河是有限河线上的分批运输，不等同于所有部队同刻完成。",
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "四次渡河的方向、地域和日期"
+            },
+            {
+              "source_id": "CS_STUDY_JAN28_29",
+              "locator": "四渡赤水叙述段，1月29日事项"
+            },
+            {
+              "source_id": "CS_GZ_JAN28_29",
+              "locator": "第7版「一渡赤水」小节，1月29日段"
+            }
+          ],
+          "limitations": "仅绑定公开过程叙述到固定阶段；未把现代聚落中心当作渡口或阵地，未知人数、装备、战损和战术坐标保持未知。"
+        }
+      ]
+    },
+    {
+      "id": "crossing_two",
+      "label": "二渡赤水：回师黔北",
+      "date": {
+        "label": "1935年2月18日至21日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "HISTORY",
+            "locator": "四次渡河的方向、地域和日期"
+          }
+        ]
+      },
+      "scope": "所选河段的运输片段；敌主力在外围追堵，不推定在本渡口接敌。二、四渡需在太平渡、二郎滩一带另绘通道，不能以土城镇点充作渡口。",
+      "evidence": [
+        {
+          "source_id": "HISTORY",
+          "locator": "四次渡河的方向、地域和日期"
+        }
+      ],
+      "geographic_scope": {
+        "center": {
+          "lat": 28.2925,
+          "lng": 105.99389
+        },
+        "radius_km": 100,
+        "kind": "model_scope_limit",
+        "note": "以现代地名为地域检索中心；半径为模型边界，所有单位位置另填，不是实测历史阵地。",
+        "evidence": [
+          {
+            "source_id": "GEO_tucheng",
+            "locator": "现代地名记录及项目long_march_anchors.json"
+          }
+        ]
+      },
+      "execution_window": {
+        "start": "1935-02-18T00:00",
+        "end": "1935-02-22T00:00",
+        "kind": "model_scope_limit",
+        "note": "限制本地计算片段；钟点为离散化假设，除明确引用时刻外不称历史时刻。开放推演不强制历史结果。",
+        "evidence": [
+          {
+            "source_id": "HISTORY",
+            "locator": "四次渡河的方向、地域和日期"
+          }
+        ]
+      },
+      "interaction": {
+        "kind": "non_contact_transfer",
+        "active_teams": [
+          "red"
+        ],
+        "scope": "只计算所列红军转移、集结与供给；不表示全战区无敌军，不生成虚构对手。",
+        "evidence": [
+          {
+            "source_id": "HISTORY",
+            "locator": "四次渡河的方向、地域和日期"
+          }
+        ]
+      },
+      "process_requirements": [
+        {
+          "kind": "formation_crossing",
+          "scope": "须以有限河线、可用通道、容量、排队和编组渡完量检验渡河，不能只占领目标点。",
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "四次渡河的方向、地域和日期"
+            }
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "id": "LM03-CS-crossing-two-Feb18",
+          "kind": "movement",
+          "date": {
+            "label": "1935-02-18",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "cs.red.crossing"
+          ],
+          "unit_scopes": {
+            "cs.red.crossing": {
+              "extent": "elements",
+              "scope": "来源只确认该参战部在本阶段承担所述接战或渡运任务；未核同日现员、装备、精确阵位或整建制到场。",
+              "evidence": [
+                {
+                  "source_id": "HISTORY",
+                  "locator": "四次渡河的方向、地域和日期"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "太平渡",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "HISTORY",
+                  "locator": "四次渡河的方向、地域和日期"
+                }
+              ]
+            },
+            {
+              "name": "二郎滩",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "HISTORY",
+                  "locator": "四次渡河的方向、地域和日期"
+                }
+              ]
+            }
+          ],
+          "description": "二渡赤水。中央红军经太平渡、二郎滩等渡点回师黔北；各部起止不同时，仍须按渡口容量和排队计算。",
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "四次渡河的方向、地域和日期"
+            }
+          ],
+          "limitations": "仅绑定公开过程叙述到固定阶段；未把现代聚落中心当作渡口或阵地，未知人数、装备、战损和战术坐标保持未知。"
+        }
+      ]
+    },
+    {
+      "id": "crossing_three",
+      "label": "三渡赤水：茅台西渡",
+      "date": {
+        "label": "1935年3月16日至17日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "HISTORY",
+            "locator": "四次渡河的方向、地域和日期"
+          }
+        ]
+      },
+      "scope": "所选河段的运输片段；敌主力在外围追堵，不推定在本渡口接敌。二、四渡需在太平渡、二郎滩一带另绘通道，不能以土城镇点充作渡口。",
+      "evidence": [
+        {
+          "source_id": "HISTORY",
+          "locator": "四次渡河的方向、地域和日期"
+        }
+      ],
+      "geographic_scope": {
+        "center": {
+          "lat": 27.85243,
+          "lng": 106.37753
+        },
+        "radius_km": 100,
+        "kind": "model_scope_limit",
+        "note": "以现代地名为地域检索中心；半径为模型边界，所有单位位置另填，不是实测历史阵地。",
+        "evidence": [
+          {
+            "source_id": "GEO_maotai",
+            "locator": "现代地名记录及项目long_march_anchors.json"
+          }
+        ]
+      },
+      "execution_window": {
+        "start": "1935-03-16T00:00",
+        "end": "1935-03-18T00:00",
+        "kind": "model_scope_limit",
+        "note": "限制本地计算片段；钟点为离散化假设，除明确引用时刻外不称历史时刻。开放推演不强制历史结果。",
+        "evidence": [
+          {
+            "source_id": "HISTORY",
+            "locator": "四次渡河的方向、地域和日期"
+          }
+        ]
+      },
+      "interaction": {
+        "kind": "non_contact_transfer",
+        "active_teams": [
+          "red"
+        ],
+        "scope": "只计算所列红军转移、集结与供给；不表示全战区无敌军，不生成虚构对手。",
+        "evidence": [
+          {
+            "source_id": "HISTORY",
+            "locator": "四次渡河的方向、地域和日期"
+          }
+        ]
+      },
+      "process_requirements": [
+        {
+          "kind": "formation_crossing",
+          "scope": "须以有限河线、可用通道、容量、排队和编组渡完量检验渡河，不能只占领目标点。",
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "四次渡河的方向、地域和日期"
+            }
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "id": "LM03-CS-crossing-three-Mar16",
+          "kind": "movement",
+          "date": {
+            "label": "1935-03-16",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "cs.red.crossing"
+          ],
+          "unit_scopes": {
+            "cs.red.crossing": {
+              "extent": "elements",
+              "scope": "来源只确认该参战部在本阶段承担所述接战或渡运任务；未核同日现员、装备、精确阵位或整建制到场。",
+              "evidence": [
+                {
+                  "source_id": "HISTORY",
+                  "locator": "四次渡河的方向、地域和日期"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "茅台",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "HISTORY",
+                  "locator": "四次渡河的方向、地域和日期"
+                }
+              ]
+            }
+          ],
+          "description": "三渡赤水。中央红军经茅台方向西渡，继续调动追击军；此事件只登记渡运任务，不生成敌军在渡口的接触。",
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "四次渡河的方向、地域和日期"
+            }
+          ],
+          "limitations": "仅绑定公开过程叙述到固定阶段；未把现代聚落中心当作渡口或阵地，未知人数、装备、战损和战术坐标保持未知。"
+        }
+      ]
+    },
+    {
+      "id": "crossing_four",
+      "label": "四渡赤水：折向东岸",
+      "date": {
+        "label": "1935年3月21日至22日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "HISTORY",
+            "locator": "四次渡河的方向、地域和日期"
+          }
+        ]
+      },
+      "scope": "所选河段的运输片段；敌主力在外围追堵，不推定在本渡口接敌。二、四渡需在太平渡、二郎滩一带另绘通道，不能以土城镇点充作渡口。",
+      "evidence": [
+        {
+          "source_id": "HISTORY",
+          "locator": "四次渡河的方向、地域和日期"
+        }
+      ],
+      "geographic_scope": {
+        "center": {
+          "lat": 28.2925,
+          "lng": 105.99389
+        },
+        "radius_km": 100,
+        "kind": "model_scope_limit",
+        "note": "以现代地名为地域检索中心；半径为模型边界，所有单位位置另填，不是实测历史阵地。",
+        "evidence": [
+          {
+            "source_id": "GEO_tucheng",
+            "locator": "现代地名记录及项目long_march_anchors.json"
+          }
+        ]
+      },
+      "execution_window": {
+        "start": "1935-03-21T00:00",
+        "end": "1935-03-23T00:00",
+        "kind": "model_scope_limit",
+        "note": "限制本地计算片段；钟点为离散化假设，除明确引用时刻外不称历史时刻。开放推演不强制历史结果。",
+        "evidence": [
+          {
+            "source_id": "HISTORY",
+            "locator": "四次渡河的方向、地域和日期"
+          }
+        ]
+      },
+      "interaction": {
+        "kind": "non_contact_transfer",
+        "active_teams": [
+          "red"
+        ],
+        "scope": "只计算所列红军转移、集结与供给；不表示全战区无敌军，不生成虚构对手。",
+        "evidence": [
+          {
+            "source_id": "HISTORY",
+            "locator": "四次渡河的方向、地域和日期"
+          }
+        ]
+      },
+      "process_requirements": [
+        {
+          "kind": "formation_crossing",
+          "scope": "须以有限河线、可用通道、容量、排队和编组渡完量检验渡河，不能只占领目标点。",
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "四次渡河的方向、地域和日期"
+            }
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "id": "LM03-CS-crossing-four-Mar21-night",
+          "kind": "movement",
+          "date": {
+            "label": "1935-03-21至1935-03-22 21日晚起",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "cs.red.crossing"
+          ],
+          "unit_scopes": {
+            "cs.red.crossing": {
+              "extent": "elements",
+              "scope": "来源只确认该参战部在本阶段承担所述接战或渡运任务；未核同日现员、装备、精确阵位或整建制到场。",
+              "evidence": [
+                {
+                  "source_id": "HISTORY",
+                  "locator": "四次渡河的方向、地域和日期"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "二郎滩",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "HISTORY",
+                  "locator": "四次渡河的方向、地域和日期"
+                }
+              ]
+            },
+            {
+              "name": "九溪口",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "HISTORY",
+                  "locator": "四次渡河的方向、地域和日期"
+                }
+              ]
+            },
+            {
+              "name": "太平渡",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "HISTORY",
+                  "locator": "四次渡河的方向、地域和日期"
+                }
+              ]
+            }
+          ],
+          "description": "四渡赤水。主力折返并利用二郎滩、九溪口、太平渡等渡点渡河，佯动分队与主力分离；不把3月22日15时的叙述窗口当作所有后卫同刻到达。",
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "四次渡河的方向、地域和日期"
+            }
+          ],
+          "limitations": "仅绑定公开过程叙述到固定阶段；未把现代聚落中心当作渡口或阵地，未知人数、装备、战损和战术坐标保持未知。"
+        }
+      ]
+    },
+    {
+      "id": "chishui_command_documents_and_dates",
+      "label": "四渡赤水电报、机构文书与日期对读",
+      "archive_only": true,
+      "date": {
+        "label": "1935年1月至3月及后世回顾",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "CS_COLLECTION_VOL12",
+            "locator": "印页29（PDF第49页），《中革军委关于渡江的作战计划》题名、署日和方针段"
+          },
+          {
+            "source_id": "CS_ZHU_SELECTED_JAN29",
+            "locator": "印页20（电子刊本第32页），一渡赤水河部署分题、署时及第一段"
+          },
+          {
+            "source_id": "CS_GOUBA_MUSEUM_RESEARCH",
+            "locator": "正文所列3月12日再开政治局会议及军事小组段"
+          },
+          {
+            "source_id": "CS_MOD_COMPLETION_REVIEW",
+            "locator": "正文末段，3月21夜至22日15时与中央红军主力范围"
+          },
+          {
+            "source_id": "CS_CCDI_CROSSING_DATES",
+            "locator": "二、三、四渡赤水三段的日期范围"
+          }
+        ]
+      },
+      "scope": "保存电报署日、后出史料所载起讫及机构文书的不同证据范围。",
+      "evidence": [
+        {
+          "source_id": "CS_COLLECTION_VOL12",
+          "locator": "印页29（PDF第49页），《中革军委关于渡江的作战计划》题名、署日和方针段"
+        },
+        {
+          "source_id": "CS_ZHU_SELECTED_JAN29",
+          "locator": "印页20（电子刊本第32页），一渡赤水河部署分题、署时及第一段"
+        },
+        {
+          "source_id": "CS_GOUBA_MUSEUM_RESEARCH",
+          "locator": "正文所列3月12日再开政治局会议及军事小组段"
+        },
+        {
+          "source_id": "CS_MOD_COMPLETION_REVIEW",
+          "locator": "正文末段，3月21夜至22日15时与中央红军主力范围"
+        },
+        {
+          "source_id": "CS_CCDI_CROSSING_DATES",
+          "locator": "二、三、四渡赤水三段的日期范围"
+        }
+      ],
+      "archive_document_ids": [
+        "chishui-jan20-yangtze-plan-edition",
+        "chishui-jan29-first-crossing-telegram",
+        "chishui-feb15-second-crossing-telegram",
+        "chishui-feb26-zunyi-telegram",
+        "chishui-mar4-front-headquarters-order",
+        "chishui-gouba-march12-research",
+        "chishui-mar16-third-crossing-telegram",
+        "chishui-mar20-fourth-crossing-telegram",
+        "chishui-march22-1500-retrospective",
+        "chishui-regional-crossing-date-ranges"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "cs.red.r3",
+      "name": "红3军团土城参战部",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军团参战部",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "TUCHENG",
+          "locator": "1月28日攻击与预备队投入"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "tucheng_jan28",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_one",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_two",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_three",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_four",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "cs.red.r5",
+      "name": "红5军团土城参战部",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军团参战部",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "TUCHENG",
+          "locator": "1月28日攻击与预备队投入"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "tucheng_jan28",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_one",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_two",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_three",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_four",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "cs.red.r2div",
+      "name": "红1军团第2师土城参战部",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师参战部",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "TUCHENG",
+          "locator": "1月28日攻击与预备队投入"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "tucheng_jan28",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_one",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_two",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_three",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_four",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "TUCHENG",
+              "locator": "1月28日攻击与预备队投入"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "cs.blue.guo",
+      "name": "郭勋祺旅土城参战部",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "旅参战部",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "MUSEUM",
+          "locator": "1月29日03时电报对郭旅及后续部队的记载"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "MUSEUM",
+              "locator": "1月29日03时电报对郭旅及后续部队的记载"
+            }
+          ]
+        },
+        {
+          "phase_id": "tucheng_jan28",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "MUSEUM",
+              "locator": "1月29日03时电报对郭旅及后续部队的记载"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_one",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "MUSEUM",
+              "locator": "1月29日03时电报对郭旅及后续部队的记载"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_two",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "MUSEUM",
+              "locator": "1月29日03时电报对郭旅及后续部队的记载"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_three",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "MUSEUM",
+              "locator": "1月29日03时电报对郭旅及后续部队的记载"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_four",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "MUSEUM",
+              "locator": "1月29日03时电报对郭旅及后续部队的记载"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "MUSEUM",
+              "locator": "1月29日03时电报对郭旅及后续部队的记载"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "MUSEUM",
+              "locator": "1月29日03时电报对郭旅及后续部队的记载"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "MUSEUM",
+              "locator": "1月29日03时电报对郭旅及后续部队的记载"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    },
+    {
+      "id": "cs.red.crossing",
+      "name": "中央红军渡河部队",
+      "team": "red",
+      "role": "formation",
+      "echelon": "野战军运输集合",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "HISTORY",
+          "locator": "中央红军四次渡河；同名集合仅表示本段投入，不能自动等同全军人数"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_reference",
+          "status": "campaign_participant",
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "中央红军四次渡河；同名集合仅表示本段投入，不能自动等同全军人数"
+            }
+          ]
+        },
+        {
+          "phase_id": "tucheng_jan28",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "中央红军四次渡河；同名集合仅表示本段投入，不能自动等同全军人数"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_one",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "中央红军四次渡河；同名集合仅表示本段投入，不能自动等同全军人数"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_two",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "中央红军四次渡河；同名集合仅表示本段投入，不能自动等同全军人数"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_three",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "中央红军四次渡河；同名集合仅表示本段投入，不能自动等同全军人数"
+            }
+          ]
+        },
+        {
+          "phase_id": "crossing_four",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "中央红军四次渡河；同名集合仅表示本段投入，不能自动等同全军人数"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "中央红军四次渡河；同名集合仅表示本段投入，不能自动等同全军人数"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "中央红军四次渡河；同名集合仅表示本段投入，不能自动等同全军人数"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [
+            {
+              "source_id": "HISTORY",
+              "locator": "中央红军四次渡河；同名集合仅表示本段投入，不能自动等同全军人数"
+            }
+          ],
+          "scope": "本地实到或精确部署未载；未知不等于零，另用显式估计配置。"
+        }
+      }
+    }
+  ],
+  "archive_entries": [
+    {
+      "id": "zhaxi-resolution-adoption-account",
+      "event_digest": "0bd11b732d7c8acbbc6a743523758204c3960264fff0a8e7f77b94ed0f32da66"
+    },
+    {
+      "id": "zunyi-transmission-outline",
+      "date": null,
+      "description": "中央党史和文献研究院网站刊载了陈云《遵义政治局扩大会议传达提纲》手稿的认定过程及成稿时间辨析。此条登记提纲文献与成稿日期待核状态。",
+      "evidence": [
+        {
+          "source_id": "LM_ZUNYI_PROVENANCE",
+          "locator": "认定经过及辨析第一、第二部分，引录组织决定并讨论手稿形成时间"
+        }
+      ]
+    },
+    {
+      "id": "zhaxi-feb7-review-chronology",
+      "date": "1935-02-07",
+      "description": "《红军长征过扎西记略》把审查通过遵义会议决议记在2月7日，会议地点记为庄子上。该日为此文所记日期。",
+      "evidence": [
+        {
+          "source_id": "LM_YN_ZHAXI_CHRONICLE",
+          "locator": "正文2月7日条首段，第（二）项审查通过"
+        }
+      ]
+    },
+    {
+      "id": "zhaxi-feb8-outline-publication",
+      "date": "1935-02-08",
+      "description": "同一篇《红军长征过扎西记略》在2月8日条下另记张闻天以书记处名义发布纲要。此条登记发布的记载。",
+      "evidence": [
+        {
+          "source_id": "LM_YN_ZHAXI_CHRONICLE",
+          "locator": "正文2月8日条首段，记书记处名义发布纲要"
+        }
+      ]
+    },
+    {
+      "id": "chishui-jan20-yangtze-plan-edition",
+      "date": "1935-01-20",
+      "description": "刊本收录1月20日中革军委《关于渡江的作战计划》，其方针段所指为经川南北渡长江。这一条登记当时的计划，1月29日赤水河电报另列。",
+      "evidence": [
+        {
+          "source_id": "CS_COLLECTION_VOL12",
+          "locator": "印页29（PDF第49页），《中革军委关于渡江的作战计划》题名、署日和方针段"
+        }
+      ]
+    },
+    {
+      "id": "chishui-jan29-first-crossing-telegram",
+      "date": "1935-01-29",
+      "description": "《建党以来重要文献选编》以1月29日收录一渡电报。《朱德选集》同件题署列29日3时，正文先回述28日交战。电报署时、回述日期和现场渡河时间按各自出处查阅。",
+      "evidence": [
+        {
+          "source_id": "CS_COLLECTION_VOL12",
+          "locator": "印页41（PDF第61页），一渡赤水河电报题名、署日和回述上日段"
+        },
+        {
+          "source_id": "CS_ZHU_SELECTED_JAN29",
+          "locator": "印页20（电子刊本第32页），一渡赤水河部署分题、署时及第一段"
+        }
+      ]
+    },
+    {
+      "id": "chishui-feb15-second-crossing-telegram",
+      "date": "1935-02-15",
+      "description": "刊本第88页所收朱德关于二渡赤水河的电报题署2月15日。2月18日是既有回放所选的一日节点，后出史料另以2月18至21日概括整个过程。",
+      "evidence": [
+        {
+          "source_id": "CS_COLLECTION_VOL12",
+          "locator": "印页88（PDF第108页），二渡赤水河电报题名及署日"
+        }
+      ]
+    },
+    {
+      "id": "chishui-feb26-zunyi-telegram",
+      "date": "1935-02-26",
+      "description": "刊本第112页把朱德致红一、三军团的遵义相关电报系于2月26日。桐梓、娄山关至遵义多日记述的范围另查综述。文书无法独立确定各部队到场日时。",
+      "evidence": [
+        {
+          "source_id": "CS_COLLECTION_VOL12",
+          "locator": "印页112（PDF第132页），朱德致红一、三军团电报题名、署日及对象"
+        }
+      ]
+    },
+    {
+      "id": "chishui-mar4-front-headquarters-order",
+      "date": "1935-03-04",
+      "description": "刊本第124页的设前敌司令部命令署3月4日，末署另列当日18时。正文委托朱德任前敌司令员、毛泽东任前敌政治委员，3月中旬的三人军事小组另有资料。",
+      "evidence": [
+        {
+          "source_id": "CS_COLLECTION_VOL12",
+          "locator": "印页124（PDF第144页），设前敌司令部命令题名、正文与末署"
+        }
+      ]
+    },
+    {
+      "id": "chishui-gouba-march12-research",
+      "date": null,
+      "description": "四渡赤水纪念馆所载研究采用3月12日苟坝会议的说法，记载周恩来、毛泽东、王稼祥组成三人军事小组。原档笼统记3月中旬，回顾所列日日期与刊本中3月4日设前敌司令部的命令各自登记。",
+      "evidence": [
+        {
+          "source_id": "CS_GOUBA_MUSEUM_RESEARCH",
+          "locator": "正文所列3月12日再开政治局会议及军事小组段"
+        }
+      ]
+    },
+    {
+      "id": "chishui-mar16-third-crossing-telegram",
+      "date": "1935-03-16",
+      "description": "刊本第131页的三渡赤水河电报题署3月16日，所述事项跨越16日和17日。这里保存文书日期和计划时段；后出概述的渡河日期另列。",
+      "evidence": [
+        {
+          "source_id": "CS_COLLECTION_VOL12",
+          "locator": "印页131（PDF第151页），三渡赤水河电报题名、署日和次日时间范围"
+        }
+      ]
+    },
+    {
+      "id": "chishui-mar20-fourth-crossing-telegram",
+      "date": "1935-03-20",
+      "description": "刊本第133页的四渡赤水河电报题署3月20日，正文涉及21日及22日。既有回放的21日晚至22日，以及军史回顾所列22日15时，分别查阅原条目及其出处。",
+      "evidence": [
+        {
+          "source_id": "CS_COLLECTION_VOL12",
+          "locator": "印页133（PDF第153页），四渡赤水河电报题名、署日及跨日说明"
+        }
+      ]
+    },
+    {
+      "id": "chishui-march22-1500-retrospective",
+      "date": null,
+      "description": "国防部刊载的军史回顾以3月21日夜至22日15时描述中央红军主力四渡赤水的时段。这一钟点对应该回顾的主力范围，各部过河时刻及彼此差异仍缺逐部日志。",
+      "evidence": [
+        {
+          "source_id": "CS_MOD_COMPLETION_REVIEW",
+          "locator": "正文末段，3月21夜至22日15时与中央红军主力范围"
+        }
+      ]
+    },
+    {
+      "id": "chishui-regional-crossing-date-ranges",
+      "date": null,
+      "description": "中央纪委网站公开图文将二渡列为2月18至21日、三渡列为3月16至17日、四渡列为3月21至22日。三组为史料概述采用的多日日期范围，各份电报另列署日。",
+      "evidence": [
+        {
+          "source_id": "CS_CCDI_CROSSING_DATES",
+          "locator": "二、三、四渡赤水三段的日期范围"
+        }
+      ]
+    },
+    {
+      "id": "chishui-feb16-plan-change-telegram",
+      "date": "1935-02-16",
+      "evidence": [
+        {
+          "source_id": "CS_COLLECTION_VOL12",
+          "locator": "刊本第十二册印本第90页（PDF第110页）甲、乙段和末署；第91页（PDF第111页）署名注"
+        }
+      ],
+      "description": "2月16日改变原定渡江计划的电报。甲段回述原定北渡长江及1月28日土城经历，乙段说明调整后的方向，末署十六日十二时。刊本据《周恩来军事文选》第一卷刊印，未核原电。这是对计划变更及此前经历的通报，不是2月18日渡河完成回报，也不是2月15日电的同件异本。",
+      "time": "12:00"
+    }
+  ],
+  "archive_source_locators": {
+    "2f8c264c21f12ca482ef7423c4ee1a02614ed1803bb7057811988786ce9fd66b": {
+      "S07": "正文叙述1935年1月29日一渡赤水及随后转向扎西的段落"
+    },
+    "029d11f21b3575f8dd0f6b49d727a8e6dc3d25a17d45774afd2b4558eddd94bc": {
+      "S07": "正文叙述1935年2月18日二渡赤水的句段，仅用于核对该日节点"
+    },
+    "2d6f28797a0f84c1bfead46a873b7dcd122682547a6337fb7481347c64417da8": {
+      "S07": "正文叙述1935年3月16日三渡赤水的句段"
+    },
+    "c5e4dd7e992675749d417efdc969fcf4929d05907008261b1eed829591662c9b": {
+      "S07": "正文叙述1935年3月21日晚四渡赤水的句段；未分列各部完成时刻"
+    }
+  },
+  "archive_document_places": {
+    "zhaxi-resolution-adoption-account": [
+      {
+        "name": "威信大河滩",
+        "scope": "云南党史资料所记审议并通过遵义会议决议的会址。",
+        "source_ids": [
+          "LM_YN_ZHAXI"
+        ]
+      }
+    ],
+    "zhaxi-feb7-review-chronology": [
+      {
+        "name": "庄子上",
+        "scope": "《红军长征过扎西记略》所记2月7日会议地点。",
+        "source_ids": [
+          "LM_YN_ZHAXI_CHRONICLE"
+        ]
+      }
+    ],
+    "chishui-feb26-zunyi-telegram": [
+      {
+        "name": "遵义",
+        "scope": "电文题名所涉事项的地区。",
+        "source_ids": [
+          "CS_COLLECTION_VOL12"
+        ],
+        "unit_mentions": [
+          {
+            "name": "红一军团",
+            "scope": "刊本题名所列收电对象。",
+            "source_ids": [
+              "CS_COLLECTION_VOL12"
+            ]
+          },
+          {
+            "name": "红三军团",
+            "scope": "刊本题名所列收电对象。",
+            "source_ids": [
+              "CS_COLLECTION_VOL12"
+            ]
+          }
+        ]
+      }
+    ],
+    "chishui-gouba-march12-research": [
+      {
+        "name": "苟坝",
+        "scope": "该研究所列3月12日会议地点。",
+        "source_ids": [
+          "CS_GOUBA_MUSEUM_RESEARCH"
+        ]
+      }
+    ],
+    "chishui-mar16-third-crossing-telegram": [
+      {
+        "name": "茅台附近",
+        "scope": "刊本文书所指地域范围。",
+        "source_ids": [
+          "CS_COLLECTION_VOL12"
+        ]
+      }
+    ]
+  },
+  "archive_context_links": [
+    {
+      "event_digest": "4e38585d2d81a4ae159ad480f823ae1b201a3928155ddb43f044d640eeabef09",
+      "document_id": "zhaxi-resolution-adoption-account",
+      "source_id": "LM_ZUNYI_PROVENANCE",
+      "note": "遵义会议委托起草，扎西会议记载通过。两条各列会议日期，提纲手稿成稿时间另有辨析。"
+    },
+    {
+      "event_digest": "4e38585d2d81a4ae159ad480f823ae1b201a3928155ddb43f044d640eeabef09",
+      "document_id": "zunyi-transmission-outline",
+      "source_id": "LM_ZUNYI_PROVENANCE",
+      "note": "会议叙述与传达提纲的文献考辨可相互查阅。会议有日期记载，手稿成稿日期仍待核。"
+    },
+    {
+      "event_digest": "8902ccbe4d23df3e732c7f97f320f84d747f29a33feb826eba23f18d96ff943c",
+      "document_id": "zhaxi-resolution-adoption-account",
+      "source_id": "LM_YN_ZHAXI",
+      "note": "云南党史专题分别登记2月5日常委分工与2月8日通过决议。两个日期对应不同会议事项，手稿成稿日期另按文献考辨查阅。"
+    },
+    {
+      "event_digest": "99ef2c05d78504da3b41cbad39bbb67c85761cf081f87f19e90f9093d2aaec12",
+      "document_id": "chishui-jan20-yangtze-plan-edition",
+      "source_id": "LM03_TUCHENG",
+      "document_source_id": "CS_COLLECTION_VOL12",
+      "note": "同版刊本提供1月20日题名及文书署日。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "85f47047227e15ca3bfe55712df68955201197884b885f00add9e414932c982c",
+      "document_id": "chishui-feb26-zunyi-telegram",
+      "source_id": "LM03_PARTY_TIMELINE",
+      "document_source_id": "CS_COLLECTION_VOL12",
+      "note": "2月26日电报与整体2月24至28日的叙述分别查阅。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "171412a3a4bc09e5fdaec431e0ef51a73bc75a53674c7e6cdce50545cb9459fc",
+      "document_id": "chishui-mar4-front-headquarters-order",
+      "source_id": "S26",
+      "document_source_id": "CS_COLLECTION_VOL12",
+      "note": "设前敌司令部命令的原署日和署时。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "bbe7d3ebcc6780b271308818c2f49dadfcfdef4bd934b2c3add085971149a1f8",
+      "document_id": "chishui-gouba-march12-research",
+      "source_id": "S26",
+      "document_source_id": "CS_GOUBA_MUSEUM_RESEARCH",
+      "note": "纪念馆研究采用3月12日，原摘要保留旬级。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "51d959b6849cf54e4cadb42256777f7c7400a7ddea04876b970e9ba1374379c8",
+      "document_id": "chishui-mar20-fourth-crossing-telegram",
+      "source_id": "S06",
+      "document_source_id": "CS_COLLECTION_VOL12",
+      "note": "3月20日发出电报，原事件条目为事后回顾的完成窗口。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "51d959b6849cf54e4cadb42256777f7c7400a7ddea04876b970e9ba1374379c8",
+      "document_id": "chishui-march22-1500-retrospective",
+      "source_id": "S06",
+      "document_source_id": "CS_MOD_COMPLETION_REVIEW",
+      "note": "同一回顾所列主力范围与时间段。"
+    },
+    {
+      "event_digest": "f270be8583dbab98e36ea6f6c7286ff36fe3111123fa781a3193019690284d66",
+      "document_id": "chishui-jan29-first-crossing-telegram",
+      "source_id": "S26",
+      "document_source_id": "CS_ZHU_SELECTED_JAN29",
+      "relation": "comparison",
+      "note": "29日电报回述前一日交战，文书署时与前日记录分开。"
+    },
+    {
+      "event_digest": "6ed0ce676c09dec896945332f9244c1a6d58eadcc453c83a6f9361307aba009f",
+      "document_id": "chishui-jan29-first-crossing-telegram",
+      "source_id": "S07",
+      "document_source_id": "CS_ZHU_SELECTED_JAN29",
+      "relation": "comparison",
+      "note": "刊本所载1月29日3时为电报署时。"
+    },
+    {
+      "event_digest": "cbc72fefacffe334b482a73153cb2fcebf4fdc89128567d4216b8543412f0329",
+      "document_id": "chishui-feb15-second-crossing-telegram",
+      "source_id": "S07",
+      "document_source_id": "CS_COLLECTION_VOL12",
+      "relation": "comparison",
+      "note": "2月15日电报与2月18日局部日级记载并列。"
+    },
+    {
+      "event_digest": "cbc72fefacffe334b482a73153cb2fcebf4fdc89128567d4216b8543412f0329",
+      "document_id": "chishui-regional-crossing-date-ranges",
+      "source_id": "S07",
+      "document_source_id": "CS_CCDI_CROSSING_DATES",
+      "relation": "comparison",
+      "note": "公开综述所列二渡范围为2月18至21日。"
+    },
+    {
+      "event_digest": "1d6d433047dfe43f05b837068a0c03baee27fbb1f8c26424d726a48c60810c2d",
+      "document_id": "chishui-mar16-third-crossing-telegram",
+      "source_id": "S07",
+      "document_source_id": "CS_COLLECTION_VOL12",
+      "relation": "comparison",
+      "note": "3月16日电报正文所述事项涉及次日。"
+    },
+    {
+      "event_digest": "1d6d433047dfe43f05b837068a0c03baee27fbb1f8c26424d726a48c60810c2d",
+      "document_id": "chishui-regional-crossing-date-ranges",
+      "source_id": "S07",
+      "document_source_id": "CS_CCDI_CROSSING_DATES",
+      "relation": "comparison",
+      "note": "公开综述所列三渡范围为3月16至17日。"
+    },
+    {
+      "event_digest": "0af0375ad92f6dc6e2dc55bea029d2e8530b6dcd155b9da6aa8496bc6c6bf76e",
+      "document_id": "chishui-mar20-fourth-crossing-telegram",
+      "source_id": "S07",
+      "document_source_id": "CS_COLLECTION_VOL12",
+      "relation": "comparison",
+      "note": "3月20日电报早于回放所选的起始时段。"
+    },
+    {
+      "event_digest": "0af0375ad92f6dc6e2dc55bea029d2e8530b6dcd155b9da6aa8496bc6c6bf76e",
+      "document_id": "chishui-march22-1500-retrospective",
+      "source_id": "S07",
+      "document_source_id": "CS_MOD_COMPLETION_REVIEW",
+      "relation": "comparison",
+      "note": "后出军史回顾登记主力完成窗口。"
+    },
+    {
+      "event_digest": "f270be8583dbab98e36ea6f6c7286ff36fe3111123fa781a3193019690284d66",
+      "document_id": "chishui-feb16-plan-change-telegram",
+      "source_id": "S26",
+      "document_source_id": "CS_COLLECTION_VOL12",
+      "relation": "comparison",
+      "note": "2月16日电甲段回述1月28日土城经历，提供后来的自述对读。不能用其署时给原帧填钟点。"
+    },
+    {
+      "event_digest": "cbc72fefacffe334b482a73153cb2fcebf4fdc89128567d4216b8543412f0329",
+      "document_id": "chishui-feb16-plan-change-telegram",
+      "source_id": "S07",
+      "document_source_id": "CS_COLLECTION_VOL12",
+      "relation": "comparison",
+      "note": "2月16日电在后出综述所说的18日渡河节点之前，说明原计划变更。两份材料分别说明通报与历史日程，不是一件执行回报。"
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "zhaxi-feb7-review-chronology",
+        "zhaxi-resolution-adoption-account"
+      ],
+      "note": "《记略》将审查通过记作2月7日，《中共云南地方党史20件大事》将通过决议记作2月8日。两条保留各出处的日期。",
+      "evidence": [
+        {
+          "document_id": "zhaxi-feb7-review-chronology",
+          "source_id": "LM_YN_ZHAXI_CHRONICLE"
+        },
+        {
+          "document_id": "zhaxi-resolution-adoption-account",
+          "source_id": "LM_YN_ZHAXI"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "zhaxi-feb7-review-chronology",
+        "zhaxi-feb8-outline-publication"
+      ],
+      "note": "《记略》分别登记2月7日审查通过及2月8日发布纲要。两个环节按原段落分别查阅。",
+      "evidence": [
+        {
+          "document_id": "zhaxi-feb7-review-chronology",
+          "source_id": "LM_YN_ZHAXI_CHRONICLE"
+        },
+        {
+          "document_id": "zhaxi-feb8-outline-publication",
+          "source_id": "LM_YN_ZHAXI_CHRONICLE"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "chishui-jan20-yangtze-plan-edition",
+        "chishui-jan29-first-crossing-telegram"
+      ],
+      "note": "1月20日计划和29日电报分别显示。",
+      "evidence": [
+        {
+          "document_id": "chishui-jan20-yangtze-plan-edition",
+          "source_id": "CS_COLLECTION_VOL12"
+        },
+        {
+          "document_id": "chishui-jan29-first-crossing-telegram",
+          "source_id": "CS_ZHU_SELECTED_JAN29"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "chishui-feb15-second-crossing-telegram",
+        "chishui-regional-crossing-date-ranges"
+      ],
+      "note": "二渡文书日期与后出多日范围并列。",
+      "evidence": [
+        {
+          "document_id": "chishui-feb15-second-crossing-telegram",
+          "source_id": "CS_COLLECTION_VOL12"
+        },
+        {
+          "document_id": "chishui-regional-crossing-date-ranges",
+          "source_id": "CS_CCDI_CROSSING_DATES"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "chishui-feb15-second-crossing-telegram",
+        "chishui-feb26-zunyi-telegram"
+      ],
+      "note": "二渡前的电报和遵义相关电报分属不同日期。",
+      "evidence": [
+        {
+          "document_id": "chishui-feb15-second-crossing-telegram",
+          "source_id": "CS_COLLECTION_VOL12"
+        },
+        {
+          "document_id": "chishui-feb26-zunyi-telegram",
+          "source_id": "CS_COLLECTION_VOL12"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "chishui-mar4-front-headquarters-order",
+        "chishui-gouba-march12-research"
+      ],
+      "note": "前敌司令部和苟坝军事小组的形成各有材料。",
+      "evidence": [
+        {
+          "document_id": "chishui-mar4-front-headquarters-order",
+          "source_id": "CS_COLLECTION_VOL12"
+        },
+        {
+          "document_id": "chishui-gouba-march12-research",
+          "source_id": "CS_GOUBA_MUSEUM_RESEARCH"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "chishui-mar16-third-crossing-telegram",
+        "chishui-regional-crossing-date-ranges"
+      ],
+      "note": "三渡电报与后世日期范围分开。",
+      "evidence": [
+        {
+          "document_id": "chishui-mar16-third-crossing-telegram",
+          "source_id": "CS_COLLECTION_VOL12"
+        },
+        {
+          "document_id": "chishui-regional-crossing-date-ranges",
+          "source_id": "CS_CCDI_CROSSING_DATES"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "chishui-mar20-fourth-crossing-telegram",
+        "chishui-march22-1500-retrospective"
+      ],
+      "note": "3月20日部署电报与后出军史完成时段分开。",
+      "evidence": [
+        {
+          "document_id": "chishui-mar20-fourth-crossing-telegram",
+          "source_id": "CS_COLLECTION_VOL12"
+        },
+        {
+          "document_id": "chishui-march22-1500-retrospective",
+          "source_id": "CS_MOD_COMPLETION_REVIEW"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "chishui-regional-crossing-date-ranges",
+        "chishui-march22-1500-retrospective"
+      ],
+      "note": "四渡的日级范围与主力完成约时分别定位。",
+      "evidence": [
+        {
+          "document_id": "chishui-regional-crossing-date-ranges",
+          "source_id": "CS_CCDI_CROSSING_DATES"
+        },
+        {
+          "document_id": "chishui-march22-1500-retrospective",
+          "source_id": "CS_MOD_COMPLETION_REVIEW"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "chishui-feb16-plan-change-telegram",
+        "chishui-jan20-yangtze-plan-edition"
+      ],
+      "note": "1月20日文书登记此前经川南北渡长江的计划。2月16日电回顾原定方向已经调整，不能用2月16日通报日补定作出决定的具体时刻。",
+      "evidence": [
+        {
+          "document_id": "chishui-feb16-plan-change-telegram",
+          "source_id": "CS_COLLECTION_VOL12"
+        },
+        {
+          "document_id": "chishui-jan20-yangtze-plan-edition",
+          "source_id": "CS_COLLECTION_VOL12"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "chishui-feb16-plan-change-telegram",
+        "chishui-feb15-second-crossing-telegram"
+      ],
+      "note": "2月15日电是给各军团的部署，16日电面向另一组受文者通报原定渡江计划改变。两份文书并列查阅，均不等于18日实际渡河情况的记录。",
+      "evidence": [
+        {
+          "document_id": "chishui-feb16-plan-change-telegram",
+          "source_id": "CS_COLLECTION_VOL12"
+        },
+        {
+          "document_id": "chishui-feb15-second-crossing-telegram",
+          "source_id": "CS_COLLECTION_VOL12"
+        }
+      ]
+    }
+  ],
+  "archive_reference_documents": {
+    "campaign_reference": {
+      "chishui-regional-crossing-date-ranges": "图文回顾所列二、三、四渡日期窗属于后出的多日记述，与同期电报的署日和计划时段并读。",
+      "chishui-feb15-second-crossing-telegram": "2月15日为电报题署，不能与2月18日至21日的后出记述互换。",
+      "chishui-mar20-fourth-crossing-telegram": "3月20日署日与正文述及的21、22日分开。已登记的回放时间仍沿用本版各条具体出处。"
+    }
+  },
+  "archive_document_reported_dates": {
+    "chishui-feb16-plan-change-telegram": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1935-01-28",
+          "1935-01-28"
+        ],
+        "source_date_label": "一月二十八日",
+        "scope": "甲段回述此前土城经历。与文末2月16日署时分开，不是1月29日实际渡河日。",
+        "evidence": [
+          {
+            "source_id": "CS_COLLECTION_VOL12",
+            "locator": "印本第90页（PDF第110页）甲段"
+          }
+        ]
+      }
+    ]
+  },
+  "archive_phase_links": [
+    {
+      "earlier_event_id": "LM03-CS-crossing-one-Jan29",
+      "later_event_id": "LM03-CS-crossing-two-Feb18",
+      "note": "后出综述同段将1月29日一渡与2月18日至21日二渡分列，中间叙及原定方向调整。18日原帧只是一日节点，两份部署及通报的署日不替代实际渡河日期。",
+      "evidence": [
+        {
+          "source_id": "HISTORY",
+          "locator": "正文「为打破」段，1月29日一渡、停止向川北发展及2月18日至21日二渡"
+        }
+      ]
+    },
+    {
+      "earlier_event_id": "LM03-CS-crossing-two-Feb18",
+      "later_event_id": "LM03-CS-crossing-three-Mar16",
+      "note": "后出综述在二渡之后另述遵义战役，随后记3月16日三渡。非相邻两天的实际状态未连续记载，不能用这一顺序补入逐单位交接。",
+      "evidence": [
+        {
+          "source_id": "HISTORY",
+          "locator": "正文「为打破」段，二渡及遵义战役后至3月16日三渡"
+        }
+      ]
+    },
+    {
+      "earlier_event_id": "LM03-CS-crossing-three-Mar16",
+      "later_event_id": "LM03-CS-crossing-four-Mar21-night",
+      "note": "后出综述依次写3月16日三渡和3月21日至22日四渡。3月16日、20日电各有自己的署日和计划时段；综述未逐队核报3月21日晚的钟点或交接。",
+      "evidence": [
+        {
+          "source_id": "HISTORY",
+          "locator": "正文「为打破」段末，3月16日三渡及3月21日至22日四渡相邻句"
+        }
+      ]
+    },
+    {
+      "earlier_event_id": "LM03-CS-tucheng-contact-Jan28",
+      "later_event_id": "LM03-CS-crossing-one-Jan29",
+      "note": "两份后出回顾都先记1月28日土城，再记1月29日一渡赤水。两条原帧沿用日级精度。不能据此确认任何单位的统一过河时刻，也不证明人员、装备、库存或任务接续。",
+      "evidence": [
+        {
+          "source_id": "CS_STUDY_JAN28_29",
+          "locator": "四渡赤水叙述段，土城1月28日与一渡赤水1月29日两句"
+        },
+        {
+          "source_id": "CS_GZ_JAN28_29",
+          "locator": "第7版「一渡赤水」小节，连列1月28日与29日的两段"
+        }
+      ]
+    }
+  ]
+}

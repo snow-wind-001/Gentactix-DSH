@@ -1,0 +1,888 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "AJ02-taiyuan",
+  "version": "1.1.4",
+  "battle": "抗日战争-太原会战-1937.09至1937.11",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "仅忻口正面第9军及独立第5旅的已识别部分；不混同娘子关、平型关和19日阳明堡。",
+      "仅提供有来源的具名参战框架。人数、分类装备、库存和逐单位阵地缺载，保持null；参数化配置须独立说明估计。",
+      "阶段时钟、区域半径和胜负阈值是计算假设；不代表已完成全会战复现、航空舰炮/后续增援或历史战损标定。",
+      "1.1.0将忻口1937年10月13日06—14时局部地面攻防绑定到来源操作；外围袭扰和后续会战阶段保持独立。",
+      "1.1.1登记1个上级节点的直属下级资料范围，按局部记载与完整范围待核标明。",
+      "1.1.2按所记日日期分组显示史料；保留同日顺序和原有日期精度。",
+      "1.1.3 新增一条公开档案电报题录。日期为发报日，报告中事件的时间和实到情况须另核。",
+      "1.1.4 增补太原会战日期对读，分别记录事件、发报和后世刊载日期。"
+    ]
+  },
+  "sources": {
+    "TY_ARCHIVE": {
+      "title": "忻口战役（档案专题）",
+      "url": "https://www.saac.gov.cn/zt/2014-08/29/content_64747.htm",
+      "publisher": "国家档案局",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "TY_REVIEW": {
+      "title": "追忆太原会战烽烟",
+      "url": "https://www.news.cn/politics/20250723/127634db575747b6bcfc943a435706ad/c.html",
+      "publisher": "新华社",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "TY_TELEGRAM_OCT17": {
+      "title": "朱德、彭德怀关于忻口战斗及第9军军长郝梦龄等殉国致各师电",
+      "url": "https://www.saac.gov.cn/zt/2014-08/29/content_64743.htm",
+      "publisher": "国家档案局网站，中央档案馆提供",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "只使用公开题录。报告所述事件的时点、具体内容和人员地点待核。"
+    },
+    "TY_PINGXINGGUAN_SEP25": {
+      "title": "朱德、彭德怀关于平型关战况的电报题录",
+      "url": "https://www.saac.gov.cn/zt/2014-08/25/content_63867.htm",
+      "publisher": "中央档案馆提供，国家档案局专题",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开题录的日期、题名及署名，未据此转录电报全文。"
+    },
+    "TY_YANMEN_OCT20": {
+      "title": "朱德、彭德怀关于雁门关战况的电报题录",
+      "url": "https://www.saac.gov.cn/zt/2015-10/20/content_119046.htm",
+      "publisher": "中央档案馆提供，国家档案局专题",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开题录。题名分列电报日期与所涉事件日。"
+    },
+    "TY_REVIEW_WUXI": {
+      "title": "抗战学习资料：忻口战役",
+      "url": "https://daj.wuxi.gov.cn/doc/2015/06/29/2426994.shtml",
+      "publisher": "无锡市党史方志办公室网站所载教学资料",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "原网页注明来源为网络下载。以该段对读日期，原始命令及阳泉相关日次另待核验。"
+    },
+    "TY_FRUS_NOV8": {
+      "title": "驻华美国使馆参赞洛克哈特致国务卿电报第735号",
+      "url": "https://history.state.gov/historicaldocuments/frus1937v03/d726",
+      "publisher": "美国国务院历史办公室 FRUS 1937，远东卷第三册",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读外交文件电子刊本第726件。电报在北平发出，当日太原消息由电报转述日方发言。"
+    },
+    "TY_AFTER_NOV14": {
+      "title": "朱德、彭德怀、任弼时关于太原失守后的电报题录",
+      "url": "https://www.saac.gov.cn/zt/2015-11/14/content_121509.htm",
+      "publisher": "中央档案馆提供，国家档案局专题",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开题录及发报日期。题名将太原失守作为此前背景，无法核定全城失守钟点。"
+    }
+  },
+  "phases": [
+    {
+      "id": "reference",
+      "label": "全战役参战参考（非同日部署）",
+      "date": {
+        "label": "1937.09至1937.11",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "TY_ARCHIVE",
+            "locator": "第5师团向忻口进攻与10月17日朱彭电目录"
+          }
+        ]
+      },
+      "scope": "保留累计参战身份；不宣称所有单位在战役开端同时到场。",
+      "evidence": [
+        {
+          "source_id": "TY_ARCHIVE",
+          "locator": "第5师团向忻口进攻与10月17日朱彭电目录"
+        }
+      ],
+      "operations": [
+        {
+          "id": "TY-command-report-Oct17",
+          "kind": "command",
+          "date": {
+            "label": "1937-10-17",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "ww2.cn.corps9"
+          ],
+          "places": [],
+          "description": "档案题录登记，10月17日，朱德、彭德怀向各师通报忻口战斗及第9军军长郝梦龄等殉国的情形。",
+          "limitations": "日期是电报所列发报日。报告涉及的单位范围见题录，原报全文及事件时间另核。",
+          "evidence": [
+            {
+              "source_id": "TY_TELEGRAM_OCT17",
+              "locator": "忻口战役专题第4件，10月17日朱德、彭德怀电报题录"
+            }
+          ],
+          "unit_scopes": {
+            "ww2.cn.corps9": {
+              "extent": "reference",
+              "scope": "第9军因军长职衔见于题录。未据此核定指挥部位置或第9军当日下属单位到场。",
+              "evidence": [
+                {
+                  "source_id": "TY_TELEGRAM_OCT17",
+                  "locator": "忻口战役专题第4件，10月17日朱德、彭德怀电报题录"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "xinkou_oct13",
+      "label": "10月13日忻口正面局部",
+      "date": {
+        "label": "1937-10-13",
+        "precision": "day",
+        "evidence": [
+          {
+            "source_id": "TY_ARCHIVE",
+            "locator": "第5师团向忻口进攻与10月17日朱彭电目录"
+          }
+        ]
+      },
+      "scope": "仅忻口正面第9军及独立第5旅的已识别部分；不混同娘子关、平型关和19日阳明堡。",
+      "evidence": [
+        {
+          "source_id": "TY_ARCHIVE",
+          "locator": "第5师团向忻口进攻与10月17日朱彭电目录"
+        }
+      ],
+      "execution_window": {
+        "start": "1937-10-13T06:00",
+        "end": "1937-10-13T14:00",
+        "kind": "model_scope_limit",
+        "note": "本日局部计算假设窗口，钟点不作史实命令；超窗须另核后续部队与兵种，不能自动继承为全会战。",
+        "evidence": [
+          {
+            "source_id": "TY_ARCHIVE",
+            "locator": "第5师团向忻口进攻与10月17日朱彭电目录"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 38.6025,
+          "lng": 112.73333
+        },
+        "radius_km": 18,
+        "kind": "model_scope_limit",
+        "note": "地名附近的计算区域假设，以现代参考点或文字地域为中心；不是已测绘的历史阵地、战线或射界。",
+        "evidence": [
+          {
+            "source_id": "TY_ARCHIVE",
+            "locator": "第5师团向忻口进攻与10月17日朱彭电目录"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "AJ02-XINKOU-local-attack-Oct13-0600",
+          "kind": "combat",
+          "date": {
+            "label": "1937-10-13 06时至14时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "ww2.cn.division54",
+            "ww2.cn.independent_brigade5",
+            "ww2.jp.division5"
+          ],
+          "unit_scopes": {
+            "ww2.cn.division54": {
+              "extent": "elements",
+              "scope": "来源确认第54师参加忻口方向局部防御；未核本阶段现员、装备和精确阵地。",
+              "evidence": [
+                {
+                  "source_id": "TY_ARCHIVE",
+                  "locator": "第5师团向忻口进攻与10月17日朱彭电目录"
+                }
+              ]
+            },
+            "ww2.cn.independent_brigade5": {
+              "extent": "elements",
+              "scope": "来源确认独立第5旅参加忻口方向局部防御；不把第9军全军或769团外围行动混入。",
+              "evidence": [
+                {
+                  "source_id": "TY_ARCHIVE",
+                  "locator": "第5师团向忻口进攻与10月17日朱彭电目录"
+                }
+              ]
+            },
+            "ww2.jp.division5": {
+              "extent": "elements",
+              "scope": "来源确认日军第5师团在忻口方向进攻；未把其他师团或航空兵提前加入。",
+              "evidence": [
+                {
+                  "source_id": "TY_ARCHIVE",
+                  "locator": "第5师团向忻口进攻与10月17日朱彭电目录"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "忻口方向局部阵地",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "TY_ARCHIVE",
+                  "locator": "第5师团向忻口进攻与10月17日朱彭电目录"
+                }
+              ]
+            }
+          ],
+          "description": "10月13日早间日军第5师团在忻口方向进攻，第54师与独立第5旅承担当面防御；本窗口只绑定局部地面接战，不把太原会战后续突破、雁门关袭扰或阳明堡航空行动提前生成。",
+          "evidence": [
+            {
+              "source_id": "TY_ARCHIVE",
+              "locator": "第5师团向忻口进攻与10月17日朱彭电目录"
+            }
+          ],
+          "limitations": "仅绑定忻口方向局部窗口；未纳入第9军全部建制、八路军外围袭扰、航空、炮兵、后续撤退、现员装备或战损。"
+        }
+      ]
+    },
+    {
+      "id": "taiyuan_date_witnesses",
+      "label": "太原会战日期与同期文书",
+      "archive_only": true,
+      "date": {
+        "label": "1937年9月下旬至11月中旬",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "TY_PINGXINGGUAN_SEP25",
+            "locator": "第4集第1条，页面题名及中央档案馆来源"
+          },
+          {
+            "source_id": "TY_YANMEN_OCT20",
+            "locator": "网页题名所列10月20日及所涉10月18日"
+          },
+          {
+            "source_id": "TY_ARCHIVE",
+            "locator": "第六集专题导语第二叙述段，10月13日"
+          },
+          {
+            "source_id": "TY_REVIEW_WUXI",
+            "locator": "“忻口战役”小节，含10月26日、11月2日及11月8日的段落"
+          },
+          {
+            "source_id": "TY_REVIEW",
+            "locator": "正文字句“11月7日”所在段落，与次日夜间记述相邻"
+          },
+          {
+            "source_id": "TY_FRUS_NOV8",
+            "locator": "第726件，档号793.94/11021，报头及正文第1段"
+          },
+          {
+            "source_id": "TY_AFTER_NOV14",
+            "locator": "网页题名所列11月14日及“太原失守后”"
+          }
+        ]
+      },
+      "scope": "查阅各文书所涉日期、报道时点与资料范围。",
+      "evidence": [
+        {
+          "source_id": "TY_PINGXINGGUAN_SEP25",
+          "locator": "第4集第1条，页面题名及中央档案馆来源"
+        },
+        {
+          "source_id": "TY_YANMEN_OCT20",
+          "locator": "网页题名所列10月20日及所涉10月18日"
+        },
+        {
+          "source_id": "TY_ARCHIVE",
+          "locator": "第六集专题导语第二叙述段，10月13日"
+        },
+        {
+          "source_id": "TY_REVIEW_WUXI",
+          "locator": "“忻口战役”小节，含10月26日、11月2日及11月8日的段落"
+        },
+        {
+          "source_id": "TY_REVIEW",
+          "locator": "正文字句“11月7日”所在段落，与次日夜间记述相邻"
+        },
+        {
+          "source_id": "TY_FRUS_NOV8",
+          "locator": "第726件，档号793.94/11021，报头及正文第1段"
+        },
+        {
+          "source_id": "TY_AFTER_NOV14",
+          "locator": "网页题名所列11月14日及“太原失守后”"
+        }
+      ],
+      "archive_document_ids": [
+        "taiyuan-pingxingguan-sep25-catalog",
+        "taiyuan-yanmen-oct20-transmission",
+        "taiyuan-xinkou-oct13-catalog-overview",
+        "taiyuan-niangziguan-xinkou-retrospective",
+        "taiyuan-nov7-retrospective-scope",
+        "taiyuan-nov8-lockhart-report",
+        "taiyuan-nov14-after-fall-catalog"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ww2.cn.corps9",
+      "name": "第9军指挥部",
+      "team": "red",
+      "role": "command",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "TY_REVIEW",
+          "locator": "郝梦龄第9军参战"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "TY_REVIEW",
+              "locator": "郝梦龄第9军参战"
+            }
+          ]
+        },
+        {
+          "phase_id": "xinkou_oct13",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "TY_REVIEW",
+              "locator": "郝梦龄第9军参战"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "忻口资料在第9军下仅列第54师；其他师、直属机关与配属仍待核。",
+        "evidence": [
+          {
+            "source_id": "TY_REVIEW",
+            "locator": "郝梦龄第9军参战"
+          },
+          {
+            "source_id": "TY_REVIEW",
+            "locator": "第54师刘家麒在忻口正面作战"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.division54",
+      "name": "第54师",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": "ww2.cn.corps9",
+      "evidence": [
+        {
+          "source_id": "TY_REVIEW",
+          "locator": "第54师刘家麒在忻口正面作战"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "TY_REVIEW",
+              "locator": "第54师刘家麒在忻口正面作战"
+            }
+          ]
+        },
+        {
+          "phase_id": "xinkou_oct13",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "TY_REVIEW",
+              "locator": "第54师刘家麒在忻口正面作战"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.independent_brigade5",
+      "name": "独立第5旅",
+      "team": "red",
+      "role": "formation",
+      "echelon": "旅",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "TY_REVIEW",
+          "locator": "郑廷珍第5旅；此处不由联合指挥推断其为第9军建制下级"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "TY_REVIEW",
+              "locator": "郑廷珍第5旅；此处不由联合指挥推断其为第9军建制下级"
+            }
+          ]
+        },
+        {
+          "phase_id": "xinkou_oct13",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "TY_REVIEW",
+              "locator": "郑廷珍第5旅；此处不由联合指挥推断其为第9军建制下级"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.division5",
+      "name": "日军第5师团",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "TY_ARCHIVE",
+          "locator": "专题：第5师团向忻口、太原进攻"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "TY_ARCHIVE",
+              "locator": "专题：第5师团向忻口、太原进攻"
+            }
+          ]
+        },
+        {
+          "phase_id": "xinkou_oct13",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "TY_ARCHIVE",
+              "locator": "专题：第5师团向忻口、太原进攻"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.regiment769",
+      "name": "八路军第129师第769团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "TY_REVIEW",
+          "locator": "阳明堡夜袭属另一时间和地域，不作为忻口阵地实体"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "TY_REVIEW",
+              "locator": "阳明堡夜袭属另一时间和地域，不作为忻口阵地实体"
+            }
+          ]
+        },
+        {
+          "phase_id": "xinkou_oct13",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "TY_REVIEW",
+              "locator": "阳明堡夜袭属另一时间和地域，不作为忻口阵地实体"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "taiyuan-pingxingguan-sep25-catalog",
+      "date": "1937-09-25",
+      "description": "中央档案馆题录将朱德、彭德怀通报平型关战况的电报系于9月25日。该日电报和后续战绩汇报分别登记，题录不提供当日各环节的钟点。",
+      "evidence": [
+        {
+          "source_id": "TY_PINGXINGGUAN_SEP25",
+          "locator": "第4集第1条，页面题名及中央档案馆来源"
+        }
+      ]
+    },
+    {
+      "id": "taiyuan-yanmen-oct20-transmission",
+      "date": "1937-10-20",
+      "description": "中央档案馆题录分别列出10月18日雁门关事由和10月20日通报日期。题名涉及雁门关，阳明堡仍查原综述的另一段记载。",
+      "evidence": [
+        {
+          "source_id": "TY_YANMEN_OCT20",
+          "locator": "网页题名所列10月20日及所涉10月18日"
+        }
+      ]
+    },
+    {
+      "id": "taiyuan-xinkou-oct13-catalog-overview",
+      "date": null,
+      "description": "国家档案局忻口专题导语以10月13日记正面战斗。导语概括的是忻口整体，具体窗口仍查对应局部条目。专题导语的独立撰写日期未载。",
+      "evidence": [
+        {
+          "source_id": "TY_ARCHIVE",
+          "locator": "第六集专题导语第二叙述段，10月13日"
+        }
+      ]
+    },
+    {
+      "id": "taiyuan-niangziguan-xinkou-retrospective",
+      "date": "2015-06-29",
+      "description": "无锡市党史方志办公室转载的教学资料将娘子关失守、忻口守军奉令撤退、太原失守分别记于10月26日、11月2日和11月8日。11月2日是该资料所载撤退命令日，各单位离开和抵达日期仍缺。本文所列其他晋东地点日期未作为本条核定范围。",
+      "evidence": [
+        {
+          "source_id": "TY_REVIEW_WUXI",
+          "locator": "“忻口战役”小节，含10月26日、11月2日及11月8日的段落"
+        }
+      ]
+    },
+    {
+      "id": "taiyuan-nov7-retrospective-scope",
+      "date": "2025-07-23",
+      "description": "新华社回顾把11月7日列作太原外围态势节点，另记11月8日夜间太原失陷。新闻发布日期、外围节点和次日市区结果分别保留。",
+      "evidence": [
+        {
+          "source_id": "TY_REVIEW",
+          "locator": "正文字句“11月7日”所在段落，与次日夜间记述相邻"
+        }
+      ]
+    },
+    {
+      "id": "taiyuan-nov8-lockhart-report",
+      "date": "1937-11-08",
+      "description": "美国使馆参赞电报署北平时间11月8日下午4时。第1段转述日方发言人当天中午称，太原城内已有部分城区失守，战斗当时仍在继续。电报只反映当时获报范围，未给出全城失守时刻。",
+      "evidence": [
+        {
+          "source_id": "TY_FRUS_NOV8",
+          "locator": "第726件，档号793.94/11021，报头及正文第1段"
+        }
+      ]
+    },
+    {
+      "id": "taiyuan-nov14-after-fall-catalog",
+      "date": "1937-11-14",
+      "description": "中央档案馆的11月14日发报题录以太原失守作为已经发生的背景。该题录可定位后续通报，不能由发报日反推失守钟点。",
+      "evidence": [
+        {
+          "source_id": "TY_AFTER_NOV14",
+          "locator": "网页题名所列11月14日及“太原失守后”"
+        }
+      ]
+    }
+  ],
+  "archive_document_places": {
+    "taiyuan-pingxingguan-sep25-catalog": [
+      {
+        "name": "平型关",
+        "scope": "题录所涉地名。",
+        "source_ids": [
+          "TY_PINGXINGGUAN_SEP25"
+        ]
+      }
+    ],
+    "taiyuan-yanmen-oct20-transmission": [
+      {
+        "name": "雁门关",
+        "scope": "题录所涉地名。",
+        "source_ids": [
+          "TY_YANMEN_OCT20"
+        ]
+      }
+    ],
+    "taiyuan-xinkou-oct13-catalog-overview": [
+      {
+        "name": "忻口",
+        "scope": "专题导语所涉地区。",
+        "source_ids": [
+          "TY_ARCHIVE"
+        ]
+      }
+    ],
+    "taiyuan-niangziguan-xinkou-retrospective": [
+      {
+        "name": "娘子关",
+        "scope": "同一教学资料依次叙述的地区。",
+        "source_ids": [
+          "TY_REVIEW_WUXI"
+        ]
+      },
+      {
+        "name": "忻口",
+        "scope": "同一教学资料依次叙述的地区。",
+        "source_ids": [
+          "TY_REVIEW_WUXI"
+        ]
+      },
+      {
+        "name": "太原",
+        "scope": "同一教学资料依次叙述的地区。",
+        "source_ids": [
+          "TY_REVIEW_WUXI"
+        ]
+      }
+    ],
+    "taiyuan-nov7-retrospective-scope": [
+      {
+        "name": "太原",
+        "scope": "回顾所涉太原外围及次日市区。",
+        "source_ids": [
+          "TY_REVIEW"
+        ]
+      }
+    ],
+    "taiyuan-nov8-lockhart-report": [
+      {
+        "name": "太原",
+        "scope": "外交电报转述消息所涉城市。",
+        "source_ids": [
+          "TY_FRUS_NOV8"
+        ]
+      }
+    ],
+    "taiyuan-nov14-after-fall-catalog": [
+      {
+        "name": "太原",
+        "scope": "题录所称失守城市。",
+        "source_ids": [
+          "TY_AFTER_NOV14"
+        ]
+      }
+    ]
+  },
+  "archive_context_links": [
+    {
+      "event_digest": "316dfdbd5d555b82298bd30699f5001e38601879533db93d95edc5b9119ec0a6",
+      "document_id": "taiyuan-pingxingguan-sep25-catalog",
+      "source_id": "A05",
+      "document_source_id": "TY_PINGXINGGUAN_SEP25",
+      "note": "同日电报题录可查，报头日期与战斗钟点各按出处。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "0d9cfff2bccceb0f0c7b9783eb625ae2c7f8273292260a98c760700782389be3",
+      "document_id": "taiyuan-yanmen-oct20-transmission",
+      "source_id": "A04",
+      "document_source_id": "TY_YANMEN_OCT20",
+      "note": "10月18日为题录所述事由日，10月20日为电报日期，两者只涉及雁门关。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "f18d8693bf91a33bf23a4af3bc983ad43d266b13dde57aaf9ed1e591eb8666a1",
+      "document_id": "taiyuan-xinkou-oct13-catalog-overview",
+      "source_id": "A04",
+      "document_source_id": "TY_ARCHIVE",
+      "note": "专题导语同列10月13日，叙述范围为忻口正面概括。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "4838fb83f6e053a98a036671fea8dcc58dd216a83bc0a8911c6dbf6005eed867",
+      "document_id": "taiyuan-niangziguan-xinkou-retrospective",
+      "source_id": "A04",
+      "document_source_id": "TY_REVIEW_WUXI",
+      "note": "这份教学资料分别记娘子关失守和忻口撤退命令，中间隔数日。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "20bc2223d34eab3dfc08342909768079e61cbd911eb388160e5cf89868ac9e3a",
+      "document_id": "taiyuan-nov7-retrospective-scope",
+      "source_id": "A04",
+      "document_source_id": "TY_REVIEW",
+      "note": "同一报道分列11月7日外围节点与8日夜间失守。"
+    },
+    {
+      "event_digest": "e1b411a283d9bc0ccfa98d313f8488562cd125ff8dee106d24825918bebbfeaa",
+      "document_id": "taiyuan-nov8-lockhart-report",
+      "source_id": "A04",
+      "document_source_id": "TY_FRUS_NOV8",
+      "note": "同期电报转述当日中午消息，所载战斗仍在继续，与夜间结果的范围不同。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "e1b411a283d9bc0ccfa98d313f8488562cd125ff8dee106d24825918bebbfeaa",
+      "document_id": "taiyuan-nov14-after-fall-catalog",
+      "source_id": "A04",
+      "document_source_id": "TY_AFTER_NOV14",
+      "note": "11月14日电报题录以太原已经失守为背景，史料日期晚于本条。",
+      "relation": "comparison"
+    }
+  ],
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "taiyuan-nov7-retrospective-scope",
+        "taiyuan-niangziguan-xinkou-retrospective"
+      ],
+      "note": "报道的外围节点与综述所记撤退命令、全城失守日期分别阅读。",
+      "evidence": [
+        {
+          "document_id": "taiyuan-nov7-retrospective-scope",
+          "source_id": "TY_REVIEW"
+        },
+        {
+          "document_id": "taiyuan-niangziguan-xinkou-retrospective",
+          "source_id": "TY_REVIEW_WUXI"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "taiyuan-nov7-retrospective-scope",
+        "taiyuan-nov8-lockhart-report"
+      ],
+      "note": "后世回顾的夜间结果与同期外交电报的中午消息分开查阅。",
+      "evidence": [
+        {
+          "document_id": "taiyuan-nov7-retrospective-scope",
+          "source_id": "TY_REVIEW"
+        },
+        {
+          "document_id": "taiyuan-nov8-lockhart-report",
+          "source_id": "TY_FRUS_NOV8"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "taiyuan-nov8-lockhart-report",
+        "taiyuan-nov14-after-fall-catalog"
+      ],
+      "note": "同期电报和占领后发报题录各记录文书报道的时间范围。",
+      "evidence": [
+        {
+          "document_id": "taiyuan-nov8-lockhart-report",
+          "source_id": "TY_FRUS_NOV8"
+        },
+        {
+          "document_id": "taiyuan-nov14-after-fall-catalog",
+          "source_id": "TY_AFTER_NOV14"
+        }
+      ]
+    }
+  ]
+}

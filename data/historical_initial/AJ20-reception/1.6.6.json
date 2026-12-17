@@ -1,0 +1,1176 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "AJ20-reception",
+  "version": "1.6.6",
+  "battle": "抗日战争-全面反攻与受降总览-1945.08至1945.09",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "只绑定张家口一段地面进攻；日本宣布投降不等于当地全员自动缴械，接收和投降清点仍需独立过程。",
+      "仅提供有来源的具名参战框架。人数、分类装备、库存和逐单位阵地缺载，保持null；参数化配置须独立说明估计。",
+      "阶段时钟、区域半径和胜负阈值是计算假设；不代表已完成全会战复现、航空舰炮/后续增援或历史战损标定。",
+      "“全面反攻与受降”总览当前不等于完整受降算法：此局部目标为夺控，未用地域占领冒充完成缴械、俘虏登记或全国接收。",
+      "1.1.0将张家口1945年8月20日局部攻坚窗口绑定到来源操作；23日收复和受降接收保持后续状态。",
+      "1.2.0仅更新受降文书出处和史料浏览顺序。旧局部窗口资料沿用原范围，受降文书作为档案条目。",
+      "1.3.0 增补五条有独立出处的洽降、受降区划分与地方仪式记录，供固定史料回放。",
+      "1.4.0 将3条既有发布、签署或生效记录按原条目摘要登记为文书史料，保留日期精度、正文和引用。",
+      "1.6.1登记1个上级节点的直属下级资料范围，标注仅覆盖部分下级与完整范围待核。",
+      "1.6.2据公开党史回顾，将8月10日至11日的合述登记为文书摘述，逐份文书与钟点未核。",
+      "1.6.3登记有出处的同版文书跳转。",
+      "1.6.4登记文书地点的名称、记载范围及出处。",
+      "1.6.5登记可由同版出处核对的历史文书参照。",
+      "1.6.6 追加全国安排与地方接收的只读文书索引。区划、各地仪式、文件呈递与接收工作按各件出处分别登记。"
+    ]
+  },
+  "sources": {
+    "ZJK_REVIEW": {
+      "title": "收复张家口：胜利之光耀山河",
+      "url": "https://www.mod.gov.cn/gfbw/gfjy_index/16402483.html",
+      "publisher": "解放军报／国防部",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "ZJK_UNITS": {
+      "title": "八路军收复张家口",
+      "url": "https://dangshi.people.com.cn/BIG5/n1/2018/0816/c85037-30231704.html",
+      "publisher": "人民政协报／人民网",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "AJ20_SAAC_REPLY": {
+      "title": "1945年8月17日冈村宁次复蒋介石电",
+      "url": "https://www.saac.gov.cn/zt/2014-08/25/content_63801.htm",
+      "publisher": "国家档案局／中国第二历史档案馆",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "以档案展项题名核对复电日期与双方。"
+    },
+    "AJ20_SAAC_ZHIJIANG": {
+      "title": "芷江洽降会场照片与展项说明",
+      "url": "https://www.saac.gov.cn/zt/2014-08/25/content_63805.htm",
+      "publisher": "国家档案局／中国第二历史档案馆",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "以会场照片著录及本集说明核对日期、会址与双方代表。"
+    },
+    "AJ20_SAAC_DISTRICTS": {
+      "title": "中国陆军各地区受降主官、地点及日方代表表",
+      "url": "https://www.saac.gov.cn/zt/2014-08/25/content_63687.htm",
+      "publisher": "国家档案局／中国第二历史档案馆",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "区划与指定依据展项总说明，具体接收日期须按地区档案核定。"
+    },
+    "AJ20_SAAC_GUANGZHOU": {
+      "title": "广州受降后日方代表走出会场的照片",
+      "url": "https://www.saac.gov.cn/zt/2014-08/28/content_64463.htm",
+      "publisher": "国家档案局／中国第二历史档案馆",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "以照片著录及本集说明核对仪式日期与双方代表。"
+    },
+    "AJ20_SAAC_GUANGDONG_REPORT": {
+      "title": "广东受降纪述及广州区与汕头区受降展项说明",
+      "url": "https://www.saac.gov.cn/zt/2014-08/28/content_64501_11.htm",
+      "publisher": "国家档案局／中国第二历史档案馆",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "本条汕头仪式细节据展项总说明；展出的广东受降纪述编于1946年6月。"
+    },
+    "ZJK_REGIONAL_0823": {
+      "title": "晋察冀抗日根据地军民的全面反攻",
+      "url": "https://dangshi.people.com.cn/n1/2018/0816/c85037-30231717.html",
+      "publisher": "人民网党史频道",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "记录参战和城市易手的范围，未载逐团到场、准确位置或同口径损失。"
+    },
+    "AJ20_SAAC_SHANGHAI_HANDOVER": {
+      "title": "上海8月20日呈递文件表册照片题录",
+      "url": "https://www.saac.gov.cn/zt/2014-08/28/content_64540.htm",
+      "publisher": "国家档案局，中国第二历史档案馆提供",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "公开展项题录记照片日期与文件呈递行为，所交文件内容和接收状态另核。"
+    },
+    "AJ20_SAAC_SEPT3_ARRANGEMENT": {
+      "title": "9月3日何应钦受降安排代电题录",
+      "url": "https://www.saac.gov.cn/zt/2014-08/25/content_63688.htm",
+      "publisher": "国家档案局，中国第二历史档案馆提供",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开题录，作为代电签发与安排的日期依据。电文全文和各地办理结果另核。"
+    },
+    "AJ20_SAAC_ZHEJIANG_OVERVIEW": {
+      "title": "国家档案局受降专题第十八集概述",
+      "url": "https://www.saac.gov.cn/zt/2014-08/28/content_64520.htm",
+      "publisher": "国家档案局",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "采用专题概述所记富阳及上海事项日期，单件展项与概述段落分别引用。"
+    },
+    "AJ20_HZZX_FUYANG_EXHIBIT": {
+      "title": "浙江受降纪念馆富阳洽降展陈报道",
+      "url": "https://www.hzzx.gov.cn/cshz/content/2025-09/02/content_9074246.htm",
+      "publisher": "杭州政协网，杭州日报",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "依据公开报道所记展陈内容保留「洽降」称谓。原件或原始记录未核。"
+    },
+    "AJ20_SAAC_WUHAN_SIGNING": {
+      "title": "汉口受降堂9月18日签字照片题录",
+      "url": "https://www.saac.gov.cn/zt/2014-08/29/content_64582.htm",
+      "publisher": "国家档案局，湖北省档案馆提供",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "据展项题录及专题概述登记签字照片所记地点、日期和代表。"
+    },
+    "AJ20_SAAC_SHANGHAI_COMMITTEE": {
+      "title": "上海市党政接收委员会9月19日呈文题录",
+      "url": "https://www.saac.gov.cn/zt/2014-08/28/content_64541.htm",
+      "publisher": "国家档案局，中国第二历史档案馆提供",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "公开题录记呈送组织规程和第一次会议记录，会议举行日期及各项移交日期另核。"
+    },
+    "AJ20_SAAC_BENGBU_SIGNING": {
+      "title": "蚌埠9月24日受降仪式照片题录",
+      "url": "https://www.saac.gov.cn/zt/2014-08/29/content_64584.htm",
+      "publisher": "国家档案局，安徽省蚌埠市档案馆提供",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "据题录及专题概述登记仪式的日期、地点和代表，实际接收按地方记录另查。"
+    }
+  },
+  "phases": [
+    {
+      "id": "reference",
+      "label": "全战役参战参考（非同日部署）",
+      "date": {
+        "label": "1945.08至1945.09",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "ZJK_REVIEW",
+            "locator": "20至23日对拒降部队攻坚；平北10、40团进军"
+          }
+        ]
+      },
+      "scope": "保留累计参战身份；不宣称所有单位在战役开端同时到场。",
+      "evidence": [
+        {
+          "source_id": "ZJK_REVIEW",
+          "locator": "20至23日对拒降部队攻坚；平北10、40团进军"
+        }
+      ],
+      "operations": [
+        {
+          "id": "AJ20-RECEPTION-zhangjiakou-entry-0823",
+          "kind": "movement",
+          "date": {
+            "label": "1945-08-23",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "ww2.cn.pingbei_regiment10",
+            "ww2.cn.pingbei_regiment40"
+          ],
+          "places": [
+            {
+              "name": "张家口",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "ZJK_REGIONAL_0823",
+                  "locator": "末段，冀察军区各部参加与8月23日收复张家口的记述"
+                },
+                {
+                  "source_id": "ZJK_REVIEW",
+                  "locator": "1945年8月23日八路军进入张家口的记述"
+                }
+              ]
+            }
+          ],
+          "description": "1945年8月23日，冀察军区部队收复张家口。",
+          "evidence": [
+            {
+              "source_id": "ZJK_REGIONAL_0823",
+              "locator": "末段，冀察军区各部参加与8月23日收复张家口的记述"
+            },
+            {
+              "source_id": "ZJK_REVIEW",
+              "locator": "1945年8月23日八路军进入张家口的记述"
+            }
+          ],
+          "limitations": "仅为城市收复与公开参战单位关联。8月20日局部战况、23日的具体部队进出时间和后续地方接收均有各自范围。",
+          "unit_scopes": {
+            "ww2.cn.pingbei_regiment10": {
+              "extent": "reference",
+              "scope": "地区战史列为参与该地区作战的单位，未核本日投入数量与部署。",
+              "evidence": [
+                {
+                  "source_id": "ZJK_REGIONAL_0823",
+                  "locator": "末段，冀察军区各部参加与8月23日收复张家口的记述"
+                },
+                {
+                  "source_id": "ZJK_REVIEW",
+                  "locator": "1945年8月23日八路军进入张家口的记述"
+                }
+              ]
+            },
+            "ww2.cn.pingbei_regiment40": {
+              "extent": "reference",
+              "scope": "地区战史列为参与该地区作战的单位，未核本日投入数量与部署。",
+              "evidence": [
+                {
+                  "source_id": "ZJK_REGIONAL_0823",
+                  "locator": "末段，冀察军区各部参加与8月23日收复张家口的记述"
+                },
+                {
+                  "source_id": "ZJK_REVIEW",
+                  "locator": "1945年8月23日八路军进入张家口的记述"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "zhangjiakou_aug20",
+      "label": "8月20日张家口进攻局部",
+      "date": {
+        "label": "1945-08-20",
+        "precision": "day",
+        "evidence": [
+          {
+            "source_id": "ZJK_REVIEW",
+            "locator": "20至23日对拒降部队攻坚；平北10、40团进军"
+          }
+        ]
+      },
+      "scope": "只绑定张家口一段地面进攻；日本宣布投降不等于当地全员自动缴械，接收和投降清点仍需独立过程。",
+      "evidence": [
+        {
+          "source_id": "ZJK_REVIEW",
+          "locator": "20至23日对拒降部队攻坚；平北10、40团进军"
+        }
+      ],
+      "execution_window": {
+        "start": "1945-08-20T08:00",
+        "end": "1945-08-20T14:00",
+        "kind": "model_scope_limit",
+        "note": "本日局部计算假设窗口，钟点不作史实命令；超窗须另核后续部队与兵种，不能自动继承为全会战。",
+        "evidence": [
+          {
+            "source_id": "ZJK_REVIEW",
+            "locator": "20至23日对拒降部队攻坚；平北10、40团进军"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 40.78341,
+          "lng": 114.87139
+        },
+        "radius_km": 22,
+        "kind": "model_scope_limit",
+        "note": "地名附近的计算区域假设，以现代参考点或文字地域为中心；不是已测绘的历史阵地、战线或射界。",
+        "evidence": [
+          {
+            "source_id": "ZJK_REVIEW",
+            "locator": "20至23日对拒降部队攻坚；平北10、40团进军"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "AJ20-RECEPTION-zhangjiakou-opening-0820",
+          "kind": "combat",
+          "date": {
+            "label": "1945-08-20 08时至14时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "ww2.cn.pingbei_regiment10",
+            "ww2.cn.pingbei_regiment40",
+            "ww2.jp.zhangjiakou_garrison",
+            "ww2.puppet.zhangjiakou_garrison"
+          ],
+          "unit_scopes": {
+            "ww2.cn.pingbei_regiment10": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与张家口拒降部队攻坚或进军；未核本窗口现员、装备和精确阵位。",
+              "evidence": [
+                {
+                  "source_id": "ZJK_REVIEW",
+                  "locator": "20至23日对拒降部队攻坚；平北10、40团进军"
+                }
+              ]
+            },
+            "ww2.cn.pingbei_regiment40": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与张家口拒降部队攻坚或进军；未核本窗口现员、装备和精确阵位。",
+              "evidence": [
+                {
+                  "source_id": "ZJK_REVIEW",
+                  "locator": "20至23日对拒降部队攻坚；平北10、40团进军"
+                }
+              ]
+            },
+            "ww2.jp.zhangjiakou_garrison": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与张家口拒降部队攻坚或进军；未核本窗口现员、装备和精确阵位。",
+              "evidence": [
+                {
+                  "source_id": "ZJK_REVIEW",
+                  "locator": "20至23日对拒降部队攻坚；平北10、40团进军"
+                }
+              ]
+            },
+            "ww2.puppet.zhangjiakou_garrison": {
+              "extent": "elements",
+              "scope": "来源确认该单位参与张家口拒降部队攻坚或进军；未核本窗口现员、装备和精确阵位。",
+              "evidence": [
+                {
+                  "source_id": "ZJK_REVIEW",
+                  "locator": "20至23日对拒降部队攻坚；平北10、40团进军"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "张家口方向",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "ZJK_REVIEW",
+                  "locator": "20至23日对拒降部队攻坚；平北10、40团进军"
+                }
+              ]
+            }
+          ],
+          "description": "平北第10、40团向张家口方向推进并对拒降部队实施攻坚，日军与伪军守备分开记录；后续23日收复、受降和秩序恢复保持独立。",
+          "evidence": [
+            {
+              "source_id": "ZJK_REVIEW",
+              "locator": "20至23日对拒降部队攻坚；平北10、40团进军"
+            }
+          ],
+          "limitations": "仅绑定8月20日局部攻坚窗口；未纳入新编第6团、23日收复结果、全国受降、缴械登记、现员装备或战损。"
+        }
+      ]
+    },
+    {
+      "id": "surrender_documents",
+      "label": "全国声明、签署与受降安排",
+      "archive_only": true,
+      "date": {
+        "label": "1945-08-09至1945-09-09",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "AJ20_SAAC_SEPT3_ARRANGEMENT",
+            "locator": "第十三集第4件单件题录，代电日期及主题"
+          },
+          {
+            "source_id": "AJ20_SAAC_ZHIJIANG",
+            "locator": "公开展项所记8月21日芷江洽谈会场"
+          }
+        ]
+      },
+      "scope": "只读文书索引，按各件记载查阅声明、洽谈、区划安排及签署。所列范围为各条文书日期跨度。",
+      "evidence": [
+        {
+          "source_id": "AJ20_SAAC_SEPT3_ARRANGEMENT",
+          "locator": "第十三集第4件单件题录，代电日期及主题"
+        },
+        {
+          "source_id": "AJ20_SAAC_ZHIJIANG",
+          "locator": "公开展项所记8月21日芷江洽谈会场"
+        }
+      ],
+      "archive_document_ids": [
+        "august-9-public-statement",
+        "august-10-11-reception-notices-account",
+        "rescript-broadcast",
+        "okamura-telegram-reply",
+        "zhijiang-consultation",
+        "districts-designation",
+        "tokyo-bay-instrument",
+        "reception-arrangements-dispatch-0903",
+        "nanjing-surrender"
+      ]
+    },
+    {
+      "id": "regional_reception_documents",
+      "label": "地方洽降、受降与接收",
+      "archive_only": true,
+      "date": {
+        "label": "1945-08-20至1945-09-28",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "AJ20_SAAC_SHANGHAI_HANDOVER",
+            "locator": "第十八集第3件单件题录，照片日期与呈递事项"
+          },
+          {
+            "source_id": "AJ20_SAAC_SHANGHAI_COMMITTEE",
+            "locator": "第十八集第4件单件题录，9月19日呈送规程与会议记录"
+          },
+          {
+            "source_id": "AJ20_SAAC_BENGBU_SIGNING",
+            "locator": "第十九集第5件单件题录并参概述中的蚌埠受降"
+          },
+          {
+            "source_id": "AJ20_SAAC_GUANGDONG_REPORT",
+            "locator": "专题概述所记汕头9月28日仪式"
+          }
+        ]
+      },
+      "scope": "只读地方索引，分别保留文件呈递、洽降、典礼和民政呈文日期。各地交接完结日期另核。",
+      "evidence": [
+        {
+          "source_id": "AJ20_SAAC_SHANGHAI_HANDOVER",
+          "locator": "第十八集第3件单件题录，照片日期与呈递事项"
+        },
+        {
+          "source_id": "AJ20_SAAC_SHANGHAI_COMMITTEE",
+          "locator": "第十八集第4件单件题录，9月19日呈送规程与会议记录"
+        },
+        {
+          "source_id": "AJ20_SAAC_BENGBU_SIGNING",
+          "locator": "第十九集第5件单件题录并参概述中的蚌埠受降"
+        },
+        {
+          "source_id": "AJ20_SAAC_GUANGDONG_REPORT",
+          "locator": "专题概述所记汕头9月28日仪式"
+        }
+      ],
+      "archive_document_ids": [
+        "shanghai-document-handover-0820",
+        "fuyang-consultation-0904",
+        "shanghai-ceremony-0911",
+        "guangzhou-ceremony",
+        "wuhan-signing-0918",
+        "shanghai-civil-committee-filing-0919",
+        "bengbu-ceremony-0924",
+        "shantou-ceremony"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ww2.cn.pingbei_command",
+      "name": "八路军平北军分区指挥部",
+      "team": "red",
+      "role": "command",
+      "echelon": "军分区",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "ZJK_UNITS",
+          "locator": "段苏权、詹大南率平北部队进军"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "ZJK_UNITS",
+              "locator": "段苏权、詹大南率平北部队进军"
+            }
+          ]
+        },
+        {
+          "phase_id": "zhangjiakou_aug20",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "ZJK_UNITS",
+              "locator": "段苏权、詹大南率平北部队进军"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "张家口条目列出第10团和第40团。平北军分区同一时期的完整直属序列及其他成员仍待核。",
+        "evidence": [
+          {
+            "source_id": "ZJK_UNITS",
+            "locator": "段苏权、詹大南率平北部队进军"
+          },
+          {
+            "source_id": "ZJK_UNITS",
+            "locator": "进军张家口的10、40团及后续市区作战"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.pingbei_regiment10",
+      "name": "八路军平北军分区第10团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.pingbei_command",
+      "evidence": [
+        {
+          "source_id": "ZJK_UNITS",
+          "locator": "进军张家口的10、40团及后续市区作战"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "ZJK_UNITS",
+              "locator": "进军张家口的10、40团及后续市区作战"
+            }
+          ]
+        },
+        {
+          "phase_id": "zhangjiakou_aug20",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "ZJK_UNITS",
+              "locator": "进军张家口的10、40团及后续市区作战"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.pingbei_regiment40",
+      "name": "八路军平北军分区第40团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.pingbei_command",
+      "evidence": [
+        {
+          "source_id": "ZJK_UNITS",
+          "locator": "进军张家口的10、40团及后续市区作战"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "ZJK_UNITS",
+              "locator": "进军张家口的10、40团及后续市区作战"
+            }
+          ]
+        },
+        {
+          "phase_id": "zhangjiakou_aug20",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "ZJK_UNITS",
+              "locator": "进军张家口的10、40团及后续市区作战"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.zhangjiakou_garrison",
+      "name": "日军张家口地区部队（下级番号未核）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "地区部队",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "ZJK_REVIEW",
+          "locator": "20至23日对拒不投降日伪军攻坚；不以全驻蒙军为初始实体"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "ZJK_REVIEW",
+              "locator": "20至23日对拒不投降日伪军攻坚；不以全驻蒙军为初始实体"
+            }
+          ]
+        },
+        {
+          "phase_id": "zhangjiakou_aug20",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "ZJK_REVIEW",
+              "locator": "20至23日对拒不投降日伪军攻坚；不以全驻蒙军为初始实体"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.puppet.zhangjiakou_garrison",
+      "name": "张家口伪军部队（下级番号未核）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "守备部队",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "ZJK_UNITS",
+          "locator": "伪军守备、撤退与最后少数抵抗，不强制复制历史投降数量"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "ZJK_UNITS",
+              "locator": "伪军守备、撤退与最后少数抵抗，不强制复制历史投降数量"
+            }
+          ]
+        },
+        {
+          "phase_id": "zhangjiakou_aug20",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "ZJK_UNITS",
+              "locator": "伪军守备、撤退与最后少数抵抗，不强制复制历史投降数量"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.pingbei_new_regiment6",
+      "name": "八路军平北军分区新编第6团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "ZJK_UNITS",
+          "locator": "宣化至南口间破击交通，非本局部市区部队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "ZJK_UNITS",
+              "locator": "宣化至南口间破击交通，非本局部市区部队"
+            }
+          ]
+        },
+        {
+          "phase_id": "zhangjiakou_aug20",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "ZJK_UNITS",
+              "locator": "宣化至南口间破击交通，非本局部市区部队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "okamura-telegram-reply",
+      "date": "1945-08-17",
+      "description": "冈村宁次复电蒋介石。中国第二历史档案馆展出的电报与8月15日去电分列，提供了公开广播之后双方继续通信的日期证据。",
+      "evidence": [
+        {
+          "source_id": "AJ20_SAAC_REPLY",
+          "locator": "《中国受降档案》第十二集第2项，复电档案题名、日期及展项第1页"
+        }
+      ]
+    },
+    {
+      "id": "zhijiang-consultation",
+      "date": "1945-08-21",
+      "description": "今井武夫一行在湖南芷江就投降手续与中方代表会谈。中国陆军总司令部参谋长萧毅肃代表何应钦出席。会场照片和展项说明记载的是洽谈投降手续的阶段。",
+      "evidence": [
+        {
+          "source_id": "AJ20_SAAC_ZHIJIANG",
+          "locator": "《中国受降档案》第十二集总说明及第6项，1945年8月21日芷江会场照片"
+        }
+      ]
+    },
+    {
+      "id": "districts-designation",
+      "date": "1945-08-26",
+      "description": "何应钦发布受降区划命令并指定受降主官。国家档案局展项说明记载，中国战区划分为16个受降区，设置100处缴械点。这两个数字记载的是安排规模，各地实际办理日期另据地方档案核定。",
+      "evidence": [
+        {
+          "source_id": "AJ20_SAAC_DISTRICTS",
+          "locator": "《中国受降档案》第十三集总说明及第3项，各地区受降主官、地点与日方代表表"
+        }
+      ]
+    },
+    {
+      "id": "guangzhou-ceremony",
+      "date": "1945-09-16",
+      "description": "张发奎在广州接受田中久一投降。档案照片记载田中久一签署投降书后离开会场，日期为9月16日。",
+      "evidence": [
+        {
+          "source_id": "AJ20_SAAC_GUANGZHOU",
+          "locator": "《中国受降档案》第十六集广州区说明及第4项，1945年9月16日签署后照片"
+        }
+      ]
+    },
+    {
+      "id": "shantou-ceremony",
+      "date": "1945-09-28",
+      "description": "余汉谋在汕头接受田中久一投降。国家档案局将这场仪式与9月16日的广州受降分列，两地各有日期。",
+      "evidence": [
+        {
+          "source_id": "AJ20_SAAC_GUANGDONG_REPORT",
+          "locator": "《中国受降档案》第十六集总说明第二段，汕头区9月28日受降；同页第11项为广东受降纪述"
+        }
+      ]
+    },
+    {
+      "id": "rescript-broadcast",
+      "event_digest": "166068f68cd02d1a7b2887c0069b3be01b3500cf218e31c42e90f91928924b7d"
+    },
+    {
+      "id": "tokyo-bay-instrument",
+      "event_digest": "ad314532146b0fafd4574469e92f306f9a03096374df40c80ce11b7ef3caf84f"
+    },
+    {
+      "id": "nanjing-surrender",
+      "event_digest": "b5f3e6663782a0d16ae75fdf2e857f6fc0cef6d0c43edfe5a7dd8dee36eb3bbe"
+    },
+    {
+      "id": "august-9-public-statement",
+      "event_digest": "80a3dc3dc201ac61adeb2881ee8fc4cc76a925f0087adc0f8e8400fb207d34ff"
+    },
+    {
+      "id": "august-10-11-reception-notices-account",
+      "event_digest": "b93329f45311c387ed02275e8ee206674c09bf6cd7796f3619e44bdbe3f22c66"
+    },
+    {
+      "id": "shanghai-document-handover-0820",
+      "date": "1945-08-20",
+      "description": "国家档案局照片题录记载上海方面于8月20日呈递投降有关文件和表册。上海地区受降仪式另见9月11日记录。",
+      "evidence": [
+        {
+          "source_id": "AJ20_SAAC_SHANGHAI_HANDOVER",
+          "locator": "第十八集第3件单件题录，照片日期与呈递事项"
+        }
+      ]
+    },
+    {
+      "id": "reception-arrangements-dispatch-0903",
+      "date": "1945-09-03",
+      "description": "国家档案局登记何应钦9月3日就各战区受降事宜发出的代电。日期为题录所载发文日，各地典礼和实际移交日期分别查阅。",
+      "evidence": [
+        {
+          "source_id": "AJ20_SAAC_SEPT3_ARRANGEMENT",
+          "locator": "第十三集第4件单件题录，代电日期及主题"
+        }
+      ]
+    },
+    {
+      "id": "fuyang-consultation-0904",
+      "date": "1945-09-04",
+      "description": "国家档案局专题将9月4日富阳事项列于浙江区受降概述。浙江受降纪念馆展陈报道将同日事项称为洽降。本条并列两种称谓，各地后续办理另查。",
+      "evidence": [
+        {
+          "source_id": "AJ20_SAAC_ZHEJIANG_OVERVIEW",
+          "locator": "第十八集概述第1段，9月4日富阳记载"
+        },
+        {
+          "source_id": "AJ20_HZZX_FUYANG_EXHIBIT",
+          "locator": "报道「受降厅」展陈及9月4日洽降的段落"
+        }
+      ]
+    },
+    {
+      "id": "shanghai-ceremony-0911",
+      "date": "1945-09-11",
+      "description": "国家档案局专题概述记载汤恩伯9月11日主持上海地区受降仪式。将此日列作地方仪式日期。文件呈递和市政接收呈文各按自身日期登记。",
+      "evidence": [
+        {
+          "source_id": "AJ20_SAAC_ZHEJIANG_OVERVIEW",
+          "locator": "第十八集概述第2段，9月11日上海仪式记载"
+        }
+      ]
+    },
+    {
+      "id": "wuhan-signing-0918",
+      "date": "1945-09-18",
+      "description": "湖北省档案馆提供的照片题录记载，孙蔚如与冈部直三郎于9月18日在汉口中山公园受降堂签字。照片题录的日期按日级记录。",
+      "evidence": [
+        {
+          "source_id": "AJ20_SAAC_WUHAN_SIGNING",
+          "locator": "第十九集第3件单件题录并参概述中的汉口签字仪式"
+        }
+      ]
+    },
+    {
+      "id": "shanghai-civil-committee-filing-0919",
+      "date": "1945-09-19",
+      "description": "国家档案局题录登记上海市党政接收委员会9月19日呈送组织规程及第一次会议记录。这里登记呈文日期，会议召开和具体接收工作日期另核。",
+      "evidence": [
+        {
+          "source_id": "AJ20_SAAC_SHANGHAI_COMMITTEE",
+          "locator": "第十八集第4件单件题录，9月19日呈送规程与会议记录"
+        }
+      ]
+    },
+    {
+      "id": "bengbu-ceremony-0924",
+      "date": "1945-09-24",
+      "description": "蚌埠市档案馆提供的照片题录登记9月24日于安徽省政府礼堂举行的徐蚌区受降仪式。国家档案局概述列出接受方代表李品仙和日方代表十川次郎。",
+      "evidence": [
+        {
+          "source_id": "AJ20_SAAC_BENGBU_SIGNING",
+          "locator": "第十九集第5件单件题录并参概述中的蚌埠受降"
+        }
+      ]
+    }
+  ],
+  "archive_figure_links": {
+    "reception-district-count": "districts-designation",
+    "disarmament-registration-sites": "districts-designation"
+  },
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "okamura-telegram-reply",
+        "zhijiang-consultation"
+      ],
+      "note": "《中国受降档案》第十二集分别收录复电与芷江洽谈会场照片，供对照通信和手续洽谈两个环节。",
+      "evidence": [
+        {
+          "document_id": "okamura-telegram-reply",
+          "source_id": "AJ20_SAAC_REPLY"
+        },
+        {
+          "document_id": "zhijiang-consultation",
+          "source_id": "AJ20_SAAC_ZHIJIANG"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "guangzhou-ceremony",
+        "shantou-ceremony"
+      ],
+      "note": "《中国受降档案》第十六集分别记载广州和汕头两地仪式，日期、地点和接受投降的代表各按本条史料查阅。",
+      "evidence": [
+        {
+          "document_id": "guangzhou-ceremony",
+          "source_id": "AJ20_SAAC_GUANGZHOU"
+        },
+        {
+          "document_id": "shantou-ceremony",
+          "source_id": "AJ20_SAAC_GUANGDONG_REPORT"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "tokyo-bay-instrument",
+        "nanjing-surrender"
+      ],
+      "note": "东京湾签署对盟国的投降书，南京仪式接受中国战区降书。两份文书的日期、代表与适用范围分别查阅。",
+      "evidence": [
+        {
+          "document_id": "tokyo-bay-instrument",
+          "source_id": "AJ20_UN_SURRENDER"
+        },
+        {
+          "document_id": "nanjing-surrender",
+          "source_id": "AJ20_SAAC_NANJING"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "districts-designation",
+        "reception-arrangements-dispatch-0903"
+      ],
+      "note": "8月26日区划安排与9月3日代电分别据各自档案日期查阅。",
+      "evidence": [
+        {
+          "document_id": "districts-designation",
+          "source_id": "AJ20_SAAC_DISTRICTS"
+        },
+        {
+          "document_id": "reception-arrangements-dispatch-0903",
+          "source_id": "AJ20_SAAC_SEPT3_ARRANGEMENT"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "shanghai-document-handover-0820",
+        "shanghai-ceremony-0911"
+      ],
+      "note": "上海档案分别记8月20日文件呈递与9月11日仪式。",
+      "evidence": [
+        {
+          "document_id": "shanghai-document-handover-0820",
+          "source_id": "AJ20_SAAC_SHANGHAI_HANDOVER"
+        },
+        {
+          "document_id": "shanghai-ceremony-0911",
+          "source_id": "AJ20_SAAC_ZHEJIANG_OVERVIEW"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "shanghai-ceremony-0911",
+        "shanghai-civil-committee-filing-0919"
+      ],
+      "note": "9月11日仪式与9月19日上海市党政接收委员会呈文按各自日期查阅。",
+      "evidence": [
+        {
+          "document_id": "shanghai-ceremony-0911",
+          "source_id": "AJ20_SAAC_ZHEJIANG_OVERVIEW"
+        },
+        {
+          "document_id": "shanghai-civil-committee-filing-0919",
+          "source_id": "AJ20_SAAC_SHANGHAI_COMMITTEE"
+        }
+      ]
+    }
+  ],
+  "archive_document_places": {
+    "zhijiang-consultation": [
+      {
+        "name": "湖南芷江",
+        "scope": "投降手续会谈的地点，出处为会场照片及展项说明。",
+        "source_ids": [
+          "AJ20_SAAC_ZHIJIANG"
+        ]
+      }
+    ],
+    "tokyo-bay-instrument": [
+      {
+        "name": "东京湾",
+        "scope": "对盟国投降书签署会场所在水域。",
+        "source_ids": [
+          "AJ20_UN_SURRENDER"
+        ]
+      },
+      {
+        "name": "美国军舰密苏里号",
+        "scope": "对盟国投降书的签署会场。",
+        "source_ids": [
+          "AJ20_UN_SURRENDER"
+        ]
+      }
+    ],
+    "nanjing-surrender": [
+      {
+        "name": "南京",
+        "scope": "中国战区受降典礼的举办城市。",
+        "source_ids": [
+          "AJ20_SAAC_NANJING"
+        ]
+      }
+    ],
+    "guangzhou-ceremony": [
+      {
+        "name": "广州",
+        "scope": "广州受降仪式所在城市，档案照片记录签署后离场。",
+        "source_ids": [
+          "AJ20_SAAC_GUANGZHOU"
+        ]
+      }
+    ],
+    "shantou-ceremony": [
+      {
+        "name": "汕头",
+        "scope": "汕头受降仪式所在城市，按广东受降纪述查阅。",
+        "source_ids": [
+          "AJ20_SAAC_GUANGDONG_REPORT"
+        ]
+      }
+    ],
+    "shanghai-document-handover-0820": [
+      {
+        "name": "上海",
+        "scope": "题录所记文件呈递地区",
+        "source_ids": [
+          "AJ20_SAAC_SHANGHAI_HANDOVER"
+        ]
+      }
+    ],
+    "fuyang-consultation-0904": [
+      {
+        "name": "富阳宋殿村",
+        "scope": "展陈报道所记洽降地点",
+        "source_ids": [
+          "AJ20_HZZX_FUYANG_EXHIBIT"
+        ]
+      }
+    ],
+    "shanghai-ceremony-0911": [
+      {
+        "name": "上海",
+        "scope": "专题概述所记受降仪式城市",
+        "source_ids": [
+          "AJ20_SAAC_ZHEJIANG_OVERVIEW"
+        ]
+      }
+    ],
+    "wuhan-signing-0918": [
+      {
+        "name": "汉口中山公园受降堂",
+        "scope": "照片题录和专题概述所记仪式地点",
+        "source_ids": [
+          "AJ20_SAAC_WUHAN_SIGNING"
+        ]
+      }
+    ],
+    "shanghai-civil-committee-filing-0919": [
+      {
+        "name": "上海",
+        "scope": "题录所载呈文机构所在城市",
+        "source_ids": [
+          "AJ20_SAAC_SHANGHAI_COMMITTEE"
+        ]
+      }
+    ],
+    "bengbu-ceremony-0924": [
+      {
+        "name": "蚌埠安徽省政府礼堂",
+        "scope": "照片题录所记仪式地点",
+        "source_ids": [
+          "AJ20_SAAC_BENGBU_SIGNING"
+        ]
+      }
+    ]
+  }
+}

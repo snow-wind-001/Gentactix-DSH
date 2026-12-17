@@ -489,6 +489,24 @@
         "S13"
       ],
       "note": "误差圈为工作估计，未核定历史渡口、桥头或驻军位置；只有明确驻此地名的单位才可使用。"
+    },
+    "xinxu": {
+      "name": "红军长征-新圩地域",
+      "coordinates": [
+        25.61667,
+        111.1
+      ],
+      "kind": "现代地名参考点（非战术阵地）",
+      "source": "geonames-cn",
+      "geoname_id": 1788540,
+      "source_url": "https://www.geonames.org/1788540/",
+      "source_name": "Xinxu",
+      "feature_code": "PPL",
+      "uncertainty_km": 5,
+      "identity_sources": [
+        "S29"
+      ],
+      "note": "桂林灌阳附近现代聚落；未配准枫树脚、杨柳井或1934年道路，不能直接当作单位阵地。"
     }
   },
   "campaigns": {
@@ -497,7 +515,8 @@
         "quanzhou",
         "xingan",
         "jieshou",
-        "guanyang"
+        "guanyang",
+        "xinxu"
       ]
     },
     "红军长征-强渡乌江-1935.01.01至1935.01.06": {

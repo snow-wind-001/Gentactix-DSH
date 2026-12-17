@@ -38,6 +38,7 @@ _OBSERVE_KEYS = (
     ("personnel", ("personnel",)),
     ("equipment", ("equipment",)),
     ("logistics", ("logistics",)),
+    ("crossing", ("crossing",)),
     ("attack_range", ("attack_range",)),
     ("fire_sector", ("fire_sector",)),
 )
@@ -45,10 +46,35 @@ _OBSERVE_KEYS = (
 _LAT_KEYS = ("lat", "current_lat", "latitude", "纬度")
 _LNG_KEYS = ("lng", "current_lng", "longitude", "经度")
 
+# The Native DSH plugin registers the same read-only domain capabilities.  The
+# JSON compatibility path must advertise them as well, otherwise a model can
+# only discover the old six-tool subset even though the executor already
+# supports organization, objectives, tasks, and committed AFSIM state.
+JSON_TOOL_MATRIX = (
+    ('get_observation', '读取单位白名单状态；不返回未声明的派生战斗力。'),
+    ('get_afsim_observation', '分页读取宿主已提交态势、资源、目标、编制和执行回执；detail=true按单位读取完整字段。'),
+    ('get_afsim_changes', '分页读取已提交回合的状态变化、数值端点和执行回执。'),
+    ('get_force_organization', '分页读取行政与当前指挥组织、成员和指挥链；不改变编制。'),
+    ('get_campaign_lifecycle', '分页读取会战阶段、时钟和阶段交接状态；不自动推进。'),
+    ('get_campaign_objectives', '分页读取目标图、依赖、承担单位和实际进度；只评分不下令。'),
+    ('get_force_tasks', '分页读取持续任务、承担者和状态事件；已接受不等于已执行。'),
+    ('preview_force_task', '只读分解任务群动作并核对人工命令冲突。'),
+    ('preview_force_conversion', '只读核验分兵、合编或转隶提案；不写世界。'),
+    ('retrieve_history', '检索史料、阶段操作、关系和数值资料。relations与measurements可传across_phases=true和unit_id，按单位跨阶段查阅。关系保留阶段类型与名册登记上级，数值以population所列对象为准。固定回溯的events查条目及复核意见，documents查文书，figures查全档数字出处。'),
+    ('evaluate_action', '只读试算移动或核验AFSIM候选命令；不执行、不提交。'),
+    ('inspect_trajectory', '读取已提交决策轨迹和状态变化。'),
+    ('evaluate_counterfactual', '固定其他终态并撤销选定位移，执行几何反事实试算。'),
+)
+JSON_TOOL_NAMES = tuple(name for name, _ in JSON_TOOL_MATRIX)
 
-def build_tool_protocol(max_steps: int = MAX_AGENT_STEPS) -> str:
+
+def build_tool_protocol(max_steps: int = MAX_AGENT_STEPS, allowed_tools=None) -> str:
     """协议说明拼在**用户消息**尾部：单进程只有一个 DSH_SYSTEM_PROMPT，
     按会话开关协议只能随任务消息走。"""
+    selected = JSON_TOOL_NAMES if allowed_tools is None else tuple(
+        name for name in allowed_tools if name in JSON_TOOL_NAMES)
+    catalog = '\n'.join(f"- {name}：{description}" for name, description in JSON_TOOL_MATRIX
+                        if name in selected)
     return f"""
 
 【智能体回合 · 领域工具协议】
@@ -58,11 +84,8 @@ def build_tool_protocol(max_steps: int = MAX_AGENT_STEPS) -> str:
 2) 提交命令（本回合终局，orders 与常规回合完全同构、updated_state 整体替换）：
    {{"action":"submit_orders","orders":{{"updated_state":{{…}},"report":"…","eliminated":[…],"source_note":"…"}}}}
 可用工具（全部只读 / dry-run，不会改变战局）：
-- get_observation args {{"names":["单位名"] 或 {{}}}}：单位白名单字段视图（name/type/hp/morale/supply/lat/lng）
-- retrieve_history args {{"query":"关键词"}}：检索史料库（开启时）与本局战报
-- evaluate_action args {{"moves":[{{"name":"单位名","lat":35.71,"lng":112.83}}]}}：dry-run 试算位移，返回坐标合法性与机动越界
-- inspect_trajectory args {{"turn":1}}：查看已提交回合的决策轨迹与状态变化
-- evaluate_counterfactual args {{"turn":1,"undo":[{{"team":"red","name":"单位名"}}]}}：固定其他终态，撤销位移并重算几何
+{catalog}
+关键参数约定：get_observation使用names；get_afsim_observation使用ids/limit/offset/detail并沿next_offset分页，史料编制沿返回的next_args续页；get_afsim_changes使用since_turn/through_turn/mode/offset并沿next_args分页；组织、目标、任务和史料工具均沿next_args读取完整页面。retrieve_history的measurements须区分统计对象、约数、区间和当前兵额。evaluate_action的moves仅作几何试算，AFSIM orders仅作输入校验。
 只能调用上述工具；禁止调用 harness 内置工具（bash、str_replace_editor 等），按本协议输出 JSON 不属于工具调用。
 至多 {max_steps} 步；步数用尽仍未提交命令，本回合判为失败。"""
 
@@ -94,6 +117,9 @@ def exec_get_observation(war_state, args) -> dict:
         row = {"team": team, "lat": lat, "lng": lng}
         for out_key, aliases in _OBSERVE_KEYS:
             row[out_key] = copy.deepcopy(state.get_unit_field(unit, *aliases))
+        if 'unit_participation' in war_state:
+            from gentactix import unit_participation
+            row['participation']=unit_participation.unit_view(war_state,unit,team)
         units.append(row)
     if names and not units:
         return {"ok": False, "error": f"未找到指定单位：{sorted(names)}"}
@@ -101,6 +127,29 @@ def exec_get_observation(war_state, args) -> dict:
 
 
 def exec_retrieve_history(session, args) -> dict:
+    if isinstance(args, dict) and 'date_role' in args and (
+            args.get('kind') != 'documents' or session.get('product_mode') != 'analysis'
+            or session.get('simulation_mode') != 'replay'):
+        return {'ok': False, 'readonly': True, 'error': '日期口径 date_role 仅用于历史回溯分析的固定文书检索'}
+    if isinstance(args, dict) and args.get('kind') in ('documents', 'figures', 'events'):
+        from gentactix import history_replay
+        try:
+            if args['kind'] == 'events':
+                if session.get('product_mode') != 'analysis' or session.get('simulation_mode') != 'replay':
+                    raise ValueError('请在历史战役回溯分析中查阅固定档案事件')
+                return history_replay.event_observation(session.get('war_state'), args)
+            if args['kind'] == 'figures':
+                if session.get('product_mode') != 'analysis' or session.get('simulation_mode') != 'replay':
+                    raise ValueError('请在历史战役回溯分析中查阅固定档案数字表')
+                return history_replay.figure_observation(session.get('war_state'), args)
+            return history_replay.document_observation(session.get('war_state'), args)
+        except (ValueError, KeyError, TypeError) as exc:
+            return {'ok': False, 'readonly': True, 'error': str(exc)}
+    if isinstance(args,dict) and args.get('kind') in ('operations','relations','measurements'):
+        from gentactix import historical_links
+        return historical_links.observation(session,args)
+    if isinstance(args, dict) and ('view_version' in args or 'definition_hash' in args or 'across_phases' in args):
+        return {'ok': False, 'readonly': True, 'error': '固定史料检索须指定查询类型 kind，续页请使用 next_args'}
     query = str((args or {}).get("query") or "").strip()
     if not query:
         return {"ok": False, "error": "query 不能为空"}
@@ -111,15 +160,29 @@ def exec_retrieve_history(session, args) -> dict:
         out["passages_note"] = "史料检索未开启"
     else:
         scoped_query = " ".join(filter(None, (session.get("scenario_input", ""), query)))
-        hits = rag.search(scoped_query, top_k=4, battle=session.get("battle_choice"), phase='step',
+        requested = rag.requested_locator_sections(query)
+        hits = rag.search(scoped_query, top_k=8 if requested else 4, battle=session.get("battle_choice"), phase='step',
                           simulation_mode=session.get('simulation_mode', 'open'))
-        passages = rag.select_passages(hits, max_chars=2200)
+        if requested:
+            # Keep the existing mandatory battle constraints, then the requested
+            # evidence class; do not bury it under another full outcome table.
+            constraints = [h for h in hits if h.get('required') and h['section'] not in ('作战过程与指挥时间线','作战过程要点')]
+            locations = [dict(h, required=True) for h in hits if h['section'] in requested]
+            timelines = [h for h in hits if h.get('required') and h['section'] in ('作战过程与指挥时间线','作战过程要点')]
+            # Reserve complete requested evidence before a long timeline. The
+            # existing allocator still retains timeline context and marks any
+            # omitted rows; lookup cannot silently truncate a quantity/caveat.
+            hits = constraints + locations + timelines
+            out['passages_note'] = '来源定位来自当前参考资料库，不是本局单位实力或必达结果。'
+            if session.get('simulation_mode', 'open') == 'open' and requested & {'事件来源定位','数字来源定位'}:
+                out['passages_note'] += '开放推演不提供后续事件和全役结果的定位段；请在历史回溯分析中核对。'
+        passages = rag.select_passages(hits, max_chars=6400 if requested else 2200)
         out["passages"] = [
             {"doc_title": h["doc_title"], "section": h["section"], "text": h["text"]}
             for h in passages
         ]
         if not hits:
-            out["passages_note"] = "未命中相关史料"
+            out["passages_note"] = rag.empty_search_note(session.get("battle_choice"))
     q = query.lower()
     out["history_hits"] = [str(h)[:400] for h in session.get("history", [])[:30]
                            if q in str(h).lower()][:5]
@@ -181,10 +244,62 @@ def execute_tool_call(session, war_state, call, pre_adj=None) -> dict:
     args = call.get("args") if isinstance(call.get("args"), dict) else {}
     if tool == "get_observation":
         result = exec_get_observation(war_state, args)
+    elif tool == 'get_force_organization':
+        from gentactix import force_organization
+        try:result=force_organization.observation(session,args)
+        except (ValueError,KeyError,TypeError) as exc:result={'ok':False,'error':str(exc)}
+    elif tool == 'get_campaign_objectives':
+        from gentactix import campaign_plan
+        try:
+            if set(args)-{'kind','node_id','offset','limit','view_version'}:
+                raise ValueError('目标图查询字段非法')
+            result=campaign_plan.observation(war_state,**args)
+        except (ValueError,KeyError,TypeError) as exc:result={'ok':False,'error':str(exc)}
+    elif tool == 'get_campaign_lifecycle':
+        from gentactix import campaign_lifecycle
+        try:
+            if set(args)-{'offset','limit','view_version'}:raise ValueError('阶段查询字段非法')
+            result=campaign_lifecycle.observation(war_state,**args)
+        except (ValueError,KeyError,TypeError) as exc:result={'ok':False,'error':str(exc)}
+    elif tool == 'get_force_tasks':
+        from gentactix import force_task_execution
+        try:result=force_task_execution.observation(session,args)
+        except (ValueError,KeyError,TypeError) as exc:result={'ok':False,'error':str(exc)}
+    elif tool == 'preview_force_task':
+        from gentactix import force_tasks
+        try:
+            result=force_tasks.observation(session,args)
+        except (ValueError,KeyError,TypeError) as exc:result={'ok':False,'error':str(exc)}
+    elif tool == 'preview_force_conversion':
+        from gentactix import formation_conversion
+        try:result=formation_conversion.observation(session,args)
+        except (ValueError,KeyError,TypeError) as exc:result={'ok':False,'readonly':True,'error':str(exc)}
+    elif tool in ('get_afsim_observation', 'get_afsim_changes'):
+        from . import afsim_state
+        try:
+            result = {'ok': True, **(afsim_state.observation(session, args) if tool == 'get_afsim_observation'
+                                   else afsim_state.changes(session, args))}
+        except (ValueError,KeyError,TypeError) as exc:
+            result = {'ok': False, 'error': str(exc)}
     elif tool == "retrieve_history":
         result = exec_retrieve_history(session, args)
     elif tool == "evaluate_action":
-        result = exec_evaluate_action(war_state, args, pre_adj)
+        if session.get('execution_backend')=='afsim' and 'orders' in args:
+            from gentactix import commands
+            from . import afsim_air
+            drafts=args['orders'];checks=[];valid=[]
+            if not isinstance(drafts,list) or not 1<=len(drafts)<=16:return {'ok':False,'error':'orders须为1至16项候选命令'}
+            for draft in drafts:
+                try:
+                    if not isinstance(draft,dict) or 'unit_id' not in draft:raise ValueError('必须使用公开观察的unit_id')
+                    raw=commands.step_order(session,{**draft,'duration':draft.get('duration','next')})
+                    valid.append(raw);checks.append({'unit_id':draft['unit_id'],'valid':True})
+                except (ValueError,KeyError,TypeError) as exc:checks.append({'unit_id':draft.get('unit_id') if isinstance(draft,dict) else None,'valid':False,'reason':str(exc)})
+            try:afsim_air.validate_reservations(war_state,valid);batch_error=None
+            except ValueError as exc:batch_error=str(exc)
+            result={'ok':True,'scope':'input_validation_only; no_AFSIM_run; no_state_write','checks':checks,
+                'all_valid':all(c['valid'] for c in checks) and batch_error is None,'batch_error':batch_error}
+        else:result = exec_evaluate_action(war_state, args, pre_adj)
     elif tool in ('inspect_trajectory', 'evaluate_counterfactual'):
         records = session.get('trajectory') or []
         selected = next((r for r in records if r['turn'] == args.get('turn')), None)
@@ -224,7 +339,7 @@ def run_decision_turn(session, prompt: str, role_id: str,
     转成 502/409，会话保持调用前原样（原子提交保证）。
     原生运行时插件连接时可取消在途调用；未连接时在步间取消。
     """
-    message = prompt + build_tool_protocol()
+    message = prompt + build_tool_protocol(allowed_tools=JSON_TOOL_NAMES)
     on_notification = observer.on_notification if observer is not None else None
     for step in range(MAX_AGENT_STEPS):
         if cancel_check is not None and cancel_check():
@@ -260,15 +375,19 @@ def run_decision_turn(session, prompt: str, role_id: str,
                 message = feedback
                 continue
             if step > 0:
-                harness_engine.ENGINE_NOTICES.append(
+                harness_engine.notice_sink().append(
                     {"level": "success",
                      "message": f"✅ 智能体在第 {step + 1}/{MAX_AGENT_STEPS} 步提交命令"})
             return orders
 
         calls = parsed.get("tool_calls")
         if isinstance(calls, list) and calls:
-            results = [execute_tool_call(session, session.get("war_state"), call, pre_adj)
-                       for call in calls[:MAX_TOOL_CALLS_PER_STEP]]
+            def _safe_call(call):
+                try:
+                    return execute_tool_call(session, session.get("war_state"), call, pre_adj)
+                except (ValueError, KeyError, TypeError) as exc:
+                    return {"tool": str(call.get("tool") if isinstance(call, dict) else ""), "ok": False, "error": str(exc)}
+            results = [_safe_call(call) for call in calls[:MAX_TOOL_CALLS_PER_STEP]]
             if observer is not None:
                 observer.tool_executions.extend({'source': 'application_json_protocol', 'step': step+1,
                     'call': copy.deepcopy(call), 'result': copy.deepcopy(outcome)}

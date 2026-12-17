@@ -34,7 +34,10 @@ class MissionAPITests(unittest.TestCase):
             r=self.client.post('/api/sessions/'+self.sid+'/init')
         self.assertEqual(r.status_code,200,r.text);return r.json()
     def test_catalog_and_modes(self):
-        r=self.client.get('/api/missions');self.assertEqual(len(r.json()['missions']),20)
+        r=self.client.get('/api/missions');entries=r.json()['missions']
+        self.assertEqual(len([m for m in entries if m.get('combined_rules')]),45)
+        self.assertEqual(len([m for m in entries if not m.get('combined_rules')]),20)
+        self.assertEqual(len({m['id'] for m in entries}),65)
         self.assertNotIn('initial_state',r.json()['missions'][0])
         for changed in ({'simulation_mode':'replay'},{'simulation_mode':'bad'},{'mission_id':'bad'}, {'use_agent_tools':True}, {'use_live_intel':True}):
             self.assertEqual(self.client.post('/api/sessions',json={**self.payload,**changed}).status_code,422)

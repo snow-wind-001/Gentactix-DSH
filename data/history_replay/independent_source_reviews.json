@@ -1,0 +1,408 @@
+{
+  "format": "independent-source-reviews-1",
+  "profiles": {
+    "LM06-maogong": {
+      "9edc2ce3a5e0445cd515df6d5b9df9d770cf42fc1296b34e42d6c398bef8a015": {
+        "reason": "若尔盖县的会址说明将8月29日的两次会议按先后记述。保留这条日级会议记录及其地方介绍出处，会议起止钟点和原始会议记录待核。",
+        "source_ids": [
+          "S13"
+        ]
+      },
+      "b35b8a70fd1cab16b842346b6a6566bb5b284c26c5e396d32a25826ea19f6407": {
+        "reason": "同一会址说明另将政治局会议记于9月2日。该日期单独保留，详细议程和钟点待原始会议记录补证。",
+        "source_ids": [
+          "S13"
+        ]
+      },
+      "940d960272585edaff49c8a2e997f51585bcbfaa430aa7ce7055dde7ae572e43": {
+        "reason": "《中国共产党历史》同段分别记9月11日晚到达俄界和12日召开扩大会议。到达记录独立保留，原文未载确切钟点。",
+        "source_ids": [
+          "S26"
+        ]
+      },
+      "760e77996fd4b357f373fef36c393044c913d2a3677f7b0188899211f794cc3e": {
+        "reason": "第十二章“北上与南下战略方针的争论”两河口会议段分列6月28日决定和29日常委会议增补副主席。29日另记军委制定计划，保留为任命与计划记载。具体钟点和原始会议记录待核。",
+        "source_ids": [
+          "S26"
+        ]
+      },
+      "8ddf087a2936a0da82d591225ee9bca411b1a86ca4f08f7a43867166425156c4": {
+        "reason": "第十二章“北上与南下战略方针的争论”两河口会议后段记张国焘7月18日获任总政治委员。该日级记录与7月21日会议分别登记。任命文件及其生效钟点待核。",
+        "source_ids": [
+          "S26"
+        ]
+      },
+      "de89b929592a3daf7da278ca7a33024363227031b7dfdd536e056f86230c6d24": {
+        "reason": "第十二章“北上与南下战略方针的争论”两河口会议后段在7月21日同记芦花会议及中革军委的人事调整。本条日期保留为书中所记事项的日期。共产党员网《长征中的会议》另记会期为7月21日至22日，会议结束或任命生效钟点未载。",
+        "source_ids": [
+          "S26"
+        ],
+        "supplementary_evidence": [
+          {
+            "id": "LM06_LUHUA_PERIOD_12371",
+            "title": "共产党员网《长征中的会议》节选",
+            "url": "https://fuwu.12371.cn/2012/06/11/ARTI1339400564382590_8.shtml",
+            "locator": "第八页“芦花会议”节，列会期及与会人员的段落",
+            "scope": "该段支持芦花会议的会期日期。会议具体起止钟点和任命生效时间仍待核。"
+          }
+        ]
+      },
+      "f3e107250b211554c6b10a712e318fa2d4bc77ff1c3f022128d86a4576af956d": {
+        "reason": "第十二章“北上与南下战略方针的争论”沙窝会议后段记中央8月15日致电。该日只定位刊本所记发电事项，电文原件、发报钟点与收报时刻待核。",
+        "source_ids": [
+          "S26"
+        ]
+      },
+      "becaa9257d8b1e3352bcb7f1826a9001e0496d98d7093e56319577dd1c1f8a39": {
+        "reason": "第十二章“北上与南下战略方针的争论”沙窝会议后段分列19日常委会议与20日毛儿盖扩大会议。19日工作分工独立保留，区别于8月上旬沙窝会议和次日会议决定。会议起止时刻未载。",
+        "source_ids": [
+          "S26"
+        ]
+      },
+      "1b0b8b811be638490c71c2b2985f4cde495515ef09c6ee52ca53f3cd3a83bdcb": {
+        "reason": "若尔盖县“草地第一村—班佑”段分别记8月24日与26日的到达事项。本条保留地方介绍所载的分批日期，完整到达名册、其他批次及到达钟点待核。",
+        "source_ids": [
+          "S13"
+        ]
+      },
+      "b235c487a8f7452a092f65668f844d0db0ef336a7c04b1b01e70898963d050eb": {
+        "reason": "第十二章“北上与南下战略方针的争论”过草地后段将9月9日系于张国焘致中革军委电，随后续述其他事项。本条保留刊本的叙述顺序，来电收报、中央磋商及随后行动的具体日期与钟点不据该段推定。",
+        "source_ids": [
+          "S26"
+        ]
+      }
+    },
+    "LM09-red25": {
+      "5930a4b74d8a77f324eda3b52dbf7b643ae2773a16ed45f26fb5da8863d1e811": {
+        "reason": "陈鹤桥回忆和《人民政协报》回顾分列9月15日到永坪和16日会合。15日条目继续作为到达记载，原条目已载的日期异文保留。",
+        "source_ids": [
+          "LM_RED25_CHEN",
+          "S15"
+        ]
+      },
+      "6b40f843dc5aa688890f77785909e80b8c988cf04feb4d36f8c8fffbf101c480": {
+        "reason": "陈鹤桥回忆记9月17日联席会议提出组织决定、18日举办军民联欢。《人民政协报》回顾将合编记在18日。会议决定、庆祝和合编按各自来源保留。",
+        "source_ids": [
+          "LM_RED25_CHEN",
+          "S15"
+        ]
+      },
+      "f879f09dbc37eda8240dadb4d30533c5dc6d9b712c5f4d4ffce06d4702f76c9c": {
+        "reason": "陈鹤桥回忆记11月16日从罗山县出发。政协报回顾和《中国共产党历史》均将出发地点记为何家冲。党史所列2900余人为约数，具体出发钟点和实到名册在这些段落中未载。",
+        "source_ids": [
+          "S15",
+          "LM_RED25_CHEN"
+        ],
+        "supplementary_evidence": [
+          {
+            "id": "LM09_HEJIACHONG_PARTY_HISTORY",
+            "title": "中共中央党史研究室《中国共产党历史》第一卷上册",
+            "url": "https://www.qstheory.cn/books/2019-07/31/c_1119408590_12.htm",
+            "locator": "第十二章第一节“中央红军被迫长征”，鄂豫皖省委和红二十五军出发段",
+            "scope": "何家冲、11月16日及该书所载出发人数约数。"
+          }
+        ]
+      },
+      "7b2bd26d664d58a81b34e458864915597aa94947803182d0223bad83f49cccf3": {
+        "reason": "湖北省委党史研究室的回顾也将第十八次常委会议的召开记为12月10日上午。上午是会议开场的时段，具体钟点、会议结束时间及原条目所载各后续事项的时刻分别待核。",
+        "source_ids": [
+          "LM_RED25_YJH"
+        ],
+        "supplementary_evidence": [
+          {
+            "id": "LM09_YUJIAHE_HUBEI_PARTY_HISTORY",
+            "title": "湖北省委党史研究室庾家河史事回顾",
+            "url": "https://www.hbdsw.org.cn/tbgz/hsjsccjc/hssh/fbyz/202505/t4761413.shtml",
+            "locator": "正文以“10日上午”开头的段落，所记第十八次常委会议",
+            "scope": "用于复核会议日期与召开时段。该段未载准确钟点。"
+          }
+        ]
+      }
+    },
+    "LM15-reunion": {
+      "366d44de147752a5ae5377028ab1e4f0f3cc77c195cb808c2d14555df3ebf8eb": {
+        "reason": "人民网党史回顾所列9月1日到达哈达铺的范围为红二方面军总指挥部和红二军先头部队。按日级到达记载独立保留，完整到达名册和钟点待核。",
+        "source_ids": [
+          "LM15_HADAPU_2016"
+        ]
+      },
+      "2436aa42bfe96bbe0d8529a79d55cf37570954b813ca23448daa9ca0e6c0612f": {
+        "reason": "核对《光芒》第23页左栏和静宁县志办“三军会师”段。前者将7日的先头会合记于会宁县城，8日另记青江驿的会合。后者记7日青江驿、8日界石铺，且将青江驿另列为当时师部所在地。两处资料的地点、到场人员范围与钟点各按原文查阅，是否存在同日分批会合仍缺证据。",
+        "source_ids": [
+          "LM15_GM2020",
+          "LM15_JN2017"
+        ]
+      }
+    },
+    "AJ01-shanghai": {
+      "34fe20ca3949dc59140fd83fe39f75d4cabebf0580275fc50c96cdc7a8b363e1": {
+        "reason": "保留原档8日开始撤离的记载。国家档案局专题也将撤离起日记为8日，纪念馆叙述把全线撤退记于9日。两条资料所述范围各自保留，开始撤离与全线撤退的具体时序仍待核。",
+        "source_ids": [
+          "A39"
+        ],
+        "supplementary_evidence": [
+          {
+            "id": "SH_SAAC_CLOSING_CHRONOLOGY",
+            "title": "国家档案局《浴血奋战——档案里的中国抗战》第二集·淞沪会战",
+            "url": "https://www.saac.gov.cn/zt/2014-08/25/content_63843_7.htm",
+            "locator": "专题简介末段所列撤离起日与上海失守日",
+            "scope": "专题收束时间线的日级表述。各处交接的具体时刻仍待核。"
+          },
+          {
+            "id": "SH_MEMORIAL_NOV12",
+            "title": "侵华日军南京大屠杀遇难同胞纪念馆《84年前的今天，上海沦陷》",
+            "url": "https://www.19371213.com.cn/sylm/xwzx/202111/t20211112_3189078.html",
+            "locator": "正文末段涉及全线撤退及会战结束日期的两句",
+            "scope": "馆史叙述中的全线撤退起日和会战结束日期。各地实际过程与精确钟点另核。"
+          }
+        ]
+      },
+      "747145845fda992cedc60fdeea5cf62f29f6cbaaf1bae133c93ced201008deef": {
+        "reason": "原条目保留A39的11日口径，国家档案局专题也以11日记上海失守。纪念馆另记12日为失守与会战结束。资料未统一界定城市接管的范围和时点，保留两种日级记载。",
+        "source_ids": [
+          "A39"
+        ],
+        "supplementary_evidence": [
+          {
+            "id": "SH_SAAC_CLOSING_CHRONOLOGY",
+            "title": "国家档案局《浴血奋战——档案里的中国抗战》第二集·淞沪会战",
+            "url": "https://www.saac.gov.cn/zt/2014-08/25/content_63843_7.htm",
+            "locator": "专题简介末段所列撤离起日与上海失守日",
+            "scope": "专题收束时间线的日级表述。各处交接的具体时刻仍待核。"
+          },
+          {
+            "id": "SH_MEMORIAL_NOV12",
+            "title": "侵华日军南京大屠杀遇难同胞纪念馆《84年前的今天，上海沦陷》",
+            "url": "https://www.19371213.com.cn/sylm/xwzx/202111/t20211112_3189078.html",
+            "locator": "正文末段涉及全线撤退及会战结束日期的两句",
+            "scope": "馆史叙述中的全线撤退起日和会战结束日期。各地实际过程与精确钟点另核。"
+          }
+        ]
+      },
+      "f2f62d27e8c3f2b9d8369a343a63f915012bf1fec51ba27d252e7ccac9ee2967": {
+        "reason": "两篇纪念馆材料均将城市失守和会战结束记于12日。国家档案局专题另记11日失守。12日的驻沪领事电报只记录南市邻近的局部情况，不能据其发电时刻推定整座城市的交接时刻。",
+        "source_ids": [
+          "A02",
+          "A40"
+        ],
+        "supplementary_evidence": [
+          {
+            "id": "SH_SAAC_CLOSING_CHRONOLOGY",
+            "title": "国家档案局《浴血奋战——档案里的中国抗战》第二集·淞沪会战",
+            "url": "https://www.saac.gov.cn/zt/2014-08/25/content_63843_7.htm",
+            "locator": "专题简介末段所列撤离起日与上海失守日",
+            "scope": "专题收束时间线的日级表述。各处交接的具体时刻仍待核。"
+          },
+          {
+            "id": "SH_FRUS_NANTAO_REPORT_743",
+            "title": "美国驻上海总领事11月12日第963号电报",
+            "url": "https://history.state.gov/historicaldocuments/frus1937v03/d743",
+            "locator": "刊本第743件电头及印刷第678至679页正文首段",
+            "scope": "同期电报述及南市及其邻近区域截至发电时的局部情况。整座城市的交接时间超出报告范围。"
+          }
+        ]
+      }
+    },
+    "AJ06-wuhan": {
+      "ce63f811c82def5e283764440882005854ba27b628aec0c0ac48d7645649059a": {
+        "reason": "中山舰博物馆公开馆介所述舰史同记10月24日沉没。保留原帧的日级日期和金口水域记载，具体沉没时刻及各段经过待进一步核对。",
+        "source_ids": [
+          "A10"
+        ],
+        "supplementary_evidence": [
+          {
+            "id": "WH_ZHONGSHAN_EXHIBIT_2019",
+            "title": "武汉文明网《武汉市中山舰博物馆》",
+            "url": "https://hbwh.wenming.cn/zt2019/mljx20191017/rwdb/201910/t20191017_6105375.html",
+            "locator": "馆介中“中山舰”舰史段，1938年10月纪事",
+            "scope": "馆介仅在本条用于核实沉没日期与所记水域。具体钟点和过程另核。"
+          }
+        ]
+      },
+      "e2c3a8bcf2b79534b0b12c80b8f04b794ca8c13e2fcbb2cfc3e303ae9c26b0d3": {
+        "reason": "国家档案局专题正文将10月25日列为撤离武汉的会战收束口径。同日驻汉口领事电分别记录市政人员陆续离开、难民区拟接管，以及发言人当日上午宣布撤离决定。26日电另报汉口的局部情况。公布决定、市政交接与各区接管的时点须分别核查。",
+        "source_ids": [
+          "A11"
+        ],
+        "supplementary_evidence": [
+          {
+            "id": "WH_SAAC_CLOSING_CHRONOLOGY",
+            "title": "国家档案局《浴血奋战——档案里的中国抗战》第十四集·武汉会战",
+            "url": "https://www.saac.gov.cn/zt/2014-09/03/content_65309.htm",
+            "locator": "专题简介中以10月25日放弃武汉为末句的段落",
+            "scope": "会战收束的日级概述。各区市政职员离岗、难民区交接与实际接管时点另核。"
+          },
+          {
+            "id": "WH_FRUS_MUNICIPAL_DEPARTURE_326",
+            "title": "美国驻汉口总领事10月25日电报",
+            "url": "https://history.state.gov/historicaldocuments/frus1938v03/d326",
+            "locator": "刊本第326件电头、正文前两段，市政人员离开及拟接管安排",
+            "scope": "电报记录发报时所知的市政变动及难民区拟议事项。实际完成时刻仍待核。"
+          },
+          {
+            "id": "WH_FRUS_WITHDRAWAL_ANNOUNCEMENT_330",
+            "title": "美国驻汉口总领事10月25日第12号电报",
+            "url": "https://history.state.gov/historicaldocuments/frus1938v03/d330",
+            "locator": "刊本第330件电头及正文首段所转述的发言人声明",
+            "scope": "发言人宣布决定的时段与领事发报时间分别记载。撤离完成时刻及各区实际交接另核。"
+          },
+          {
+            "id": "WH_FRUS_HANKOW_REPORT_335",
+            "title": "美国驻汉口总领事10月26日第19号电报",
+            "url": "https://history.state.gov/historicaldocuments/frus1938v03/d335",
+            "locator": "刊本第335件电头及正文首段",
+            "scope": "所报对象限于汉口及电报指明地点。武汉各区接管的先后和具体钟点另核。"
+          }
+        ]
+      }
+    },
+    "KW02-second": {
+      "5595781f057736945f98db502f27dbfbef8a914b9e15bd1998fb671b5028a288": {
+        "reason": "美国海军年表将兴南撤离完成记于12月24日，全国征兵网综述以同日为第二次战役结束日。美国海军舰史把所列平民撤离人数归于兴南撤离全过程，该舰史的这段文字未分列24日当天的平民撤离人数。",
+        "source_ids": [
+          "KW_NHHC_1950_CHRONOLOGY",
+          "KW2_CN"
+        ],
+        "supplementary_evidence": [
+          {
+            "id": "KW02_NHHC_KYES_HUNGNAM",
+            "title": "美国海军《美国海军战舰辞典》詹姆斯·E·凯斯号舰史",
+            "url": "https://www.history.navy.mil/research/histories/ship-histories/danfs/j/james-e-kyes.html",
+            "locator": "朝鲜战争段落中叙及兴南撤离于12月24日结束、并列撤离人员总数的句子",
+            "scope": "复核撤离结束日期及全文所列平民人数的统计范围。"
+          }
+        ]
+      }
+    },
+    "LM14-zhiluo": {
+      "e4d71a9d78f852db78877115b45166da71b90f3acb6da31a9ce93a2faf82dc62": {
+        "reason": "人民网专题用11月21日至26日作为战役综述范围。欧致富回忆刊本的编者导语将23日镇内节点与随后延续至26日的叙述分列。《中国共产党历史》采用11月20日至24日。各材料的日期范围和统计对象分别保留。",
+        "source_ids": [
+          "ZL_RANGE_2022",
+          "ZL_FOLLOWUP_MEMOIR"
+        ],
+        "supplementary_evidence": [
+          {
+            "id": "LM14_ZHILUO_RANGE_PARTY_HISTORY",
+            "title": "中共中央党史研究室《中国共产党历史》第一卷上册",
+            "url": "https://www.qstheory.cn/books/2019-07/31/c_1119408590_12.htm",
+            "locator": "第十二章第二节“红一方面军长征到达陕北”末段",
+            "scope": "该书直罗镇纪事采用11月20日至24日，与原帧所引综述的时间范围并列。"
+          }
+        ]
+      }
+    },
+    "KW01-first": {
+      "957935fb77984534c9d94694766f6452d873dfb1efae0a422c8bf5249b5e0740": {
+        "reason": "抗美援朝纪念馆的综述分列11月5日西线结束和11月7日东线结束。档案目录的止日与该综述西线结束日期一致，东线收束另查11月7日记载。",
+        "source_ids": [
+          "KW_CCTV_FIRST_CAMPAIGN"
+        ],
+        "supplementary_evidence": [
+          {
+            "id": "KW01_MEMORIAL_SECTOR_ENDS",
+            "title": "抗美援朝纪念馆《第一阶段以运动战为主要作战形式》",
+            "url": "https://www.81.cn/2020zt/2020-10/15/content_9919252.htm",
+            "locator": "“第一次战役”段末关于西线与东线结束日期的并列表述",
+            "scope": "分别复核西线11月5日、东线11月7日的日级口径。"
+          }
+        ]
+      }
+    },
+    "KW03-third": {
+      "4f93288b9b1fd3c002f2e7d3d7e407a9144e055911c50527767ab5bd75f229be": {
+        "reason": "美国海军专题同记1月4日城市易手。美国外交文书第23件电头署1月6日，编者按指出可能更早拟稿。电文所列南迁估计覆盖此前一月的汉城及周边，保留为同期民政背景。各部进入钟点仍待核。",
+        "source_ids": [
+          "KW_HUNAN_THIRD_CAMPAIGN",
+          "KW_DSWXYJY_CAMPAIGN_HISTORY"
+        ],
+        "supplementary_evidence": [
+          {
+            "id": "KW03_NHHC_SEOUL_JAN4",
+            "title": "美国海军历史与遗产司令部 H-058-2 专题",
+            "url": "https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-058/h-058-2.html",
+            "locator": "正文开头回顾1950年末至1月4日汉城易手的段落",
+            "scope": "核对1月4日城市易手的日级口径。"
+          },
+          {
+            "id": "KW03_FRUS_SEOUL_TELEGRAM_23",
+            "title": "美国国务院外交文书·穆乔第640号电报",
+            "url": "https://history.state.gov/historicaldocuments/frus1951v07p1/d23",
+            "locator": "第23件电头、正文首段与编者注1",
+            "scope": "区分刊本发报日、拟稿时间的不确定性，以及南迁估计的时间与地域范围。"
+          }
+        ]
+      }
+    },
+    "AJ19-burma": {
+      "9a1b9452e8eb0d90470a7cf2343d7ef109aec4ff8d7ad01a5d24ce043bddaf3a": {
+        "reason": "黄埔军校同学会专题记1月27日芒友会师。《人民政协报》另记1月28日举行会师典礼。美国陆军运输史记通车车队2月4日抵昆，并指出较小车队曾更早抵昆。会合、典礼与运输批次分别查阅。",
+        "source_ids": [
+          "A33"
+        ],
+        "supplementary_evidence": [
+          {
+            "id": "AJ19_HUANGPU_MONG_YU",
+            "title": "黄埔军校同学会会刊·中国远征军专题",
+            "url": "https://www.huangpu.org.cn/hpzz/202502/202504/t20250403_12693655.html",
+            "locator": "正文叙述1月27日滇西远征军与驻印军在芒友会师的句子",
+            "scope": "复核会师日期和地点。"
+          },
+          {
+            "id": "AJ19_CPPCC_MONG_YU_CEREMONY",
+            "title": "《人民政协报》·中国远征军赴印缅抗击日军",
+            "url": "https://dangshi.people.com.cn/n/2015/0507/c85037-26963346.html",
+            "locator": "文末叙及芒友的段落，1月28日会师典礼句",
+            "scope": "复核典礼日期。"
+          },
+          {
+            "id": "AJ19_CMH_REGULAR_CONVOYS",
+            "title": "美国陆军军事史中心《运输兵团：海外行动》",
+            "url": "https://history.army.mil/portals/143/Images/Publications/catalog/10-21.pdf",
+            "locator": "印刷第584页 The Opening of the Stilwell Road 段及第76注",
+            "scope": "用于区分定期派车、通车车队抵昆和注中更早抵昆的小车队。"
+          }
+        ]
+      },
+      "bf63ba07f4912274a702b6b34cca6c64e08eed5cf168dfb69540f0c3937fc96c": {
+        "reason": "《人民政协报》把中国驻印军战斗结束记于3月30日。美国陆军运输史另记2月4日通车车队抵昆，且此前已开始定期派车。原帧广义月份与这些分项节点分别查阅。本次未能从原附新华网页定位对应正文。",
+        "source_ids": [
+          "A38"
+        ],
+        "supplementary_evidence": [
+          {
+            "id": "AJ19_CPPCC_CBI_MARCH_SCOPE",
+            "title": "《人民政协报》·中国远征军赴印缅抗击日军",
+            "url": "https://dangshi.people.com.cn/n/2015/0507/c85037-26963346.html",
+            "locator": "正文末段中“3月30日”及中国驻印军战斗结束句",
+            "scope": "用于核对该文对中国驻印军的收束日期。"
+          },
+          {
+            "id": "AJ19_CMH_REGULAR_CONVOYS",
+            "title": "美国陆军军事史中心《运输兵团：海外行动》",
+            "url": "https://history.army.mil/portals/143/Images/Publications/catalog/10-21.pdf",
+            "locator": "印刷第584页 The Opening of the Stilwell Road 段及第76注",
+            "scope": "用于区分定期派车、通车车队抵昆和注中更早抵昆的小车队。"
+          }
+        ]
+      }
+    },
+    "AJ18-xiangxi": {
+      "5cee8d6726f80a1b7561f44cffee4538cd8e6c69c42f2c0be21be129d9190a45": {
+        "reason": "新华网会战概述采用4月9日开始、6月7日结束的日期。中国第二历史档案馆公布的第四方面军统计表题录采用同一期间。统计起日用于核对日期范围，精确开战钟点与各处行动时点仍缺。",
+        "source_ids": [
+          "A31"
+        ],
+        "supplementary_evidence": [
+          {
+            "id": "AJ18_SAAC_4FA_STATISTICS_PERIOD",
+            "title": "国家档案局《第四方面军湘西会战敌我伤亡统计表》题录",
+            "url": "https://www.saac.gov.cn/zt/2014-09/15/content_67073.htm",
+            "locator": "档案专题第7项标题，统计表期间4月9日至6月7日",
+            "scope": "核对第四方面军统计期间。统计表题录未列开战钟点。"
+          }
+        ]
+      }
+    }
+  }
+}

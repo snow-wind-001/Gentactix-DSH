@@ -321,6 +321,16 @@
       "original_archive_examined": false,
       "caveat": "读取导言和目录；敌我伤亡统计表扫描件尚未逐栏核证。"
     },
+    "AJ18_SAAC_APRIL24": {
+      "title": "1945年4月24日何应钦致蒋介石电",
+      "publisher": "国家档案局／中国第二历史档案馆",
+      "url": "https://www.saac.gov.cn/zt/2014-09/15/content_67071.htm",
+      "supports": "湘西会战档案专题目录第5项的函电题名与日期",
+      "evidence_type": "档案目录著录",
+      "accessed": "2026-10-22",
+      "original_archive_examined": false,
+      "caveat": "依据专题目录留存的第5项著录，函电原件正文待核。"
+    },
     "A33": {
       "title": "重走滇缅公路：致，远去的你们",
       "publisher": "新华网云南",
@@ -410,6 +420,177 @@
       "accessed": "2026-10-22",
       "original_archive_examined": false,
       "caveat": "CC BY 4.0；现代地名不证明1937—1945年阵地位置。"
+    },
+    "A_PXG_DEPLOY": {
+      "title": "八路军于平型关首战告捷",
+      "publisher": "文化和旅游部恭王府博物馆转载学习强国",
+      "url": "https://www.pgm.org.cn/pgm/xxdt/202108/37d69929c37c425f956438806a97b89b.shtml",
+      "supports": "部队分工及伏击区",
+      "evidence_type": "公开网页正文或搜索正文（未核原始军档）",
+      "accessed": "2026-10-28",
+      "original_archive_examined": false,
+      "caveat": "公开作战部署叙述，非逐份原始命令；团级部署与战果不能反推精确人数。"
+    },
+    "A_PXG_JAPAN": {
+      "title": "平型关：板垣“钢军”的绝望深谷",
+      "publisher": "解放军报／人民网",
+      "url": "https://dangshi.people.com.cn/n/2015/0807/c85037-27427094.html",
+      "supports": "两支日军辎重部队辨识",
+      "evidence_type": "公开网页正文或搜索正文（未核原始军档）",
+      "accessed": "2026-10-28",
+      "original_archive_examined": false,
+      "caveat": "报道引用日方资料辨识两支辎重队；中队番号及人数有不同考证，未逐页核原件，不将报道编制数当实到数。"
+    },
+    "A_PXG_SITE": {
+      "title": "平型关大捷景区",
+      "publisher": "灵丘县人民政府",
+      "url": "https://www.lingqiu.gov.cn/lqxrmzfz/lyggn/202307/090372e440934f5d91dc830fe983c05f.shtml",
+      "supports": "乔沟与老爷庙当代遗址关系",
+      "evidence_type": "公开网页正文或搜索正文（未核原始军档）",
+      "accessed": "2026-10-28",
+      "original_archive_examined": false,
+      "caveat": "当代遗址介绍，证明乔沟、老爷庙和指挥所相对关系；不能证明现代道路等同1937年路线。"
+    },
+    "A44_WJL_LOCATION": {
+      "title": "万家岭下，从“地狱谷”到“幸福乡”的沧桑巨变",
+      "publisher": "九江日报／掌中九江，沈明杰",
+      "url": "https://www.jjcbw.com/v2/news/article/342306.html",
+      "supports": "磨溪乡万家岭战场与南田村106师团指挥部旧址的地域关联",
+      "evidence_type": "公开现场报道正文",
+      "accessed": "2026-10-28",
+      "original_archive_examined": false,
+      "caveat": "用于区分磨溪战场地域和县城纪念园，不提供1938年逐部队阵地坐标。战果数字未独立核实，不作为标定参数。"
+    },
+    "A45_WJL_HEDONG": {
+      "title": "Hedong Township, De'an County",
+      "publisher": "GeoNames / Wikidata现代地名参考",
+      "url": "https://www.geonames.org/7643684/",
+      "supports": "河东乡现代行政地名位置，用于万家岭事件地名的地域参考",
+      "evidence_type": "现代地名数据库",
+      "accessed": "2026-11-19",
+      "original_archive_examined": false,
+      "caveat": "现代行政中心坐标，不是1938年万家岭高地、村落、阵地或部队部署；工作不确定度设为8公里。"
+    },
+    "A_WJL_GUO": {
+      "title": "郭代习：万家岭战役述评，《抗日战争研究》1996年第2期，111—126页",
+      "publisher": "《抗日战争研究》；抗日战争纪念网提供PDF",
+      "url": "https://www.krzzjn.com/uploadfile/2018/0604/20180604092232868.pdf",
+      "supports": "10月6—10日调动、分方向任务、阵地反复、命令/准备/执行时点与全役结束辨析；论文转引档案。",
+      "evidence_type": "PDF第8—10页视觉核读（印刷118—120页）；增核印刷124—125页",
+      "accessed": "2026-10-31",
+      "original_archive_examined": false,
+      "caveat": "2026-10-31逐页视觉核读PDF第8—10页（印刷118—120页）。论文转引档案7878033、7878201、7876278及回忆；未辨读馆藏原件。1.1.0误录炮4团6连，本版按118页改为炮1团6连。兵额和歼敌判断不作为逐单位数值事实。 2026-11-03增核印刷124—125页原图及脚注7878203、7878204；只引用论文所载军级分期参战和损失统计，未声称辨读馆藏原表。"
+    },
+    "WH_ZX_DABIE7": {
+      "title": "大别烽烟（上）——“保卫大武汉”系列之七",
+      "publisher": "武汉市政协《武汉文史资料》2025年第7期，第29—35页，涂文学",
+      "url": "https://www.whzx.gov.cn/zxzl/wsl/whwszl/202508/P020250801384624511936.pdf",
+      "supports": "武汉北线富金山、潢川及沙窝—小界岭分期的具名单位、部署方向与行动；不证明逐单位实到数。",
+      "evidence_type": "公开PDF相关原页视觉核读及文本对照",
+      "accessed": "2026-11-03",
+      "original_archive_examined": false,
+      "caveat": "核读富金山与沙窝—小界岭段；第61师归属、个别团号及末段伤亡分项有待原始资料复核，不据此补造行政隶属或精确兵额。"
+    },
+    "AJ20_NDL_RESCRIPT": {
+      "title": "终战诏书（1945 年 8 月 14 日）",
+      "publisher": "日本国立国会图书馆，原件由日本国立公文书馆保存",
+      "url": "https://www.ndl.go.jp/constitution/e/shiryo/01/017shoshi.html",
+      "supports": "8 月 14 日诏书颁布和录制，8 月 15 日正午广播",
+      "evidence_type": "档案数字展示及展项说明",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false,
+      "caveat": "展项说明用于核对颁布和广播日期，各地接收进度须另查地方记录。"
+    },
+    "AJ20_UN_SURRENDER": {
+      "title": "日本投降书（联合国条约登记号 465）",
+      "publisher": "联合国条约汇编第 139 卷",
+      "url": "https://treaties.un.org/Pages/showDetails.aspx?clang=_en&objid=0800000280151c2e",
+      "supports": "1945 年 9 月 2 日东京湾签署及登记书目",
+      "evidence_type": "联合国档案登记与出版定位",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false,
+      "caveat": "登记书目确认地点和日期，签署代表以投降书署名为准。"
+    },
+    "AJ20_NARA_SURRENDER": {
+      "title": "日本投降书（1945 年 9 月 2 日）",
+      "publisher": "美国国家档案馆，Record Group 218",
+      "url": "https://www.archives.gov/milestone-documents/surrender-of-japan",
+      "supports": "密苏里号签署及徐永昌的中国代表署名",
+      "evidence_type": "档案数字展示及投降书转录",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false,
+      "caveat": "采用档案说明与署名核对日期和代表，时间维持日级。"
+    },
+    "AJ20_SAAC_NANJING": {
+      "title": "南京受降档案第 9 项（1945 年 9 月 9 日降书照片）",
+      "publisher": "国家档案局，中国第二历史档案馆提供",
+      "url": "https://www.saac.gov.cn/zt/2014-08/26/content_64058.htm",
+      "supports": "南京受降典礼日期、双方代表及降书照片出处",
+      "evidence_type": "档案目录及照片展项说明",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false,
+      "caveat": "展项用于核对中国战区典礼，地方接收的完成日期与统计范围另核。"
+    },
+    "WH_ZX_DABIE8": {
+      "title": "大别烽烟（下）——“保卫大武汉”系列之八",
+      "publisher": "武汉市政协《武汉文史资料》2025年第8期，第39—45页，涂文学",
+      "url": "https://www.whzx.gov.cn/zxzl/wsl/whwszl/202509/P020250910402058831607.pdf",
+      "supports": "武汉北线富金山、潢川及沙窝—小界岭分期的具名单位、部署方向与行动；不证明逐单位实到数。",
+      "evidence_type": "公开PDF相关原页视觉核读及文本对照",
+      "accessed": "2026-11-03",
+      "original_archive_examined": false,
+      "caveat": "核读潢川、信罗段及部署、日期；URL上传月份不是纸本期号。伤亡战果仍为作者综合记述，不作确定开局实力或逐日杀伤。"
+    },
+    "AJ20_STATEMENT_19450809": {
+      "title": "毛泽东《对日寇的最后一战》公开刊本",
+      "publisher": "中共中央党史和文献研究院",
+      "url": "https://www.dswxyjy.org.cn/n1/2025/0826/c460582-40550634.html",
+      "supports": "1945年8月9日的声明题名、发布日期及对苏联参战的背景",
+      "evidence_type": "出版文献网页刊本",
+      "evidence_kind": "archive_publication",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false,
+      "caveat": "本条依据公开刊本，原稿待核；各地收到指示、投降、接收的具体时日另查。"
+    },
+    "AJ20_ZJK_REGIONAL": {
+      "title": "晋察冀抗日根据地军民的全面反攻",
+      "publisher": "人民网党史频道",
+      "url": "https://dangshi.people.com.cn/n1/2018/0816/c85037-30231717.html",
+      "supports": "张家口地区参加部队与1945年8月23日收复的日期",
+      "evidence_type": "公开地方战史回顾",
+      "accessed": "2026-11-24",
+      "original_archive_examined": false,
+      "caveat": "记录参战和城市易手的范围，未载逐团到场、准确位置或同口径损失。"
+    },
+    "AJ20_SAAC_DISTRICTS": {
+      "title": "中国陆军各地区受降主官、地点及日方代表表",
+      "publisher": "国家档案局／中国第二历史档案馆",
+      "url": "https://www.saac.gov.cn/zt/2014-08/25/content_63687.htm",
+      "evidence_type": "公开档案展项释文（沿用封存著录）",
+      "supports": "1945年8月26日中国战区受降区划及缴械点安排规模",
+      "accessed": "2026-11-24（核对封存著录）",
+      "original_archive_examined": false,
+      "caveat": "区划与指定依据展项总说明，具体接收日期须按地区档案核定。"
+    },
+    "PXG_PLA_CASUALTIES": {
+      "title": "平型关大捷：战斗精神应永远铭记",
+      "publisher": "中国军网转载公开报道",
+      "url": "https://www.81.cn/zt/2021nzt/2021xfgmzctxzh/lj/10115359.html",
+      "supports": "平型关叙述结尾所报八路军伤亡600多人",
+      "evidence_type": "公开战史回顾",
+      "accessed": "2026-11-27",
+      "original_archive_examined": false,
+      "caveat": "报道未附分类名册及覆盖范围，与其他口径分列。"
+    },
+    "PXG_QIUSHI_CASUALTIES": {
+      "title": "求是网平型关大战突击连报道",
+      "publisher": "求是网，退役军人事务部2020年8月31日转载",
+      "url": "https://www.mva.gov.cn/sy/zt/krzzsl75zn/mtbd/202009/t20200902_41950.html",
+      "supports": "平型关大战突击连一节末段所列第115师伤亡400多人",
+      "evidence_type": "公开回顾的转载正文",
+      "accessed": "2026-11-27",
+      "original_archive_examined": false,
+      "caveat": "仅引用第115师伤亡说法，未核逐团名册和定量覆盖差异。"
     }
   }
 }

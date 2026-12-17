@@ -1,38 +1,125 @@
-# GenTactix-DSH
+# GenTactix-DSH-AFSIM
 
-[简体中文](README.md) | **English**
+[简体中文](README.md) · [Docker guide (Chinese)](docker/README.zh-CN.md) · [Testing](TESTING.md) · [Handoff](docs/开发移交与阶段交付-2026-11-06.md)
 
-A desktop workspace for historical campaign simulation and decision review. Built with Vue 3, Electron, FastAPI and DeepSeek Harness (DSH), it brings historical sources, map-based state, turn progression and decision traces together for teaching, scenario discussion and software research.
+A map-based military-history teaching workbench. DSH retrieves sources, plans unit decisions and explains results. An optional AFSIM backend runs movement and registered teaching rules. Application checkpoints retain orders, personnel, equipment and inventories.
 
-![Campaign selection](docs/screenshots/launch.png)
+**3.7.6-beta.1 is a limited-scenario classroom beta.** The catalog contains 45 entries; complete historical campaigns and all mode combinations have not passed acceptance. See the [release record](docs/releases/v3.7.6-beta.1.md).
+
+![Campaign selection](docs/screenshots/launch-docker-3.7.6-beta.1.png)
+
+## Introduction video
+
+[Watch the 15-minute introduction on Bilibili](https://www.bilibili.com/video/BV1svnU6KEoj/?spm_id_from=333.1387.upload.video_card.click): 1080p, Chinese female narration and 22 chapters covering historical context, the actual UI, commands and real DSH/AFSIM results. See the [production and validation record](docs/15分钟软件介绍视频制作与验收-2026-11-06.md).
+
+[![Introduction video](docs/screenshots/software-intro-3.7.6-beta.1.jpg)](https://www.bilibili.com/video/BV1svnU6KEoj/?spm_id_from=333.1387.upload.video_card.click)
+
+## Install and launch
+
+Source: **[snow-wind-001/Gentactix-DSH](https://github.com/snow-wind-001/Gentactix-DSH)**.
+
+### Linux desktop packages (recommended, bundled native AFSIM, ready to run)
+
+Download `GenTactix-DSH-3.7.6-beta.1-x86_64.AppImage` (or `.deb` / `-x64.tar.gz`) from [Releases](https://github.com/snow-wind-001/Gentactix-DSH/releases). The package contains the application, frozen backend and a compact native AFSIM 2.9.0 Linux runtime; **no separate AFSIM or Wine installation is required**:
+
+```bash
+chmod +x GenTactix-DSH-3.7.6-beta.1-x86_64.AppImage
+./GenTactix-DSH-3.7.6-beta.1-x86_64.AppImage
+```
+
+For `.deb`, run `sudo apt install ./GenTactix-DSH-3.7.6-beta.1-amd64.deb`; for `.tar.gz`, extract and launch the included executable. On first launch, set your endpoint, model ID, key and reasoning effort under **Model settings** and test the connection. Defaults are medium effort, 64K output and 256K context, subject to model support. No model weights or personal keys are included. Published packages currently target Linux x86-64; a native Windows runtime is not bundled, so Windows users can use the Docker image or supply their own authorized Windows runtime as described below.
+
+### Source
+
+```bash
+git clone https://github.com/snow-wind-001/Gentactix-DSH.git
+cd Gentactix-DSH
+```
+
+The repository includes the compact native AFSIM Linux runtime and all source. See the [Docker guide](docker/README.zh-CN.md), [handoff record](docs/开发移交与阶段交付-2026-11-06.md) and [TESTING.md](TESTING.md) for the build environment, dependencies and tests. DSH SDK/runtime wheels required for builds are also published as Release assets.
+
+See the [GitHub update and bundled AFSIM release record](docs/GitHub仓库更新与内置AFSIM发布-2026-12-17.md) for the 2026-12-17 repository migration, bundled runtime and package verification details.
+
+### Docker (access by request)
+
+**Request Docker files and image access by emailing [snowwind001@gmail.com](mailto:snowwind001@gmail.com).** Images are hosted at [snowwind001/gentactix-dsh-afsim](https://hub.docker.com/r/snowwind001/gentactix-dsh-afsim). Access is granted on application; anonymous pulls are not guaranteed. Log in with your approved Docker Hub account. The Linux desktop packages in this Release use native AFSIM; the public Docker image remains the earlier Wine-based build, and a native Docker image has not been rebuilt yet.
+
+1. Install Docker Engine with Compose v2, or Docker Desktop with Linux containers on Windows. The image targets Linux amd64; actual Windows-host acceptance remains pending.
+2. Download and extract `GenTactix-DSH-AFSIM-3.7.6-beta.1-starter.zip` from [Releases](https://github.com/snow-wind-001/Gentactix-DSH/releases), or clone this repository and use its `docker/` directory.
+3. Double-click `Start-GenTactix.cmd` on Windows, or run `bash docker/start.sh` on Ubuntu. The default browser address is **http://localhost:8080**. If you changed the port, use the address shown by the launcher. `bash docker/install-menu.sh` adds an Ubuntu application-menu icon.
+4. Use **Model settings** to set your API endpoint, model ID, key and reasoning effort, then test the connection. Docker defaults to `http://host.docker.internal:8081/v1`. Set `GENTACTIX_LLM_BASE_URL` to use another endpoint. Defaults are medium effort, 64K output and 256K context, subject to model support. No model weights or personal keys are included.
+
+### AFSIM 2.9.0 runtime (bundled in the repository and packages)
+
+**The repository and Linux desktop packages already bundle a compact native AFSIM 2.9.0 Linux runtime, so teaching missions run without a separate AFSIM installation.** Source runs use `vendor/afsim/runtime/afsim-2.9.0-linux-x86_64/`; installed packages carry it under `resources/vendor/afsim/runtime/afsim-2.9.0-linux-x86_64/` and the launcher discovers it automatically. The bundle keeps `bin/mission`, `bin/mission_plugins/`, `bin/wsf_plugins/`, `lib/` and `wsf_scenario_analyzer_data/`, together with the original AFSIM notices and third-party licenses. It omits `demos/`, `documentation/`, `resources/` and the OMS UCI plugin (`lib/asb-*.so`), which the application runtime does not require, to keep the public distribution compact.
+
+To add AFSIM MCP type/command query data (`afsim_types`, `afsim_command`), assemble the full local runtime from an authorized source kit; the local runtime takes precedence over the bundled one:
+
+```bash
+python tools/afsim/install_native_runtime.py
+# --data-mode copy for a relocatable/distributable copy; --check validates an existing install
+```
+
+The full local directory is `vendor/afsim/local/afsim/runtime/afsim-2.9.0-linux-x86_64/` and contains `bin/mission` (x86-64 ELF), `lib/`, `bin/mission_plugins/`, `bin/wsf_plugins/`, `wsf_scenario_analyzer_data/`, plus `demos/`, `documentation/` and `resources/` for AFSIM MCP type/command queries. An external path may be supplied with `GENTACTIX_AFSIM_ROOT` or `GENTACTIX_AFSIM_RUNTIME_ROOT`:
+
+```bash
+export GENTACTIX_AFSIM_ROOT=/path/to/vendor/afsim
+export GENTACTIX_AFSIM_ENGINE=auto   # auto/native/linux/windows/wine
+```
+
+`python tools/afsim/launch.py --status` should report `mode: native-linux` and `runtime_kind: linux` when the native package is available; CLI flags `--engine` / `--runtime-root` override selection. Without a native package, `auto` falls back to the project-local `runtime/afsim-2.9.0-win64/bin/mission.exe` with the bundled Wine compatibility layer; `--engine wine` forces that fallback. `--prepare` does not create a Wine prefix in native mode. Check `afsim.available`, `afsim.mode`, `afsim.runtime_kind` and `errors` at `/api/health`, then run a probe scenario to verify the exit code. The selected engine is recorded in execution evidence (`engine`/`runtime_mode`/`runtime_kind`). AFSIM remains subject to its provider's license and the project owner's stated distribution authorization; see [NOTICE.md](NOTICE.md).
+
+Native AFSIM 2.9.0 movement, tactical rules, supply/air/ferry scenarios and DSH native MCP calls have been verified locally; full historical calibration, DEM, ballistics, real weapon and communication models remain teaching abstractions — see the [model reality review](docs/Linux原生AFSIM接入与模型真实性核查-2026-12-17.md).
+
+```bash
+docker login
+docker compose up -d
+docker compose logs --tail=100
+# Upgrade using the same project name and data volume
+docker compose pull
+docker compose up -d
+# Stop without deleting data
+docker compose stop
+```
+
+The default `3.7.6-beta.1-afsim` image includes the application, DSH SDK/runtime, the required AFSIM 2.9 command-line runtime and Wine. No separate AFSIM mount is required. Unneeded demos, training material and original book scans are excluded. The lighter `3.7.6-beta.1-core` omits AFSIM/Wine; select it with `docker compose -f docker-compose.yml -f docker-compose.core.yml up -d`.
+
+The full image downloads about 619MB and extracts to 1.70GB; the first Wine prefix adds about 726MB. The core image downloads about 239MB.
+
+> **Native Linux status (2026-12-17):** the source/backend/DSH path now prefers native AFSIM and has been verified online. **The locally installed desktop app has been rebuilt from the current source with native AFSIM and verified through desktop startup/health checks** (the previous 3.7.5 package is backed up); see [desktop installer native AFSIM update](docs/桌面安装版原生AFSIM更新-2026-12-17.md). Published Docker images and Release assets have not yet been rebuilt; existing public images still use Wine. A native image must package `bin/`, `lib/`, `wsf_scenario_analyzer_data/` and the data directories required by MCP queries; image size and distribution scope need separate confirmation. See the [native integration and model review](docs/Linux原生AFSIM接入与模型真实性核查-2026-12-17.md).
+
+A named volume preserves saves, trajectories, encrypted configuration and keys across upgrades. **Do not run `docker compose down -v`.** Fernet protects stored configuration; administrators with host or Docker access can still obtain the key. Back up and protect the whole volume. The default port is bound to loopback only. See the [Docker guide](docker/README.zh-CN.md) for permissions, upgrades and source builds.
 
 ## Features
 
-- **Campaigns and scenarios:** start with a map of China and its surroundings. The current source catalog includes Changping, nine Korean War campaigns, 15 Long March scenarios and 20 WWII China scenarios. You can also create a scenario through a guided conversation.
-- **Map and state:** display units, movement trails and status. When data is available, show terrain features, fields of fire, weapon ranges, supply nodes and routes, and personnel/equipment losses. Missing values remain unknown.
-- **Replayable local exercises:** 20 WWII China entries offer fixed initial states and seven teaching rule types for orders, personnel/equipment ledgers, inventory and objectives. Command counterfactuals reuse the same pre-state. These are synthetic exercises, not historically calibrated deployments; see the [design and limits](docs/可重放推演设计.md) (Chinese).
-- **Turn progression:** select the turn duration and let the application maintain the clock. State checks preserve the roster and flag missing units, invalid coordinates and numeric anomalies. Optional geometric adjudication constrains movement, supply connectivity and encirclement.
-- **DSH agents and plugins:** Native tool mode supports persistent role sessions, read-only domain tools, runtime events, budgets and in-flight cancellation. An application-level JSON tool mode remains available for compatibility.
-- **Visual commands:** select units, choose actions and pick destinations or enemy targets on the map. Unit/global language produces drafts for confirmation; queues support continuous movement, cancellation and per-unit receipts. Opt in to independent native DSH unit Agents; human orders take precedence. Historical replay can create a separate open branch.
-- **Decision review:** inspect reports, key decisions and turning points; use traces for attribution analysis. Geometric counterfactuals and paired model branches leave the main campaign state intact.
-- **Sources and saves:** local historical retrieval, campaign-specific adjudication parameters, checkpoints, recovery and JSON import/export.
-- **Model settings:** configure vLLM / OpenAI-compatible or DeepSeek endpoints, models, credentials, timeouts and role budgets through the menu. Settings are stored encrypted.
+- **Map workbench:** collapsible toolbars and side tabs, military symbols, unit trails, fields of fire, weapon ranges and supply overlays when the scenario provides the data.
+- **Units and formations:** command hierarchies, task groups and constrained splitting/merging. The inspector covers personnel, classified equipment, firepower, supplies, command and sources, preserving unknowns and explicit estimates.
+- **Visual and language commands:** select a unit and map destination/target, review a draft, then queue the order. Unit and global natural-language instructions also require confirmation. Inspect decisions and execution receipts.
+- **Native DSH plugins:** persistent role sessions, domain MCP tools, events, budgets and cancellation. Bounded observations read checkpoints instead of repeatedly rewriting the entire world. A JSON protocol remains as a compatibility path.
+- **Two engines:** standalone DSH, or DSH planning with AFSIM execution. Registered models cover ground combat, classified ammunition, air support, abstract air defense, logistics and selected crossing/engineering mechanisms. Combinations have separate acceptance limits.
+- **Review and saves:** sourced reports, key decisions, turning points, trajectory attribution and branch comparisons; save/recovery and JSON import/export. Counterfactuals are model experiments rather than proven historical causal conclusions.
 
-Editable research packages: [Long March](data/long_march/README.md) and [WWII China](data/anti_japanese_war/README.md), documented in Chinese. Cards retain sources, conflicting accounts and unknown values; new geometry presets are teaching estimates. Install the new desktop package to update an older application; pulling source alone does not update an installed binary.
+![Current container workbench: explicitly synthetic initial state and unit inspector.](docs/screenshots/workbench-docker-3.7.6-beta.1.png)
 
-![Workspace tested with fixture responses](docs/screenshots/workspace.png)
+## Three purposes
+
+| Purpose | Initial state and control | Engine |
+| --- | --- | --- |
+| Historical campaign retrospective analysis | Follow sourced events and order; unknowns remain unknown; read-only control | DSH or AFSIM. The source build also offers a source-only reader. |
+| Historical battle simulation | Begin with named historical forces in a calculable local window; change orders and outcomes with estimates labeled | DSH or AFSIM |
+| Synthetic teaching exercise | Derive a supported historical local state and edit forces, equipment, deployment and inventory; optional compatibility templates | DSH or AFSIM |
+
+Choose campaign, purpose and engine, then generate/validate configuration. Changed deployment requires revalidation. Confirmed orders enter a queue; **Next turn** executes them. Source retrospectives advance through cited events. Model failures are rejected rather than presented as valid state.
+
+### Reading a fixed historical archive in the source build
+
+Select a catalog entry and click **继续配置** (continue setup). Under **使用类型** (purpose), choose **历史战役回溯分析** (historical replay), then **仅浏览固定史料** (read sources only). This option works without a model connection. The archive version selector shows whether the edition covers the full campaign order of battle. In the reader, follow events in source order and use the historical roster panel to inspect documented parent units, subunits and citations.
+
+Browser checks on 7 December 2026 covered 45 entries and 480 sealed editions. Every edition marked its campaign order of battle as incomplete. Include the entry and edition when citing a roster in class. The tested Linux 3.7.6-beta.1 AppImage lacks the source-only reader entry point. The browser checks used the source build. [Linux package acceptance record](docs/Linux安装产物固定史料验收-2026-12-07.md)
 
 ## Campaign and scenario catalog
 
-The current source catalog contains **45 entries**: Changping (1), the Long March (15), WWII China (20), and the Korean War (9). Each linked card contains forces, events, sources and disputed data, primarily in Chinese. Dates retain the precision used in the catalog. Overviews, stages and constituent battles are separate entries; their forces and results must not be added together.
-
-| Mode | Purpose | Current availability |
-| --- | --- | --- |
-| Open simulation | Explore alternative decisions and model-generated developments in a historical setting | All 45 entries; model-generated initial state with optional geometric adjudication |
-| Historical replay | Explain the recorded sequence and decisions using sources | All 45 entries; historical casualty totals are not automatically deducted from units |
-| Fixed local exercise | Compare orders from the same initial state and check ledgers, supply and executable objectives | One synthetic exercise for each of the 20 WWII China entries; available in open mode only |
-
-Fixed exercises use six teaching formations, 30-minute turns and at most four turns, across seven rule types. Personnel, equipment, local positions and coefficients are teaching assumptions rather than full historical deployments. “Local rules” below identifies the implemented exercise type; other teaching topics do not imply that every mechanism is implemented. State does not automatically carry over between campaigns.
+**45 source entries:** Changping 1, Long March 15, WWII China 20, Korean War 9. Linked cards document forces, events, citations and disputes, mainly in Chinese. Do not add the strengths or outcomes of overview and constituent entries. Catalog presence does not establish full historical initialization, terrain, effect calibration or campaign acceptance; the UI identifies supported windows and missing inputs.
 
 ### Ancient warfare: Changping (1 entry)
 
@@ -117,75 +204,35 @@ The second campaign’s catalog start includes preparation; the western and east
 
 Use the startup conversation to create a scenario, optionally linked to an existing card. An independent scenario has no pre-researched dedicated archive: supply forces, initial conditions, geography and objectives, and review model-generated content. See the [source-card format](corpus/README.md) and [adjudication guide](adjudication/README.md) to add catalog entries.
 
-## Install and launch
+## Develop from source
 
-Current desktop release: [v3.3.0](https://github.com/snow-wind-001/Gentactix-DSH/releases/tag/v3.3.0). Packages include visual commands, native unit Agents, decision receipts and import recovery. See the [release notes](docs/releases/v3.3.0.md) for changes and packaged-app validation.
-
-Download a Linux x86_64 package from [Releases](https://github.com/snow-wind-001/Gentactix-DSH/releases). Packages include the backend and DSH runtime; a separate Python or Conda installation is unnecessary. Simulations still require a working model service.
-
-| Package | Usage |
-| --- | --- |
-| Ubuntu `.deb` | Install with the system installer or `sudo apt install ./GenTactix-DSH-<version>-amd64.deb`, then find **GenTactix** in the applications menu |
-| `.AppImage` | Make executable and double-click; use `APPIMAGE_EXTRACT_AND_RUN=1` when FUSE is unavailable |
-| `.tar.gz` | Extract and run `gentactix-dsh` |
-
-From a source checkout, install an AppImage with a per-user menu entry and desktop icon:
-
-```bash
-python3 tools/install_linux.py release/GenTactix-DSH-3.3.0-x86_64.AppImage --project-root .
-```
-
-See the [desktop guide (Chinese)](docs/桌面启动与配置.md) for packaging and configuration migration. Linux packages are provided; Windows and macOS packages have not been validated.
-
-## Run a scenario
-
-1. Open **配置 → DSH · LLM配置** (`Ctrl+,`), configure the endpoint and model, save, and test the connection. For vLLM, the model ID must match the server's `served-model-name`.
-2. Choose a campaign or create a scenario through the startup conversation. Select open simulation or historical replay, then review the turn duration, retrieval and adjudication settings. WWII China entries also offer a fixed local exercise; its initialization requires no model call.
-3. Click a map marker or **单位指挥** (Unit commands) in the map's upper-right corner. Choose a supported action and click the map for a movement destination. Confirmation queues the order; **下一轮推演** (Next turn) executes it.
-4. Select unit or global scope, describe the order, and parse a draft. Review its destination/target and duration before confirmation. Input, scope or map-target changes invalidate old drafts; consultation remains read-only.
-5. Open **本单位决策／执行回执** for plans, actual positions, personnel/logistics changes and provenance. Enable native DSH Agents per unit when needed; other uncontrolled units retain batch planning. Replay is read-only: create a separate open branch to change decisions.
-6. Export JSON or use **导入战局** on the startup/workspace menu, review the preview, and confirm restoration. Existing memory/disk IDs cannot be overwritten. Legacy exports need the original snapshot; JSON does not include native DSH journals.
-
-Continuous movement respects each turn's budget and ends when an actor becomes unavailable or retires. Control-scope changes preview affected orders and Agents before explicit cleanup. Known version conflicts refresh before retry; unknown network outcomes retain their original batch to avoid duplicate turns. Ordinary open scenarios currently verify hold/move only; additional actions are available under the relevant fixed local rules.
-
-![Unit commands in the v3.3.0 package, using a synthetic teaching exercise](docs/screenshots/commands.png)
-
-Settings use Fernet authenticated encryption in `.gentactix-llm.enc` in the project directory. The decryption key is stored separately in the user's configuration directory. If the installation directory is read-only, the desktop app uses a writable project directory under user data. Public source and packages contain no personal API key. A user with access to both the ciphertext and key can still decrypt the settings.
-
-## Run from source
-
-Use Python 3.10+, Node.js 22 and a graphical desktop. From the repository root:
+Use Python 3.10+ and Node.js 22. Docker builds use checksum-pinned DSH rc5 wheels to keep SDK and runtime matched; see the [build guide](docker/README.zh-CN.md#从源码构建).
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt -r requirements-dsh.txt
+python3 docker/fetch_sdk.py --directory .cache/docker-sdk
+.venv/bin/pip install --find-links .cache/docker-sdk -r requirements.txt -r requirements-dsh.txt
 .venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8700
-```
-
-In another terminal, start the Electron development interface:
-
-```bash
+# Another terminal
 cd frontend
 npm ci
 npm run dev
 ```
 
-The original Streamlit interface remains in `app.py`; launch it with `.venv/bin/streamlit run app.py`. Its feature set differs from the desktop application.
-
-## Repository layout
-
 | Path | Contents |
 | --- | --- |
-| `frontend/` | Vue interface, map and Electron entry point |
-| `backend/` | FastAPI endpoints, sessions and analysis services |
-| `gentactix/` | Simulation, state preservation, clock, geography, retrieval and adjudication |
-| `plugins/dsh-gentactix/` | DSH native domain tools, runtime observation and control |
-| `corpus/`, `adjudication/` | Historical source cards and campaign parameters |
-| `verify_*.py`, `tools/` | Regression checks, live model probes, build and installation tools |
+| `frontend/` | Vue map UI and Electron entry point |
+| `backend/`, `gentactix/` | API, state, commands, retrieval, rules and adapters |
+| `plugins/`, `tools/afsim/` | DSH domain tools and AFSIM execution |
+| `corpus/`, `adjudication/`, `data/` | Historical sources, parameters and structured records |
+| `docker/` | Build, launchers, menu icon, deployment and license notes |
+| `verify_*.py`, `tools/qa/`, `docs/` | Regressions, live tests, designs and acceptance reports |
+
+Legacy Streamlit `app.py` remains available and differs from the current workbench. The public repository and Release include a compact native AFSIM runtime; personal configuration, keys, saves and book scans are excluded from public Git. Matched SDK/runtime wheels are fetched from checksummed release assets.
 
 ## Validation and limits
 
-Version 3.3.0 implements the [visual-command and DSH-agent plan](docs/战棋指挥与DSH智能体开发规划.md) and TDD fixes for stale drafts, retries, task expiry, unknown-position holds, comparison provenance, imports and control-scope transitions. Source regression: **36/36 groups, 322 cases, zero skips**; browser, Electron and **8 real DSH checks** passed, preserving high reasoning effort and a 65,536-token engine budget. See the [TDD evidence](docs/战棋指挥TDD修复与复测-2026-10-25.md) and [packaged validation](docs/releases/v3.3.0.md). Missing unit evidence in older games is labelled missing, never reconstructed as a genuine Agent trace.
+The current offline gate passes **233 groups, 2630 unittest cases, zero failures/skips**, with separate isolated evidence for the frontend build, Worker dry-run, Iron Blockade 1.3.0 Native/DSH-to-AFSIM execution and a 48-hour native run. This does not claim full historical-campaign calibration or LAN long-run readiness; see the [release record](docs/releases/v3.7.6-beta.1.md) and [readiness audit](docs/智能体前后端上线审计-2026-11-18.md).
 
 ```bash
 .venv/bin/python verify_all.py
@@ -193,12 +240,12 @@ npm --prefix frontend run typecheck
 npm --prefix frontend run build
 ```
 
-See [TESTING.md](TESTING.md) for coverage. The [50-turn audit (Chinese)](docs/50步推演与输出审计-2026-10-22.md) preserves live failures and semantic issues. The [3.1.3 repair report (Chinese)](docs/补给射界与战报一致性修复-2026-10-22.md) covers supply, firing geometry and report validation, with historical replay, four live continuation turns and review checks. The [3.1.4 recovery report (Chinese)](docs/空正文恢复修复-2026-10-22.md) covers one bounded retry for completed runs without final text, cancellation and state preservation, 139 regression tests and a live continuation from a copied session. These tests do not establish correctness across all campaigns or model behaviors.
-
-This is a teaching and interpretation aid. Model-generated casualties, morale and attribution are not validated combat-effectiveness estimates or causal findings; HP is not a personnel count. Geometric adjudication is off by default and does not replace ballistics, terrain occlusion or logistics throughput models. Fields of fire are illustrative overlays. The offline map provides coarse outlines; online tiles require a network connection. See the [architecture notes (Chinese)](docs/因果分析与DSH插件架构.md) for DSH integration and counterfactual boundaries.
+Full historical effectiveness, phase combinations, 48-hour stability and Windows-host acceptance remain pending. Unadmitted combinations, including full shared-engineering commits, remain closed. Local 22-unit and 79-unit scale tests do not certify every campaign. Some terrain, inventories and effects remain explicit estimates. Personnel, casualties, HP and total attrition are distinct. See [testing](TESTING.md), the [campaign plan](docs/会战级多层编制与分合兵改造规划-2026-10-31.md) and [handoff](docs/开发移交与阶段交付-2026-11-06.md).
 
 ## Development and acknowledgements
 
-**Developed and maintained by the School of Equipment Engineering, Shenyang Ligong University (沈阳理工大学装备工程学院).** Development team: Deep Learning Laboratory.
+**Developed and maintained by the School of Equipment Engineering, Shenyang Ligong University.** Development team: Deep Learning Laboratory.
 
-Based on [pystrategylab/Gentactix](https://github.com/pystrategylab/Gentactix). We thank its author for making the original project open source. Upstream copyright notices are retained under the [MIT license](LICENSE); see [NOTICE.md](NOTICE.md) for attribution.
+Extended from [pystrategylab/Gentactix](https://github.com/pystrategylab/Gentactix), with thanks to its author for releasing the project. Upstream copyright and the application [MIT license](LICENSE) are preserved; see [NOTICE](NOTICE.md). DSH is provided by [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). AFSIM integration references [qingzhoupro/afsim-skill](https://github.com/qingzhoupro/afsim-skill) and [Yookio-Z/AFSIM_MCP](https://github.com/Yookio-Z/AFSIM_MCP), retaining their licenses.
+
+AFSIM is separately licensed, not covered by the application MIT license. Full images are supplied under the publisher's declared distribution authorization with original copyright and restriction markings preserved. Request Docker access by email.

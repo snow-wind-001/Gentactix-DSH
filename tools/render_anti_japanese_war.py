@@ -26,6 +26,29 @@ def render():
         "铁路修复、补给流量、地下组织存续、空中遮断、疲劳及跨场景继承",
         quantity_formatter=format_quantity)
     scenarios = json.loads((DATA / "scenarios.json").read_text(encoding="utf-8"))["scenarios"]
+    # The source roster is separately versioned. Make its supported slice and
+    # bibliography retrievable without turning unknown quantities into facts.
+    from gentactix import historical_initial, historical_operations
+    indexed = {r['battle']: r for r in historical_initial.catalog() if r['status'] == 'profiled'}
+    for s in scenarios:
+        if s['name'] not in indexed:
+            continue
+        definition = historical_initial.definition(s['name'])
+        lines = ['', '## 具名历史初态与局部配置', '',
+                 f"初态版本：`{definition['id']}/{definition['version']}`。参战参考不是逐单位实到兵力；缺载人数、装备和阵地保持未知。"]
+        for phase in definition['phases']:
+            try:
+                selected = historical_operations.partition({'definition': definition, 'phase_id': phase['id']})
+            except ValueError:
+                continue
+            lines.append(f"- **{phase['label']}（{phase['date']['label']}）**：" +
+                         '、'.join(u['name'] for u in definition['units'] if u['id'] in selected) + '。')
+            lines.append('  范围：' + phase['scope'])
+        lines.extend(['', '各阶段独立核验到场状态；后续与场外部队保留参考，不自动填进开局。局部可配置不等于全战役或历史战损已经验收。',
+                      '', '本版初态来源（未逐页核验原始档案）：'])
+        for source in definition['sources'].values():
+            lines.append(f"- [{source['title']}]({source['url']})，{source['publisher']}。{source['limitations']}")
+        outputs[ROOT / 'corpus' / (s['name'] + '.md')] += '\n'.join(lines) + '\n'
     matrix = io.StringIO(newline="")
     writer = csv.writer(matrix)
     writer.writerow(["scenario_id", "battle", "phase", "theater", "local_posture", "parent_id", "scope", "rule_status"])

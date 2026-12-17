@@ -163,7 +163,7 @@ class DesktopBackendTest(unittest.TestCase):
     def test_health_exposes_versions(self):
         h = self.client.get("/api/health").json()
         self.assertEqual(h["engine"], "deepseek-harness")
-        self.assertEqual(h["adjudicator_version"], "geo-5")
+        self.assertEqual(h["adjudicator_version"], "geo-6")
 
     def test_delete_removes_only_selected_checkpoint_and_role_handles(self):
         from backend import session_store
@@ -191,7 +191,9 @@ class DesktopBackendTest(unittest.TestCase):
         with patch.object(session_store, 'remove', side_effect=PermissionError('fixture')):
             response = self.client.delete(f'/api/sessions/{sid}')
         self.assertEqual(response.status_code, 500)
-        self.assertIn('战局已保留', response.json()['detail'])
+        error = response.json()['detail']
+        self.assertEqual(error['code'], 'saved_session_delete_failed')
+        self.assertIn('战局已保留', error['message'])
         self.assertEqual(backend_main._SESSIONS[sid], before)
         self.assertIn(sid, session_store.load_all()[0])
 
@@ -345,6 +347,11 @@ class DesktopBackendTest(unittest.TestCase):
             "time_step": "15分钟", "use_adjudicator": True})
         sid = res.json()["session_id"]
         data = _init_state()
+        # Every fixture unit belongs to this battle; the old fixture mixed
+        # Changping units into an explicitly selected Korean battlefield.
+        for team in ('red_units', 'blue_units'):
+            for unit in data[team]:
+                unit.update(lat=38.31, lng=127.47)
         data["red_units"][0].update(name="高地守备连", node_name=point["name"],
                                      lat=38.1, lng=127.2)
         self.responses.append(json.dumps(data, ensure_ascii=False))
@@ -645,25 +652,17 @@ class DesktopBackendTest(unittest.TestCase):
         self.assertIn("label", meta)
         self.assertGreaterEqual(meta["elapsed_ms"], 0)
 
-    # ---- 🛑 协作式取消：置旗 → 下一回合 409 且战局原样 → 旗标一次性消费 ----
-    def test_cancel_stops_next_turn_state_intact(self):
+    def test_idle_cancel_does_not_arm_a_future_turn(self):
         sid = self._create()
         snap0 = self._init(sid)
         res = self.client.post(f"/api/sessions/{sid}/cancel")
         self.assertEqual(res.status_code, 200)
         self.assertIn("取消", res.json()["note"])
-        res = self.client.post(f"/api/sessions/{sid}/next")
-        self.assertEqual(res.status_code, 409)
-        self.assertIn("已取消", res.json()["detail"])
+        self.assertFalse(res.json()["accepted"])
+        self.assertFalse(backend_main._SESSIONS[sid]['cancel_requested'])
         snap1 = self.client.get(f"/api/sessions/{sid}").json()
         self.assertEqual(snap1["turn_count"], snap0["turn_count"])
         self.assertEqual(snap1["war_state"], snap0["war_state"])
-        # 旗标已消费：下一回合照常推演
-        self.responses.append(json.dumps({"updated_state": copy.deepcopy(_init_state(30)),
-                                          "report": "对峙持续。"}, ensure_ascii=False))
-        res = self.client.post(f"/api/sessions/{sid}/next")
-        self.assertEqual(res.status_code, 200, res.text)
-        self.assertEqual(res.json()["turn_count"], 1)
 
     # ---- 角色会话失忆重建 → 既往决策摘要注入下一提示 ----
     def test_amnesia_prefix_injects_decision_summary(self):

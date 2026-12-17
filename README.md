@@ -1,38 +1,127 @@
-# GenTactix-DSH
+# GenTactix-DSH-AFSIM
 
-**简体中文** | [English](README.en.md)
+[English](README.en.md) · [Docker 使用指南](docker/README.zh-CN.md) · [测试说明](TESTING.md) · [开发移交](docs/开发移交与阶段交付-2026-11-06.md)
 
-历史战役推演与决策复盘工作台。基于 Vue 3、Electron、FastAPI 和 DeepSeek Harness（DSH），将战役资料、地图态势、逐回合推演与决策轨迹放在同一界面中，面向历史教学、想定讨论和软件研究。
+面向军事历史教学的地图推演工作台。DSH 负责史料检索、单位决策与解释，AFSIM 可选承担运动及已注册教学规则计算；状态、命令、人员装备与库存账保存在应用检查点中。
 
-![启动与战役选择](docs/screenshots/launch.png)
+当前交付：**3.7.6-beta.1，限定场景教学内测版**。包含45个资料条目，尚未完成全部历史会战及全部模式组合验收。已验证范围与剩余问题见[交付说明](docs/releases/v3.7.6-beta.1.md)。
+
+![战役选择界面](docs/screenshots/launch-docker-3.7.6-beta.1.png)
+
+## 软件介绍视频
+
+[在 Bilibili 观看15分钟介绍视频](https://www.bilibili.com/video/BV1svnU6KEoj/?spm_id_from=333.1387.upload.video_card.click)：1080p、中文女声、22章节，包含战役背景、实际界面、可视化/自然语言指挥及真实DSH与AFSIM结果；制作与验收记录见[制作与验收记录](docs/15分钟软件介绍视频制作与验收-2026-11-06.md)。
+
+[![软件介绍视频](docs/screenshots/software-intro-3.7.6-beta.1.jpg)](https://www.bilibili.com/video/BV1svnU6KEoj/?spm_id_from=333.1387.upload.video_card.click)
+
+## 安装与使用
+
+固定史料阅读、公开文书讲解、存档和模型设置的逐项操作，见 [中文操作说明书](docs/user-guide-zh.md)。
+
+代码仓库：**[snow-wind-001/Gentactix-DSH](https://github.com/snow-wind-001/Gentactix-DSH)**。
+
+### Linux 桌面安装包（推荐，内置原生 AFSIM，直接可用）
+
+从 [Releases](https://github.com/snow-wind-001/Gentactix-DSH/releases) 下载 `GenTactix-DSH-3.7.6-beta.1-x86_64.AppImage`（或 `.deb`、`-x64.tar.gz`）。安装包已包含应用、冻结后端与精简 AFSIM 2.9.0 原生 Linux 运行包，**无需另行安装 AFSIM 或 Wine**：
+
+```bash
+chmod +x GenTactix-DSH-3.7.6-beta.1-x86_64.AppImage
+./GenTactix-DSH-3.7.6-beta.1-x86_64.AppImage
+```
+
+`.deb` 可用 `sudo apt install ./GenTactix-DSH-3.7.6-beta.1-amd64.deb` 安装；`.tar.gz` 解压后运行其中的启动程序。首次启动后在“模型配置”中填写服务地址、模型 ID、密钥与思考强度，保存并测试连接；默认思考强度中、输出预算 64K、上下文 256K，不附带模型权重或个人密钥。数据与密钥保存在本机，详见 [中文操作说明书](docs/user-guide-zh.md)。当前公开安装包为 Linux x86-64；Windows 原生运行包未随包分发，可使用 Docker 版本或按下方 AFSIM 章节自行接入。
+
+### 源码
+
+```bash
+git clone https://github.com/snow-wind-001/Gentactix-DSH.git
+cd Gentactix-DSH
+```
+
+仓库已包含精简 AFSIM 原生 Linux 运行包与全部源码；构建环境、依赖与测试见 [Docker 使用指南](docker/README.zh-CN.md)、[开发移交与阶段交付](docs/开发移交与阶段交付-2026-11-06.md) 与 [TESTING.md](TESTING.md)。构建所需的 DSH SDK/runtime wheels 同时作为 Release 资产提供。
+
+### Docker（需申请访问）
+
+**Docker 文件请向 [snowwind001@gmail.com](mailto:snowwind001@gmail.com) 发送邮件申请。** 镜像仓库为 [snowwind001/gentactix-dsh-afsim](https://hub.docker.com/r/snowwind001/gentactix-dsh-afsim)，采用申请授权访问，不保证匿名拉取。授权后使用自己的 Docker Hub 账号登录。本次 Release 的 Linux 桌面安装包已使用原生 AFSIM；公开 Docker 镜像仍为先前 Wine 版本，原生 Docker 镜像尚未重建。
+
+1. 安装并启动 Docker Engine + Compose v2；Windows 使用 Docker Desktop 的 Linux 容器。当前镜像为 Linux amd64，Windows 实机尚未验收。
+2. 从 [Releases](https://github.com/snow-wind-001/Gentactix-DSH/releases) 下载 `GenTactix-DSH-AFSIM-3.7.6-beta.1-starter.zip` 启动包并解压，或直接克隆本仓库使用 `docker/` 目录。
+3. Windows 双击 `Start-GenTactix.cmd`。Ubuntu 执行 `bash docker/start.sh`。默认浏览器入口为 **http://localhost:8080**。若改过端口，以启动器显示的地址为准。可用 `bash docker/install-menu.sh` 添加 Ubuntu 菜单图标。
+4. 在“模型配置”中修改服务地址、模型ID、密钥与思考强度，保存并测试连接。Docker 默认指向宿主机 `http://host.docker.internal:8081/v1`，可用 `GENTACTIX_LLM_BASE_URL` 指定服务；兼容服务以实际连接测试为准。默认思考强度中、输出预算64K、上下文256K，不附带模型权重或个人密钥。
+
+### AFSIM 2.9.0 运行包（仓库与安装包已内置）
+
+**仓库与 Linux 桌面安装包已内置精简 AFSIM 2.9.0 原生 Linux 运行包，可直接运行教学推演，无需另行组装 AFSIM。** 源码运行默认使用 `vendor/afsim/runtime/afsim-2.9.0-linux-x86_64/`；安装包内位于 `resources/vendor/afsim/runtime/afsim-2.9.0-linux-x86_64/`，启动器自动发现。运行包保留 `bin/mission`、`bin/mission_plugins/`、`bin/wsf_plugins/`、`lib/` 与 `wsf_scenario_analyzer_data/`，并保留 AFSIM 原声明与第三方许可；为控制公开分发体积，省略应用运行不需要的 `demos/`、`documentation/`、`resources/` 与 OMS UCI 插件（`lib/asb-*.so`）。
+
+若需要 AFSIM MCP 的类型/命令查询数据（`afsim_types`、`afsim_command`），可在取得授权源包后组装完整本地运行包（本地包优先于随仓库精简包）：
+
+```bash
+python tools/afsim/install_native_runtime.py
+# 需要可搬移/分发时可选 --data-mode copy；--check 只校验已有安装
+```
+
+完整本地目录为 `vendor/afsim/local/afsim/runtime/afsim-2.9.0-linux-x86_64/`，包含 `bin/mission`（x86-64 ELF）、`lib/`、`bin/mission_plugins/`、`bin/wsf_plugins/`、`wsf_scenario_analyzer_data/`，以及供 AFSIM MCP 类型/命令查询的 `demos/`、`documentation/`、`resources/`。也可通过 `GENTACTIX_AFSIM_ROOT` 或 `GENTACTIX_AFSIM_RUNTIME_ROOT` 指定外部目录：
+
+```bash
+export GENTACTIX_AFSIM_ROOT=/path/to/vendor/afsim
+export GENTACTIX_AFSIM_ENGINE=auto   # auto/native/linux/windows/wine
+```
+
+`python tools/afsim/launch.py --status` 在 Linux 原生包可用时应显示 `mode: native-linux`、`runtime_kind: linux`；CLI 也支持 `--engine` / `--runtime-root`。缺少原生包时 `auto` 回退项目内 `runtime/afsim-2.9.0-win64/bin/mission.exe` 与 `local/afsim/compat` 的 Wine；`--engine wine` 可显式使用回退。原生模式 `--prepare` 不创建 Wine prefix。启动后在 `/api/health` 查看 `afsim.available`、`afsim.mode`、`afsim.runtime_kind` 与 `errors`，再运行探针场景验证退出码。原生/Wine 的实际选择会写入执行证据（`engine`/`runtime_mode`/`runtime_kind`）。AFSIM 本体仍按原提供方许可及项目发布方的授权声明分发，见 [NOTICE.md](NOTICE.md)。
+
+Linux 本机已验证原生 AFSIM 2.9.0 的运动、战术规则、补给/航空/渡运等场景与 DSH 原生 MCP 调用；完整历史标定、DEM/弹道/真实武器与通信模型仍属教学抽象，见[模型真实性核查](docs/Linux原生AFSIM接入与模型真实性核查-2026-12-17.md)。
+
+终端操作：
+
+```bash
+docker login
+docker compose up -d
+docker compose logs --tail=100
+# 更新：保持相同项目名和数据卷
+docker compose pull
+docker compose up -d
+# 停止并保留数据
+docker compose stop
+```
+
+默认 `3.7.6-beta.1-afsim` 镜像包括应用、DSH SDK/runtime、AFSIM 2.9命令行运行集和Wine，教员无需另行挂载AFSIM。不含非运行必需的示例、培训材料及原始书籍扫描。`3.7.6-beta.1-core` 不含AFSIM/Wine，可用 `docker compose -f docker-compose.yml -f docker-compose.core.yml up -d` 选择。
+
+完整镜像压缩下载约619MB、展开约1.70GB；首次Wine环境另需约726MB。轻量版压缩约239MB。
+
+> **2026-12-17 原生 Linux 接入状态**：本仓库的 Linux 源码/后端/DSH 链路已改为原生 AFSIM 优先并完成在线验证；**本次 Release 的 AppImage/deb/tar.gz 已内置精简原生 AFSIM 运行包，可直接下载运行**，并修复了桌面版顶部原生白色标题栏/菜单栏，见[GitHub 仓库更新与内置 AFSIM 发布](docs/GitHub仓库更新与内置AFSIM发布-2026-12-17.md)、[桌面安装版原生 AFSIM 更新](docs/桌面安装版原生AFSIM更新-2026-12-17.md)与[桌面标题栏与顶部白边修复](docs/桌面标题栏与顶部白边修复-2026-12-17.md)。公开 Docker 镜像仍为先前 Wine 版本，原生 Docker 镜像尚未重建。详见[原生接入与模型核查](docs/Linux原生AFSIM接入与模型真实性核查-2026-12-17.md)。
+
+对局、轨迹、配置和密钥保存在命名卷中，升级复用。**不要执行 `docker compose down -v`**。配置经Fernet认证加密，密钥单独保存；拥有宿主或Docker管理权限者仍可访问，备份须保护整个数据卷。默认仅向本机开放8080端口。详细部署、权限、升级及源码构建见[Docker指南](docker/README.zh-CN.md)。
 
 ## 主要功能
 
-- **战役选择与想定创建**：启动后显示中国及周边地图；当前源码资料库包含长平之战、九场抗美援朝战役、15个红军长征场景和20个抗日战争场景，也可通过问答生成想定。
-- **地图与态势**：展示双方单位、移动轨迹及状态；有对应数据时可显示地形要素、射界、远程火力范围、补给节点与路线、人员和装备损失。缺失数据保留为未知。
-- **可重放局部教学**：20个抗日战争场景可选固定初态，按7类教学规则结算命令、人员装备账、库存与目标；支持同一初态的命令对照。合成编组与系数未作史实标定，详见[设计与边界](docs/可重放推演设计.md)。
-- **逐回合推演**：设置回合时长，由程序维护时钟；保留单位名单与状态，并检查异常坐标、数值及单位遗漏。可开启几何裁决，约束位移、补给连通与包围判定。
-- **DSH 智能体与插件**：采用 Native 工具模式，支持持久角色会话、只读领域工具、运行事件观测、预算控制和在途取消；保留应用层 JSON 工具兼容模式。
-- **战棋指挥**：点击单位选动作，在地图选择目的地或敌方目标；支持单位与全局自然语言草稿、命令队列、持续移动、撤销和逐单位执行回执。按需启用独立的 DSH 原生单位 Agent，人工命令优先。历史回放可建立独立开放分支。
-- **决策复盘**：查看战报、关键决策与转折点，结合轨迹进行归因分析；支持几何反事实与成对模型分支，分支结果不直接覆盖主战局。
-- **资料与存档**：本地史料检索、战役裁决参数、会话检查点、恢复以及 JSON 导入导出。
-- **模型配置**：菜单中编辑 vLLM / OpenAI 兼容接口或 DeepSeek 接口、模型、密钥、超时和角色预算；配置加密保存。
+- **地图工作台**：可折叠顶部工具与左右标签栏、军标、部队轨迹、射界/射程及补给图层；图层依赖当前场景实际数据。
+- **单位与编制**：多层指挥树、临时任务群及有约束的分合兵；单位检查器集中展示人员、分类装备、火力、库存、指挥与史料依据，区分零值、未知和估计。
+- **可视化与自然语言指挥**：选单位、点地图选目的地或目标，确认命令后执行；单位或全局自然语言先生成草稿。可查看决策依据、执行回执和实际结果。
+- **DSH原生插件**：持久角色会话、领域MCP工具、运行事件、预算和取消；通过有界观察读取检查点，减少整世界重复送入模型。保留应用层JSON协议兼容路径。
+- **双引擎**：DSH独立推演，或DSH规划、AFSIM执行。已注册模型覆盖地面交战、分类弹耗、航空支援、防空抽象、后勤与部分渡运/工程机制；每种组合有独立准入范围。
+- **分析与保存**：来源检索、战报、关键决策与转折点、轨迹归因及分支对照，支持保存恢复和JSON导入导出。反事实结果属于模型实验，不等同于已证实的历史因果结论。
 
-新资料的编辑入口：[红军长征](data/long_march/README.md)、[抗日战争](data/anti_japanese_war/README.md)。资料卡保留来源、争议和未知值；新增几何参数为教学估计。旧版用户需安装新版桌面包，单独拉取源码不会更新已安装程序。
+![当前容器版工作台：合成教学初态与单位参数检查器。](docs/screenshots/workbench-docker-3.7.6-beta.1.png)
 
-![推演工作台，使用固定响应进行界面验收](docs/screenshots/workspace.png)
+## 三种使用方式
+
+| 方式 | 初态与操作 | 执行引擎 |
+| --- | --- | --- |
+| 历史战役回溯分析 | 按来源事件及顺序重现，缺载值保持未知，控制只读 | DSH 或 AFSIM。源码版另可仅浏览固定史料 |
+| 历史战局推演 | 从具名历史部队和可计算局部窗口开始，允许改变命令与结果，估计另行标注 | DSH或AFSIM |
+| 合成教学演习 | 以受支持的历史局部初态为基础，修改部队、装备、部署及库存；可显式选兼容教学模板 | DSH或AFSIM |
+
+启动时先选战役、用途和引擎，再生成/验证配置。新增或修改部署须重新验证。进入地图后，命令确认只加入队列，点击“下一轮推演”才执行；回溯分析按来源推进。模型服务不可用时不会将错误输出冒充有效战局。
+
+### 在源码版查阅固定史料
+
+从战役资料库选取条目，点击「继续配置」，将「使用类型」设为「历史战役回溯分析」，再选择「仅浏览固定史料（无需模型连接）」。切换「回溯史料版本」时，页面会显示该版本的全战役编制覆盖情况。进入后可按来源顺序阅读，在历史部队编制面板核对已登记的上下级和出处。
+
+2026 年 12 月 7 日的浏览器验收覆盖 45 个条目、480 个封存版本，全部标为全战役编制尚未收录完整。课堂引用编制信息时，请记下条目及版本号。已检查的 Linux 3.7.6-beta.1 AppImage 缺少纯史料阅读入口；参加上述验收的是源码版。[Linux 安装包验收记录](docs/Linux安装产物固定史料验收-2026-12-07.md)
 
 ## 战役与场景目录
 
-当前源码目录共 **45个条目**：长平之战1个、红军长征15个、抗日战争20个、抗美援朝9个。下表名称链接到对应史料卡，卡内提供部队、过程、来源及数据争议；时间沿用资料目录的记载精度。总览、阶段与子战斗分别建档，不能把它们的兵力或战果重复相加。
-
-| 使用方式 | 适合的任务 | 当前支持 |
-| --- | --- | --- |
-| 开放推演 | 围绕历史背景提出不同决策，观察模型生成的后续态势 | 全部45个目录条目；初态由模型生成，可选几何裁决 |
-| 历史回放 | 结合来源讲解战役过程与关键决策 | 全部45个目录条目；不强制按历史伤亡总数扣减单位 |
-| 固定局部教学 | 从相同初态比较命令，检查账目、补给和程序目标 | 抗日战争20个条目各有1份合成局部演习；仅开放推演模式可选 |
-
-固定局部演习统一采用6个教学编组、30分钟回合、最多4回合，使用7类规则。其人员、装备、局部位置和系数是教学假设，不能代替整场历史会战的复原。下表“局部规则”指该演习的实际规则类别，其余“教学关注”供讨论与选题，不代表所有机制均已实现。会战之间目前不会自动继承态势。
+当前共 **45个资料条目**：长平1个、红军长征15个、抗日战争20个、抗美援朝9个。以下链接提供历史部队、过程、来源与争议；总览和子战斗不可重复累加人数或战果。**资料条目存在不等于完整历史初态、地形、效能与全部阶段已经验收**；配置界面会展示受支持窗口及缺项。
 
 ### 古代战争：长平之战（1个）
 
@@ -48,7 +137,7 @@
 
 | 编号与场景 | 资料时间范围 | 简介与教学关注 |
 | --- | --- | --- |
-| LM01 · [湘江战役](corpus/红军长征-湘江战役-1934.11.25至1934.12.01.md) | 1934.11.25至1934.12.01 | 全州、兴安、灌阳一线的渡江与阻击；讨论辎重行军、渡口通行和掩护部队的时间分配。 |
+| LM01 · [湘江战役](corpus/红军长征-湘江战役-1934.11.25至1934.12.01.md) | 1934.11.25至1934.12.01 | 渡江与阻击；新增新圩首日、光华铺上午具名局部配置，可经DSH/AFSIM验证；完整纵队与渡场过程尚缺。 |
 | LM02 · [强渡乌江](corpus/红军长征-强渡乌江-1935.01.01至1935.01.06.md) | 1935.01.01至1935.01.06 | 江界河等多渡点行动；讨论先遣夺渡、工兵架桥与后续梯队通过的衔接。 |
 | LM03 · [四渡赤水](corpus/红军长征-四渡赤水-1935.01.19至1935.03.22.md) | 1935.01.19至1935.03.22 | 土城、扎西、遵义及赤水河渡点间反复机动；讨论情报判断、路线调整与摆脱合围。 |
 | LM04 · [中央红军巧渡金沙江](corpus/红军长征-中央红军巧渡金沙江-1935.05.03至1935.05.09.md) | 1935.05.03至1935.05.09 | 中央红军在皎平渡等地组织渡江；讨论船只运力、渡场选择与主力集中。 |
@@ -111,81 +200,43 @@
 | [上甘岭战役](corpus/抗美援朝-上甘岭战役-1952.10.14至1952.11.25.md) | 1952.10.14至1952.11.25 | 597.9高地与537.7高地北山争夺；讨论表面阵地、坑道存续、补给及反复反击。 |
 | [夏季反击战役含金城战役](corpus/抗美援朝-夏季反击战役含金城战役-1953.05.13至1953.07.27.md) | 1953.05.13至1953.07.27 | 1953年分阶段反击，内含7月金城作战；讨论火力准备、纵深发展与停火时限。 |
 
-第二次战役的目录起点采用准备阶段口径，11月25日、27日分别是西线、东线反击发起日。日期差异、统计范围和地理参考见[抗美援朝资料说明](docs/抗美援朝资料说明.md)。本系列及长征系列尚未接入上述固定局部演习；冻伤、坑道双层控制、谈判及跨战役继承等仍为资料中的建模议题。
+第二次战役的目录起点采用准备阶段口径，11月25日、27日分别是西线、东线反击发起日。日期差异、统计范围和地理参考见[抗美援朝资料说明](docs/抗美援朝资料说明.md)。本系列及长征系列已提供来源派生的局部配置；冻伤、坑道双层控制、谈判及跨战役继承等完整战役机制仍未实现。
 
 ### 自定义想定
 
 启动页可通过问答创建想定，也可关联已有资料卡。独立想定没有预先考证的专属档案；需自行补充部队、初态、地理与目标，并核对模型生成内容。增加目录条目的方法见[史料格式](corpus/README.md)和[裁决参数说明](adjudication/README.md)。
 
-## 安装与启动
+## 源码开发
 
-当前桌面版：[v3.3.0](https://github.com/snow-wind-001/Gentactix-DSH/releases/tag/v3.3.0)。新版安装包包含战棋指挥、原生单位 Agent、决策回执和导入恢复；改进与打包验收见[版本说明](docs/releases/v3.3.0.md)。
-
-从 [Releases](https://github.com/snow-wind-001/Gentactix-DSH/releases) 下载 Linux x86_64 安装包。包内包含后端和 DSH runtime，无需另装 Python 或 Conda；运行推演仍需可用的模型服务。
-
-| 格式 | 使用方式 |
-| --- | --- |
-| Ubuntu `.deb` | 使用系统安装器安装，或执行 `sudo apt install ./GenTactix-DSH-3.3.0-amd64.deb`；安装后在应用菜单搜索 **GenTactix** |
-| `.AppImage` | 赋予执行权限后双击运行；无 FUSE 时可加 `APPIMAGE_EXTRACT_AND_RUN=1` 启动 |
-| `.tar.gz` | 解压后运行其中的 `gentactix-dsh` |
-
-在源码工作区中，也可为 AppImage 安装当前用户的菜单项和桌面图标：
-
-```bash
-python3 tools/install_linux.py release/GenTactix-DSH-3.3.0-x86_64.AppImage --project-root .
-```
-
-详细步骤、构建方法及配置迁移见[桌面使用说明](docs/桌面启动与配置.md)。当前提供 Linux 包，尚未验证 Windows 或 macOS 安装包。
-
-## 开始一次推演
-
-1. 打开菜单 **配置 → DSH · LLM配置**（`Ctrl+,`），填写接口与模型，保存并测试连接。vLLM 的模型 ID 应与服务端的 `served-model-name` 一致。
-2. 在启动页选择战役，或通过问答创建想定；选择开放推演或历史回放，确认回合时长、史料检索与裁决选项。抗日战争资料可选固定局部教学初态；初始化不调用模型。
-3. 进入工作台，点击地图军标或右上角 **单位指挥**，从菜单选择待命、移动等当前规则支持的行动；移动时点击地图选择目的地，无需输入坐标。确认命令只加入队列，点击 **下一轮推演** 才会执行。
-4. 在指挥面板选择“当前单位”或“全局”，输入自然语言并解析为草稿；核对目标和持续方式后确认。修改输入、范围或选点会使旧草稿失效；“咨询”只进行问答。
-5. 通过 **本单位决策／执行回执** 查看计划、实际位置、人员和补给变化及来源。可按需启用单位的 DSH 原生 Agent；未接管单位仍使用现有批量规划。历史回放只读，要改变决策需先建立独立开放分支。
-6. 从工作台导出 JSON，或点击启动页／工作台的 **导入战局**，预览后确认恢复。同 ID 战局或磁盘存档不会被覆盖。旧导出还需原会话快照；JSON 不包含 DSH 会话日志。
-
-持续移动每轮受机动预算约束，失能或退役会终止任务。切换控制方时，界面先列出超范围的旧命令和 Agent，确认后才处理。版本冲突可刷新后重试；网络响应丢失时保留原批次，避免重复推进。普通开放场景目前仅核验待命和移动，射击、补给等额外动作只在对应固定局部规则中提供。
-
-![3.3.0 安装包中的单位指挥面板，使用教学合成想定](docs/screenshots/commands.png)
-
-配置通过 Fernet 认证加密保存为项目目录中的 `.gentactix-llm.enc`，解密密钥单独存于用户配置目录。安装目录不可写时，桌面程序使用用户数据目录下的可写项目目录。公开仓库与安装包不含个人 API Key；同一用户同时取得密文与密钥后仍可解密。
-
-## 源码运行
-
-使用 Python 3.10+、Node.js 22 和图形桌面。在仓库根目录执行：
+Python 3.10+、Node.js 22。Docker构建使用校验固定的DSH rc5 wheels，避免误装不匹配的SDK/runtime，见[构建说明](docker/README.zh-CN.md#从源码构建)。桌面开发：
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt -r requirements-dsh.txt
+python3 docker/fetch_sdk.py --directory .cache/docker-sdk
+.venv/bin/pip install --find-links .cache/docker-sdk -r requirements.txt -r requirements-dsh.txt
 .venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8700
-```
-
-另开终端启动 Electron 开发界面：
-
-```bash
+# 另一个终端
 cd frontend
 npm ci
 npm run dev
 ```
 
-原有 Streamlit 界面保留于 `app.py`，可通过 `.venv/bin/streamlit run app.py` 启动；其功能与桌面版不完全相同。
-
-## 项目结构
+浏览器也可以直接使用源码后端的同源工作台。在项目根目录执行 `npm --prefix frontend run build`，然后打开现有后端地址下的 `/workbench/`。例如上方 IPv4 服务的入口为 `http://127.0.0.1:8700/workbench/`。若使用本机 IPv6，在启动命令中选用 `--host ::1`，打开 `http://[::1]:8700/workbench/`。请核对使用的存档库。详见[浏览器恢复说明](docs/user-guide-zh.md#u14-从-ipv6-连接提示恢复工作台)。
 
 | 目录 | 内容 |
 | --- | --- |
-| `frontend/` | Vue 界面、地图和 Electron 桌面入口 |
-| `backend/` | FastAPI 接口、会话管理与分析服务 |
-| `gentactix/` | 推演、状态守恒、时钟、地理、史料检索和裁决逻辑 |
-| `plugins/dsh-gentactix/` | DSH 原生领域工具、运行观测与控制插件 |
-| `corpus/`、`adjudication/` | 史料卡片与各战役裁决参数 |
-| `verify_*.py`、`tools/` | 回归检查、真实模型测试和打包安装工具 |
+| `frontend/` | Vue地图界面与Electron入口 |
+| `backend/`、`gentactix/` | API、状态、指挥、检索、规则及适配器 |
+| `plugins/`、`tools/afsim/` | DSH领域工具、AFSIM连接与执行 |
+| `corpus/`、`adjudication/`、`data/` | 史料、裁决参数和结构化档案 |
+| `docker/` | 构建、启动、菜单图标、部署指南与许可说明 |
+| `verify_*.py`、`tools/qa/`、`docs/` | 回归、真实链路验证和设计/验收记录 |
 
-## 验证与使用边界
+旧Streamlit入口 `app.py` 保留，功能与当前地图工作台不同。公开仓库与Release包含精简原生AFSIM运行包；个人配置、密钥、对局与书籍扫描不进入公开Git；SDK/runtime通过固定校验的发布资产取得。
 
-3.3.0 实现了[战棋指挥规划](docs/战棋指挥与DSH智能体开发规划.md)，并通过 TDD 修复草稿、重试、任务终止、无坐标待命、对照归属、导入和控制范围切换七项问题。源码回归 **36/36 组、322 个用例、0 跳过**；浏览器、Electron 及 **8 项真实 DSH 验收**通过，真实引擎保持 high 推理强度和 65,536 token 预算。详见[TDD 修复记录](docs/战棋指挥TDD修复与复测-2026-10-25.md)和[本版安装包验收](docs/releases/v3.3.0.md)。旧对局中没有保存的单位依据会标为缺失，不会从战报补造为真实智能体轨迹。
+## 验证与限制
+
+当前源码离线门禁：**233组、2630个unittest cases通过，0失败/跳过**；另有前端构建、Worker dry-run、铁原1.3.0 Native/DSH→AFSIM和48小时连续回合的隔离证据。离线门禁不等于完整历史会战或真实局域网长稳验收，发布边界见[智能体前后端上线审计](docs/智能体前后端上线审计-2026-11-18.md)和[版本交付记录](docs/releases/v3.7.6-beta.1.md)。
 
 ```bash
 .venv/bin/python verify_all.py
@@ -193,12 +244,12 @@ npm --prefix frontend run typecheck
 npm --prefix frontend run build
 ```
 
-完整测试范围见 [TESTING.md](TESTING.md)。[50步审计](docs/50步推演与输出审计-2026-10-22.md)保留真实运行中的失败和语义问题；[3.1.3 修复记录](docs/补给射界与战报一致性修复-2026-10-22.md)说明补给、射界与战报校验，并记录历史回放、4步真实续推及复盘复测。[3.1.4 修复记录](docs/空正文恢复修复-2026-10-22.md)说明正常结束但无正文时的一次自动恢复、取消与状态保留，以及139项回归和真实会话副本续推验证。这不代表所有战役与模型行为均已验证。
-
-开放推演允许偏离历史结果；历史回放用于史料讲解，不作为反事实验收。程序提供教学推演与解释辅助。模型生成的伤亡、士气和归因不是经过验证的战斗效能或因果结论；HP 也不等于人员数量。几何裁决默认关闭，不能替代弹道、地形遮蔽或后勤吞吐模型。地图射界为示意图层，离线底图为粗略轮廓，在线瓦片需要网络。DSH 使用方式及反事实边界见[架构说明](docs/因果分析与DSH插件架构.md)。
+完整会战的历史效能、跨阶段组合、48小时稳定性和Windows实机仍待验收；新增共享施工完整提交等未准入组合保持关闭。22单位局部流程与79单位规模测试不代表45场全部通过。地形、射界和兵力装备中仍有显式估计；人员、伤亡、HP、缴获与总减员不可混用。详见[测试说明](TESTING.md)、[总规划](docs/会战级多层编制与分合兵改造规划-2026-10-31.md)及[开发移交](docs/开发移交与阶段交付-2026-11-06.md)。
 
 ## 开发维护与致谢
 
 **开发维护：沈阳理工大学装备工程学院。** 研发团队：深度学习实验室。
 
-本项目基于 [pystrategylab/Gentactix](https://github.com/pystrategylab/Gentactix) 扩展，感谢原作者开源。保留上游版权声明，采用 [MIT 许可证](LICENSE)；完整署名见 [NOTICE.md](NOTICE.md)。
+基于 [pystrategylab/Gentactix](https://github.com/pystrategylab/Gentactix) 扩展，感谢原作者开源。保留上游版权，应用代码采用[MIT许可证](LICENSE)，见[署名与组件说明](NOTICE.md)。DSH来自[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)。AFSIM辅助开发参考[qingzhoupro/afsim-skill](https://github.com/qingzhoupro/afsim-skill)和[Yookio-Z/AFSIM_MCP](https://github.com/Yookio-Z/AFSIM_MCP)，保留各自许可证。
+
+AFSIM本体不适用应用MIT许可。完整镜像按发布方声明的分发授权提供，保留原包版权和限制标记；使用与转交须遵循相应授权。Docker访问请邮件申请。

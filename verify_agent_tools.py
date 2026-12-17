@@ -85,6 +85,17 @@ class AgentToolsTest(unittest.TestCase):
                        "retrieve_history", "evaluate_action", "禁止调用 harness 内置工具"):
             self.assertIn(needle, text)
 
+    def test_protocol_advertises_executor_matrix(self):
+        text = agent_tools.build_tool_protocol()
+        for name in agent_tools.JSON_TOOL_NAMES:
+            self.assertIn(name, text)
+        # A caller may narrow the advertised set for a constrained role while
+        # the executor remains unchanged.
+        narrowed = agent_tools.build_tool_protocol(allowed_tools=('get_observation', 'retrieve_history'))
+        self.assertIn('get_observation', narrowed)
+        self.assertIn('retrieve_history', narrowed)
+        self.assertNotIn('get_campaign_objectives', narrowed)
+
     # ---- get_observation ----
     def test_get_observation_whitelist_and_filter(self):
         view = agent_tools.exec_get_observation(_state(), {})
@@ -164,6 +175,19 @@ class AgentToolsTest(unittest.TestCase):
                                             {"tool": "bash", "args": {}})
         self.assertFalse(out["ok"])
         self.assertIn("bash", out["error"])
+
+    def test_extended_read_tools_return_visible_capability_errors_on_legacy_state(self):
+        session = {"war_state": _state(), "use_rag": False, "history": [],
+                   "time_step": "30分钟", "turn_count": 0,
+                   "execution_backend": "narrative"}
+        for tool in ("get_afsim_observation", "get_afsim_changes",
+                     "get_force_organization", "get_force_tasks"):
+            with self.subTest(tool=tool):
+                result = agent_tools.execute_tool_call(session, session["war_state"],
+                                                       {"tool": tool, "args": {}})
+                self.assertFalse(result["ok"])
+                self.assertIn("error", result)
+                self.assertEqual(result["tool"], tool)
 
     # ---- run_decision_turn 主循环 ----
     def test_happy_path_tools_then_submit(self):

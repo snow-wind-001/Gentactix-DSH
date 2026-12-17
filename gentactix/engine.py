@@ -154,7 +154,8 @@ def get_ai_response_with_retry(prompt, api_key, max_retries=MAX_API_RETRIES):
         #    未归一化时 'type' 读不到 ⇒ is_naval() 判不出海军 ⇒ 坐标红线形同虚设，
         #    舰艇可以大摇大摆停在陆地上而不被纠错循环拦截。
         normalize_state_units(result_json)
-        state_to_check = result_json.get("updated_state", result_json)
+        updated = result_json.get("updated_state")
+        state_to_check = updated if isinstance(updated, dict) else result_json
         errors = get_coordinate_errors(state_to_check)
 
         if not errors:

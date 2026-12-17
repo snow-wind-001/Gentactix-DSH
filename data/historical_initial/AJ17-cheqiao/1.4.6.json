@@ -1,0 +1,2502 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "AJ17-cheqiao",
+  "version": "1.4.6",
+  "battle": "抗日战争-车桥战役-1944.03.05至1944.03.06",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "新增核心攻坚、芦家滩打援、南侧警戒及预备队的全程参战框架；这不是完整当日名册，也不是已经验收的过程模型。",
+      "分别保留6日晨与7日撤离两种公开叙述，形成两个可选择计算窗口；至13日扩展战果另属后续窗口，不挤入核心战斗。",
+      "南侧18旅50／52团有异文：本版本沿用52团来源身份，同时明示地方文章作50团；不另造一个50团加入而重复计算。",
+      "守备规模存在日军约40、伪军500余／600余等记述；常驻量不是3月5日实到名册，逐单位人数继续null。",
+      "中方伤亡192（54阵亡、138负伤）与238（53阵亡、185负伤，另述松野觉牺牲）的公开口径并存；不得相加、取均值或作固定扣兵配额。",
+      "日军465是否含俘24、伪军483的地域统计范围存在异文；仅可选择并注明来源，不能再加俘虏凑总数。",
+      "全程参战不等于全体在01:50已进入据点；淮安援军、南侧出援、预备队必须保留集结、接近和入场条件。",
+      "未掌握全部配属、逐单位人数、可用武器库存和配准阵地；缺载事实保持null，计算估计另存。",
+      "本版新增输入参考约束：公开常驻规模与当日实到量分开；建模上下界和前沿参考区为审查假设，不是精确史实。启程与前沿入场分开，不预定交火或胜负。",
+      "本版将接敌参考与启程参考分开：曹甸、塔儿头方向采用5日下午出援的公开叙述。12:00—18:00为可启程的计算窗口，不是原始命令钟点；不强制接敌、撤退或伤亡结果。",
+      "1.4.0将1944年3月5日车桥据点初攻绑定到来源操作；打援、援军和3月13日扩展战果保持独立。",
+      "1.4.1登记2个上级节点的直属下级资料范围，按局部记载与完整范围待核标明。",
+      "1.4.2按所记日日期分组显示史料；保留同日顺序和原有日期精度。",
+      "1.4.3 把车桥余部撤离的6日晨和7日两说各关联对应阶段。两条记述并列，未核为两次独立撤离。"
+    ]
+  },
+  "sources": {
+    "CQ_HISTORY": {
+      "title": "车桥战役：揭开华中抗战战略反攻序幕",
+      "url": "https://www.dswxyjy.org.cn/n/2015/0722/c244523-27342895.html",
+      "publisher": "中共中央党史和文献研究院",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "CQ_REVIEW": {
+      "title": "车桥战役相关军事历史报道",
+      "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4842146.html",
+      "publisher": "解放军报／国防部",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "CQ_LOCAL2024": {
+      "title": "车桥战役80周年：一场惊心动魄的华中敌后战场反攻战",
+      "url": "https://zx.huaian.gov.cn/col/13970_116131/art/m/17224416/1722842897870d2DUA0R9.html",
+      "publisher": "淮安市政协文史网，转载方志淮安，2024-08-08",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开战史整理，未核作战日记；该文记南侧50团和7日撤离，保留与52团、6日晨等异文，不据此虚构所有精确阵地。"
+    },
+    "CQ_SUYU": {
+      "title": "民族记忆·抗战战役中的纪律（四）：车桥战役",
+      "url": "https://m.ccdi.gov.cn/content/a4/71/5154.html",
+      "publisher": "中央纪委网站，整理自粟裕《车桥战役简要经过》",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开回忆整理，非战时原始电令；作52团、7日撤离、53阵亡及185负伤，日军465另俘24，与其他报道口径不合并。"
+    },
+    "CQ_ARCHIVE": {
+      "title": "浴血奋战——档案里的中国抗战：第二十八集车桥战役",
+      "url": "https://www.saac.gov.cn/zt/2014-09/15/content_67054.htm",
+      "publisher": "国家档案局／中央档案馆",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "本次网页直开超时，搜索索引正文可读；未逐页核验原始电报和要图。支持发起、攻点打援及分批增援，不把扩展战果全部归为镇内损失。"
+    },
+    "CQ_BJWMB2025": {
+      "title": "车桥战役：打响华中反攻第一枪",
+      "url": "https://www.bjwmb.gov.cn/kz2025/jdzy/10103410.html",
+      "publisher": "首都精神文明网，来源军报记者，2025-07-22",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开报道，采用至6日晨结束的口径；来源可能与军报其他转载重合，不算独立的第二份原始证据。"
+    },
+    "CQ_1941_BRIGADE_REPORT": {
+      "title": "第三师第七旅反扫荡战斗详报（1941年表页）",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/SSID-11078955_1941%E5%B9%B4%E5%8F%8D%E6%8E%83%E8%95%A9%E6%88%B0%E9%AC%A5%E8%A9%B3%E5%A0%B1.pdf#page=11",
+      "publisher": "公开扫描件 SSID-11078955，维基共享资源收录",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "facsimile_review": "核读 PDF 第11页表头、明确纪年及参战部队栏，未核纸本及馆藏移交信息。",
+      "limitations": "此表是1941年特定时期的纪要，既不是全旅永久名册，也不是1944年车桥任务命令。"
+    },
+    "CQ_HUAIAN_CONTEXT": {
+      "title": "抗击日伪顽，血火斗争中图存，新四军在淮安这样发展壮大",
+      "url": "https://zx.huaian.gov.cn/col/13970_116131/art/m/17303904/1730700801850xHYSOlSR.html",
+      "publisher": "淮安政协文史网，2024年11月8日",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "地方文史综述，一师与三师的协作记述不是调隶命令，也未列第三师据此投入的团号。"
+    },
+    "CQ_SAAC_MAR08_TELEGRAM_SCAN": {
+      "title": "粟裕、叶飞 1944 年 3 月 8 日电（公开影像）",
+      "url": "https://www.saac.gov.cn/zt/2014-09/15/content_67054_2.htm",
+      "publisher": "国家档案局专题，中央档案馆提供影像",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "电文写的是新四军转移，不能用作车桥日军余部撤离日期，也不据页内其他事项推定逐部状态。",
+      "facsimile_review": "已逐页查读公开影像第1至4页，核对第2至3页相接句与第4页署日；未核纸本。"
+    },
+    "CQ_DIVISION_MARCH_REPORT_PRINTED": {
+      "title": "一师兼苏中军区司令部《车桥战役详报》（刊本）",
+      "url": "https://dsb.huaian.gov.cn/upload/2016-04/07bec956-c6a5-4f45-aeca-6c4e441def04.pdf#page=20",
+      "publisher": "淮安市委党史工作办公室网站公开刊本《车桥战役纪念文集》",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核的是公开汇编刊本所收同期报告，未核手稿。7日晚是数处合记，不作逐据点或同一批人员的独立撤离时刻。"
+    },
+    "CQ_SEVENTH_MARCH_REPORT_PRINTED": {
+      "title": "七团参谋处《车桥战斗详报》（刊本）",
+      "url": "https://dsb.huaian.gov.cn/upload/2016-04/07bec956-c6a5-4f45-aeca-6c4e441def04.pdf#page=33",
+      "publisher": "淮安市委党史工作办公室网站公开刊本《车桥战役纪念文集》",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "同期团级报告公开刊本；未核手稿，不将团级行动扩大为全战区或双方共用日期。"
+    },
+    "CQ_1976_LETTER_SUMMARY_PRINTED": {
+      "title": "《车桥战役简要经过》及粟裕1976年附函（刊本）",
+      "url": "https://dsb.huaian.gov.cn/upload/2016-04/07bec956-c6a5-4f45-aeca-6c4e441def04.pdf#page=8",
+      "publisher": "淮安市委党史工作办公室网站公开刊本《车桥战役纪念文集》",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "1976年9月8日是附信日期，不是整理稿成文日期。不能把后出转载与同一整理稿视作两份独立的同期见证。"
+    }
+  },
+  "phases": [
+    {
+      "id": "core_march5_6",
+      "label": "完整核心攻坚与打援（6日撤离口径）",
+      "date": {
+        "label": "1944-03-05至1944-03-06",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "CQ_LOCAL2024",
+            "locator": "战役经过与部署：攻坚、芦家滩打援、南侧警戒、预备队及后续出援"
+          }
+        ]
+      },
+      "scope": "车桥镇攻坚、西北芦家滩打援、南侧警戒及预备队；按来源分工运行，不将所有参战部队同时部署进镇内。至13日扩展战果另列。",
+      "evidence": [
+        {
+          "source_id": "CQ_LOCAL2024",
+          "locator": "战役经过与部署：攻坚、芦家滩打援、南侧警戒、预备队及后续出援"
+        }
+      ],
+      "execution_window": {
+        "start": "1944-03-05T01:50",
+        "end": "1944-03-06T06:20",
+        "kind": "model_scope_limit",
+        "note": "采用6日结束口径；06:20是30分钟步长下的晨间计算边界，不是核实的撤离钟点。不同口径不能混成一条精确命令链。",
+        "evidence": [
+          {
+            "source_id": "CQ_BJWMB2025",
+            "locator": "残敌撤离／战斗结束的日期叙述"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 33.49,
+          "lng": 119.27
+        },
+        "radius_km": 45,
+        "kind": "model_scope_limit",
+        "note": "为车桥、两淮出援方向及南侧警戒设置的计算地域；中心和半径是估计，不是实测战区或1944年道路。",
+        "evidence": [
+          {
+            "source_id": "CQ_LOCAL2024",
+            "locator": "战役经过与部署：攻坚、芦家滩打援、南侧警戒、预备队及后续出援"
+          }
+        ]
+      },
+      "process_requirements": [
+        {
+          "kind": "combined_operation",
+          "scope": "须绑定初攻、出援入场、工事攻坚、受降、撤离与多方向目标的连续过程；缺任一项不能宣称全役已就绪。",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "战役经过与部署：攻坚、芦家滩打援、南侧警戒、预备队及后续出援"
+            }
+          ]
+        }
+      ],
+      "input_constraints": {
+        "version": "historical-input-2",
+        "personnel": [
+          {
+            "unit_id": "ww2.jp.cheqiao_garrison",
+            "minimum": 40,
+            "maximum": 60,
+            "reported": "公开报道记常驻日军一个小队40余人；地方史叙述约40人，非精确当日点名册。",
+            "assumption": "40—60为本版本围绕约40人量级的人工建模筛选范围，并非史料给出的置信区间或核定编制。超界须补充来源并建立新输入版本，或进入合成演习；不能只写估计便增加到260人。",
+            "evidence": [
+              {
+                "source_id": "CQ_HISTORY",
+                "locator": "据点概况：日军一小队40余人；伪军500余人，与援军分别统计。"
+              },
+              {
+                "source_id": "CQ_LOCAL2024",
+                "locator": "战役背景：日军一个小队约40人，伪军600余人；不同口径分别保留。"
+              }
+            ]
+          }
+        ],
+        "entries": [
+          {
+            "id": "cq_huaian_1",
+            "unit_id": "ww2.jp.huaian_relief",
+            "label": "首批援军前沿接触",
+            "earliest": "1944-03-05T15:00",
+            "latest": "1944-03-05T15:15",
+            "region": {
+              "center": {
+                "lat": 33.51,
+                "lng": 119.29
+              },
+              "radius_km": 1.5
+            },
+            "assumption": "时段采用所列来源的前沿接触/到达记述，各异文不合并为逐分钟真值。中心33.51,119.29、半径1.5公里是车桥西北阻援方向的计算入口假设，尚非韩庄、周庄或芦家滩历史阵地坐标核验。battlefield_entry只覆盖前沿入场之后；departure须在此时间之前留足最低行军时间，后续是否到达由命令与AFSIM决定。",
+            "evidence": [
+              {
+                "source_id": "CQ_HISTORY",
+                "locator": "芦家滩打援：15:15首批240余人到周庄；地方史记15时许到阵地前。"
+              }
+            ],
+            "reference_kind": "contact"
+          },
+          {
+            "id": "cq_huaian_2",
+            "unit_id": "ww2.jp.huaian_relief",
+            "label": "第二批援军到达",
+            "earliest": "1944-03-05T16:00",
+            "latest": "1944-03-05T16:00",
+            "region": {
+              "center": {
+                "lat": 33.51,
+                "lng": 119.29
+              },
+              "radius_km": 1.5
+            },
+            "assumption": "时段采用所列来源的前沿接触/到达记述，各异文不合并为逐分钟真值。中心33.51,119.29、半径1.5公里是车桥西北阻援方向的计算入口假设，尚非韩庄、周庄或芦家滩历史阵地坐标核验。battlefield_entry只覆盖前沿入场之后；departure须在此时间之前留足最低行军时间，后续是否到达由命令与AFSIM决定。",
+            "evidence": [
+              {
+                "source_id": "CQ_LOCAL2024",
+                "locator": "芦家滩阻击战：16时再次增援；整点是本版离散化，不声称分钟精度。"
+              }
+            ],
+            "reference_kind": "contact"
+          },
+          {
+            "id": "cq_huaian_3",
+            "unit_id": "ww2.jp.huaian_relief",
+            "label": "第三批援军到达",
+            "earliest": "1944-03-05T17:30",
+            "latest": "1944-03-05T17:30",
+            "region": {
+              "center": {
+                "lat": 33.51,
+                "lng": 119.29
+              },
+              "radius_km": 1.5
+            },
+            "assumption": "时段采用所列来源的前沿接触/到达记述，各异文不合并为逐分钟真值。中心33.51,119.29、半径1.5公里是车桥西北阻援方向的计算入口假设，尚非韩庄、周庄或芦家滩历史阵地坐标核验。battlefield_entry只覆盖前沿入场之后；departure须在此时间之前留足最低行军时间，后续是否到达由命令与AFSIM决定。",
+            "evidence": [
+              {
+                "source_id": "CQ_LOCAL2024",
+                "locator": "芦家滩阻击战：17时30分再次增援。"
+              }
+            ],
+            "reference_kind": "contact"
+          },
+          {
+            "id": "cq_huaian_4",
+            "unit_id": "ww2.jp.huaian_relief",
+            "label": "次日第四批援军到达",
+            "earliest": "1944-03-06T02:00",
+            "latest": "1944-03-06T03:00",
+            "region": {
+              "center": {
+                "lat": 33.51,
+                "lng": 119.29
+              },
+              "radius_km": 1.5
+            },
+            "assumption": "时段采用所列来源的前沿接触/到达记述，各异文不合并为逐分钟真值。中心33.51,119.29、半径1.5公里是车桥西北阻援方向的计算入口假设，尚非韩庄、周庄或芦家滩历史阵地坐标核验。battlefield_entry只覆盖前沿入场之后；departure须在此时间之前留足最低行军时间，后续是否到达由命令与AFSIM决定。",
+            "evidence": [
+              {
+                "source_id": "CQ_LOCAL2024",
+                "locator": "6日凌晨2至3时约120人到达；与2015年报道第四批紧接第三批的叙述不同，本版单列采用该时段。"
+              }
+            ],
+            "reference_kind": "contact"
+          },
+          {
+            "id": "cq_caodian_departure",
+            "unit_id": "ww2.jp.caodian_relief",
+            "label": "曹甸、塔儿头方向下午出援",
+            "reference_kind": "departure",
+            "earliest": "1944-03-05T12:00",
+            "latest": "1944-03-05T18:00",
+            "region": null,
+            "assumption": "公开整理仅记5日下午向车桥增援，未给准确启程钟点。12:00—18:00是本版本对下午的宽时段建模约定，并非史料确证钟点；只约束可启程时间，不推定接敌位置、到达时间、必然出动或撤回。初始驻地仍须另列估计；开放推演由命令与AFSIM决定实际运动。",
+            "evidence": [
+              {
+                "source_id": "CQ_LOCAL2024",
+                "locator": "三、战役经过／3.大施河阻援作战：5日下午曹甸、塔儿头方向百余人增援，接触警戒分队后撤回。网页直开失败，本次检索索引可读；未核战时原始电令。"
+              }
+            ]
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "AJ17-CHEQIAO-garrison-departure-0306",
+          "kind": "withdrawal",
+          "date": {
+            "label": "1944-03-06 · 晨",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "ww2.jp.cheqiao_garrison"
+          ],
+          "places": [
+            {
+              "name": "车桥镇",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "CQ_HISTORY",
+                  "locator": "瓮中捉鳖战斗告捷一节，6日清晨据点余部离开段"
+                }
+              ]
+            }
+          ],
+          "description": "采用本阶段对应的记述，车桥余部于3月6日离开。",
+          "limitations": "两项公开记述指向同一类撤离，具体离开人员的番号和逐部时刻缺载。并列日期不累计为两次撤离。",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "瓮中捉鳖战斗告捷一节，6日清晨据点余部离开段"
+            }
+          ],
+          "date_variants": [
+            {
+              "label": "1944-03-07",
+              "precision": "day",
+              "scope": "另一公开记述对撤离日期的标记。原命令及日记未核。",
+              "evidence": [
+                {
+                  "source_id": "CQ_LOCAL2024",
+                  "locator": "正文末段所记车桥余部7日撤离"
+                },
+                {
+                  "source_id": "CQ_SUYU",
+                  "locator": "粟裕回顾整理稿，车桥余部7日撤离段"
+                }
+              ]
+            }
+          ],
+          "unit_scopes": {
+            "ww2.jp.cheqiao_garrison": {
+              "extent": "reference",
+              "scope": "与据点守备档关联用于史料检索。记述指余部，离开的逐部名单及与来援人员的关系未核。",
+              "evidence": [
+                {
+                  "source_id": "CQ_HISTORY",
+                  "locator": "瓮中捉鳖战斗告捷一节，6日清晨据点余部离开段"
+                }
+              ]
+            }
+          },
+          "replay_event_digest": "0e4c7a20e5daac1e9fe610cc07b0699a42e173a817274298933e1d879e630653"
+        }
+      ]
+    },
+    {
+      "id": "core_march5_7",
+      "label": "完整核心攻坚与打援（7日撤离口径）",
+      "date": {
+        "label": "1944-03-05至1944-03-07",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "CQ_LOCAL2024",
+            "locator": "战役经过与部署：攻坚、芦家滩打援、南侧警戒、预备队及后续出援"
+          }
+        ]
+      },
+      "scope": "车桥镇攻坚、西北芦家滩打援、南侧警戒及预备队；按来源分工运行，不将所有参战部队同时部署进镇内。至13日扩展战果另列。",
+      "evidence": [
+        {
+          "source_id": "CQ_LOCAL2024",
+          "locator": "战役经过与部署：攻坚、芦家滩打援、南侧警戒、预备队及后续出援"
+        }
+      ],
+      "execution_window": {
+        "start": "1944-03-05T01:50",
+        "end": "1944-03-07T06:20",
+        "kind": "model_scope_limit",
+        "note": "采用7日结束口径；06:20是30分钟步长下的晨间计算边界，不是核实的撤离钟点。不同口径不能混成一条精确命令链。",
+        "evidence": [
+          {
+            "source_id": "CQ_SUYU",
+            "locator": "残敌撤离／战斗结束的日期叙述"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 33.49,
+          "lng": 119.27
+        },
+        "radius_km": 45,
+        "kind": "model_scope_limit",
+        "note": "为车桥、两淮出援方向及南侧警戒设置的计算地域；中心和半径是估计，不是实测战区或1944年道路。",
+        "evidence": [
+          {
+            "source_id": "CQ_LOCAL2024",
+            "locator": "战役经过与部署：攻坚、芦家滩打援、南侧警戒、预备队及后续出援"
+          }
+        ]
+      },
+      "process_requirements": [
+        {
+          "kind": "combined_operation",
+          "scope": "须绑定初攻、出援入场、工事攻坚、受降、撤离与多方向目标的连续过程；缺任一项不能宣称全役已就绪。",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "战役经过与部署：攻坚、芦家滩打援、南侧警戒、预备队及后续出援"
+            }
+          ]
+        }
+      ],
+      "input_constraints": {
+        "version": "historical-input-2",
+        "personnel": [
+          {
+            "unit_id": "ww2.jp.cheqiao_garrison",
+            "minimum": 40,
+            "maximum": 60,
+            "reported": "公开报道记常驻日军一个小队40余人；地方史叙述约40人，非精确当日点名册。",
+            "assumption": "40—60为本版本围绕约40人量级的人工建模筛选范围，并非史料给出的置信区间或核定编制。超界须补充来源并建立新输入版本，或进入合成演习；不能只写估计便增加到260人。",
+            "evidence": [
+              {
+                "source_id": "CQ_HISTORY",
+                "locator": "据点概况：日军一小队40余人；伪军500余人，与援军分别统计。"
+              },
+              {
+                "source_id": "CQ_LOCAL2024",
+                "locator": "战役背景：日军一个小队约40人，伪军600余人；不同口径分别保留。"
+              }
+            ]
+          }
+        ],
+        "entries": [
+          {
+            "id": "cq_huaian_1",
+            "unit_id": "ww2.jp.huaian_relief",
+            "label": "首批援军前沿接触",
+            "earliest": "1944-03-05T15:00",
+            "latest": "1944-03-05T15:15",
+            "region": {
+              "center": {
+                "lat": 33.51,
+                "lng": 119.29
+              },
+              "radius_km": 1.5
+            },
+            "assumption": "时段采用所列来源的前沿接触/到达记述，各异文不合并为逐分钟真值。中心33.51,119.29、半径1.5公里是车桥西北阻援方向的计算入口假设，尚非韩庄、周庄或芦家滩历史阵地坐标核验。battlefield_entry只覆盖前沿入场之后；departure须在此时间之前留足最低行军时间，后续是否到达由命令与AFSIM决定。",
+            "evidence": [
+              {
+                "source_id": "CQ_HISTORY",
+                "locator": "芦家滩打援：15:15首批240余人到周庄；地方史记15时许到阵地前。"
+              }
+            ],
+            "reference_kind": "contact"
+          },
+          {
+            "id": "cq_huaian_2",
+            "unit_id": "ww2.jp.huaian_relief",
+            "label": "第二批援军到达",
+            "earliest": "1944-03-05T16:00",
+            "latest": "1944-03-05T16:00",
+            "region": {
+              "center": {
+                "lat": 33.51,
+                "lng": 119.29
+              },
+              "radius_km": 1.5
+            },
+            "assumption": "时段采用所列来源的前沿接触/到达记述，各异文不合并为逐分钟真值。中心33.51,119.29、半径1.5公里是车桥西北阻援方向的计算入口假设，尚非韩庄、周庄或芦家滩历史阵地坐标核验。battlefield_entry只覆盖前沿入场之后；departure须在此时间之前留足最低行军时间，后续是否到达由命令与AFSIM决定。",
+            "evidence": [
+              {
+                "source_id": "CQ_LOCAL2024",
+                "locator": "芦家滩阻击战：16时再次增援；整点是本版离散化，不声称分钟精度。"
+              }
+            ],
+            "reference_kind": "contact"
+          },
+          {
+            "id": "cq_huaian_3",
+            "unit_id": "ww2.jp.huaian_relief",
+            "label": "第三批援军到达",
+            "earliest": "1944-03-05T17:30",
+            "latest": "1944-03-05T17:30",
+            "region": {
+              "center": {
+                "lat": 33.51,
+                "lng": 119.29
+              },
+              "radius_km": 1.5
+            },
+            "assumption": "时段采用所列来源的前沿接触/到达记述，各异文不合并为逐分钟真值。中心33.51,119.29、半径1.5公里是车桥西北阻援方向的计算入口假设，尚非韩庄、周庄或芦家滩历史阵地坐标核验。battlefield_entry只覆盖前沿入场之后；departure须在此时间之前留足最低行军时间，后续是否到达由命令与AFSIM决定。",
+            "evidence": [
+              {
+                "source_id": "CQ_LOCAL2024",
+                "locator": "芦家滩阻击战：17时30分再次增援。"
+              }
+            ],
+            "reference_kind": "contact"
+          },
+          {
+            "id": "cq_huaian_4",
+            "unit_id": "ww2.jp.huaian_relief",
+            "label": "次日第四批援军到达",
+            "earliest": "1944-03-06T02:00",
+            "latest": "1944-03-06T03:00",
+            "region": {
+              "center": {
+                "lat": 33.51,
+                "lng": 119.29
+              },
+              "radius_km": 1.5
+            },
+            "assumption": "时段采用所列来源的前沿接触/到达记述，各异文不合并为逐分钟真值。中心33.51,119.29、半径1.5公里是车桥西北阻援方向的计算入口假设，尚非韩庄、周庄或芦家滩历史阵地坐标核验。battlefield_entry只覆盖前沿入场之后；departure须在此时间之前留足最低行军时间，后续是否到达由命令与AFSIM决定。",
+            "evidence": [
+              {
+                "source_id": "CQ_LOCAL2024",
+                "locator": "6日凌晨2至3时约120人到达；与2015年报道第四批紧接第三批的叙述不同，本版单列采用该时段。"
+              }
+            ],
+            "reference_kind": "contact"
+          },
+          {
+            "id": "cq_caodian_departure",
+            "unit_id": "ww2.jp.caodian_relief",
+            "label": "曹甸、塔儿头方向下午出援",
+            "reference_kind": "departure",
+            "earliest": "1944-03-05T12:00",
+            "latest": "1944-03-05T18:00",
+            "region": null,
+            "assumption": "公开整理仅记5日下午向车桥增援，未给准确启程钟点。12:00—18:00是本版本对下午的宽时段建模约定，并非史料确证钟点；只约束可启程时间，不推定接敌位置、到达时间、必然出动或撤回。初始驻地仍须另列估计；开放推演由命令与AFSIM决定实际运动。",
+            "evidence": [
+              {
+                "source_id": "CQ_LOCAL2024",
+                "locator": "三、战役经过／3.大施河阻援作战：5日下午曹甸、塔儿头方向百余人增援，接触警戒分队后撤回。网页直开失败，本次检索索引可读；未核战时原始电令。"
+              }
+            ]
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "AJ17-CHEQIAO-garrison-departure-0307",
+          "kind": "withdrawal",
+          "date": {
+            "label": "1944-03-07",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "ww2.jp.cheqiao_garrison"
+          ],
+          "places": [
+            {
+              "name": "车桥镇",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "CQ_LOCAL2024",
+                  "locator": "正文末段所记车桥余部7日撤离"
+                },
+                {
+                  "source_id": "CQ_SUYU",
+                  "locator": "粟裕回顾整理稿，车桥余部7日撤离段"
+                }
+              ]
+            }
+          ],
+          "description": "采用本阶段对应的记述，车桥余部于3月7日离开。",
+          "limitations": "两项公开记述指向同一类撤离，具体离开人员的番号和逐部时刻缺载。并列日期不累计为两次撤离。",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "正文末段所记车桥余部7日撤离"
+            },
+            {
+              "source_id": "CQ_SUYU",
+              "locator": "粟裕回顾整理稿，车桥余部7日撤离段"
+            }
+          ],
+          "date_variants": [
+            {
+              "label": "1944-03-06 · 晨",
+              "precision": "period",
+              "scope": "另一公开记述对撤离日期的标记。原命令及日记未核。",
+              "evidence": [
+                {
+                  "source_id": "CQ_HISTORY",
+                  "locator": "瓮中捉鳖战斗告捷一节，6日清晨据点余部离开段"
+                }
+              ]
+            }
+          ],
+          "unit_scopes": {
+            "ww2.jp.cheqiao_garrison": {
+              "extent": "reference",
+              "scope": "与据点守备档关联用于史料检索。记述指余部，离开的逐部名单及与来援人员的关系未核。",
+              "evidence": [
+                {
+                  "source_id": "CQ_LOCAL2024",
+                  "locator": "正文末段所记车桥余部7日撤离"
+                },
+                {
+                  "source_id": "CQ_SUYU",
+                  "locator": "粟裕回顾整理稿，车桥余部7日撤离段"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "label": "全战役参战参考（非同日部署）",
+      "date": {
+        "label": "1944.03.05至1944.03.06",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "CQ_HISTORY",
+            "locator": "主攻7团与师炮兵大队；西北打援和南侧警戒分工另列"
+          }
+        ]
+      },
+      "scope": "保留累计参战身份；不宣称所有单位在战役开端同时到场。",
+      "evidence": [
+        {
+          "source_id": "CQ_HISTORY",
+          "locator": "主攻7团与师炮兵大队；西北打援和南侧警戒分工另列"
+        }
+      ]
+    },
+    {
+      "id": "cheqiao_mar5",
+      "label": "3月5日车桥据点初攻",
+      "date": {
+        "label": "1944-03-05",
+        "precision": "day",
+        "evidence": [
+          {
+            "source_id": "CQ_HISTORY",
+            "locator": "主攻7团与师炮兵大队；西北打援和南侧警戒分工另列"
+          }
+        ]
+      },
+      "scope": "仅车桥镇初攻地面及炮兵；援敌尚未在镇内，不把全65师团或南侧52团提前灌入。",
+      "evidence": [
+        {
+          "source_id": "CQ_HISTORY",
+          "locator": "主攻7团与师炮兵大队；西北打援和南侧警戒分工另列"
+        }
+      ],
+      "execution_window": {
+        "start": "1944-03-05T02:00",
+        "end": "1944-03-05T06:00",
+        "kind": "model_scope_limit",
+        "note": "本日局部计算假设窗口，钟点不作史实命令；超窗须另核后续部队与兵种，不能自动继承为全会战。",
+        "evidence": [
+          {
+            "source_id": "CQ_HISTORY",
+            "locator": "主攻7团与师炮兵大队；西北打援和南侧警戒分工另列"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 33.46667,
+          "lng": 119.4
+        },
+        "radius_km": 12,
+        "kind": "model_scope_limit",
+        "note": "地名附近的计算区域假设，以现代参考点或文字地域为中心；不是已测绘的历史阵地、战线或射界。",
+        "evidence": [
+          {
+            "source_id": "CQ_HISTORY",
+            "locator": "主攻7团与师炮兵大队；西北打援和南侧警戒分工另列"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "AJ17-CHEQIAO-opening-assault-0305",
+          "kind": "combat",
+          "date": {
+            "label": "1944-03-05 01时50分至06时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "ww2.cn.new4_regiment7",
+            "ww2.cn.new4_artillery_battalion",
+            "ww2.jp.cheqiao_garrison",
+            "ww2.puppet.cheqiao_garrison"
+          ],
+          "unit_scopes": {
+            "ww2.cn.new4_regiment7": {
+              "extent": "elements",
+              "scope": "来源确认第7团承担车桥据点主攻；未核本窗口现员、装备和街区阵位。",
+              "evidence": [
+                {
+                  "source_id": "CQ_HISTORY",
+                  "locator": "主攻7团与师炮兵大队；西北打援和南侧警戒分工另列"
+                }
+              ]
+            },
+            "ww2.cn.new4_artillery_battalion": {
+              "extent": "elements",
+              "scope": "来源确认第1师炮兵大队提供支援；不推定炮种、炮数、弹药或逐时射击量。",
+              "evidence": [
+                {
+                  "source_id": "CQ_HISTORY",
+                  "locator": "主攻7团与师炮兵大队；西北打援和南侧警戒分工另列"
+                }
+              ]
+            },
+            "ww2.jp.cheqiao_garrison": {
+              "extent": "elements",
+              "scope": "仅登记车桥日军守备部；番号未核，保持未知事实。",
+              "evidence": [
+                {
+                  "source_id": "CQ_HISTORY",
+                  "locator": "主攻7团与师炮兵大队；西北打援和南侧警戒分工另列"
+                }
+              ]
+            },
+            "ww2.puppet.cheqiao_garrison": {
+              "extent": "elements",
+              "scope": "仅登记车桥伪军守备部；与日军守备分开记账。",
+              "evidence": [
+                {
+                  "source_id": "CQ_HISTORY",
+                  "locator": "主攻7团与师炮兵大队；西北打援和南侧警戒分工另列"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "江苏淮安车桥据点",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "CQ_HISTORY",
+                  "locator": "主攻7团与师炮兵大队；西北打援和南侧警戒分工另列"
+                }
+              ]
+            }
+          ],
+          "description": "新四军第7团在炮兵支援下于3月5日凌晨对车桥据点实施主攻，日军与伪军守备分别记录；西北打援、南侧警戒和后续援军保持独立。",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "主攻7团与师炮兵大队；西北打援和南侧警戒分工另列"
+            }
+          ],
+          "limitations": "仅绑定3月5日车桥据点初攻窗口；未纳入芦家滩打援、地方警戒、淮安方向援军、3月6日晨撤逃、3月13日扩展战果、现员装备或战损。"
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ww2.cn.new4_division1",
+      "name": "新四军第1师指挥部",
+      "team": "red",
+      "role": "command",
+      "echelon": "师",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "CQ_HISTORY",
+          "locator": "粟裕、叶飞组织战役；叶飞前线指挥"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "粟裕、叶飞组织战役；叶飞前线指挥"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "粟裕、叶飞组织战役；叶飞前线指挥"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      },
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "本名单包括师内单位、地方部队参战部分和临时序列。相关单位的常设隶属层级、完整直属名册与实到范围分别待核。",
+        "evidence": [
+          {
+            "source_id": "CQ_HISTORY",
+            "locator": "粟裕、叶飞组织战役；叶飞前线指挥"
+          },
+          {
+            "source_id": "CQ_HISTORY",
+            "locator": "第7团担负主攻"
+          },
+          {
+            "source_id": "CQ_HISTORY",
+            "locator": "师炮兵大队支援主攻"
+          },
+          {
+            "source_id": "CQ_LOCAL2024",
+            "locator": "战役部署：与1团、泰州独立团参战营组成西北打援纵队"
+          },
+          {
+            "source_id": "CQ_LOCAL2024",
+            "locator": "战役部署与芦家滩：参战一个营，地方文称临时第4营，不等同全团到场"
+          },
+          {
+            "source_id": "CQ_LOCAL2024",
+            "locator": "第三纵队：独立团各一个营，官田、大施河方向"
+          },
+          {
+            "source_id": "CQ_LOCAL2024",
+            "locator": "总预备队：赵杨庄待命"
+          },
+          {
+            "source_id": "CQ_LOCAL2024",
+            "locator": "总预备队：两个营，作为已识别参战部分登记，不等同全团实到"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.new4_regiment7",
+      "name": "新四军第1师第3旅第7团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.new4_division1",
+      "evidence": [
+        {
+          "source_id": "CQ_HISTORY",
+          "locator": "第7团担负主攻"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "第7团担负主攻"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "第7团担负主攻"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.new4_artillery_battalion",
+      "name": "新四军第1师炮兵大队",
+      "team": "red",
+      "role": "support",
+      "echelon": "大队",
+      "parent_id": "ww2.cn.new4_division1",
+      "evidence": [
+        {
+          "source_id": "CQ_HISTORY",
+          "locator": "师炮兵大队支援主攻"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "师炮兵大队支援主攻"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "师炮兵大队支援主攻"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.cheqiao_garrison",
+      "name": "日军车桥守备队（下级番号未核）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "守备队",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "CQ_HISTORY",
+          "locator": "车桥据点日军守备；未给可核中队番号"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "车桥据点日军守备；未给可核中队番号"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "车桥据点日军守备；未给可核中队番号"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.puppet.cheqiao_garrison",
+      "name": "车桥伪军守备队（番号未核）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "守备队",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "CQ_HISTORY",
+          "locator": "车桥日伪守备部队，缺逐单位名册"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "车桥日伪守备部队，缺逐单位名册"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "车桥日伪守备部队，缺逐单位名册"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.regiment52",
+      "name": "新四军第18旅第52团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "CQ_HISTORY",
+          "locator": "崔河一带南侧警戒，不是车桥镇主攻"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "崔河一带南侧警戒，不是车桥镇主攻"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "崔河一带南侧警戒，不是车桥镇主攻"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_SUYU",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_SUYU",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.new4_regiment1",
+      "name": "新四军第1旅第1团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "CQ_HISTORY",
+          "locator": "西北芦家滩阻援，与主攻分工不同"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "西北芦家滩阻援，与主攻分工不同"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "西北芦家滩阻援，与主攻分工不同"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.huaian_relief",
+      "name": "日军淮安方向援军（下级番号未核）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "援军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "CQ_HISTORY",
+          "locator": "后续增援与打援阶段，不能等同初攻镇内守军"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "后续增援与打援阶段，不能等同初攻镇内守军"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "CQ_HISTORY",
+              "locator": "后续增援与打援阶段，不能等同初攻镇内守军"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "参战身份和任务分工；属于全程参战参考，不证明全体在发起时已进入镇内"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.subdistrict3.special",
+      "name": "新四军第3分区特务营",
+      "team": "red",
+      "role": "formation",
+      "echelon": "参战分队",
+      "parent_id": "ww2.cn.new4_division1",
+      "evidence": [
+        {
+          "source_id": "CQ_LOCAL2024",
+          "locator": "战役部署：与1团、泰州独立团参战营组成西北打援纵队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "战役部署：与1团、泰州独立团参战营组成西北打援纵队"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "战役部署：与1团、泰州独立团参战营组成西北打援纵队"
+            }
+          ]
+        },
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "战役部署：与1团、泰州独立团参战营组成西北打援纵队"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "战役部署：与1团、泰州独立团参战营组成西北打援纵队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.taizhou_independent.part",
+      "name": "泰州独立团参战营（临时第4营）",
+      "team": "red",
+      "role": "formation",
+      "echelon": "参战分队",
+      "parent_id": "ww2.cn.new4_division1",
+      "evidence": [
+        {
+          "source_id": "CQ_LOCAL2024",
+          "locator": "战役部署与芦家滩：参战一个营，地方文称临时第4营，不等同全团到场"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "战役部署与芦家滩：参战一个营，地方文称临时第4营，不等同全团到场"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "战役部署与芦家滩：参战一个营，地方文称临时第4营，不等同全团到场"
+            }
+          ]
+        },
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "战役部署与芦家滩：参战一个营，地方文称临时第4营，不等同全团到场"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "战役部署与芦家滩：参战一个营，地方文称临时第4营，不等同全团到场"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.jiangdu_independent.part",
+      "name": "江都独立团参战营",
+      "team": "red",
+      "role": "formation",
+      "echelon": "参战分队",
+      "parent_id": "ww2.cn.new4_division1",
+      "evidence": [
+        {
+          "source_id": "CQ_LOCAL2024",
+          "locator": "第三纵队：独立团各一个营，官田、大施河方向"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "第三纵队：独立团各一个营，官田、大施河方向"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "第三纵队：独立团各一个营，官田、大施河方向"
+            }
+          ]
+        },
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "第三纵队：独立团各一个营，官田、大施河方向"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "第三纵队：独立团各一个营，官田、大施河方向"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.gaoyou_independent.part",
+      "name": "高邮独立团参战营",
+      "team": "red",
+      "role": "formation",
+      "echelon": "参战分队",
+      "parent_id": "ww2.cn.new4_division1",
+      "evidence": [
+        {
+          "source_id": "CQ_LOCAL2024",
+          "locator": "第三纵队：独立团各一个营，官田、大施河方向"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "第三纵队：独立团各一个营，官田、大施河方向"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "第三纵队：独立团各一个营，官田、大施河方向"
+            }
+          ]
+        },
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "第三纵队：独立团各一个营，官田、大施河方向"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "第三纵队：独立团各一个营，官田、大施河方向"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.teaching_regiment.battalion1",
+      "name": "第1师教导团第1营",
+      "team": "red",
+      "role": "formation",
+      "echelon": "参战分队",
+      "parent_id": "ww2.cn.new4_division1",
+      "evidence": [
+        {
+          "source_id": "CQ_LOCAL2024",
+          "locator": "总预备队：赵杨庄待命"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "总预备队：赵杨庄待命"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "总预备队：赵杨庄待命"
+            }
+          ]
+        },
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "总预备队：赵杨庄待命"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "总预备队：赵杨庄待命"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.subdistrict4.special.part",
+      "name": "第4分区特务团参战两营",
+      "team": "red",
+      "role": "formation",
+      "echelon": "参战分队",
+      "parent_id": "ww2.cn.new4_division1",
+      "evidence": [
+        {
+          "source_id": "CQ_LOCAL2024",
+          "locator": "总预备队：两个营，作为已识别参战部分登记，不等同全团实到"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "总预备队：两个营，作为已识别参战部分登记，不等同全团实到"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "总预备队：两个营，作为已识别参战部分登记，不等同全团实到"
+            }
+          ]
+        },
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "总预备队：两个营，作为已识别参战部分登记，不等同全团实到"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "总预备队：两个营，作为已识别参战部分登记，不等同全团实到"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.new4_division3",
+      "name": "新四军第3师北侧策应指挥机构",
+      "team": "red",
+      "role": "command",
+      "echelon": "指挥机构",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "CQ_LOCAL2024",
+          "locator": "北侧安全由第3师友邻部队保障；不与第1师指挥机构合并计兵"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "北侧安全由第3师友邻部队保障；不与第1师指挥机构合并计兵"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "北侧安全由第3师友邻部队保障；不与第1师指挥机构合并计兵"
+            }
+          ]
+        },
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "北侧安全由第3师友邻部队保障；不与第1师指挥机构合并计兵"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "北侧安全由第3师友邻部队保障；不与第1师指挥机构合并计兵"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "本档只登记北侧策应关系，已知参战部分与第3师完整下级番号分别核对。",
+        "evidence": [
+          {
+            "source_id": "CQ_LOCAL2024",
+            "locator": "北侧安全由第3师友邻部队保障；不与第1师指挥机构合并计兵"
+          },
+          {
+            "source_id": "CQ_LOCAL2024",
+            "locator": "友邻第7旅两团在顺和集、仇桥、凤谷桥；另有骑兵佯动记述，不能据此虚构全部下级番号和人数"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.new4_division3.northern_cover",
+      "name": "第3师北侧策应部队（下级番号未核齐）",
+      "team": "red",
+      "role": "formation",
+      "echelon": "参战分队",
+      "parent_id": "ww2.cn.new4_division3",
+      "evidence": [
+        {
+          "source_id": "CQ_LOCAL2024",
+          "locator": "友邻第7旅两团在顺和集、仇桥、凤谷桥；另有骑兵佯动记述，不能据此虚构全部下级番号和人数"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "友邻第7旅两团在顺和集、仇桥、凤谷桥；另有骑兵佯动记述，不能据此虚构全部下级番号和人数"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "友邻第7旅两团在顺和集、仇桥、凤谷桥；另有骑兵佯动记述，不能据此虚构全部下级番号和人数"
+            }
+          ]
+        },
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "友邻第7旅两团在顺和集、仇桥、凤谷桥；另有骑兵佯动记述，不能据此虚构全部下级番号和人数"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "友邻第7旅两团在顺和集、仇桥、凤谷桥；另有骑兵佯动记述，不能据此虚构全部下级番号和人数"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.caodian_relief",
+      "name": "曹甸、塔儿头方向出援部（下级番号未核）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "参战分队",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "CQ_LOCAL2024",
+          "locator": "大施河阻援：5日下午百余人出援，接触后退回；不是淮安同一批援军"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "core_march5_6",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "大施河阻援：5日下午百余人出援，接触后退回；不是淮安同一批援军"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "大施河阻援：5日下午百余人出援，接触后退回；不是淮安同一批援军"
+            }
+          ]
+        },
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "大施河阻援：5日下午百余人出援，接触后退回；不是淮安同一批援军"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "大施河阻援：5日下午百余人出援，接触后退回；不是淮安同一批援军"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.baoying_reference",
+      "name": "宝应守备参考（未出援）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "参战分队",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "CQ_LOCAL2024",
+          "locator": "宝应之敌未出援，不生成在场进攻队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "core_march5_6",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "宝应之敌未出援，不生成在场进攻队"
+            }
+          ]
+        },
+        {
+          "phase_id": "core_march5_7",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "宝应之敌未出援，不生成在场进攻队"
+            }
+          ]
+        },
+        {
+          "phase_id": "reference",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "宝应之敌未出援，不生成在场进攻队"
+            }
+          ]
+        },
+        {
+          "phase_id": "cheqiao_mar5",
+          "status": "outside_scope",
+          "evidence": [
+            {
+              "source_id": "CQ_LOCAL2024",
+              "locator": "宝应之敌未出援，不生成在场进攻队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺逐单位阶段实到名册、分类可用量或配准阵地；不得从全役或上级总数反推。"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "cheqiao-saac-march8-telegram-catalog",
+      "date": "1944-03-08",
+      "description": "专题第3件题录为粟裕、叶飞3月8日报告车桥经过的电报。本条以题录日期登记，未以题录推定报告所述各节点时刻。",
+      "evidence": [
+        {
+          "source_id": "CQ_ARCHIVE",
+          "locator": "专题第3件题录，1944年3月8日电报题名及报告关系"
+        }
+      ]
+    },
+    {
+      "id": "cheqiao-saac-overview-scope",
+      "date": null,
+      "description": "国家档案局专题导言先述3月5日至6日晨车桥核心过程，再把其后收复周边据点记到13日。两个范围分列，沿用档案原有核心时间口径。",
+      "evidence": [
+        {
+          "source_id": "CQ_ARCHIVE",
+          "locator": "专题导言，首段所列3月5日、6日及13日"
+        }
+      ]
+    },
+    {
+      "id": "cq-third-division-seventh-brigade-1941-table",
+      "date": null,
+      "description": "表头为第三师第七旅，记1941年7月20日至8月20日，表内可读第19团、第20团、第21团的部分分队。仅表明这些番号见于1941年的文件，不能据此从中选两个团作为1944年车桥参战名单。表页未见独立成文日。",
+      "evidence": [
+        {
+          "source_id": "CQ_1941_BRIGADE_REPORT",
+          "locator": "PDF第11页，第一表题头及参战部队栏"
+        }
+      ]
+    },
+    {
+      "id": "cq-third-division-1944-coordination",
+      "date": "2024-11-08",
+      "description": "地方文史将第一师编组与向第三师联系策应分别叙述。可用来确认记述中的友邻协作，不说明第三师各团的番号、到齐时间或转隶。",
+      "evidence": [
+        {
+          "source_id": "CQ_HUAIAN_CONTEXT",
+          "locator": "新四军在淮安的战斗历程，叙述3月5—6日车桥战役的一段"
+        }
+      ]
+    },
+    {
+      "id": "cq-local-1944-two-unnamed-regiments",
+      "date": "2024-08-08",
+      "description": "周年回顾把第三师第七旅的两个未具名团列作友邻，同时在另一段提到第三师骑兵部队。文中没有明确两项是否是同一编组，也没有给出两个团的番号，不把骑兵记述当作第七旅直属名册。",
+      "evidence": [
+        {
+          "source_id": "CQ_LOCAL2024",
+          "locator": "第二节第2小节末尾的友邻第七旅两个团，及第三节第2小节末尾的骑兵记述"
+        }
+      ]
+    },
+    {
+      "id": "cq-mar08-telegram-facsimile",
+      "date": "1944-03-08",
+      "description": "中央档案馆公开的四页电报在末页署八日。第2页末与第3页首接写新四军于6日拂晓前完成转移。报告里的我方转移与后出综述所说车桥日军撤离并非同一主体。馆方专题导语和附件电文也不是同一层级的材料。",
+      "evidence": [
+        {
+          "source_id": "CQ_SAAC_MAR08_TELEGRAM_SCAN",
+          "locator": "第2页末与第3页首为转移句，第4页为署日；专题首页可逐页查阅"
+        }
+      ]
+    },
+    {
+      "id": "cq-march-division-report-withdrawal",
+      "date": null,
+      "description": "汇编将该报告列为1944年3月。PDF第20页先记新四军于6日拂晓前撤出车桥土圩，另在扩张战果一节把车桥、曹甸、泾口等多个地点的日伪军撤退合记在7日晚。两段的行动主体和统计范围不同，不能把合记时间视为车桥每一支余部的独立退出时刻。",
+      "evidence": [
+        {
+          "source_id": "CQ_DIVISION_MARCH_REPORT_PRINTED",
+          "locator": "PDF第13页报头与第20页；第20页分列车桥攻击战、战役转移及扩张战果"
+        }
+      ]
+    },
+    {
+      "id": "cq-march-seventh-staff-report",
+      "date": null,
+      "description": "七团参谋处报告的收束段记本方6日拂晓前退出土圩，对读的是团级记录。此段没有把同一时间写作日军余部从车桥撤出的时刻。",
+      "evidence": [
+        {
+          "source_id": "CQ_SEVENTH_MARCH_REPORT_PRINTED",
+          "locator": "PDF第25页署编写单位与月份，第33页攻击战收束段"
+        }
+      ]
+    },
+    {
+      "id": "cq-1976-letter-summary-provenance",
+      "date": "1976-09-08",
+      "description": "文集在简要经过中记车桥残余日军7日撤离，另刊粟裕1976年9月8日附函，说明随函提供的是有关单位整理的材料。这个日期属于附函，不能替代正文事项日期，也不据“粟裕转寄”把整理稿当作其1944年电报或个人独立追记。",
+      "evidence": [
+        {
+          "source_id": "CQ_1976_LETTER_SUMMARY_PRINTED",
+          "locator": "PDF第8页简要经过及附函正文，第9页首粟裕署名与日期"
+        }
+      ]
+    }
+  ],
+  "archive_reference_documents": {
+    "reference": {
+      "cheqiao-saac-march8-telegram-catalog": "3月8日是报告题录日期，不是3月5至6日核心交战的结束日。",
+      "cheqiao-saac-overview-scope": "专题把13日列入扩大结果的范围，不能用来延长3月5至6日的局部回溯。"
+    }
+  },
+  "archive_document_reported_dates": {
+    "cheqiao-saac-overview-scope": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1944-03-05",
+          "1944-03-06"
+        ],
+        "scope": "核心过程，导言末点记6日晨。",
+        "evidence": [
+          {
+            "source_id": "CQ_ARCHIVE",
+            "locator": "专题导言，首段所列3月5日、6日及13日"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1944-03-13",
+          "1944-03-13"
+        ],
+        "scope": "专题记述后续收复据点的截止日。",
+        "evidence": [
+          {
+            "source_id": "CQ_ARCHIVE",
+            "locator": "专题导言，首段所列3月5日、6日及13日"
+          }
+        ]
+      }
+    ],
+    "cq-third-division-seventh-brigade-1941-table": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1941-07-20",
+          "1941-08-20"
+        ],
+        "scope": "早期表头所载时期，不是1944年车桥战役的名册日期。",
+        "evidence": [
+          {
+            "source_id": "CQ_1941_BRIGADE_REPORT",
+            "locator": "PDF第11页，第一表题头及参战部队栏"
+          }
+        ]
+      }
+    ],
+    "cq-third-division-1944-coordination": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1944-03-05",
+          "1944-03-06"
+        ],
+        "scope": "本篇车桥战役叙述给出的日期范围，不是各友邻分队的到场时刻。",
+        "evidence": [
+          {
+            "source_id": "CQ_HUAIAN_CONTEXT",
+            "locator": "新四军在淮安的战斗历程，叙述3月5—6日车桥战役的一段"
+          }
+        ]
+      }
+    ],
+    "cq-local-1944-two-unnamed-regiments": [
+      {
+        "kind": "reported",
+        "bounds": null,
+        "scope": "说明车桥期间的组织称谓差别。未单独给出这两个团的到齐日期或骑兵行政隶属。",
+        "evidence": [
+          {
+            "source_id": "CQ_LOCAL2024",
+            "locator": "第二节第2小节末尾的友邻第七旅两个团，及第三节第2小节末尾的骑兵记述"
+          }
+        ]
+      }
+    ],
+    "cq-mar08-telegram-facsimile": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1944-03-06",
+          "1944-03-06"
+        ],
+        "scope": "新四军转移，记到拂晓前，不是车桥日军撤出日期或精确钟点。",
+        "evidence": [
+          {
+            "source_id": "CQ_SAAC_MAR08_TELEGRAM_SCAN",
+            "locator": "公开影像第2页末至第3页首，鱼晨与安全转移相接"
+          }
+        ]
+      }
+    ],
+    "cq-march-division-report-withdrawal": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1944-03-06",
+          "1944-03-06"
+        ],
+        "scope": "新四军撤出车桥土圩，拂晓前为时段。",
+        "evidence": [
+          {
+            "source_id": "CQ_DIVISION_MARCH_REPORT_PRINTED",
+            "locator": "PDF第20页车桥攻击战末段"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1944-03-07",
+          "1944-03-07"
+        ],
+        "scope": "多个据点日伪军撤退合记为7日晚，不能逐一归给车桥的特定人员或据点。",
+        "evidence": [
+          {
+            "source_id": "CQ_DIVISION_MARCH_REPORT_PRINTED",
+            "locator": "PDF第20页“（六）扩张战果”第1项"
+          }
+        ]
+      }
+    ],
+    "cq-march-seventh-staff-report": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1944-03-06",
+          "1944-03-06"
+        ],
+        "scope": "第七团报告记本方撤出土圩，不能据此填写日军时刻。",
+        "evidence": [
+          {
+            "source_id": "CQ_SEVENTH_MARCH_REPORT_PRINTED",
+            "locator": "PDF第33页攻击战收束句"
+          }
+        ]
+      }
+    ],
+    "cq-1976-letter-summary-provenance": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1944-03-07",
+          "1944-03-07"
+        ],
+        "scope": "整理稿所述车桥残余日军撤离日，未载钟点。",
+        "evidence": [
+          {
+            "source_id": "CQ_1976_LETTER_SUMMARY_PRINTED",
+            "locator": "PDF第8页简要经过正文"
+          }
+        ]
+      }
+    ]
+  },
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "cq-third-division-seventh-brigade-1941-table",
+        "cq-local-1944-two-unnamed-regiments"
+      ],
+      "note": "1941年表页列团号，1944年回顾只记两个未具名的团，不据旧表倒填车桥名单。",
+      "evidence": [
+        {
+          "document_id": "cq-third-division-seventh-brigade-1941-table",
+          "source_id": "CQ_1941_BRIGADE_REPORT"
+        },
+        {
+          "document_id": "cq-local-1944-two-unnamed-regiments",
+          "source_id": "CQ_LOCAL2024"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "cq-third-division-1944-coordination",
+        "cq-local-1944-two-unnamed-regiments"
+      ],
+      "note": "文史综述写友邻协作，周年回顾写第七旅两团和另段骑兵记述。既不能把友邻并入第一师直属，也不把骑兵归入两个团。",
+      "evidence": [
+        {
+          "document_id": "cq-third-division-1944-coordination",
+          "source_id": "CQ_HUAIAN_CONTEXT"
+        },
+        {
+          "document_id": "cq-local-1944-two-unnamed-regiments",
+          "source_id": "CQ_LOCAL2024"
+        }
+      ]
+    }
+  ],
+  "archive_context_links": [
+    {
+      "event_digest": "0e4c7a20e5daac1e9fe610cc07b0699a42e173a817274298933e1d879e630653",
+      "document_id": "cq-mar08-telegram-facsimile",
+      "source_id": "A30",
+      "document_source_id": "CQ_SAAC_MAR08_TELEGRAM_SCAN",
+      "relation": "comparison",
+      "note": "同期电报记的是6日拂晓前新四军转移，不能用来确认日军余部同一时段撤离。"
+    },
+    {
+      "event_digest": "677b2156c3cc7e73d97997a0679bec1b9b05ca4fa9309afc30eee5fbbe6da0bd",
+      "document_id": "cq-mar08-telegram-facsimile",
+      "source_id": "CQ_LOCAL2024",
+      "document_source_id": "CQ_SAAC_MAR08_TELEGRAM_SCAN",
+      "relation": "comparison",
+      "note": "电报成文为8日，所述6日转移属新四军，不替代7日车桥日军余部记述。"
+    },
+    {
+      "event_digest": "0e4c7a20e5daac1e9fe610cc07b0699a42e173a817274298933e1d879e630653",
+      "document_id": "cq-march-division-report-withdrawal",
+      "source_id": "A30",
+      "document_source_id": "CQ_DIVISION_MARCH_REPORT_PRINTED",
+      "relation": "comparison",
+      "note": "详报6日段记新四军撤离土圩，与原帧所述日军余部不同。"
+    },
+    {
+      "event_digest": "677b2156c3cc7e73d97997a0679bec1b9b05ca4fa9309afc30eee5fbbe6da0bd",
+      "document_id": "cq-march-division-report-withdrawal",
+      "source_id": "CQ_LOCAL2024",
+      "document_source_id": "CQ_DIVISION_MARCH_REPORT_PRINTED",
+      "relation": "comparison",
+      "note": "详报把7日晚多个据点撤退合记，不是车桥单点余部的精确撤出纪录。"
+    },
+    {
+      "event_digest": "0e4c7a20e5daac1e9fe610cc07b0699a42e173a817274298933e1d879e630653",
+      "document_id": "cq-march-seventh-staff-report",
+      "source_id": "A30",
+      "document_source_id": "CQ_SEVENTH_MARCH_REPORT_PRINTED",
+      "relation": "comparison",
+      "note": "团级详报再次区分本方撤出土圩与原帧所述的日军撤离。"
+    },
+    {
+      "event_digest": "677b2156c3cc7e73d97997a0679bec1b9b05ca4fa9309afc30eee5fbbe6da0bd",
+      "document_id": "cq-1976-letter-summary-provenance",
+      "source_id": "CQ_LOCAL2024",
+      "document_source_id": "CQ_1976_LETTER_SUMMARY_PRINTED",
+      "relation": "comparison",
+      "note": "整理稿与署1976年的转寄信分列，不能当作另一份独立同期见证。"
+    }
+  ]
+}

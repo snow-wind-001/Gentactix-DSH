@@ -1,0 +1,290 @@
+{
+  "format": "historical-evidence-review-packet-1",
+  "runtime_schema": false,
+  "battle": "抗日战争-万家岭战役",
+  "status": "facsimiles_acquired_transcription_pending",
+  "publication": {
+    "title": "1938年10月7日—12日，第六十六军万家岭附近战斗详报",
+    "publisher": "国家档案局专题；中国第二历史档案馆提供",
+    "url": "https://www.saac.gov.cn/zt/2014-09/05/content_65511.htm",
+    "caption_date_scope": "1938-10-07至1938-10-12",
+    "caption_is_not_per_page_date_proof": true
+  },
+  "original_archive_examined": false,
+  "public_facsimile_pages": [
+    {
+      "name": "saac-65511-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587a2a.jpg",
+      "file": "saac-65511-scan.jpg",
+      "bytes": 47227,
+      "sha256": "800f2facf014cd0fff59c73d86e4ea4c0651d7036e8cc1f48238c59dc14de5b9",
+      "certificate_verified": false,
+      "page": 1,
+      "visual_review": "封面题名；不能由封面反推每页内容、日期和数字。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-2-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587a2b.jpg",
+      "file": "saac-65511-2-scan.jpg",
+      "bytes": 77536,
+      "sha256": "e88ff68ea5b2388e05c08dc16a4aa74b8ddb20bef2b7c3bea88d9e5a0d25b80e",
+      "certificate_verified": false,
+      "page": 2,
+      "visual_review": "核对正文右半部首列的十月七日至十二日起讫。非报告署日。其余低清字句及逐日单位范围尚未完成转录。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-3-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587a2c.jpg",
+      "file": "saac-65511-3-scan.jpg",
+      "bytes": 87183,
+      "sha256": "bb45d9224e0fbea0d8eceb29d9a1ab0c61d412490808f2984849197f1b3db850",
+      "certificate_verified": false,
+      "page": 3,
+      "visual_review": "核对右半部「乙、我軍方面」标题左邻首列，辨读第159、第160师号。报告跨日概况不确定10月7日单日出勤；不补写低清邻字或数值。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-4-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587a2d.jpg",
+      "file": "saac-65511-4-scan.jpg",
+      "bytes": 88464,
+      "sha256": "b9818c982651b7ee28112935520e9900d16fbbc16d36738bf5003028762b1605",
+      "certificate_verified": false,
+      "page": 4,
+      "visual_review": "本轮仅下载归档，未逐字辨读，不以网页标题代替原页核读。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-5-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587b2e.jpg",
+      "file": "saac-65511-5-scan.jpg",
+      "bytes": 91180,
+      "sha256": "a0ec3c5e55552561e19457c54a06b2c9ef87f9a4279aff73563605278f161f54",
+      "certificate_verified": false,
+      "page": 5,
+      "visual_review": "本轮仅下载归档，未逐字辨读，不以网页标题代替原页核读。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-6-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587b2f.jpg",
+      "file": "saac-65511-6-scan.jpg",
+      "bytes": 90392,
+      "sha256": "9f2a066d4d87faf62c299114b458ff441d8685a90b5daabd7af2f1a87580fa33",
+      "certificate_verified": false,
+      "page": 6,
+      "visual_review": "本轮仅下载归档，未逐字辨读，不以网页标题代替原页核读。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-7-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587b30.jpg",
+      "file": "saac-65511-7-scan.jpg",
+      "bytes": 77274,
+      "sha256": "098329759efd6e3884a4b18dd8a9c8d89c0e35df7b80392b97007602e7c3cb64",
+      "certificate_verified": false,
+      "page": 7,
+      "visual_review": "本轮仅下载归档，未逐字辨读，不以网页标题代替原页核读。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-8-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587b31.jpg",
+      "file": "saac-65511-8-scan.jpg",
+      "bytes": 91241,
+      "sha256": "618b3590cd3c288ae5ffb8bc6bb3d95edc383141888286ca323edd2a0575b722",
+      "certificate_verified": false,
+      "page": 8,
+      "visual_review": "本轮仅下载归档，未逐字辨读，不以网页标题代替原页核读。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-9-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587b32.jpg",
+      "file": "saac-65511-9-scan.jpg",
+      "bytes": 77411,
+      "sha256": "e83ae23e794a735d391b45fa71996a4a0b15cfc7189e2ac9f47d0a501248abe5",
+      "certificate_verified": false,
+      "page": 9,
+      "visual_review": "本轮仅下载归档，未逐字辨读，不以网页标题代替原页核读。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-10-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587b33.jpg",
+      "file": "saac-65511-10-scan.jpg",
+      "bytes": 84320,
+      "sha256": "094ffba8f0acf5099095fe5b5801067456604ff2079edaa4f8caca39b564c30c",
+      "certificate_verified": false,
+      "page": 10,
+      "visual_review": "本轮仅下载归档，未逐字辨读，不以网页标题代替原页核读。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-11-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587b34.jpg",
+      "file": "saac-65511-11-scan.jpg",
+      "bytes": 61037,
+      "sha256": "b89d246bba795be211383fadc9181b5b5aec3fcbaa83d432f7fe7cf43b6c9b59",
+      "certificate_verified": false,
+      "page": 11,
+      "visual_review": "本轮仅下载归档，未逐字辨读，不以网页标题代替原页核读。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-12-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587b35.jpg",
+      "file": "saac-65511-12-scan.jpg",
+      "bytes": 35783,
+      "sha256": "6ae0f0bcff82262a97c57decb21bd0a076c71f8beb895d8b0f5aba03c248805f",
+      "certificate_verified": false,
+      "page": 12,
+      "visual_review": "附表分隔页；不能视作新的战斗时点。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-13-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587b36.jpg",
+      "file": "saac-65511-13-scan.jpg",
+      "bytes": 68081,
+      "sha256": "2d6b3663f3c8d547ef6d2cd780cff6c1df00d7fb5c901c0a59f3952fdbaee763",
+      "certificate_verified": false,
+      "page": 13,
+      "visual_review": "战果/兵力类表页；完整表题、栏题、统计期和各数字待逐格复核，不采数值。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-14-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587c37.jpg",
+      "file": "saac-65511-14-scan.jpg",
+      "bytes": 60660,
+      "sha256": "08d8a13149b9a4b4b62011c2310c0ed3dea392a4634020be2b7f6c360b37c68e",
+      "certificate_verified": false,
+      "page": 14,
+      "visual_review": "人员及器材损耗类表页；敌我口径、各栏与数值待复核，不采数值。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-15-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587c38.jpg",
+      "file": "saac-65511-15-scan.jpg",
+      "bytes": 69922,
+      "sha256": "ba68e24abf46fa60b9b14a602d06c55ad0486dcd2b18371a7f831f4f4693a2a4",
+      "certificate_verified": false,
+      "page": 15,
+      "visual_review": "弹药消耗类表页；表题、日期栏、各弹种及各格待复核，不按网页总标题套用统计期。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-16-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587c39.jpg",
+      "file": "saac-65511-16-scan.jpg",
+      "bytes": 36473,
+      "sha256": "befa2f4ad73d009e08741c29e014626cb72a9043d1f982032ffd914d44e43644",
+      "certificate_verified": false,
+      "page": 16,
+      "visual_review": "作战经过图分隔页。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-17-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587c3a.jpg",
+      "file": "saac-65511-17-scan.jpg",
+      "bytes": 52620,
+      "sha256": "564f1ee0774cb45225527c3484b6011353940f920fd1dca7fd3e8fbafd7b3b96",
+      "certificate_verified": false,
+      "page": 17,
+      "visual_review": "经过图：可见地形、道路水系和军标；日期及标注待高分辨率校核，未配准。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-18-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587c3b.jpg",
+      "file": "saac-65511-18-scan.jpg",
+      "bytes": 63368,
+      "sha256": "85fc3315d6172cc44fdcfc4bc9affb8f07eb8295d930187c8458923daa9e7c90",
+      "certificate_verified": false,
+      "page": 18,
+      "visual_review": "经过图：未配准，不能当作现代经纬度部署。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-19-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587c3c.jpg",
+      "file": "saac-65511-19-scan.jpg",
+      "bytes": 67889,
+      "sha256": "24a5e8460ae7693f90f5ee55b67c02b79813513965be605723d149b0302bc16f",
+      "certificate_verified": false,
+      "page": 19,
+      "visual_review": "经过图：未配准，不能据示意箭头生成精确行军路线。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    },
+    {
+      "name": "saac-65511-20-scan",
+      "url": "https://www.saac.gov.cn/zt/attachement/jpg/site2/20140905/002564936a811573587c3d.jpg",
+      "file": "saac-65511-20-scan.jpg",
+      "bytes": 66812,
+      "sha256": "703e6be27ff566eae6e25d9cd57bb0ac42a1ee7d06f2f4dc18dc7b0035e7d8c6",
+      "certificate_verified": false,
+      "page": 20,
+      "visual_review": "经过图：未配准，不能自动判定当前战场控制权。",
+      "numeric_transcription_status": "not_adopted",
+      "runtime_adopted": false
+    }
+  ],
+  "source_book": {
+    "title": "薛伯陵將軍指揮之德安萬家嶺大捷回憶",
+    "url": "https://commons.wikimedia.org/wiki/File:NLC416-11jh001474-29114_薛伯陵將軍指揮之德安萬家嶺大捷回憶.pdf",
+    "local_sha256": "5da863a131a8ee70b822ac060e10db177a98059f44393d071e32a7e5e25d85a4",
+    "out_of_october_scope_confirmed": [
+      {
+        "pdf_page": 140,
+        "printed_page": 109,
+        "interval": "七月一日至七月十日",
+        "subject": "106师团战时旬报第三号"
+      },
+      {
+        "pdf_page": 156,
+        "printed_page": 125,
+        "interval": "七月二十八日十九时三十分",
+        "subject": "145联队作战命令25号"
+      }
+    ]
+  },
+  "transport": {
+    "certificate_verified": false,
+    "reason": "标准证书验证和无代理重试均因证书链失败；仅对无凭据的公开图页进行独立读取，保留该限制；未改系统证书或服务配置。"
+  },
+  "missing": [
+    "逐页内在日期和统计范围确认",
+    "表13—15双重逐格转录",
+    "敌我人员类别及累计/时点区分",
+    "师/团/临配部及余部覆盖核对",
+    "原图控制点、比例尺与地图配准",
+    "与研究论文来源的异文核对"
+  ],
+  "adopted_numeric_facts": [],
+  "adopted_coordinates": [],
+  "product_changes": false
+}

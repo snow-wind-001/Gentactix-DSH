@@ -110,6 +110,79 @@ class HarnessEngineTests(unittest.TestCase):
         harness_engine._role_amnesia.clear()
         geo.GEO_NOTICES.clear()
 
+    def test_bridge_closes_listener_and_contexts_when_harness_close_raises(self):
+        from backend import runtime_bridge
+        from concurrent.futures import ThreadPoolExecutor
+        import threading
+
+        self.addCleanup(runtime_bridge.close)
+        for _ in range(3):
+            with ThreadPoolExecutor(max_workers=4) as workers:
+                addresses = {env['GENTACTIX_TOOL_BRIDGE'] for env in
+                             workers.map(runtime_bridge.launch_env, ['fixture'] * 8)}
+            self.assertEqual(len(addresses), 1)
+            server = runtime_bridge._server
+            self.assertGreaterEqual(server.fileno(), 0)
+            runtime_bridge.bind('fixture', {'reader': True})
+            broken = Mock()
+            broken.close.side_effect = RuntimeError('close failed')
+            with patch.object(harness_engine, '_harness', broken):
+                with self.assertRaisesRegex(RuntimeError, 'close failed'):
+                    harness_engine.close_harness()
+                self.assertIsNone(harness_engine._harness)
+            self.assertFalse(runtime_bridge._contexts)
+            self.assertEqual(server.fileno(), -1)
+            self.assertIsNone(runtime_bridge._server)
+            self.assertFalse(any(t.name == 'gentactix-bridge' for t in threading.enumerate()))
+            runtime_bridge.close()
+
+    def test_failed_constructor_releases_local_bridge(self):
+        from backend import runtime_bridge
+        import tempfile
+
+        self.addCleanup(runtime_bridge.close)
+        with tempfile.TemporaryDirectory() as root, \
+                patch.multiple(harness_engine, DSH_HOME=root, DSH_WORKSPACE=root,
+                               _harness=None, _LLM_LOAD_ERROR='', NATIVE_RUNTIME=True,
+                               AFSIM_RUNTIME_ENABLED=False), \
+                patch.object(harness_engine, 'DeepSeekHarness', side_effect=RuntimeError('fixture failed')):
+            with self.assertRaisesRegex(RuntimeError, 'fixture failed'):
+                harness_engine.get_harness()
+            self.assertIsNone(runtime_bridge._server)
+
+    def test_fork_live_one_shot_parent_is_not_resumed(self):
+        parent = {'session_id': 'gentactix-once-engine', 'last_seq': 12}
+        fake = FakeHarness([], fail_resume={parent['session_id']})
+        branch = object()
+        with patch.object(harness_engine, 'get_harness', return_value=fake), \
+             patch.dict(harness_engine.RUNTIME_STATUS, {'connected': True}), \
+             patch.object(harness_engine.runtime_bridge, 'control', return_value={'live': True}), \
+             patch.object(harness_engine, '_native_control_run', return_value=branch):
+            self.assertIs(harness_engine.fork_run(parent, '分支', harness_engine.RunObserver('QA')), branch)
+        self.assertEqual(fake.resumed, [])
+
+    def test_fork_absent_parent_requires_exact_restore(self):
+        parent = {'session_id': 'gentactix-saved-engine', 'last_seq': 12}
+        fake = FakeHarness([])
+        with patch.object(harness_engine, 'get_harness', return_value=fake), \
+             patch.dict(harness_engine.RUNTIME_STATUS, {'connected': True}), \
+             patch.object(harness_engine.runtime_bridge, 'control', return_value={'live': False}), \
+             patch.object(harness_engine, '_native_control_run'):
+            harness_engine.fork_run(parent, '分支', harness_engine.RunObserver('QA'))
+        self.assertEqual(fake.resumed, [parent['session_id']])
+
+    def test_fork_missing_history_never_creates_replacement(self):
+        parent = {'session_id': 'gentactix-missing-engine', 'last_seq': 12}
+        fake = FakeHarness([], fail_resume={parent['session_id']})
+        with patch.object(harness_engine, 'get_harness', return_value=fake), \
+             patch.dict(harness_engine.RUNTIME_STATUS, {'connected': True}), \
+             patch.object(harness_engine.runtime_bridge, 'control', return_value={'live': False}), \
+             patch.object(harness_engine, '_native_control_run') as run:
+            with self.assertRaises(RuntimeError):
+                harness_engine.fork_run(parent, '分支', harness_engine.RunObserver('QA'))
+            run.assert_not_called()
+        self.assertEqual(fake.started, [])
+
     # ---- complete() ----
     def test_complete_returns_final_response(self):
         fake = FakeHarness(["前线平稳。"])
@@ -335,9 +408,10 @@ class HarnessEngineTests(unittest.TestCase):
         self.assertEqual(kwargs["base_url"], harness_engine.LLM_BASE_URL)
         self.assertEqual(kwargs["model"], harness_engine.LLM_MODEL)
         self.assertEqual(kwargs["env"]["DSH_CONTEXT_WINDOW"], "262144")
-        # 预算：单次调用超时默认 900s（实测大生成 ~10 分钟，超时 ⇒ 可见失败）
-        self.assertEqual(harness_engine.REQUEST_TIMEOUT_SECONDS, 900.0)
-        self.assertEqual(kwargs["request_timeout_seconds"], 900.0)
+        # The launch must respect the loaded user budget, which may exceed the
+        # factory default. A test must not require changing encrypted settings.
+        self.assertGreater(harness_engine.REQUEST_TIMEOUT_SECONDS, 0)
+        self.assertEqual(kwargs["request_timeout_seconds"], harness_engine.REQUEST_TIMEOUT_SECONDS)
         mock_cls.return_value.start.assert_called_once()
 
     # ---- 👁️ 观测器：事件流 → 可见提示 + 元数据 ----
@@ -358,6 +432,37 @@ class HarnessEngineTests(unittest.TestCase):
         self.assertEqual(obs.turns, 1)
         self.assertEqual(obs.steps, 7)
         self.assertEqual(obs.progress["steps"], 7)  # 进度镜像同步
+
+    def test_native_wait_and_compaction_are_visible_without_claiming_completion(self):
+        obs = harness_engine.RunObserver('会战配置')
+        obs.progress['phase'] = 'scenario_generation'
+        def event(seq, kind, **data):
+            obs.on_notification(self._notif({'seq':seq,'type':kind,'data':data}))
+        event(1, 'turn/start', turn=0)
+        event(2, 'step/start', turn=0, step=0)
+        event(3, 'llm/retry', turn=0, step=0, retry=2, delayMs=4000,
+              failure={'message':'private provider response'})
+        self.assertEqual(obs.progress['runtime_state'], 'retry_wait')
+        self.assertEqual(obs.progress['retry_attempt'], 2)
+        self.assertEqual(obs.progress['retry_delay_ms'], 4000)
+        self.assertNotIn('private provider response', json.dumps(obs.progress))
+        event(4, 'llm/retry-started', turn=0, step=0, retry=2)
+        self.assertEqual(obs.progress['runtime_state'], 'retrying')
+        event(5, 'assistant/message', interrupted=True)
+        self.assertEqual(obs.progress['runtime_state'], 'retrying')
+        event(6, 'assistant/message', interrupted=False)
+        self.assertEqual(obs.progress['runtime_state'], 'receiving')
+        self.assertNotIn('retry_attempt', obs.progress)
+        event(7, 'compaction/start')
+        self.assertEqual(obs.progress['runtime_state'], 'compacting')
+        event(6, 'assistant/message')  # Delayed notification must not undo compaction.
+        self.assertEqual(obs.progress['runtime_state'], 'compacting')
+        event(8, 'compaction/end')
+        self.assertEqual(obs.progress['runtime_state'], 'thinking')
+        event(9, 'turn/end', turn=0)
+        self.assertEqual(obs.progress['runtime_state'], 'checking')
+        self.assertEqual(obs.progress['phase'], 'scenario_generation')
+        self.assertNotIn('completed', obs.progress.values())
 
     def test_observer_tokens_and_context_warning(self):
         obs = harness_engine.RunObserver("推演")

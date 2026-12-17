@@ -283,6 +283,7 @@
         "A03误把四行仓库写在苏州河南岸，本包不采用该方位。",
         "70万人是累计投入；伤亡与部队满编率仍需实力表。",
         "开战钟点来自纪念馆叙述，未核原始作战日志。",
+        "8月13日22时是什么时间？美国驻沪总领事高思于此时发出第474号电，正文另述当日下午和晚间见闻。8月14日10时的第476号电回引前电，报告同一地区仍有间歇炮声。编者核查意见（中文概括）：仅凭上述记载无法确定首日交战结束时刻。出处为《美国对外关系文件》1937年第三卷的[第445件](https://history.state.gov/historicaldocuments/frus1937v03/d445)和[第446件](https://history.state.gov/historicaldocuments/frus1937v03/d446)。",
         "11月11日与12日终点存在来源异文；目录选择不代表其他口径已证伪。"
       ],
       "time_step": "1日",
@@ -456,7 +457,8 @@
       "points": [
         "taiyuan",
         "yangquan",
-        "lingqiu"
+        "lingqiu",
+        "xinkou"
       ],
       "outcome": "历史结果供复盘对照；推演可出现不同结果。按该报道，守军撤离后太原于当夜失守。",
       "geography": "以太原、阳泉、灵丘作区域参照；忻口阵地、雁门关与乔沟伏击区须另定，不能沿城市连线推定山路。",
@@ -464,7 +466,8 @@
       "modeling": "分别记录正面坚持时间、侧翼通道状态、物资转移量与袭扰造成的增援延迟；不要把袭扰战果直接换成正面固定加成。 这些是教师设置的比较变量和评估指标，尚非独立自动裁决模块；固定初态与随机种子再比较反事实，不能由一次模型叙述证明因果。",
       "uncertainties": [
         "采用A04的11月8日夜口径；其他材料的9日需核对占城与撤军定义。",
-        "平型关子卡属于本会战背景，其战果不能再加进总数。"
+        "平型关子卡属于本会战背景，其战果不能再加进总数。",
+        "忻口日期对读：专题导语第二段把全线战斗记在1937年10月13日。目录第4件标注10月17日，为朱德、彭德怀通报战况和郝梦龄等人牺牲的发报日期。仅凭题录不能确定个人牺牲的日期或钟点。[国家档案局《忻口战役》专题](https://www.saac.gov.cn/zt/2014-08/29/content_64747.htm)"
       ],
       "time_step": "1日",
       "geometry": {
@@ -495,103 +498,235 @@
       ],
       "sources": [
         "A05",
-        "A06"
+        "A06",
+        "A_PXG_DEPLOY",
+        "A_PXG_JAPAN",
+        "A_PXG_SITE",
+        "PXG_PLA_CASUALTIES",
+        "PXG_QIUSHI_CASUALTIES"
       ],
       "forces": [
         {
           "side": "中国",
           "unit": "八路军第115师",
-          "description": "林彪、聂荣臻指挥所属部队实施伏击。",
+          "description": "林彪、聂荣臻组织指挥；上级与所属团不能重复累计。",
           "sources": [
-            "A05"
+            "A_PXG_DEPLOY"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "A05": "115师、9月25日伏击、战果"
+            "A_PXG_DEPLOY": "战前部署段"
+          }
+        },
+        {
+          "side": "中国",
+          "unit": "八路军第685团",
+          "description": "关沟至老爷庙南侧截头并阻回援。",
+          "sources": [
+            "A_PXG_DEPLOY"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_PXG_DEPLOY": "四团具体部署段"
+          }
+        },
+        {
+          "side": "中国",
+          "unit": "八路军第686团",
+          "description": "老爷庙至小寨以南分割纵队并争夺高地。",
+          "sources": [
+            "A_PXG_DEPLOY"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_PXG_DEPLOY": "四团具体部署段"
+          }
+        },
+        {
+          "side": "中国",
+          "unit": "八路军第687团",
+          "description": "蔡家峪、西沟以南断尾与阻援。",
+          "sources": [
+            "A_PXG_DEPLOY"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_PXG_DEPLOY": "四团具体部署段"
+          }
+        },
+        {
+          "side": "中国",
+          "unit": "八路军第688团",
+          "description": "东长城、黑山地区预备队，不等于已投入沟内。",
+          "sources": [
+            "A_PXG_DEPLOY"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_PXG_DEPLOY": "四团具体部署段"
+          }
+        },
+        {
+          "side": "中国",
+          "unit": "第115师独立团及骑兵营",
+          "description": "在灵丘外围阻援，与乔沟主场分开。",
+          "sources": [
+            "A_PXG_DEPLOY"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_PXG_DEPLOY": "灵丘—涞源—广灵阻援段"
           }
         },
         {
           "side": "日本",
-          "unit": "第5师团第21旅团一部及运输队",
-          "description": "目标包括行军与辎重车辆，不能改写成歼灭整个师团。",
+          "unit": "第6兵站自动车队乔沟部",
+          "description": "兵站汽车队，不等同第5师团主力；实到和搭载人数未核。",
           "sources": [
-            "A05"
+            "A_PXG_JAPAN"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "A05": "115师、9月25日伏击、战果"
+            "A_PXG_JAPAN": "两支遭伏击部队辨识段"
+          }
+        },
+        {
+          "side": "日本",
+          "unit": "步兵第21联队辎重部",
+          "description": "大小行李及护送兵；夫役与战斗人员不能混算。",
+          "sources": [
+            "A_PXG_JAPAN"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_PXG_JAPAN": "大小行李和护送人员辨识段"
           }
         }
       ],
       "events": [
         {
-          "date": "1937年9月",
-          "time_label": "战前",
-          "precision": "日期范围",
-          "event": "115师向平型关方向急进，配合守关部队。",
-          "sources": [
-            "A05"
-          ],
-          "evidence_status": "published_account",
-          "source_locator": {
-            "A05": "115师、9月25日伏击、战果"
-          }
-        },
-        {
-          "date": "1937-09-25",
-          "time_label": "晨",
+          "date": "1937-09-23",
+          "time_label": "夜间",
           "precision": "时段",
-          "event": "日军一部与辎重车辆进入灵丘至平型关公路。",
+          "event": "师主力向冉庄一带转移，进行设伏准备。",
           "sources": [
-            "A05"
+            "A_PXG_DEPLOY"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "A05": "115师、9月25日伏击、战果"
+            "A_PXG_DEPLOY": "动员及转移段"
+          }
+        },
+        {
+          "date": "1937-09-24",
+          "time_label": "当日",
+          "precision": "日",
+          "event": "勘察乔沟公路，分别部署截头、分割、断尾及预备队。",
+          "sources": [
+            "A_PXG_DEPLOY"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_PXG_DEPLOY": "具体部署段"
+          }
+        },
+        {
+          "date": "1937-09-24",
+          "time_label": "午夜至次日拂晓前",
+          "precision": "时段",
+          "event": "部队借夜暗和雨进入预伏区；外围分队另负阻援任务。",
+          "sources": [
+            "A_PXG_DEPLOY"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_PXG_DEPLOY": "夜行进入预伏地域段"
+          }
+        },
+        {
+          "date": "1937-09-25",
+          "time_label": "晨，约7时（存在异文）",
+          "precision": "时段",
+          "event": "纵队进入伏击区后发起攻击；7时、8时等记载不能合成为统一准确时刻。",
+          "sources": [
+            "A_PXG_DEPLOY"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_PXG_DEPLOY": "7时许发起攻击段"
+          },
+          "variant_group": "pxg_opening_clock"
+        },
+        {
+          "date": "1937-09-25",
+          "time_label": "交战中",
+          "precision": "时段",
+          "event": "685、686、687团从公路不同区段分割敌队，老爷庙成为反复争夺点。",
+          "sources": [
+            "A_PXG_DEPLOY"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_PXG_DEPLOY": "三团战斗及老爷庙反扑段"
+          }
+        },
+        {
+          "date": "1937-09-25",
+          "time_label": "约13时（公开叙述）",
+          "precision": "时段",
+          "event": "出现飞机援战和敌军反扑记述；不能据此虚构航空番号或资源池。",
+          "sources": [
+            "A_PXG_DEPLOY"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_PXG_DEPLOY": "13时许飞机支援段"
           }
         },
         {
           "date": "1937-09-25",
           "time_label": "当日",
           "precision": "日",
-          "event": "115师在公路两侧实施伏击。",
+          "event": "伏击战结束后，主力再向正面东跑池方向发展；该过程不等于沟内战斗。",
           "sources": [
-            "A05"
+            "A_PXG_DEPLOY"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "A05": "115师、9月25日伏击、战果"
-          }
-        },
-        {
-          "date": "1937-09-25",
-          "time_label": "当日",
-          "precision": "日",
-          "event": "经当日交战取得胜利，牵制第5师团进攻。",
-          "sources": [
-            "A05"
-          ],
-          "evidence_status": "published_account",
-          "source_locator": {
-            "A05": "115师、9月25日伏击、战果"
+            "A_PXG_DEPLOY": "后续向东跑池发展段"
           }
         }
       ],
       "figures": [
         {
           "side": "中国",
-          "metric": "伤亡合计",
+          "metric": "解放军报回顾所报伤亡",
           "value": 600,
           "qualifier": "余",
-          "scope": "115师该战",
-          "note": "含阵亡和负伤，不能全部算阵亡。",
+          "scope": "1937-09-25；中国军网转载回顾所述平型关战斗",
+          "note": "公开报道总伤亡口径。和另一报道的400多人分别保留。统计范围和两者差别待核。",
           "sources": [
-            "A06"
+            "PXG_PLA_CASUALTIES"
           ],
-          "evidence_status": "published_account",
+          "evidence_status": "source_conflict",
           "source_locator": {
-            "A06": "平型关伤亡与阵亡量级"
+            "PXG_PLA_CASUALTIES": "正文末段，八路军伤亡600多人的记载"
           }
+        },
+        {
+          "side": "中国",
+          "metric": "求是网回顾所报伤亡",
+          "value": 400,
+          "qualifier": "余",
+          "scope": "1937-09-25；求是网报道所述第115师平型关战斗伤亡",
+          "note": "公开报道所列合计，确切分类与下级覆盖待核。",
+          "sources": [
+            "PXG_QIUSHI_CASUALTIES"
+          ],
+          "source_locator": {
+            "PXG_QIUSHI_CASUALTIES": "“平型关大战突击连”小节末段，第115师伤亡400多人"
+          },
+          "evidence_status": "source_conflict"
         },
         {
           "side": "中国",
@@ -628,12 +763,15 @@
         "lingqiu"
       ],
       "outcome": "历史结果供复盘对照；推演可出现不同结果。经当日交战取得胜利，牵制第5师团进攻。",
-      "geography": "灵丘是县城参考点，距离乔沟战场较远；未经配准不能将部队吸附县城当伏击部署。",
+      "geography": "乔沟主战场与平型关关口、灵丘县城必须区分。686团指挥所遗址附近山坡下为乔沟，对面为老爷庙；当代遗址关系不证明1937年道路或精确单位阵地。",
       "equipment": "以当期步兵、机枪、迫击炮及实际配属的炮兵为基础；运输、工兵、通信、医疗单列。坦克、飞机、舰艇须有具体配属证据，不按师团番号默认添加。武器型号、可用数量、弹药与油料未知时明确待考，不以满编代实到。",
       "modeling": "以运输线中断时间、伏击部队完整撤离及当地正面支援效果比较方案；地图须先核定公路和实际伏击区。 这些是教师设置的比较变量和评估指标，尚非独立自动裁决模块；固定初态与随机种子再比较反事实，不能由一次模型叙述证明因果。",
       "uncertainties": [
         "伏击战与平型关战役范围不同；不直接比较两者伤亡。",
-        "双方损失均未取得逐人名册；不把报道数量作为强制扣血值。"
+        "双方损失均未取得逐人名册；不把报道数量作为强制扣血值。",
+        "阵地只有公开方位与当代遗址对照，686团3公里粗区域仍不是实测部署。",
+        "日军两支运输纵队的编制、搭载伤员、夫役及步兵护送人数有考证分歧，不把报道的编制数填成实到人数。",
+        "航空约13时介入为某公开叙述；当前新参数化地面窗口到13时，不代表整场战斗或全部支援已建模。"
       ],
       "time_step": "30分钟",
       "geometry": {
@@ -1054,7 +1192,9 @@
       ],
       "sources": [
         "A10",
-        "A11"
+        "A11",
+        "WH_ZX_DABIE7",
+        "WH_ZX_DABIE8"
       ],
       "forces": [
         {
@@ -1080,6 +1220,300 @@
           "source_locator": {
             "A10": "6—10月会战、双方投入、万家岭、9月田家镇、10月24日中山舰"
           }
+        },
+        {
+          "historical_unit_id": "ww2.cn.group2",
+          "side": "中国",
+          "unit": "第2集团军",
+          "description": "指挥参考，不生成为步兵或单独加入兵额；行政上级未在此补造；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷33页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.corps27",
+          "side": "中国",
+          "unit": "第27军团指挥部",
+          "description": "指挥参考，不生成为步兵或单独加入兵额；行政上级未在此补造；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE8"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE8": "印刷41页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.army71",
+          "side": "中国",
+          "unit": "第71军",
+          "description": "累计参战身份，须按所选阶段核对实际投入；行政上级未在此补造；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷31、33页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.army59",
+          "side": "中国",
+          "unit": "第59军",
+          "description": "累计参战身份，须按所选阶段核对实际投入；行政上级未在此补造；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE8"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE8": "印刷40—41页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.army30",
+          "side": "中国",
+          "unit": "第30军",
+          "description": "累计参战身份，须按所选阶段核对实际投入；行政上级未在此补造；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷33页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.army42",
+          "side": "中国",
+          "unit": "第42军",
+          "description": "累计参战身份，须按所选阶段核对实际投入；行政上级未在此补造；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷33页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.army51",
+          "side": "中国",
+          "unit": "第51军",
+          "description": "累计参战身份，须按所选阶段核对实际投入；行政上级未在此补造；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷33页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.division36",
+          "side": "中国",
+          "unit": "第36师",
+          "description": "累计参战身份，须按所选阶段核对实际投入；公开编制上级：ww2.cn.army71；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷31—33页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.division88",
+          "side": "中国",
+          "unit": "第88师",
+          "description": "累计参战身份，须按所选阶段核对实际投入；公开编制上级：ww2.cn.army71；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷31、33页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.division87",
+          "side": "中国",
+          "unit": "第87师",
+          "description": "累计参战身份，须按所选阶段核对实际投入；公开编制上级：ww2.cn.army71；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷34—35页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.division113",
+          "side": "中国",
+          "unit": "第113师",
+          "description": "累计参战身份，须按所选阶段核对实际投入；行政上级未在此补造；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷31页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.division114",
+          "side": "中国",
+          "unit": "第114师",
+          "description": "累计参战身份，须按所选阶段核对实际投入；行政上级未在此补造；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷31页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.division61",
+          "side": "中国",
+          "unit": "第61师（归属待核）",
+          "description": "累计参战身份，须按所选阶段核对实际投入；行政上级未在此补造；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷33页；与下篇40页的归属记述需另核；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.division38",
+          "side": "中国",
+          "unit": "第38师",
+          "description": "累计参战身份，须按所选阶段核对实际投入；公开编制上级：ww2.cn.army59；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE8"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE8": "印刷40—41页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.division180",
+          "side": "中国",
+          "unit": "第180师",
+          "description": "累计参战身份，须按所选阶段核对实际投入；公开编制上级：ww2.cn.army59；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE8"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE8": "印刷40—41页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.division30",
+          "side": "中国",
+          "unit": "第30师",
+          "description": "累计参战身份，须按所选阶段核对实际投入；公开编制上级：ww2.cn.army30；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷33页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.division31",
+          "side": "中国",
+          "unit": "第31师",
+          "description": "累计参战身份，须按所选阶段核对实际投入；公开编制上级：ww2.cn.army30；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷33页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.cn.division27",
+          "side": "中国",
+          "unit": "第27师",
+          "description": "累计参战身份，须按所选阶段核对实际投入；公开编制上级：ww2.cn.army42；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷33页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.jp.division16",
+          "side": "日本",
+          "unit": "日军第16师团",
+          "description": "累计参战身份，须按所选阶段核对实际投入；行政上级未在此补造；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷31—33页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.jp.shinohara_detachment",
+          "side": "日本",
+          "unit": "日军筱原支队",
+          "description": "累计参战身份，须按所选阶段核对实际投入；公开编制上级：ww2.jp.division16；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷33页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
+        },
+        {
+          "historical_unit_id": "ww2.jp.okada_detachment",
+          "side": "日本",
+          "unit": "日军冈田支队",
+          "description": "累计参战身份，须按所选阶段核对实际投入；公开编制上级：ww2.jp.division10；逐单位人数、分类装备和精确阵位未知。作战指挥配属不自动等于永久建制。",
+          "sources": [
+            "WH_ZX_DABIE8"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE8": "印刷39—41页；公开研究转述，非本次亲阅原始军令"
+          },
+          "detail_group": "北线分期参战单位与指挥参考"
         }
       ],
       "events": [
@@ -1120,6 +1554,174 @@
           "evidence_status": "published_account",
           "source_locator": {
             "A10": "6—10月会战、双方投入、万家岭、9月田家镇、10月24日中山舰"
+          }
+        },
+        {
+          "event_key": "WH-Fujin-deployment",
+          "date": "1938-09月初，2日夜起交战",
+          "time_label": "1938-09月初，2日夜起交战",
+          "precision": "日期范围",
+          "event": "公开文献列四师在史河西岸及富金山纵深约8公里布防；只记作战指挥，不据此把113／114师永久划归71军。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷31页；公开研究转述，非本次亲阅原始军令"
+          }
+        },
+        {
+          "event_key": "WH-Huangchuan-deployment",
+          "date": "1938-09-07起，布防确时未载",
+          "time_label": "1938-09-07起，布防确时未载",
+          "precision": "日期范围",
+          "event": "第180师在城东及城内，第38师为西侧预备并于春河集接敌；公开资料只给具名地域，不给GIS阵位。",
+          "sources": [
+            "WH_ZX_DABIE8"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE8": "印刷40页；公开研究转述，非本次亲阅原始军令"
+          }
+        },
+        {
+          "event_key": "WH-Fujin-reinforcement",
+          "date": "1938-09-09",
+          "time_label": "1938-09-09",
+          "precision": "日",
+          "event": "第16师团主力抵叶家集支援；到达叶家集不等于同刻全师投入富金山。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷31—32页；公开研究转述，非本次亲阅原始军令"
+          }
+        },
+        {
+          "event_key": "WH-Fujin-withdrawal",
+          "date": "1938-09-11夜至12日",
+          "time_label": "1938-09-11夜至12日",
+          "precision": "时段",
+          "event": "第36师在反击后撤离，主峰夜间被占；12日附近防线继续变化，不设确定性历史胜负脚本。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷32页；公开研究转述，非本次亲阅原始军令"
+          }
+        },
+        {
+          "event_key": "WH-Huangchuan-flank",
+          "date": "1938-09-15",
+          "time_label": "1938-09-15",
+          "precision": "日",
+          "event": "日军迂回威胁后路，第38师分路北向出击牵制；不把第10师团和其冈田支队计作两个完整师团。",
+          "sources": [
+            "WH_ZX_DABIE8"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE8": "印刷41页；公开研究转述，非本次亲阅原始军令"
+          }
+        },
+        {
+          "event_key": "WH-Shawo-deployment",
+          "date": "1938-09月中旬，17日接敌前后的部署段",
+          "time_label": "1938-09月中旬，17日接敌前后的部署段",
+          "precision": "日期范围",
+          "event": "第71军负责左翼，第30／42军为右翼，第51军在达权店至金刚台；这是本段部署叙述，不能倒推四军同一开局实力。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷33页；公开研究转述，非本次亲阅原始军令"
+          }
+        },
+        {
+          "event_key": "WH-N17-mountain",
+          "date": "1938-09-17至18日",
+          "time_label": "1938-09-17至18日",
+          "precision": "日期范围",
+          "event": "17日筱原支队进攻第71军，18日在沙窝与第30、71军激战；其余为该段部署。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷33页；公开研究转述，非本次亲阅原始军令"
+          }
+        },
+        {
+          "event_key": "WH-N17-plain",
+          "date": "1938-09-17至18日",
+          "time_label": "1938-09-17至18日",
+          "precision": "日期范围",
+          "event": "17日城防与次日撤退构成另一条同时存在的方向，不与沙窝合成一个据点。",
+          "sources": [
+            "WH_ZX_DABIE8"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE8": "印刷41页；公开研究转述，非本次亲阅原始军令"
+          }
+        },
+        {
+          "event_key": "WH-N17-city-hours",
+          "date": "1938-09-17，15时、17时许及夜23时",
+          "time_label": "1938-09-17，15时、17时许及夜23时",
+          "precision": "小时",
+          "event": "公开文献记下午攻城、17时许城墙被破以及23时后续部队抵达；不同动作分列，不把约时加工为准确分钟。",
+          "sources": [
+            "WH_ZX_DABIE8"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE8": "印刷41页；公开研究转述，非本次亲阅原始军令"
+          }
+        },
+        {
+          "event_key": "WH-Huangchuan-withdrawal",
+          "date": "1938-09-17夜至18日",
+          "time_label": "1938-09-17夜至18日",
+          "precision": "时段",
+          "event": "17日继续巷战、夜间部分突围，18日奉命后撤；过程可以作为分析参考，开放推演不强制失城。",
+          "sources": [
+            "WH_ZX_DABIE8"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE8": "印刷41页；公开研究转述，非本次亲阅原始军令"
+          }
+        },
+        {
+          "event_key": "WH-Shawo-later-contact",
+          "date": "1938-09-19至24日",
+          "time_label": "1938-09-19至24日",
+          "precision": "日期范围",
+          "event": "19日后具名师逐次投入与反击，不能据此全部放入17日初态。第61师行政上级待核。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷33—34页；公开研究转述，非本次亲阅原始军令"
+          }
+        },
+        {
+          "event_key": "WH-Shawo-final-transfer",
+          "date": "1938-10月中下旬，24日后日军越山",
+          "time_label": "1938-10月中下旬，24日后日军越山",
+          "precision": "日期范围",
+          "event": "信阳失守后北麓守军择机转移；防线持久作战与武汉整体撤离相联系，不等于单一要点一失全战结束。",
+          "sources": [
+            "WH_ZX_DABIE7"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WH_ZX_DABIE7": "印刷35页；公开研究转述，非本次亲阅原始军令"
           }
         },
         {
@@ -1225,7 +1827,11 @@
       "uncertainties": [
         "剔除“19,7439”异常数，不用猜测修复。",
         "田家镇在9月已有战斗，具体失守日需另核。",
-        "万家岭歼敌不代表第106师团全员阵亡。"
+        "万家岭歼敌不代表第106师团全员阵亡。",
+        "北线新增富金山、潢川、沙窝—小界岭及9月17—18日并行范围；不同日期部队不全部装入同一开局。",
+        "第10师团与冈田支队、第16师团与筱原支队不能重复计算；第61、113、114师的行政上级未据二手叙述强行确定。",
+        "两篇大别烽烟印刷刊期为2025年第7、8期，上传路径月份不能当作期号；原文个别番号及末段伤亡分项不合处未作数值事实。",
+        "沙窝、潢川的具名地域尚未配准1938年战图；计算范围的中心和半径是显式估计，不是各部队的精确阵位。"
       ],
       "time_step": "1日",
       "geometry": {
@@ -1249,14 +1855,16 @@
       "parent_id": "AJ06",
       "track": "战略防御／正面／山地合围与阻援",
       "kind": "会战或局部战斗",
-      "scope": "武汉会战中的局部战役；目录采用月份窗口，10月10日前后主攻结束不等于所有外围战斗结束。",
+      "scope": "武汉会战中的局部战役；目录采用月份窗口。10月10日攻占万家岭不等于全役结束，继续抵抗和肃清另有记述。",
       "aliases": [
         "万家岭战役",
         "万家岭大捷"
       ],
       "sources": [
         "A10",
-        "A12"
+        "A12",
+        "A_WJL_GUO",
+        "A45_WJL_HEDONG"
       ],
       "forces": [
         {
@@ -1281,6 +1889,54 @@
           "evidence_status": "published_account",
           "source_locator": {
             "A12": "参战部队、9月下旬包围、10月7日总攻及10月16日详报范围"
+          }
+        },
+        {
+          "side": "中国",
+          "unit": "第4军第90师；第66军第159、第160师及第161师万家岭投入部",
+          "description": "90师和159师等的任务分别记录；160师调兵与161师一部投入不是同一事实，全161师行政隶属未核。",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第118—119页部队与任务段"
+          }
+        },
+        {
+          "side": "中国",
+          "unit": "第74军第51、第58师",
+          "description": "51师调往白槎西北；58师归还74军。8日51师夺取张古山后遭反攻，不能假定阵地一次攻占后永久稳定。",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第118—119页部队与任务段"
+          }
+        },
+        {
+          "side": "中国",
+          "unit": "阻援与其他参战师、具名炮兵营连",
+          "description": "论文列60、139、141、142、187师、新13、新15、91、预6师及炮2团3营、炮1团6连；逐日实到、装备和阵位仍缺。",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第118页视觉核读为炮一团六连；此前炮4团为转录错误，本版纠正"
+          }
+        },
+        {
+          "side": "中国",
+          "unit": "第142师万家岭投入部（欠一团）",
+          "description": "8日11时由城门山出击，次日拂晓前另有攻击记述。只核欠一团投入，不据此证明全师在场或给出缺载团番号。",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第119—120页：142师欠一团的8日出击及10日攻击"
           }
         }
       ],
@@ -1312,29 +1968,241 @@
           }
         },
         {
-          "date": "1938-10-07",
-          "time_label": "当日",
+          "date": "1938-10-06",
+          "time_label": "1938-10-06，当日",
           "precision": "日",
-          "event": "中国部队发起总攻，连续激战。",
+          "event": "66军接防后调向北侧攻击准备；51师随74军调动，58师回归74军并守备原方向。",
+          "event_key": "WJL-Oct6-redeployment",
           "sources": [
-            "A12"
+            "A_WJL_GUO"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "A12": "参战部队、9月下旬包围、10月7日总攻及10月16日详报范围"
+            "A_WJL_GUO": "第118页：10月5日调兵电、6日66军转用与74军调动段"
           }
         },
         {
-          "date": "1938年10月",
-          "time_label": "月内",
-          "precision": "日期范围",
-          "event": "被围部队遭重创，中国军队收复万家岭等阵地。",
+          "date": "1938-10-06",
+          "time_label": "1938-10-06；13时下反攻令，15时指挥所命令（论文转引）",
+          "precision": "小时",
+          "event": "命令分别安排66军突击、4军掩护侧翼与74军向北攻击；这是命令记录，不等于当时已经攻占。",
+          "event_key": "WJL-Oct6-orders",
           "sources": [
-            "A12"
+            "A_WJL_GUO"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "A12": "参战部队、9月下旬包围、10月7日总攻及10月16日详报范围"
+            "A_WJL_GUO": "第119页：6日13时薛岳下反攻令、15时吴奇伟白槎指挥所命令；引档案7878201及张秉均记述"
+          }
+        },
+        {
+          "date": "1938-10-07",
+          "time_label": "1938-10-07，当日",
+          "precision": "日",
+          "event": "159师与161师投入部向石堡山推进；不推定整个161师到场或全师改隶。",
+          "event_key": "WJL-Oct7-shibao",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第119页：10月7日66军159师及161师之一部攻击段"
+          }
+        },
+        {
+          "date": "1938-10-07",
+          "time_label": "1938-10-07；7时（论文记述）",
+          "precision": "小时",
+          "event": "4军游击部队发生接触；不能把该分队人数或位置推广到整个军。",
+          "event_key": "WJL-Oct7-eastern",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第119页：4军游击部队7时刘家岭遭遇段"
+          }
+        },
+        {
+          "date": "1938-10-07",
+          "time_label": "1938-10-07，当日",
+          "precision": "日",
+          "event": "74军收复长岭并围住张古山；阵地控制仍会变化，不把包围写成日军已全歼。",
+          "event_key": "WJL-Oct7-changling",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第119页：74军长岭克复与张古山包围段"
+          }
+        },
+        {
+          "date": "1938-10-08",
+          "time_label": "1938-10-08，拂晓至天明后",
+          "precision": "时段",
+          "event": "51师一度夺取最高点，随后日军在航空支援下反攻夺回；两次控制权变化均保留。",
+          "event_key": "WJL-Oct8-zhanggu",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第119页：8日拂晓51师攻克、天明后日军反攻段"
+          }
+        },
+        {
+          "date": "1938-10-08",
+          "time_label": "1938-10-08，当日",
+          "precision": "日",
+          "event": "66军进占石堡山、老虎尖，并以一部与4军协力攻占狮子崖西北高地。142师欠一团出击另列，不将其钟点套用到其他军。",
+          "event_key": "WJL-Oct8-hills",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第119页：10月8日66军及4军协同攻击段"
+          }
+        },
+        {
+          "date": "1938-10-08",
+          "time_label": "1938-10-08；11时出击（论文记述）",
+          "precision": "小时",
+          "event": "第142师欠一团于11时由城门山出击，攻占桶汉傅、周家之线。出击与占领按原文顺序保留，不把整个过程压为11时一个瞬时事件。",
+          "event_key": "WJL-Oct8-142-departure",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第119页：142师（欠一团）于11时由城门山出击段"
+          }
+        },
+        {
+          "date": "1938-10-08",
+          "time_label": "1938-10-08，当日；电报时刻缺载",
+          "precision": "日",
+          "event": "论文转引106师团参谋电报：入夜各方反复攻击、包围逐渐形成，部队行动和地形使进展受阻。此为该方态势报告，不能据此认定其已被歼灭。",
+          "event_key": "WJL-Oct8-japanese-situation",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第119页末—120页首：樱井锭三报告，论文注《华中华南作战及对华战略之转变》第274页"
+          }
+        },
+        {
+          "date": "1938-10-09",
+          "time_label": "1938-10-09；15时（论文记述）",
+          "precision": "小时",
+          "event": "薛岳考虑武永路援敌与德星线日军西进，命各攻击部队每师挑选奋勇队，安排18时完成准备、19时开始攻击。命令与实际执行分别记载。",
+          "event_key": "WJL-Oct9-orders",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第120页：9日15时薛岳命令；论文引张秉均第322页"
+          }
+        },
+        {
+          "date": "1938-10-09",
+          "time_label": "1938-10-09；命令要求18时完成准备",
+          "precision": "小时",
+          "event": "总攻令规定18时完成攻击准备；这是计划截止时点，论文没有逐师报告其实际完成时间，不写成全部部队已按时准备完毕。",
+          "event_key": "WJL-Oct9-preparation",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第120页：命令中的十八时完成攻击准备"
+          }
+        },
+        {
+          "date": "1938-10-09",
+          "time_label": "1938-10-09；19时（论文记述）",
+          "precision": "小时",
+          "event": "19时各攻击部队进入准备，伴随奋勇队推进；各守备部队压制当面之敌。这里只记录论文所述总攻，不把每支部队的起火和到达时间假定完全相同。",
+          "event_key": "WJL-Oct9-fire",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第120页：晚19时各攻击部队准备就绪、随同奋勇队推进段"
+          }
+        },
+        {
+          "date": "1938-10-09夜至10日",
+          "time_label": "1938-10-09夜至10日3时（论文记述）",
+          "precision": "日期范围",
+          "event": "66军激战至10日3时攻克万家岭、田步苏；随后有敌残部西退，一部被石堡山守军截击。战果和残敌规模是论文叙述，不据此设定必然全歼。",
+          "event_key": "WJL-Oct10-66",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第120页：第66军激战至10日3时及残敌撤退段"
+          }
+        },
+        {
+          "date": "1938-10-10",
+          "time_label": "1938-10-10，当日；具体时刻缺载",
+          "precision": "日",
+          "event": "4军攻占大金山西南及箭炉苏东端高地；没有据此补造下级团番号或精确占领时间。",
+          "event_key": "WJL-Oct10-4",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第120页：第四军攻占高地段"
+          }
+        },
+        {
+          "date": "1938-10-10",
+          "time_label": "1938-10-10，拂晓前",
+          "precision": "时段",
+          "event": "74军在10日拂晓前攻占张古山最高点；与8日51师一度攻占又被夺回分开，不能把8—10日控制权写成从未变化。",
+          "event_key": "WJL-Oct10-74",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第120页：第74军10日拂晓前攻占段"
+          }
+        },
+        {
+          "date": "1938-10-10",
+          "time_label": "1938-10-10，拂晓前",
+          "precision": "时段",
+          "event": "91师与142师欠一团分别攻击杨家山东北和北端等地域；两个部队的不同方向不能合并为一个虚构联合作战实体。",
+          "event_key": "WJL-Oct10-west",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第120页：91师及142师（欠一团）拂晓前攻占段"
+          }
+        },
+        {
+          "date": "1938-10-10及其后",
+          "time_label": "1938-10-10及其后；论文未给统一终止钟点",
+          "precision": "日期范围",
+          "event": "10日攻占万家岭不等于全役结束或全歼106师团。论文明确仍有残敌据守、待援和反扑，并转引10日军委会电所述继续包围肃清。",
+          "event_key": "WJL-Oct10-residual",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "第120页末：对10日结束说的辨析；转引陈诚10月10日电，档案7876278"
           }
         }
       ],
@@ -1368,18 +2236,92 @@
           "source_locator": {
             "A12": "参战部队、9月下旬包围、10月7日总攻及10月16日详报范围"
           }
+        },
+        {
+          "figure_key": "WJL-M-66-participants",
+          "side": "中国",
+          "metric": "第66军期间参战官兵（人）",
+          "value": 8815,
+          "qualifier": "",
+          "scope": "1938-10-07至1938-10-12；第66军该六日统计范围的累计参战官兵；不是整军核定编制或10月6日现员。",
+          "note": "不是10月6日开局现员、逐师分配额或本窗口固定损失；论文转引档案统计，原件数字未逐字核清；累计参战不是每天开局现员，损失分类按原口径，不自动作初态或裁决配额。",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "印刷124页末至125页首；125页脚注转引7878204附表"
+          }
+        },
+        {
+          "figure_key": "WJL-M-66-casualties",
+          "side": "中国",
+          "metric": "第66军期间伤亡合计（人）",
+          "value": 3613,
+          "qualifier": "",
+          "scope": "1938-10-07至1938-10-12；上述第66军参战群体六日的伤亡合计；没有逐日及阵亡／负伤分项。",
+          "note": "不是10月6日开局现员、逐师分配额或本窗口固定损失；论文转引档案统计，原件数字未逐字核清；累计参战不是每天开局现员，损失分类按原口径，不自动作初态或裁决配额。",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "印刷125页首及脚注，参战8815和伤亡3613同段"
+          }
+        },
+        {
+          "figure_key": "WJL-M-74-participants",
+          "side": "中国",
+          "metric": "第74军期间参战官兵（人）",
+          "value": 18998,
+          "qualifier": "",
+          "scope": "1938-09-30至1938-10-15；第74军该期间累计参战官兵；不是第51／58师各18998人或某日开局现员。",
+          "note": "不是10月6日开局现员、逐师分配额或本窗口固定损失；论文转引档案统计，原件数字未逐字核清；累计参战不是每天开局现员，损失分类按原口径，不自动作初态或裁决配额。",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "印刷124页末及脚注，转引第36军团详报附表7878203"
+          }
+        },
+        {
+          "figure_key": "WJL-M-74-losses",
+          "side": "中国",
+          "metric": "第74军死伤及生死不明合计（人）",
+          "value": 9504,
+          "qualifier": "",
+          "scope": "1938-09-30至1938-10-15；第74军该期间死伤及生死不明合计；包含失联类别，不能全部解释为阵亡或与纯死伤口径混同。",
+          "note": "不是10月6日开局现员、逐师分配额或本窗口固定损失；论文转引档案统计，原件数字未逐字核清；累计参战不是每天开局现员，损失分类按原口径，不自动作初态或裁决配额。",
+          "sources": [
+            "A_WJL_GUO"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "A_WJL_GUO": "印刷124页末，参战18998与死伤及生死不明9504同段"
+          }
         }
       ],
       "points": [
-        "dean"
+        "dean",
+        "moxi",
+        "wanjialing"
       ],
       "outcome": "历史结果供复盘对照；推演可出现不同结果。被围部队遭重创，中国军队收复万家岭等阵地。",
-      "geography": "德安县城仅是区域参照，不是万家岭阵地；白水街、甘木关及被围地域需历史战图定位。",
+      "geography": "万家岭战场地域在德安县磨溪乡一带。磨溪乡现代行政地名点为区域参考，德安县城及县城纪念园不得当作历史战场中心；两者相隔约17公里。白水街、甘木关、张古山及被围村落仍需历史战图配准。 地名参考补核日期：2026-10-28。 地域关联依据：[九江日报现场报道](https://www.jjcbw.com/v2/news/article/342306.html)。磨溪地名参考不重新定位已冻结的旧教学v1想定。",
       "equipment": "以当期步兵、机枪、迫击炮及实际配属的炮兵为基础；运输、工兵、通信、医疗单列。坦克、飞机、舰艇须有具体配属证据，不按师团番号默认添加。武器型号、可用数量、弹药与油料未知时明确待考，不以满编代实到。",
       "modeling": "分开观察包围形成、补给隔绝、阻援持续与突围通道；比较阻援兵力抽调是否使包围失效。 这些是教师设置的比较变量和评估指标，尚非独立自动裁决模块；固定初态与随机种子再比较反事实，不能由一次模型叙述证明因果。",
       "uncertainties": [
         "不采纳导言中“遗尸数万”为确定阵亡数。",
-        "档案目录覆盖9月25日至10月16日，不能把全部归入三天总攻。"
+        "档案目录覆盖9月25日至10月16日，不能把全部归入三天总攻。",
+        "磨溪乡参考点采用OSM node 3182886774 v4；不是万家岭高地、南田村旧宅或逐单位阵地测量。",
+        "第161师一部在66军方向投入不等于全师永久改隶；未核余部不作为零处理。",
+        "论文所载10月6日13/15时及7日7时保留转引精度，尚未核原始命令；8日张古山得而复失必须保留。",
+        "炮兵营连：论文118页为炮二团三营、炮一团六连；初态1.1.0炮4团系转录错误，新增1.2.0纠正，冻结旧局不迁移。",
+        "142师欠一团8日11时是出击时刻，攻占完成和首次接敌钟点缺载。",
+        "9日15时命令规定18时准备、19时开始攻击；命令时点、计划截止和实际执行不能混写。",
+        "论文120页明确反对以10日攻占万家岭判作全役结束；当前资料帧完成只指整理内容播放完毕。",
+        "第66军7—12日和第74军9月30日至10月15日统计期间不同；后者含生死不明，不直接比较损失率，不作为10月6—10日逐日扣兵或开局兵额。"
       ],
       "time_step": "1日",
       "geometry": {
@@ -1562,7 +2504,8 @@
       ],
       "points": [
         "changsha",
-        "yueyang"
+        "yueyang",
+        "xinqiang"
       ],
       "outcome": "历史结果供复盘对照；推演可出现不同结果。恢复战前态势；收束日期按来源所用范围分别记录。",
       "geography": "长沙和岳阳为现代城市参考；新墙河、汨罗江和当时渡口需另核。",
@@ -1733,7 +2676,8 @@
       ],
       "points": [
         "changsha",
-        "yueyang"
+        "yueyang",
+        "xinqiang"
       ],
       "outcome": "历史结果供复盘对照；推演可出现不同结果。双方大体恢复战前态势。",
       "geography": "湘北到长沙仅为区域轴线；不能把现代高速公路速度用于当时地面机动。",
@@ -1906,7 +2850,8 @@
       ],
       "points": [
         "changsha",
-        "yueyang"
+        "yueyang",
+        "xinqiang"
       ],
       "outcome": "历史结果供复盘对照；推演可出现不同结果。日军退过新墙河，战线恢复。",
       "geography": "岳麓山炮兵位置与射界不能从长沙中心点推出；地形折减不等于真实火炮射界。",
@@ -2093,7 +3038,8 @@
       ],
       "points": [
         "nanning",
-        "binyang"
+        "binyang",
+        "kunlun_guan"
       ],
       "outcome": "历史结果供复盘对照；推演可出现不同结果。中国军队夺回昆仑关，日军残部退向九塘。",
       "geography": "南宁和宾阳提供战区位置，不是昆仑关顶、九塘阻援点；山路与高地须配准。",
@@ -2209,7 +3155,7 @@
           "date": "1944年11月",
           "time_label": "月内",
           "precision": "日期范围",
-          "event": "桂林、柳州、南宁相继失守，部分日军推进至独山。",
+          "event": "桂林、柳州、南宁相继失守。黔南及独山县城的后续记载见12月条目。",
           "sources": [
             "A18"
           ],
@@ -3010,7 +3956,7 @@
           "date": "1944-04-12",
           "time_label": "当日",
           "precision": "日",
-          "event": "中共中央强调发展力量并重视城市与交通线工作。",
+          "event": "党史回顾将有关城市与交通要道工作的讲话系于毛泽东4月12日在延安高级干部会议所作报告。",
           "sources": [
             "A27"
           ],
@@ -3095,7 +4041,9 @@
       ],
       "points": [
         "shijiazhuang",
-        "huaian"
+        "huaian",
+        "gaogou",
+        "yangkou"
       ],
       "outcome": "历史结果供复盘对照；推演可出现不同结果。各根据地通过攻势扩大联系，但总体敌强我弱的约束仍存在。",
       "geography": "仅给华北、华中区域参考；华南方向未加入未经核实的战术部署坐标，教学必须选定区域。",
@@ -3346,7 +4294,8 @@
       ],
       "sources": [
         "A31",
-        "A32"
+        "A32",
+        "AJ18_SAAC_APRIL24"
       ],
       "forces": [
         {
@@ -3407,11 +4356,11 @@
           "precision": "日",
           "event": "何应钦报告各部任务分配；档案目录列有该电。",
           "sources": [
-            "A32"
+            "AJ18_SAAC_APRIL24"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "A32": "何应钦与王耀武、作战过程、1.9万及2.8万口径"
+            "AJ18_SAAC_APRIL24": "湘西会战档案专题目录第5项，函电题名及1945年4月24日著录"
           }
         },
         {
@@ -3679,7 +4628,8 @@
       ],
       "points": [
         "tengchong",
-        "longling"
+        "longling",
+        "songshan"
       ],
       "outcome": "历史结果供复盘对照；推演可出现不同结果。广义缅北滇西反攻作战任务完成，国际陆路运输恢复。",
       "geography": "本包仅给滇西现代地名点；没有将中国GeoNames数据伪作缅甸芒友或密支那坐标，跨境节点待另核。",
@@ -3711,14 +4661,21 @@
       "parent_id": "",
       "track": "全面反攻／敌后与受降协同／反攻、停火与接收",
       "kind": "阶段教学总览",
-      "scope": "以华北及张家口为局部示例，区分日本宣布投降、战场停火、缴械与正式签字。",
+      "scope": "以华北及张家口为局部示例，区分日本广播投降消息、东京湾签字、南京受降典礼和各地的停火与接收。",
       "aliases": [
         "全面反攻与受降总览"
       ],
       "sources": [
         "A01",
         "A34",
-        "A35"
+        "A35",
+        "AJ20_NDL_RESCRIPT",
+        "AJ20_UN_SURRENDER",
+        "AJ20_NARA_SURRENDER",
+        "AJ20_SAAC_NANJING",
+        "AJ20_SAAC_DISTRICTS",
+        "AJ20_STATEMENT_19450809",
+        "AJ20_ZJK_REGIONAL"
       ],
       "forces": [
         {
@@ -3753,17 +4710,19 @@
           "date": "1945-08-09",
           "time_label": "当日",
           "precision": "日",
-          "event": "发布对日最后一战声明，要求组织反攻。",
+          "event": "毛泽东就苏联对日宣战发表声明，后以《对日寇的最后一战》为题收入文集。本条日期是声明日期，各地陆续接到命令和开始办理接收的日期另列。",
           "sources": [
+            "AJ20_STATEMENT_19450809",
             "A34"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "A34": "8月9—11日命令、8月15日后继续作战、150座城市"
+            "A34": "8月9—11日命令、8月15日后继续作战、150座城市",
+            "AJ20_STATEMENT_19450809": "正文题下注1945年8月9日；《建党以来重要文献选编》第二十二册目录列第600页"
           }
         },
         {
-          "date": "1945年8月10—11日",
+          "date": "1945-08-10至1945-08-11",
           "time_label": "两日内",
           "precision": "日期范围",
           "event": "朱德连续发布受降与反攻命令。",
@@ -3777,14 +4736,16 @@
         },
         {
           "date": "1945-08-15",
-          "time_label": "当日",
-          "precision": "日",
-          "event": "日本宣布投降，但各地停火、缴械仍需实际执行。",
+          "time_label": "日本当地正午",
+          "precision": "小时",
+          "event": "日本广播前一日颁布并录制的《终战诏书》，向公众传达接受《波茨坦公告》的决定。各地停火、缴械和接收进度需查当地记录。",
           "sources": [
+            "AJ20_NDL_RESCRIPT",
             "A34"
           ],
           "evidence_status": "published_account",
           "source_locator": {
+            "AJ20_NDL_RESCRIPT": "展项 1-7《终战诏书》，说明首段载 8 月 14 日颁布并录音、次日正午广播",
             "A34": "8月9—11日命令、8月15日后继续作战、150座城市"
           }
         },
@@ -3792,26 +4753,44 @@
           "date": "1945-08-23",
           "time_label": "当日",
           "precision": "日",
-          "event": "冀察部队收复张家口。",
+          "event": "冀察军区部队收复张家口。公开地区战史将第10团、第40团等列为该地区参战部队，本条记载城市收复日。",
           "sources": [
-            "A35"
+            "A35",
+            "AJ20_ZJK_REGIONAL"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "A35": "1945年8月23日冀察部队收复张家口"
-          }
+            "A35": "1945年8月23日冀察部队收复张家口",
+            "AJ20_ZJK_REGIONAL": "末段冀察军区第10、40等团参战及23日收复张家口"
+          },
+          "event_key": "AJ20-RECEPTION-zhangjiakou-entry-0823"
         },
         {
           "date": "1945-09-02",
           "time_label": "当日",
           "precision": "日",
-          "event": "日本正式签署投降书；受降接收与秩序恢复继续。",
+          "event": "日本代表在东京湾美国军舰密苏里号上签署对盟国的投降书。徐永昌作为中国代表签署。",
           "sources": [
-            "A01"
+            "AJ20_UN_SURRENDER",
+            "AJ20_NARA_SURRENDER"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "A01": "阶段框架、两大战场、局部与全面反攻"
+            "AJ20_UN_SURRENDER": "登记号 465，《联合国条约汇编》第 139 卷第 387 页，签署地点与日期栏",
+            "AJ20_NARA_SURRENDER": "Record Group 218，档案说明及投降书签署栏，徐永昌署名列在中国代表项"
+          }
+        },
+        {
+          "date": "1945-09-09",
+          "time_label": "当日",
+          "precision": "日",
+          "event": "中国战区在南京举行受降典礼。冈村宁次代表日方签署降书，何应钦代表中国战区接受投降。各地区完成接收的日期仍需依地方记录核对。",
+          "sources": [
+            "AJ20_SAAC_NANJING"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "AJ20_SAAC_NANJING": "《伟大胜利——中国受降档案》第十四集第 9 项，9 月 9 日降书照片及展项说明"
           }
         }
       ],
@@ -3847,18 +4826,52 @@
             "A34": "8月9—11日命令、8月15日后继续作战、150座城市",
             "A35": "1945年8月23日冀察部队收复张家口"
           }
+        },
+        {
+          "id": "reception-district-count",
+          "side": "中国战区",
+          "metric": "划分受降区",
+          "value": 16,
+          "qualifier": "个",
+          "scope": "1945年8月26日命令所列安排规模",
+          "note": "按区划命令登记的安排数量。各区实际办理另查地方记录。",
+          "sources": [
+            "AJ20_SAAC_DISTRICTS"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "AJ20_SAAC_DISTRICTS": "《中国受降档案》第十三集总说明首段，8月26日区划及所列16个地区"
+          }
+        },
+        {
+          "id": "disarmament-registration-sites",
+          "side": "中国战区",
+          "metric": "设置缴械点",
+          "value": 100,
+          "qualifier": "处",
+          "scope": "1945年8月26日命令所列安排规模",
+          "note": "按展项说明登记的布点数量，实际办理进度按各地记录。",
+          "sources": [
+            "AJ20_SAAC_DISTRICTS"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "AJ20_SAAC_DISTRICTS": "《中国受降档案》第十三集总说明首段，8月26日安排的100处缴械点"
+          }
         }
       ],
       "points": [
         "zhangjiakou"
       ],
-      "outcome": "历史结果供复盘对照；推演可出现不同结果。日本正式签署投降书；受降接收与秩序恢复继续。",
+      "outcome": "日本于 9 月 2 日在东京湾签署对盟国的投降书，中国战区于 9 月 9 日在南京举行受降典礼。各地受降和接收进度须按地方档案另核。",
       "geography": "张家口只作华北局部案例参考；全国受降不能作为一个城市的地面接触战。",
       "equipment": "以当期步兵、机枪、迫击炮及实际配属的炮兵为基础；运输、工兵、通信、医疗单列。坦克、飞机、舰艇须有具体配属证据，不按师团番号默认添加。武器型号、可用数量、弹药与油料未知时明确待考，不以满编代实到。",
       "modeling": "评估命令送达、是否停火、缴械登记、平民保护与交通秩序；将受降权限、接收时间列为外生教学条件，不把日本投降日设成所有单位状态归零。 这些是教师设置的比较变量和评估指标，尚非独立自动裁决模块；固定初态与随机种子再比较反事实，不能由一次模型叙述证明因果。",
       "uncertainties": [
         "8月15日不是所有地方实际停止交火的同一时刻。",
-        "9月2日签字与具体地区受降日期不可合并。"
+        "9月2日签字与具体地区受降日期不可合并。",
+        "受降区数量有两种记载。[国家档案局第十三集说明](https://www.saac.gov.cn/zt/2014-08/25/content_63687.htm)将16个受降区归于8月26日的中国战区安排，说明所列地区含北越。同页第3项表格的第一幅影像，右侧栏头左邻一列的受降地点可辨为“河内”。此格记地点；16区与100处的总数见展览说明。[刘歌宁、陈义《抗日战争湖南战场史料》前言](https://css.hunan.gov.cn/css/tslm/hxws/wssy/201204/sxrj_52819_13/201609/t20160905_3253626.html)第一节长衡岳地区受降段原文为“按原战区划全国为15个受降区”，并另记长沙9月15日举行仪式。本项目核读意见：现有引文不足以确定两项统计相差一区的原因，待比对同一日期的完整区划表。",
+        "张家口收复日与消息刊日。甘肃档案信息网转引《解放日报》1945年8月27日消息，报道所述的收复日期为8月23日。该网页配图图注标作9月3日，本次未核读8月27日原报版面。9月2日的东京湾签字另见美国国家档案馆所载投降书。[报刊转引](https://www.cngsda.net/dhsz/37897.jhtml) · [投降书](https://www.archives.gov/milestone-documents/surrender-of-japan)"
       ],
       "time_step": "1日",
       "geometry": {

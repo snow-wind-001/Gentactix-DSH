@@ -1,0 +1,990 @@
+{
+  "version": "strict-history-1",
+  "note": "从现有审订史料卡整理；时间窗可重叠，回放帧不等于精确战斗时序。未核原始档案的公开叙述不能升级为原始命令。",
+  "battles": [
+    {
+      "battle": "抗美援朝-第一次战役-1950.10.25至1950.11.05",
+      "corpus": "corpus/抗美援朝-第一次战役-1950.10.25至1950.11.05.md",
+      "events": [
+        {
+          "date_label": "1950-10-19起",
+          "precision": "保留原文时段；不补钟点",
+          "event": "志愿军秘密入朝，原定防御部署因敌军北进而调整为遭遇与反突击。",
+          "sources": [
+            {
+              "title": "全国征兵网：抗美援朝战争第一次战役，2014-03-14",
+              "url": "https://www.gfbzb.gov.cn/zbbm/gfzs/201403/20140314/819930541.html",
+              "locator": "战役背景与开始过江节，10月19日入朝及其后的作战部署调整"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1950-10-25",
+          "precision": "保留原文时段；不补钟点",
+          "event": "10月25日，志愿军第40军第118师在温井西北两水洞与韩国军第6师一部接战。云山等方向的后续战事另列。",
+          "sources": [
+            {
+              "title": "国防部：抗美援朝第一仗",
+              "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4923276.html",
+              "locator": "导语及两水洞遭遇段，10月25日、温井西北及双方部队"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1950-11-01至11-03",
+          "precision": "保留原文时段；不补钟点",
+          "event": "11月上旬云山战斗中，美军第1骑兵师第8骑兵团等部遭受重大损失。美方档案确认11月1日云山交战及第8骑兵团第3营人员失踪；条目范围含后续战事。",
+          "sources": [
+            {
+              "title": "全国征兵网：抗美援朝战争第一次战役，2014-03-14",
+              "url": "https://www.gfbzb.gov.cn/zbbm/gfzs/201403/20140314/819930541.html",
+              "locator": "战役经过下云山战斗段，11月1日爆发及随后战局"
+            },
+            {
+              "title": "美国战俘与失踪人员统计局：Valencio 身份确认公告",
+              "url": "https://www.dpaa.mil/News-Stories/ID-Announcements/Article/602050/soldier-missing-in-action-from-korean-war-is-identified-valencio/",
+              "locator": "Valencio 部队身份和11月1日云山战斗段，仅用于第8骑兵团隶属和美方损失范围"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1950-11-05",
+          "precision": "保留原文时段；不补钟点",
+          "event": "11月5日西线停止进攻。央视纪录片将东线第42军撤出黄草岭记在11月7日，属另一方向的后续事件。",
+          "sources": [
+            {
+              "title": "央视纪录片《抗美援朝保家卫国》第四集：首战告捷（中国军网刊载）",
+              "url": "https://www.81.mil.cn/2022zt/2020-10/16/content_10205045.htm",
+              "locator": "结尾两段，分别记载11月5日西线停止进攻和11月7日东线撤出"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        }
+      ]
+    },
+    {
+      "battle": "抗美援朝-第二次战役-1950.11.07至1950.12.24",
+      "corpus": "corpus/抗美援朝-第二次战役-1950.11.07至1950.12.24.md",
+      "events": [
+        {
+          "date_label": "1950年11月上中旬",
+          "precision": "保留原文时段；不补钟点",
+          "event": "11月上中旬，联军试探进攻后继续北进，志愿军部分兵力接战而主力后撤。全国征兵网记试探进攻始于11月6日，战役总起日采用11月7日。",
+          "sources": [
+            {
+              "title": "全国征兵网：抗美援朝战争第二次战役，2014-03-14",
+              "url": "https://www.gfbzb.gov.cn/zbbm/gfzs/201403/20140314/819925728.html",
+              "locator": "导语的11月7日战役起算，与战役经过之试探进攻节的11月6日前奏"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1950-11-25",
+          "precision": "保留原文时段；不补钟点",
+          "event": "11月25日，志愿军在西线发起反击，清川江方向战局随后发生转变。",
+          "sources": [
+            {
+              "title": "全国征兵网：抗美援朝战争第二次战役，2014-03-14",
+              "url": "https://www.gfbzb.gov.cn/zbbm/gfzs/201403/20140314/819925728.html",
+              "locator": "战役经过之西线反击节，11月25日反击及其后战局"
+            },
+            {
+              "title": "美国海军历史与遗产司令部：History of US Naval Operations: Korea，第九章",
+              "url": "https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/h/history-us-naval-operations-korea/chapter9-retreat-south.html",
+              "locator": "第一部分，11月25—26日西线战况"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1950-11-27晚",
+          "precision": "保留原文时段；不补钟点",
+          "event": "11月27日晚，志愿军第9兵团在长津湖地区发起反击。美陆战第1师等部后来撤至兴南；11月27日记录的是东线反击的发起日期。",
+          "sources": [
+            {
+              "title": "中国军网：冰原阻敌“斩蛇腰”（人民网刊载）",
+              "url": "https://cpc.people.com.cn/n1/2025/1225/c443712-40631670.html",
+              "locator": "回顾长津湖战役东线发起的段落，11月27日晚"
+            },
+            {
+              "title": "美国海军历史与遗产司令部：History of US Naval Operations: Korea，第九章",
+              "url": "https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/h/history-us-naval-operations-korea/chapter9-retreat-south.html",
+              "locator": "第二部分长津湖战事与第四部分首段，分别记载战事和陆战队抵达兴南"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1950-12-24",
+          "precision": "保留原文时段；不补钟点",
+          "event": "12月24日，兴南海运撤离完成。全国征兵网也采用12月24日作为第二次战役结束日，撤离与全战役日期各有独立的记载范围。",
+          "sources": [
+            {
+              "title": "美国海军历史与遗产司令部：Korean War Chronology，1950年6—12月",
+              "url": "https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/k/korean-war-chronology/june-dec-1950.html",
+              "locator": "12月24日条目，第10军兴南撤离完成"
+            },
+            {
+              "title": "全国征兵网：抗美援朝战争第二次战役，2014-03-14",
+              "url": "https://www.gfbzb.gov.cn/zbbm/gfzs/201403/20140314/819925728.html",
+              "locator": "导语与战役经过之收复三八线以北地区节，12月24日战役结束"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        }
+      ]
+    },
+    {
+      "battle": "抗美援朝-第三次战役-1950.12.31至1951.01.08",
+      "corpus": "corpus/抗美援朝-第三次战役-1950.12.31至1951.01.08.md",
+      "events": [
+        {
+          "date_label": "1950-12-31晚",
+          "precision": "保留原文时段；不补钟点",
+          "event": "12月31日晚，志愿军在西线发起进攻，随后与朝鲜人民军一道突破三八线设防。",
+          "sources": [
+            {
+              "title": "新湖南：抗美援朝战争第三次战役，2020-09",
+              "url": "https://m.voc.com.cn/xhn/news/202009/13792607.html",
+              "locator": "正文12月31日晚西线发起进攻段"
+            },
+            {
+              "title": "中共中央党史和文献研究院：中国人民志愿军入朝作战和朝鲜战局的稳定，第2页",
+              "url": "https://www.dswxyjy.org.cn/n/2015/1019/c244520-27715299-2.html",
+              "locator": "第2页首个正文段，第三次战役及突破三八线"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1951-01-03至01-04",
+          "precision": "保留原文时段；不补钟点",
+          "event": "1月3日至4日，皇家奥斯特步枪团第1营在 Happy Valley 一带交战并蒙受损失。英方团史记该营4日在水原重新集结，当日初报208人死亡、负伤或失踪，后来有人员归队。",
+          "sources": [
+            {
+              "title": "Royal Irish团史资料馆：Battle of Chaegunghyon (Happy Valley)",
+              "url": "https://www.royal-irish.org/stories/battle-of-chaegunghyon-happy-valley",
+              "locator": "团史摘录末段，1月4日水原重新集结、208人初报及后续归队"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1951-01-04",
+          "precision": "保留原文时段；不补钟点",
+          "event": "1月4日，中朝部队进入汉城。战役综述记录的是城市易手，具体部队进入时刻仍按各自记载核对。",
+          "sources": [
+            {
+              "title": "新湖南：抗美援朝战争第三次战役，2020-09",
+              "url": "https://m.voc.com.cn/xhn/news/202009/13792607.html",
+              "locator": "正文末段，1月4日进入汉城"
+            },
+            {
+              "title": "中共中央党史和文献研究院：中国人民志愿军入朝作战和朝鲜战局的稳定，第2页",
+              "url": "https://www.dswxyjy.org.cn/n/2015/1019/c244520-27715299-2.html",
+              "locator": "第2页首个正文段，战役占领汉城的总述"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1951-01-08",
+          "precision": "保留原文时段；不补钟点",
+          "event": "1月8日，中朝部队推进至三七线附近，随后停止追击。公开党史所列推进距离为战役总述。",
+          "sources": [
+            {
+              "title": "新湖南：抗美援朝战争第三次战役，2020-09",
+              "url": "https://m.voc.com.cn/xhn/news/202009/13792607.html",
+              "locator": "正文末段，1月8日抵达三七线与停止追击"
+            },
+            {
+              "title": "中共中央党史和文献研究院：中国人民志愿军入朝作战和朝鲜战局的稳定，第2页",
+              "url": "https://www.dswxyjy.org.cn/n/2015/1019/c244520-27715299-2.html",
+              "locator": "第2页首个正文段，三七线附近和累计推进80至110公里"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        }
+      ]
+    },
+    {
+      "battle": "抗美援朝-第四次战役-1951.01.25至1951.04.21",
+      "corpus": "corpus/抗美援朝-第四次战役-1951.01.25至1951.04.21.md",
+      "events": [
+        {
+          "date_label": "1951-01-25起",
+          "precision": "保留原文时段；不补钟点",
+          "event": "1月25日，联合国军发动 Thunderbolt 行动。中方战史记志愿军第50军和第38军一部自该日起在汉江以南阻击。",
+          "sources": [
+            {
+              "title": "美国陆军军史中心：The Korean War — Phase 4",
+              "url": "https://history.army.mil/portals/143/Images/Publications/catalog/19-4.pdf",
+              "locator": "大事年表，1月25日 Thunderbolt 条"
+            },
+            {
+              "title": "中国江苏网：抗美援朝战争第四次战役，2020-10-10",
+              "url": "https://news.jschina.com.cn/zt2020/kmych70/mjfhsy/202010/t20201010_2642355.shtml",
+              "locator": "第一阶段汉江南岸防御段，1月25日起第50军、第38军一部"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1951-02-11起",
+          "precision": "保留原文时段；不补钟点",
+          "event": "2月11日晚，志愿军在横城方向对韩国军与美军部分部队发起反击。中方资料将横城反击战的收束记至13日凌晨。",
+          "sources": [
+            {
+              "title": "中国军网：横城反击战",
+              "url": "https://www.81.mil.cn/yljnt_208627/lsda_208656/16445344.html",
+              "locator": "战役经过中2月11日傍晚发起及13日凌晨结束两段"
+            },
+            {
+              "title": "美国陆军军史中心：The Korean War — Phase 4",
+              "url": "https://history.army.mil/portals/143/Images/Publications/catalog/19-4.pdf",
+              "locator": "大事年表，2月11—12日横城方向反击的美方记录窗口"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1951-02-13至02-15",
+          "precision": "保留原文时段；不补钟点",
+          "event": "2月13日至15日，砥平里发生交战。美第23团战斗队与法国营等部守住阵地，志愿军撤围。纪念报道正文误植1950年，日期采用美陆军军史年表和中方战史所载的1951年。",
+          "sources": [
+            {
+              "title": "美国陆军军史中心：The Korean War — Phase 4",
+              "url": "https://history.army.mil/portals/143/Images/Publications/catalog/19-4.pdf",
+              "locator": "大事年表，1951年2月13—15日砥平里条"
+            },
+            {
+              "title": "中国军网：砥平里战斗",
+              "url": "https://www.81.mil.cn/2018zgjnmhj/2018-03/27/content_7984802.htm",
+              "locator": "开篇联军参战单位及2月13—15日作战经过"
+            },
+            {
+              "title": "美国陆军：Korean War veterans remember Battle of Chipyong-ni，2012-06-26",
+              "url": "https://www.army.mil/article/82510/",
+              "locator": "正文第23团战斗队及法国营共同守备段，所列年份为笔误"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1951年2月下旬至3月",
+          "precision": "保留原文时段；不补钟点",
+          "event": "2月下旬至3月，联合国军先后实施 Killer 和 Ripper 行动。中方公开党史记中朝部队在这一时期转移并继续防御。",
+          "sources": [
+            {
+              "title": "美国陆军军史中心：The Korean War — Phase 4",
+              "url": "https://history.army.mil/portals/143/Images/Publications/catalog/19-4.pdf",
+              "locator": "大事年表，2月21日 Killer 与3月7日 Ripper 条"
+            },
+            {
+              "title": "中共中央党史和文献研究院：《中国共产党历史》相关摘录，第2页",
+              "url": "https://www.dswxyjy.org.cn/n/2015/1019/c244520-27715299-2.html",
+              "locator": "第2页第四次战役段，运动防御与主动撤离汉城"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1951年3月中旬",
+          "precision": "保留原文时段；不补钟点",
+          "event": "中方战史记中朝部队撤离汉城。美陆军军史将联合国军进入汉城记为3月14日至15日。",
+          "sources": [
+            {
+              "title": "中共中央党史和文献研究院：《中国共产党历史》相关摘录，第2页",
+              "url": "https://www.dswxyjy.org.cn/n/2015/1019/c244520-27715299-2.html",
+              "locator": "第2页第四次战役段，主动撤离汉城"
+            },
+            {
+              "title": "美国陆军军史中心：The Korean War — Phase 4",
+              "url": "https://history.army.mil/portals/143/Images/Publications/catalog/19-4.pdf",
+              "locator": "大事年表，3月14—15日联合国军进入汉城条"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1951年4月",
+          "precision": "保留原文时段；不补钟点",
+          "event": "4月联合国军继续推进。中方战史将第四次战役收束写为4月下旬战线稳定在三八线附近。",
+          "sources": [
+            {
+              "title": "美国陆军军史中心：The Korean War — Phase 4",
+              "url": "https://history.army.mil/portals/143/Images/Publications/catalog/19-4.pdf",
+              "locator": "大事年表，4月2—5日及4月9日推进条"
+            },
+            {
+              "title": "中共中央党史和文献研究院：《中国共产党历史》相关摘录，第2页",
+              "url": "https://www.dswxyjy.org.cn/n/2015/1019/c244520-27715299-2.html",
+              "locator": "第2页第四次战役段末，4月下旬战线稳定在三八线附近"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        }
+      ]
+    },
+    {
+      "battle": "抗美援朝-第五次战役-1951.04.22至1951.06.10",
+      "corpus": "corpus/抗美援朝-第五次战役-1951.04.22至1951.06.10.md",
+      "events": [
+        {
+          "date_label": "1951-04-22",
+          "precision": "保留原文时段；不补钟点",
+          "event": "4月22日，第五次战役开始，主攻方向在西线。英国国家陆军博物馆将临津江局部战斗记为4月22日至25日。",
+          "sources": [
+            {
+              "title": "国防部刊载《解放军报》：为什么战旗美如画（第4页）",
+              "url": "https://www.mod.gov.cn/gfbw/jmsd/4884653_4.html",
+              "locator": "第五次战役起止日期段，4月22日开始"
+            },
+            {
+              "title": "美国陆军军史中心：The Korean War — Phase 4",
+              "url": "https://history.army.mil/portals/143/Images/Publications/catalog/19-4.pdf",
+              "locator": "大事年表，4月22日开始与西线主要攻击方向条"
+            },
+            {
+              "title": "英国国家陆军博物馆：Battle of the Imjin River",
+              "url": "https://www.nam.ac.uk/explore/battle-imjin",
+              "locator": "导语，临津江局部战斗为4月22—25日"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1951年4月下旬",
+          "precision": "保留原文时段；不补钟点",
+          "event": "4月下旬第一阶段收束。中方战史记主力于29日停止进攻，美陆军军史年表记进攻在汉城以北至30日受阻。两条记录使用各自的统计范围。",
+          "sources": [
+            {
+              "title": "中国军网转载新华网：第五次战役（第2页）",
+              "url": "https://www.81.cn/2014zyjls/2014-03/26/content_5827961_2.htm",
+              "locator": "4月26—29日段落，主力29日停止进攻"
+            },
+            {
+              "title": "美国陆军军史中心：The Korean War — Phase 4",
+              "url": "https://history.army.mil/portals/143/Images/Publications/catalog/19-4.pdf",
+              "locator": "大事年表，4月30日进攻在汉城以北受阻条"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1951-05-16起",
+          "precision": "保留原文时段；不补钟点",
+          "event": "中方战史将第二阶段发起记在5月16日，县里方向韩国军第3、第9师等部遭受重大损失。中朝军队后来转移。",
+          "sources": [
+            {
+              "title": "中国军网转载新华网：第五次战役（第2页）",
+              "url": "https://www.81.cn/2014zyjls/2014-03/26/content_5827961_2.htm",
+              "locator": "第二阶段开篇与县里地区5月18—19日战况段"
+            },
+            {
+              "title": "中共中央党史和文献研究院：《中国共产党历史》相关摘录，第2页",
+              "url": "https://www.dswxyjy.org.cn/n/2015/1019/c244520-27715299-2.html",
+              "locator": "第2页第五次战役段，东线第二阶段及主力转移"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1951年5月下旬",
+          "precision": "保留原文时段；不补钟点",
+          "event": "5月下旬，联合国军在中朝主力北移期间发起反击。中方公开党史指出，战前判断和转移部署均影响了这一阶段的结果。",
+          "sources": [
+            {
+              "title": "美国陆军军史中心：The Korean War — Phase 4",
+              "url": "https://history.army.mil/portals/143/Images/Publications/catalog/19-4.pdf",
+              "locator": "大事年表，5月中下旬反击及5月31日推进条"
+            },
+            {
+              "title": "中共中央党史和文献研究院：《中国共产党历史》相关摘录，第2页",
+              "url": "https://www.dswxyjy.org.cn/n/2015/1019/c244520-27715299-2.html",
+              "locator": "第2页第五次战役段，北移部署及联合国军反扑"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1951年5月下旬至6月上旬",
+          "precision": "保留原文时段；不补钟点",
+          "event": "5月下旬，第60军第180师在北移期间严重受损。中国军网另将第63军在涟川、铁原地区的阻击记为5月下旬至6月10日。两项分别对应不同部队和地域。",
+          "sources": [
+            {
+              "title": "洪学智《抗美援朝战争回忆》节录：回忆第五次战役",
+              "url": "https://www.sohu.com/a/668198828_120015077",
+              "locator": "关于180师受损及第五次战役后总结会议的回忆段"
+            },
+            {
+              "title": "中国军网：铁原阻击战",
+              "url": "https://www.81.cn/yljnt_208627/lsda_208656/16329938.html",
+              "locator": "导语，第63军涟川、铁原阻击范围与5月下旬至6月10日"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1951年6月上旬",
+          "precision": "保留原文时段；不补钟点",
+          "event": "6月上旬，战线重新稳定在三八线附近。中国军史采用6月10日作为第五次战役结束日。",
+          "sources": [
+            {
+              "title": "中共中央党史和文献研究院：《中国共产党历史》相关摘录，第2页",
+              "url": "https://www.dswxyjy.org.cn/n/2015/1019/c244520-27715299-2.html",
+              "locator": "第2页第五次战役段末，6月上旬战线与转入战略防御"
+            },
+            {
+              "title": "国防部刊载《解放军报》：为什么战旗美如画（第4页）",
+              "url": "https://www.mod.gov.cn/gfbw/jmsd/4884653_4.html",
+              "locator": "第五次战役起止日期段，6月10日结束"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        }
+      ]
+    },
+    {
+      "battle": "抗美援朝-夏秋季防御战役-1951.08.18至1951.10.22",
+      "corpus": "corpus/抗美援朝-夏秋季防御战役-1951.08.18至1951.10.22.md",
+      "events": [
+        {
+          "date_label": "1951年8月起",
+          "precision": "保留原文时段；不补钟点",
+          "event": "8月18日，联合国军发起夏季攻势，主要攻向朝鲜人民军防守的北汉江以东至东海岸地段。",
+          "sources": [
+            {
+              "title": "中国军网：第二阶段主要作战形式是阵地战",
+              "url": "https://www.81.cn/zt/2020nzt/zgrmzyjkmyccgzz70zn/zsjs_196572/9919248.html?big=fan",
+              "locator": "夏秋季防御战叙述与8月18日配图说明"
+            },
+            {
+              "title": "新浪军事军史资料：1951年夏秋防御战役，2000-06-20",
+              "url": "https://news.sina.com.cn/world/2000-06-20/99214.html",
+              "locator": "中朝人民军队进行夏季防御作战节，8月18日及东线主要进攻方向"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1951-09-29起",
+          "precision": "保留原文时段；不补钟点",
+          "event": "9月29日，联合国军从西线开始秋季攻势。10月各方向战事另列。",
+          "sources": [
+            {
+              "title": "中国军网：第二阶段主要作战形式是阵地战",
+              "url": "https://www.81.cn/zt/2020nzt/zgrmzyjkmyccgzz70zn/zsjs_196572/9919248.html?big=fan",
+              "locator": "9月29日秋季攻势配图说明"
+            },
+            {
+              "title": "新浪军事军史资料：1951年夏秋防御战役，2000-06-20",
+              "url": "https://news.sina.com.cn/world/2000-06-20/99214.html",
+              "locator": "中朝人民军队进行秋季防御作战节，9月29日起在西线进攻"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1951年10月上中旬",
+          "precision": "保留原文时段；不补钟点",
+          "event": "10月上中旬，秋季攻势扩大。军史资料分记10月5日起文登里方向战事与10月13日起金城方向战事，两个方向分别核对。",
+          "sources": [
+            {
+              "title": "新浪军事军史资料：1951年夏秋防御战役，2000-06-20",
+              "url": "https://news.sina.com.cn/world/2000-06-20/99214.html",
+              "locator": "秋季防御作战节，10月5日文登里及10月13日第67军当面进攻段"
+            },
+            {
+              "title": "国防部：志愿军粉碎“坦克劈入战”战史回顾",
+              "url": "https://www.mod.gov.cn/gfbw/tp_214132/tsjs/4927088.html",
+              "locator": "10月3日、5日、13日分方向日期与文登里段"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        }
+      ]
+    },
+    {
+      "battle": "抗美援朝-秋季战术反击作战-1952.09.18至1952.10.31",
+      "corpus": "corpus/抗美援朝-秋季战术反击作战-1952.09.18至1952.10.31.md",
+      "events": [
+        {
+          "date_label": "1952-09-18起",
+          "precision": "保留原文时段；不补钟点",
+          "event": "9月18日，志愿军秋季战术反击开始。中国军网以第39军进攻高阳垈西山等两处阵地为开端的事例，其他方向的行动各有时日。",
+          "sources": [
+            {
+              "title": "中国军网：强袭高阳垈西山拉开志愿军1952年秋季战术反击作战序幕，2023",
+              "url": "https://www.81.mil.cn/js_208592/16234965.html",
+              "locator": "导语，9月18日第39军的两处战事与秋季战术反击的开端"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1952-10-06起",
+          "precision": "保留原文时段；不补钟点",
+          "event": "10月6日，秋季战术反击进入第二阶段。公开大事记将该阶段从6日记至31日。",
+          "sources": [
+            {
+              "title": "共产党员网：抗美援朝大事记（1952年7—12月）",
+              "url": "https://news.12371.cn/2014/10/23/ARTI1414067487798260.shtml",
+              "locator": "10月3日统一开始日期与10月6日第二阶段起止日条"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1952-10-08",
+          "precision": "保留原文时段；不补钟点",
+          "event": "10月8日，联合国军代表团在板门店会后宣布无限期休会，联络官仍保持接触。电报记录该次会议及离场经过，日期按日登记。",
+          "sources": [
+            {
+              "title": "美国国务院《美国对外关系文件》卷十五第一部分，第286号电报",
+              "url": "https://history.state.gov/historicaldocuments/frus1952-54v15p1/d286",
+              "locator": "10月8日电报，末段记述哈里森宣读声明后代表团离场、会议休会与联络官继续接触",
+              "publisher": "美国国务院历史办公室",
+              "evidence_kind": "archive_publication",
+              "original_archive_examined": false
+            },
+            {
+              "title": "美国陆军军史中心：The Korean War（第二年及停战）",
+              "url": "https://history.army.mil/portals/143/Images/Publications/catalog/19-5.pdf",
+              "locator": "大事年表10月8日条，对休会性质的概述"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1952-10-14起",
+          "precision": "保留原文时段；不补钟点",
+          "event": "10月14日上甘岭战役开始，与仍在进行的秋季战术反击第二阶段时间重叠。两份档案各按自己的范围记载。",
+          "sources": [
+            {
+              "title": "退役军人事务部刊载抗美援朝纪念馆：战役故事·上甘岭",
+              "url": "https://www.mva.gov.cn/sy/zt/kmyc70zn/zygs/202009/t20200929_42460.html",
+              "locator": "导语，10月14日上甘岭攻势及当时全线战术反击的背景"
+            },
+            {
+              "title": "共产党员网：抗美援朝大事记（1952年7—12月）",
+              "url": "https://news.12371.cn/2014/10/23/ARTI1414067487798260.shtml",
+              "locator": "10月6日秋季反击第二阶段条与10月14日上甘岭战役条"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        }
+      ]
+    },
+    {
+      "battle": "抗美援朝-上甘岭战役-1952.10.14至1952.11.25",
+      "corpus": "corpus/抗美援朝-上甘岭战役-1952.10.14至1952.11.25.md",
+      "events": [
+        {
+          "date_label": "1952-10-14",
+          "precision": "保留原文时段；不补钟点",
+          "event": "10月14日，联合国军向五圣山前沿的597.9高地与537.7高地北山发动进攻。交战规模随后扩大。",
+          "sources": [
+            {
+              "title": "退役军人事务部：战役故事·上甘岭，2020-09-29",
+              "url": "https://www.mva.gov.cn/sy/zt/kmyc70zn/zygs/202009/t20200929_42460.html",
+              "locator": "导语，1952年10月14日与两个高地的范围"
+            },
+            {
+              "title": "国防部转载中国军网，徐平：上甘岭战役为什么这么出名，2019-06-17",
+              "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4843738.html",
+              "locator": "开篇战场地名与战役规模两节"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1952-10-14至10-20及其后",
+          "precision": "保留原文时段；不补钟点",
+          "event": "10月14日至20日，双方反复争夺表面阵地。第15军军长秦基伟后来回顾，一些时段表面阵地易手，志愿军仍据守坑道。两类地点的记录分别保留。",
+          "sources": [
+            {
+              "title": "国防部：上甘岭战役中的“喀秋莎”",
+              "url": "https://www.mod.gov.cn/gfbw/gfjy_index/16034305.html",
+              "locator": "战役第一阶段段落，10月14—20日地表阵地争夺"
+            },
+            {
+              "title": "国防部刊载《志愿军一日》：秦基伟回忆",
+              "url": "https://www.mod.gov.cn/gfbw/gfjy_index/xjdx/4873241_2.html",
+              "locator": "秦基伟回忆中交替争夺表面阵地、部队据守坑道的段落"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1952-10-30至11-01",
+          "precision": "保留原文时段；不补钟点",
+          "event": "向守志回顾10月30日的597.9高地表面阵地反击。另一篇回顾将第12军第31师接防该高地记为11月1日。反击也有配属部队参加，接防日期按接防记载保留。",
+          "sources": [
+            {
+              "title": "人民网党史频道：向守志，从太行山到上甘岭的岁月，2014-09-09",
+              "url": "https://dangshi.people.com.cn/n/2014/0909/c85037-25625008.html",
+              "locator": "向守志回顾10月30日反击及后续第12军投入的段落"
+            },
+            {
+              "title": "人民网党史频道：李德生将军在上甘岭前线",
+              "url": "https://dangshi.people.com.cn/n1/2018/0408/c85037-29911025.html",
+              "locator": "11月1日第12军第31师接防597.9高地段"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1952年11月下旬",
+          "precision": "保留原文时段；不补钟点",
+          "event": "中方战史以11月25日为上甘岭战役结束日。该日期指整场战役，局部阵地的争夺经过各有时间范围。",
+          "sources": [
+            {
+              "title": "国防部转载中国军网，徐平：上甘岭战役为什么这么出名，2019-06-17",
+              "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/4843738.html",
+              "locator": "战役规模节，10月14日至11月25日、共43天"
+            },
+            {
+              "title": "人民网党史频道：向守志，从太行山到上甘岭的岁月，2014-09-09",
+              "url": "https://dangshi.people.com.cn/n/2014/0909/c85037-25625008.html",
+              "locator": "回忆文末，战役于11月25日结束"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        }
+      ]
+    },
+    {
+      "battle": "抗美援朝-夏季反击战役含金城战役-1953.05.13至1953.07.27",
+      "corpus": "corpus/抗美援朝-夏季反击战役含金城战役-1953.05.13至1953.07.27.md",
+      "events": [
+        {
+          "date_label": "1953年5月起",
+          "precision": "保留原文时段；不补钟点",
+          "event": "中方战史将夏季反击前两阶段记为5月13日至6月16日。7月金城战役另列，前两阶段的统计沿用各自范围。",
+          "sources": [
+            {
+              "title": "国防部：抗美援朝战争收局之战——金城战役",
+              "url": "https://www.mod.gov.cn/gfbw/gfjy_index/16235847.html",
+              "locator": "战前背景段，5月13日至6月16日的两次进攻"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1953-06-08",
+          "precision": "日，按文书落款",
+          "event": "双方首席代表在板门店签署有关被俘人员遣返的协议。中立国遣返委员会的职责文件后纳入停战协定附件。",
+          "sources": [
+            {
+              "title": "联合国数字图书馆：安理会文件 S/3079",
+              "url": "https://digitallibrary.un.org/record/548753/files/S_3079-EN.pdf",
+              "locator": "S/3079 英文本第 17 页及停战协定附件《中立国遣返委员会职责》A-8 页签署栏"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1953-06-18",
+          "precision": "日，按当日公文与公开声明",
+          "event": "李承晚下令释放一批拒绝遣返的朝鲜籍被俘人员。该决定使停战谈判出现波折，释放人数及各地执行情况须另查统计。",
+          "sources": [
+            {
+              "title": "美国外交文书集：李承晚致克拉克函及附具声明",
+              "url": "https://history.state.gov/historicaldocuments/frus1952-54v15p2/d607",
+              "locator": "《美国外交文书集》1952–1954 年第 XV 卷第 2 册，第607号文书及 6 月 18 日随附声明"
+            },
+            {
+              "title": "美国外交文书集：6 月 18 日被俘人员释放与谈判编者按",
+              "url": "https://history.state.gov/historicaldocuments/frus1952-54v15p2/d606",
+              "locator": "第606号文书，记载当日通报及谈判反应的段落"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1953-07-13 21时",
+          "precision": "保留原文时段；不补钟点",
+          "event": "中方战史将金城战役进攻发起记为7月13日21时。美陆军军史叙述的是13日入夜后的攻势，采用其原有时段精度。",
+          "sources": [
+            {
+              "title": "国防部：抗美援朝战争收局之战——金城战役",
+              "url": "https://www.mod.gov.cn/gfbw/gfjy_index/16235847.html",
+              "locator": "进攻发起段，1953年7月13日21时"
+            },
+            {
+              "title": "Walter G. Hermes，美国陆军官方军史 Truce Tent and Fighting Front，第21章，原书金城攻势部分；哥廷根镜像",
+              "url": "https://webdoc.sub.gwdg.de/ebook/p/2005/CMH_2/www.army.mil/cmh-pg/books/korea/truce/ch21.htm",
+              "locator": "第21章金城攻势部分，7月13日入夜后攻势段"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1953-07-14至07-16",
+          "precision": "保留原文时段；不补钟点",
+          "event": "7月14日至16日，志愿军在金城方向继续推进，随后组织防御。美陆军军史记韩国军第2军团16日接获反击命令，命令日期与其后各地交战过程分别记载。",
+          "sources": [
+            {
+              "title": "国防部：抗美援朝战争收局之战——金城战役",
+              "url": "https://www.mod.gov.cn/gfbw/gfjy_index/16235847.html",
+              "locator": "战役经过中14日黄昏战况、三日推进与组织防御段"
+            },
+            {
+              "title": "Walter G. Hermes，美国陆军官方军史 Truce Tent and Fighting Front，第21章，原书金城攻势部分；哥廷根镜像",
+              "url": "https://webdoc.sub.gwdg.de/ebook/p/2005/CMH_2/www.army.mil/cmh-pg/books/korea/truce/ch21.htm",
+              "locator": "第21章金城攻势部分，7月16日韩国军第2军团反击命令段"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1953-07-27 10时",
+          "precision": "小时，按协定落款的当地时间",
+          "event": "《朝鲜停战协定》落款为 7 月 27 日板门店当地 10 时。南日和哈里森以双方首席代表身份参加签署。签署与停火生效分列。",
+          "sources": [
+            {
+              "title": "联合国数字图书馆：安理会文件 S/3079",
+              "url": "https://digitallibrary.un.org/record/548753/files/S_3079-EN.pdf",
+              "locator": "S/3079 英文本附件《朝鲜停战协定》印刷页 -26-，正文末尾落款与签署栏"
+            },
+            {
+              "title": "美国国家档案馆：1953年朝鲜停战协定原文",
+              "url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+              "locator": "TIAS 2782，原文转录第五条之后的落款及两位首席代表署名"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        },
+        {
+          "date_label": "1953-07-27 22时",
+          "precision": "小时，按协定条款的当地时间",
+          "event": "协定第二条第12款要求签署十二小时后停止敌对行动。第五条第63款规定，其余条款于 7 月 27 日当地 22 时生效。",
+          "sources": [
+            {
+              "title": "美国国家档案馆：1953年朝鲜停战协定原文",
+              "url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+              "locator": "TIAS 2782，第二条第12款与第五条第63款"
+            },
+            {
+              "title": "联合国数字图书馆：安理会文件 S/3079",
+              "url": "https://digitallibrary.un.org/record/548753/files/S_3079-EN.pdf",
+              "locator": "S/3079 英文本附件《朝鲜停战协定》第二条第12款及第五条第63款"
+            }
+          ],
+          "evidence_status": "curated_published_account"
+        }
+      ]
+    },
+    {
+      "battle": "长平之战",
+      "corpus": "corpus/长平之战.md",
+      "events": [
+        {
+          "date_label": "公元前260年决战阶段 · 相对顺序1",
+          "precision": "仅可考相对顺序，未知日时",
+          "event": "《史记》记廉颇据垒坚守，赵王数次加以责问。",
+          "sources": [
+            {
+              "id": "CP_SHIJI_73",
+              "title": "《史记·白起王翦列传》（卷73）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷073#白起",
+              "locator": "白起篇，秦纪年四十七年段，廉颇守垒与赵王责问"
+            }
+          ],
+          "evidence_status": "received_text_with_disputes"
+        },
+        {
+          "date_label": "公元前260年决战阶段 · 相对顺序2",
+          "precision": "仅可考相对顺序，未知日时",
+          "event": "两篇列传都叙及秦方传言和赵王决定以赵括代廉颇。对赵王动因的说法来自列传叙述。",
+          "sources": [
+            {
+              "id": "CP_SHIJI_73",
+              "title": "《史记·白起王翦列传》（卷73）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷073#白起",
+              "locator": "白起篇，秦纪年四十七年段，应侯传言与赵王换将"
+            },
+            {
+              "id": "CP_SHIJI_81",
+              "title": "《史记·廉颇蔺相如列传》（卷81）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷081#附_趙奢",
+              "locator": "附赵奢末段，赵王任赵括代廉颇"
+            }
+          ],
+          "evidence_status": "received_text_with_disputes"
+        },
+        {
+          "date_label": "公元前260年决战阶段 · 相对顺序3",
+          "precision": "仅可考相对顺序，未知日时",
+          "event": "卷八十一分别记载蔺相如劝阻换将，以及赵括之母在其将出发时上书劝阻。",
+          "sources": [
+            {
+              "id": "CP_SHIJI_81",
+              "title": "《史记·廉颇蔺相如列传》（卷81）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷081#附_趙奢",
+              "locator": "附赵奢末段，蔺相如劝阻；奢子括首段，赵括母上书"
+            }
+          ],
+          "evidence_status": "received_text_with_disputes"
+        },
+        {
+          "date_label": "公元前260年决战阶段 · 相对顺序4",
+          "precision": "仅可考相对顺序，未知日时",
+          "event": "卷七十三记载秦改任白起为主将、王龁为副将。任命日时失载。",
+          "sources": [
+            {
+              "id": "CP_SHIJI_73",
+              "title": "《史记·白起王翦列传》（卷73）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷073#白起",
+              "locator": "白起篇，秦纪年四十七年段，白起与王龁的任命"
+            }
+          ],
+          "evidence_status": "received_text_with_disputes"
+        },
+        {
+          "date_label": "公元前260年决战阶段 · 相对顺序5",
+          "precision": "仅可考相对顺序，未知日时",
+          "event": "卷八十一叙述赵括到任后更改军中规程并更换军吏。具体人事名单失载。",
+          "sources": [
+            {
+              "id": "CP_SHIJI_81",
+              "title": "《史记·廉颇蔺相如列传》（卷81）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷081#附_趙奢",
+              "locator": "奢子括末段，赵括更改约束与任置军吏"
+            }
+          ],
+          "evidence_status": "received_text_with_disputes"
+        },
+        {
+          "date_label": "公元前260年决战阶段 · 相对顺序6",
+          "precision": "仅可考相对顺序，未知日时",
+          "event": "卷七十三记赵军未能进入秦方营垒。此段没有给出该处营垒的可核阵位。",
+          "sources": [
+            {
+              "id": "CP_SHIJI_73",
+              "title": "《史记·白起王翦列传》（卷73）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷073#白起",
+              "locator": "白起篇，秦纪年四十七年段，赵军抵达秦垒后未能进入"
+            }
+          ],
+          "evidence_status": "received_text_with_disputes"
+        },
+        {
+          "date_label": "公元前260年决战阶段 · 相对顺序7",
+          "precision": "仅可考相对顺序，未知日时",
+          "event": "两篇列传均记赵军被分隔、粮食供应中断。卷七十三的若干部队人数属于分项叙述，无法据此确定全军总兵力。",
+          "sources": [
+            {
+              "id": "CP_SHIJI_73",
+              "title": "《史记·白起王翦列传》（卷73）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷073#白起",
+              "locator": "白起篇，秦纪年四十七年段，秦方分项人数与赵军粮道断绝"
+            },
+            {
+              "id": "CP_SHIJI_81",
+              "title": "《史记·廉颇蔺相如列传》（卷81）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷081#附_趙奢",
+              "locator": "奢子括末段，赵军被分与粮道中断"
+            }
+          ],
+          "evidence_status": "received_text_with_disputes"
+        },
+        {
+          "date_label": "公元前260年决战阶段 · 相对顺序8",
+          "precision": "仅可考相对顺序，未知日时",
+          "event": "卷七十三记秦王亲赴河内并征发当地居民。这段叙述没有给出秦军开局总人数。",
+          "sources": [
+            {
+              "id": "CP_SHIJI_73",
+              "title": "《史记·白起王翦列传》（卷73）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷073#白起",
+              "locator": "白起篇，秦纪年四十七年段末，秦王赴河内与征发"
+            }
+          ],
+          "evidence_status": "received_text_with_disputes"
+        },
+        {
+          "date_label": "公元前260年决战阶段 · 相对顺序9",
+          "precision": "卷七十三载古历九月及期间日数，卷八十一载概略日数。无可确认的公历日时",
+          "event": "卷七十三在古历九月段记赵军缺粮四十六日，卷八十一记四十余日。两篇写法精度不同，均出自《史记》。",
+          "sources": [
+            {
+              "id": "CP_SHIJI_73",
+              "title": "《史记·白起王翦列传》（卷73）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷073#白起",
+              "locator": "白起篇，秦纪年四十七年九月段首，缺粮四十六日"
+            },
+            {
+              "id": "CP_SHIJI_81",
+              "title": "《史记·廉颇蔺相如列传》（卷81）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷081#附_趙奢",
+              "locator": "奢子括末段，军中饥困四十余日"
+            }
+          ],
+          "evidence_status": "received_text_with_disputes"
+        },
+        {
+          "date_label": "公元前260年决战阶段 · 相对顺序10",
+          "precision": "仅可考相对顺序，未知日时",
+          "event": "两篇列传均记赵括战死、赵军战败与随后投降。战死和投降的具体日期、钟点失载。",
+          "sources": [
+            {
+              "id": "CP_SHIJI_73",
+              "title": "《史记·白起王翦列传》（卷73）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷073#白起",
+              "locator": "白起篇，秦纪年四十七年九月段，赵括战死与赵军投降"
+            },
+            {
+              "id": "CP_SHIJI_81",
+              "title": "《史记·廉颇蔺相如列传》（卷81）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷081#附_趙奢",
+              "locator": "奢子括末段，赵括战死与赵军投降"
+            }
+          ],
+          "evidence_status": "received_text_with_disputes"
+        },
+        {
+          "date_label": "公元前260年决战阶段 · 相对顺序11",
+          "precision": "传世文献记述战后情形，具体日时失载",
+          "event": "两篇列传均记述秦方杀害已投降的赵军人员。卷七十三分别记投降人数及前后斩首、俘获合计，卷八十一另记赵方前后损失。三种统计对象分别阅读，不能相加或换算成单日战死人数。",
+          "sources": [
+            {
+              "id": "CP_SHIJI_73",
+              "title": "《史记·白起王翦列传》（卷73）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷073#白起",
+              "locator": "白起篇，秦纪年四十七年九月段末，降卒、战后处置与前后合计"
+            },
+            {
+              "id": "CP_SHIJI_81",
+              "title": "《史记·廉颇蔺相如列传》（卷81）",
+              "publisher": "司马迁著，维基文库公开文本",
+              "url": "https://zh.wikisource.org/wiki/史記/卷081#附_趙奢",
+              "locator": "奢子括末段，战后处置和赵方前后所亡"
+            }
+          ],
+          "evidence_status": "received_text_with_disputes"
+        }
+      ]
+    }
+  ]
+}

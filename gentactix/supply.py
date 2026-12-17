@@ -1,7 +1,29 @@
-"""Shared, read-only supply path resolution. No road or inventory inference."""
+"""Read-only supply paths and stock-derived index. No road/inventory inference."""
 import math
 import hashlib
 import json
+
+
+def index_value(unit):
+    """Use min(food, ammo) when classified stocks exist; never edit old saves.
+
+    Stock values are normalized work levels, not ammunition counts or transport
+    receipts. An incomplete classified record stays unknown; only worlds without
+    any logistics field may fall back to their original standalone index.
+    """
+    if 'logistics' in unit:
+        logistics = unit['logistics']
+        if not isinstance(logistics, dict):
+            return None
+        values = [logistics.get(k) for k in ('food', 'ammo')]
+        if any(type(v) not in (int, float) or not math.isfinite(v) or not 0 <= v <= 100 for v in values):
+            return None
+        return min(values)
+    raw = unit.get('supply')
+    if isinstance(raw, str):
+        try: raw = float(raw)
+        except ValueError: return None
+    return raw if type(raw) in (int, float) and math.isfinite(raw) and 0 <= raw <= 100 else None
 
 
 def input_digest(state):
@@ -19,6 +41,21 @@ def coord(value):
 
 def objects(value):
     return [x for x in value if isinstance(x, dict)] if isinstance(value, list) else []
+
+
+def bound_node(state, team, unit):
+    """Return the declared depot; never select a replacement by team or distance.
+
+    Executable mission inputs require an unambiguous binding. Read-only maps
+    retain resolve_paths' warnings for incomplete non-mission historical data.
+    """
+    identity = unit.get('supply_node_id')
+    matches = [n for n in objects(state.get('supply_nodes')) if n.get('id') == identity]
+    if (not isinstance(identity, str) or not identity.strip() or len(matches) != 1
+            or matches[0].get('team') != team
+            or coord([matches[0].get('lat'), matches[0].get('lng')]) is None):
+        raise ValueError(str(unit.get('name', '')) + '：补给仓库绑定缺失、重复、跨阵营或坐标无效')
+    return matches[0]
 
 
 def resolve_paths(state, team, unit, inferred_rear=None):

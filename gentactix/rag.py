@@ -38,6 +38,19 @@ _LATIN_WORD = re.compile(r"[a-z0-9]+")
 # 索引缓存：键 = (目录, 文件指纹)，语料一改指纹就变，自动重建
 _CACHE: dict = {}
 
+# Provenance derived from a filtered section inherits the same visibility.
+# Renaming a timeline as an evidence lookup must not reveal its future events.
+LOCATOR_PARENT_SECTIONS = {
+    '部队来源定位': '双方兵力与指挥',
+    '事件来源定位': '作战过程与指挥时间线',
+    '数字来源定位': '伤亡、兵力快照与结果',
+}
+
+
+def requested_locator_sections(query):
+    explicit = {section for section in LOCATOR_PARENT_SECTIONS if section in query}
+    return explicit or (set(LOCATOR_PARENT_SECTIONS) if '来源定位' in query else set())
+
 
 # ==========================================
 # ✂️ 切词
@@ -280,6 +293,37 @@ class BM25Index:
         return results
 
 
+def _selected_card_name(root, battle, query=""):
+    from . import adjudication_lib
+
+    spec = adjudication_lib.resolve(query, battle=battle, corpus_dir=root)
+    if not battle or spec.matched_by != "miss":
+        return spec.name
+    # The catalogue can display a title without its date or series prefix.
+    # Resolve only complete, unique titles in the catalogue, even when a card is missing locally.
+    matches = set()
+    for name in adjudication_lib.list_battles(corpus_dir=root):
+        match = re.fullmatch(r"((?:抗美援朝|红军长征|抗日战争)-([^/]+))-[0-9]{4}[^/]*", name)
+        if match and str(battle).strip() in match.groups():
+            matches.add(name)
+    if len(matches) > 1:
+        return None
+    return next(iter(matches), spec.name)
+
+
+def empty_search_note(battle=None, corpus_dir=None):
+    """Explain an empty result using the indexed cards, including battle aliases."""
+    if battle:
+        root = Path(corpus_dir) if corpus_dir else CORPUS_DIR
+        chunks = load_corpus(root)
+        name = _selected_card_name(root, battle)
+        if name is None:
+            return f"简称「{battle}」对应多个战役，请选择带日期的全名。"
+        if not any(chunk["source"] == f"{name}.md" for chunk in chunks):
+            return f"所选战役「{battle}」的资料卡未载入本地索引，本次没有引用资料卡。"
+    return "未命中相关史料"
+
+
 def search(query: str, corpus_dir=None, top_k: int = 4, min_score: float = 1.0,
            battle=None, phase=None, simulation_mode=None):
     """一步到位：载入语料 → 建索引 → 检索。语料为空则返回 []。"""
@@ -287,23 +331,30 @@ def search(query: str, corpus_dir=None, top_k: int = 4, min_score: float = 1.0,
     if not chunks:
         return []
     # 先锁定系列和场景，再排名；跨场战果和不同年份的同名渡江不可混用。
-    from . import adjudication_lib
     root = Path(corpus_dir) if corpus_dir else CORPUS_DIR
-    spec = adjudication_lib.resolve(query, battle=battle, corpus_dir=root)
-    selected = f"{spec.name}.md"
+    name = _selected_card_name(root, battle, query)
+    if name is None:
+        return []
+    selected = f"{name}.md"
     allowed = None
     series = {"抗美援朝-": "抗美援朝/", "红军长征-": "红军长征/", "抗日战争-": "抗日战争/"}
-    prefix = next((p for p in series if spec.name.startswith(p)), None)
-    if prefix and any(c["source"] == selected for c in chunks):
+    prefix = next((p for p in series if name.startswith(p)), None)
+    has_card = any(c["source"] == selected for c in chunks)
+    if battle and not has_card:
+        return []
+    if prefix and has_card:
         allowed = {c["source"] for c in chunks
                    if c["source"] == selected or c["source"].startswith(series[prefix])}
-        query = f"{spec.name} {query}"
+        query = f"{name} {query}"
+    elif battle:
+        # Standalone cards have no shared series directory.
+        allowed = {selected}
     if simulation_mode == "open":
         # Do not inject future timelines and aggregate outcomes into an open decision.
-        chunks = [c for c in chunks if c["section"] not in
+        chunks = [c for c in chunks if LOCATOR_PARENT_SECTIONS.get(c["section"], c["section"]) not in
                   {"作战过程与指挥时间线", "作战过程要点", "伤亡、兵力快照与结果", "伤亡与结果", "资料与出处"}]
     index = BM25Index(chunks)
-    if phase not in ("init", "step") or allowed is None:
+    if phase not in ("init", "step") or allowed is None or not prefix:
         return index.search(query, top_k=top_k, min_score=min_score,
                             allowed_sources=allowed)
     # 初始化必须看见战役范围、指挥关系和证据限制；不能让链接目录挤掉它们。
@@ -341,9 +392,9 @@ BRIEFING_HEADER = """【史料摘录 · 证据与适用范围】
 以下内容来自本地登记来源的资料库。公开报道、回忆转述、日期异文和教学假设的证据等级不同，不等于均已核验原始档案。
 
 硬性规则：
-1. 保留条目来源、统计范围与证据限定；不同来源冲突时并列说明，不擅自裁定。数字、日期、人名、地名不得改写、四舍五入或补全；教学假设不得称为史实。
+1. 保留条目来源、统计范围与证据限定；不同来源冲突时并列说明，不擅自裁定。“争议与待考”中的核查建议归于本项目编辑。只有明确标为原文且能定位的文字才可作为文献引语；前言、编者说明及回忆录按登记文类称呼。数字、日期、人名、地名不得改写、四舍五入或补全；教学假设不得称为史实。
 2. 史料明确标注「未载」「有争议」的内容，你必须在文字中保留这一限定，禁止编造成确数。
-3. 史料未覆盖的细节可以合理推演，但不得伪造出处、不得虚构书名或章节。
+3. 发出、收到或刊登文书的钟点只按题头含义引用。事件钟点须有正文支持，两份记录之间的经过无记载时保留未知。史实问答保留缺载；开放设想须标为假设，不得伪造出处。
 4. 这些内容只能写进文字字段（situation_report / report / description / source_note），
    不得新增其他 JSON 字段。其中**出处、争议、未载的说明写进 source_note**，
    不要塞进正文——正文是战场讲解，读者在那里不想读到文献综述。"""

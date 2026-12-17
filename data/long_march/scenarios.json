@@ -18,7 +18,13 @@
         "S01",
         "S03",
         "S04",
-        "S26"
+        "S26",
+        "S29",
+        "S30",
+        "S31",
+        "XJ_OCT8_SH2026",
+        "XJ_RED34_2022",
+        "XJ_PLA2026"
       ],
       "forces": [
         {
@@ -26,10 +32,14 @@
           "unit": "中革军委与中央纵队",
           "description": "博古、李德、周恩来的领导与指挥结构须按当时处理，不能提前使用遵义会议后的分工；军委纵队、辎重与战斗部队分别记账。",
           "sources": [
-            "S03"
+            "S03",
+            "S26"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S03": "军委部署后关于两纵队及辎重的段落；指挥三人团由S26核对",
+            "S26": "第十二章第一节：筹划战略转移时成立三人团及分工段"
+          }
         },
         {
           "side": "红军",
@@ -40,17 +50,332 @@
             "S04"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S03": "11月25日部署、27日晚渡口控制及三处阻击段",
+            "S04": "脚山铺红一军团展区叙述与红34师总后卫段"
+          }
         },
         {
           "side": "国民党军",
           "unit": "湘军、桂军及追击部队",
           "description": "主要压力来自湘桂方向堵截与后续追击；报道中的近30万是战区包围兵力，不是同一渡口瞬时投入。逐日师团到达表未核齐。",
           "sources": [
+            "S03",
             "S04"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S03": "封锁部署部分：湘桂军与中央军的分路围追",
+            "S04": "12月1日紧急指令段：近30万是合围规模"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红3军团第5师第14、15团及配属军委炮兵营",
+          "description": "新圩28日主攻窗口参考；第13团另随军团部，不把师与两团叠加成兵，也不重复配发同一炮兵营。",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "全力阻击之新圩段：27日14、15团与炮兵营，13团另随军团部"
+          }
+        },
+        {
+          "side": "国民党军",
+          "unit": "桂第15军第44、45师；桂第7军第24师及独立团",
+          "description": "28日44师攻击新圩，29日起桂第7军24师和独立团、第15军45师先后投入；不把24师误属第15军，未核各部当地实到量。",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "新圩阻击段：28日44师主攻与29日起其他部队增援"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红3军团第4师第10团",
+          "description": "光华铺局部阻击；11团、12团另担地域任务。原师级伤亡不能平均分摊给团。",
+          "sources": [
+            "S30"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S30": "光华铺阻击战节引县志段：10、11、12团各自任务"
+          }
+        },
+        {
+          "side": "国民党军",
+          "unit": "桂第15军第43师",
+          "description": "光华铺方向投入；下级团番号及人员装备未核，不当全师满编部署。",
+          "sources": [
+            "S31"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S31": "第一节第二段：29日晚15军43师一部与红10团交战"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红一军团第1师",
+          "description": "27日仅其一个未具名团见于脚山铺记述，30日凌晨主力赶到；不提前整师。 无日期人数、装备及阵位保持未知。",
+          "detail_group": "全役部队与纵队参考（不等于同日全部投入）",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "脚山铺段：27日一个团、30日凌晨主力"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红一军团第2师",
+          "description": "脚山铺阻击方向，部分具名团可核；实际兵额和完整下级覆盖未知。 无日期人数、装备及阵位保持未知。",
+          "detail_group": "全役部队与纵队参考（不等于同日全部投入）",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "脚山铺段：红二师5、6团与29日红四团"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红一军团第2师第4团",
+          "description": "29日脚山铺方向坚守；不能把后述行动等同27日已在同一阵地。 无日期人数、装备及阵位保持未知。",
+          "detail_group": "全役部队与纵队参考（不等于同日全部投入）",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "脚山铺段：29日红二师第四团团长耿飚"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红一军团第2师第5团",
+          "description": "27日脚山铺先到部队之一，不从二师总数摊配本团人数。 无日期人数、装备及阵位保持未知。",
+          "detail_group": "全役部队与纵队参考（不等于同日全部投入）",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "脚山铺首段：27日在该方向的第五团"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红一军团第2师第6团",
+          "description": "27日脚山铺先到部队之一，详细阵位和该团实有装备缺载。 无日期人数、装备及阵位保持未知。",
+          "detail_group": "全役部队与纵队参考（不等于同日全部投入）",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "脚山铺首段：27日在该方向的第六团"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红五军团第13师",
+          "description": "12月1日天亮前涉渡的具名师；不代表第五军团全部或红34师已过江。 无日期人数、装备及阵位保持未知。",
+          "detail_group": "全役部队与纵队参考（不等于同日全部投入）",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "抢渡湘江段：五军团部和十三师天亮前过江"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红五军团第34师",
+          "description": "后卫与接防任务有关，命令、到场、完成及突围分开；不强制单位按历史日期消失。 无日期人数、装备及阵位保持未知。",
+          "detail_group": "全役部队与纵队参考（不等于同日全部投入）",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "尾声段：红五军团第三十四师"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红五军团第34师第100团",
+          "description": "红34师具名下级；只核身份，不将有异文的突围时间和人员故事转为精确战损。 无日期人数、装备及阵位保持未知。",
+          "detail_group": "全役部队与纵队参考（不等于同日全部投入）",
+          "sources": [
+            "XJ_RED34_2022"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_RED34_2022": "红34师回顾：韩伟第100团及第1营身份"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红五军团第34师第101团",
+          "description": "红34师具名下级；回顾日期有待原始资料复核，不按回顾人数补全团实力。 无日期人数、装备及阵位保持未知。",
+          "detail_group": "全役部队与纵队参考（不等于同日全部投入）",
+          "sources": [
+            "XJ_RED34_2022"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_RED34_2022": "红34师回顾：第101、102团与师部"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红五军团第34师第102团",
+          "description": "红34师具名下级；不因列出三个团即宣称完整直属、支援和人员覆盖。 无日期人数、装备及阵位保持未知。",
+          "detail_group": "全役部队与纵队参考（不等于同日全部投入）",
+          "sources": [
+            "XJ_RED34_2022"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_RED34_2022": "红34师回顾：第101、102团与师部"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "军委第一野战纵队（湘江渡江记述）",
+          "description": "11月30日清晨渡江，向鲁塘转移；混合机关及直属人员不作为等额步兵。 无日期人数、装备及阵位保持未知。",
+          "detail_group": "全役部队与纵队参考（不等于同日全部投入）",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "抢渡湘江段：第一野战纵队30日清晨渡江、鲁塘"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "军委第二野战纵队（湘江渡江记述）",
+          "description": "11月30日黄昏渡江，向洛江圩转移；不与第一纵队并为同刻、同路或同一人员统计列。 无日期人数、装备及阵位保持未知。",
+          "detail_group": "全役部队与纵队参考（不等于同日全部投入）",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "抢渡湘江段：第二野战纵队30日黄昏渡江、洛江圩"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红五军团部（湘江后续渡江）",
+          "description": "仅军团部参考，不是全军团或额外步兵实体；后卫红34师不能随此判作过江。 无日期人数、装备及阵位保持未知。",
+          "detail_group": "全役部队与纵队参考（不等于同日全部投入）",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "抢渡湘江段：五军团部与十三师，34师另述"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红一军团",
+          "description": "1934-10-08统计重排表列现有17280人；最后拟补充2600人；含计划小计19880人。仅日期限定报告参考，非湘江开局、地理到场或师团兵额，不作为11月投入。",
+          "detail_group": "出发前统计参考（1934年10月8日，非湘江部署）",
+          "sources": [
+            "XJ_OCT8_SH2026"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_OCT8_SH2026": "图3人员栏：该单位列的现有、最后拟补充、小计；公开重排，非原件影印"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红三军团",
+          "description": "1934-10-08统计重排表列现有15205人；最后拟补充2600人；含计划小计17805人。仅日期限定报告参考，非湘江开局、地理到场或师团兵额，不作为11月投入。",
+          "detail_group": "出发前统计参考（1934年10月8日，非湘江部署）",
+          "sources": [
+            "XJ_OCT8_SH2026"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_OCT8_SH2026": "图3人员栏：该单位列的现有、最后拟补充、小计；公开重排，非原件影印"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红五军团",
+          "description": "1934-10-08统计重排表列现有10868人；最后拟补充1300人；含计划小计12168人。仅日期限定报告参考，非湘江开局、地理到场或师团兵额，不作为11月投入。",
+          "detail_group": "出发前统计参考（1934年10月8日，非湘江部署）",
+          "sources": [
+            "XJ_OCT8_SH2026"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_OCT8_SH2026": "图3人员栏：该单位列的现有、最后拟补充、小计；公开重排，非原件影印"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红八军团",
+          "description": "1934-10-08统计重排表列现有9022人；最后拟补充1900人；含计划小计10922人。仅日期限定报告参考，非湘江开局、地理到场或师团兵额，不作为11月投入。",
+          "detail_group": "出发前统计参考（1934年10月8日，非湘江部署）",
+          "sources": [
+            "XJ_OCT8_SH2026"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_OCT8_SH2026": "图3人员栏：该单位列的现有、最后拟补充、小计；公开重排，非原件影印"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红九军团",
+          "description": "1934-10-08统计重排表列现有10238人；最后拟补充1300人；含计划小计11538人。仅日期限定报告参考，非湘江开局、地理到场或师团兵额，不作为11月投入。",
+          "detail_group": "出发前统计参考（1934年10月8日，非湘江部署）",
+          "sources": [
+            "XJ_OCT8_SH2026"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_OCT8_SH2026": "图3人员栏：该单位列的现有、最后拟补充、小计；公开重排，非原件影印"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "军委纵队（1934年10月报列）",
+          "description": "1934-10-08统计重排表列现有4693人；拟补充栏空白，保留缺载；小计4693人，不另断言补充为0。仅日期限定报告参考，非湘江开局、地理到场或师团兵额，不作为11月投入。",
+          "detail_group": "出发前统计参考（1934年10月8日，非湘江部署）",
+          "sources": [
+            "XJ_OCT8_SH2026"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_OCT8_SH2026": "图3人员栏：该单位列的现有、最后拟补充、小计；公开重排，非原件影印"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "罗迈纵队（1934年10月报列）",
+          "description": "1934-10-08统计重排表列现有9853人；拟补充栏空白，保留缺载；小计9853人，不另断言补充为0。仅日期限定报告参考，非湘江开局、地理到场或师团兵额，不作为11月投入。",
+          "detail_group": "出发前统计参考（1934年10月8日，非湘江部署）",
+          "sources": [
+            "XJ_OCT8_SH2026"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_OCT8_SH2026": "图3人员栏：该单位列的现有、最后拟补充、小计；公开重排，非原件影印"
+          }
         }
       ],
       "events": [
@@ -63,7 +388,10 @@
             "S03"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S03": "军委11月25日下令及各纵队前进部署段"
+          },
+          "event_key": "LM01-Nov25-westward-order"
         },
         {
           "date": "1934-11-26",
@@ -74,7 +402,25 @@
             "S04"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S04": "新圩旧址回顾李天佑受令段：11月26日和阻击任务"
+          },
+          "event_key": "LM01-Nov26-xinxu-order"
+        },
+        {
+          "date": "1934-11-26",
+          "time_label": "逐日行程，出发和抵达钟点未载",
+          "precision": "日",
+          "event": "S03记军委纵队永安关至桂岩当日行程8公里；这是该纵队含辎重的道路行程参考，不是其他部队或每小时统一速度。",
+          "sources": [
+            "S03"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S03": "军委两纵队迟缓行军段中26日至29日的逐日行程"
+          },
+          "process_reference": "central_column_daily_march",
+          "event_key": "LM01-Nov26-column-march"
         },
         {
           "date": "1934-11-27",
@@ -85,18 +431,99 @@
             "S03"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S03": "两翼前锋27日晚控制界首至屏山渡段"
+          },
+          "event_key": "LM01-Nov27-crossings"
+        },
+        {
+          "date": "1934-11-27",
+          "time_label": "逐日行程，出发和抵达钟点未载",
+          "precision": "日",
+          "event": "S03记军委纵队桂岩至文市当日行程6公里；这是该纵队含辎重的道路行程参考，不是其他部队或每小时统一速度。",
+          "sources": [
+            "S03"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S03": "军委两纵队迟缓行军段中26日至29日的逐日行程"
+          },
+          "process_reference": "central_column_daily_march",
+          "event_key": "LM01-Nov27-column-march"
         },
         {
           "date": "1934-11-28",
           "time_label": "未载钟点",
           "precision": "日",
-          "event": "觉山铺、光华铺、新圩阻击展开，形成渡场、道路与侧翼相互依赖的态势。",
+          "event": "新圩方向桂44师攻击红14、15团及配属炮兵；光华铺处于前出布防阶段，不把接防等同于已打响29日夜的主战斗。",
+          "sources": [
+            "S29",
+            "S30"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "新圩阻击段：28日44师主攻",
+            "S30": "光华铺节：28日布防与29日夜接战分开叙述"
+          },
+          "event_key": "LM01-Nov28-two-fronts"
+        },
+        {
+          "date": "1934-11-28",
+          "time_label": "逐日行程，出发和抵达钟点未载",
+          "precision": "日",
+          "event": "S03记军委纵队文市至石塘当日行程26公里；这是该纵队含辎重的道路行程参考，不是其他部队或每小时统一速度。",
           "sources": [
             "S03"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S03": "军委两纵队迟缓行军段中26日至29日的逐日行程"
+          },
+          "process_reference": "central_column_daily_march",
+          "event_key": "LM01-Nov28-column-march"
+        },
+        {
+          "date": "1934-11-29",
+          "time_label": "当日起；未载统一钟点",
+          "precision": "日",
+          "event": "新圩桂24、45师先后增援；不提前加入28日局部初态。",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "新圩阻击段：29日起第7军24师、独立团和第15军45师投入"
+          },
+          "event_key": "LM01-Nov29-xinxu-reinforcements"
+        },
+        {
+          "date": "1934-11-29",
+          "time_label": "夜间",
+          "precision": "时段",
+          "event": "桂43师一部攻击光华铺，红10团阻击；仅作时段锚点。",
+          "sources": [
+            "S31"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S31": "第一节第二段：29日晚至30日晨的光华铺交战"
+          },
+          "event_key": "LM01-Nov29-guanghuapu"
+        },
+        {
+          "date": "1934-11-29",
+          "time_label": "逐日行程，出发和抵达钟点未载",
+          "precision": "日",
+          "event": "S03记军委纵队石塘至界首当日行程32公里；这是该纵队含辎重的道路行程参考，不是其他部队或每小时统一速度。",
+          "sources": [
+            "S03"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S03": "军委两纵队迟缓行军段中26日至29日的逐日行程"
+          },
+          "process_reference": "central_column_daily_march",
+          "event_key": "LM01-Nov29-column-march"
         },
         {
           "date": "1934-11-30",
@@ -106,8 +533,47 @@
           "sources": [
             "S04"
           ],
-          "evidence_status": "published_account",
-          "source_locator": {}
+          "evidence_status": "source_conflict",
+          "source_locator": {
+            "S04": "李天佑回忆段末：30日临近傍晚收到撤出命令"
+          },
+          "variant_group": "LM01_xinxu_relief",
+          "variant": "S04临近傍晚撤离；补充回顾只载30日，接替细节仍待原始电令",
+          "event_key": "LM01-Nov30-xinxu-withdrawal"
+        },
+        {
+          "date": "1934-11-30",
+          "time_label": "午后或晚间，公开回顾异文",
+          "precision": "时段",
+          "event": "光华铺红5师接替红4师；S30记午后，S29记当晚。上午计算窗不含接替部队，不伪造统一小时。",
+          "sources": [
+            "S29",
+            "S30"
+          ],
+          "evidence_status": "source_conflict",
+          "source_locator": {
+            "S29": "光华铺阻击段：当晚红5师接替",
+            "S30": "光华铺节县志转引段末：30日下午14、15团接替"
+          },
+          "variant_group": "LM01_guanghuapu_relief",
+          "variant": "午后/当晚",
+          "event_key": "LM01-Nov30-guanghuapu-relief"
+        },
+        {
+          "date": "1934-11-30",
+          "time_label": "日期级；具体接防钟点未统一核定",
+          "precision": "日",
+          "event": "新圩红18团赶来接防，S29称到达时原阵地已被占领，后遭分割；不是顺利接防或28日首日部队。",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "source_conflict",
+          "source_locator": {
+            "S29": "新圩阻击段：30日红18团接防受延误、到达及被分割"
+          },
+          "variant_group": "LM01_xinxu_relief",
+          "variant": "S29日期级叙述",
+          "event_key": "LM01-Nov30-regiment18"
         },
         {
           "date": "1934-12-01",
@@ -118,7 +584,26 @@
             "S04"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S04": "12月1日凌晨紧急指令段；本篇未给3时半钟点"
+          },
+          "event_key": "LM01-Dec1-urgent-order-context"
+        },
+        {
+          "date": "1934-12-01",
+          "time_label": "3时半；S29公开回顾所载",
+          "precision": "小时",
+          "event": "S29记中央局、军委和总政治部联名电令于凌晨3时半发出；S04只载凌晨，不作为该钟点的独立互证，也不是全军渡江完成时刻。",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "全力阻击之脚山铺段：12月1日凌晨联名电令"
+          },
+          "variant_group": "XJ-Dec1-urgent-order",
+          "variant": "钟点为公开回顾记载，原始电令未阅",
+          "event_key": "LM01-Dec1-urgent-order-0330"
         },
         {
           "date": "1934-12-01",
@@ -131,8 +616,10 @@
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "S26": "第十二章；依条目日期检索相应段落"
-          }
+            "S03": "湘江血战节末：12月1日17时主力渡江",
+            "S26": "第十二章第一节湘江战役段：17时与未渡江后卫分别叙述"
+          },
+          "event_key": "LM01-Dec1-main-crossing-reference"
         }
       ],
       "figures": [
@@ -149,7 +636,8 @@
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "S26": "第十二章；依条目日期检索相应段落"
+            "S01": "第一个问答中10月中央红军大规模转移的兵力段",
+            "S26": "第十二章第一节：10月17日起五军团及机关直属合计8.6万余"
           }
         },
         {
@@ -163,7 +651,9 @@
             "S03"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S03": "简短评说节：前三道封锁线后6.4万余"
+          }
         },
         {
           "side": "红军",
@@ -177,7 +667,10 @@
             "S04"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S03": "简短评说节：过湘江后约3.5万",
+            "S04": "开篇采用3万余，作为另一口径，不独立支持3.5万"
+          }
         },
         {
           "side": "红军",
@@ -191,7 +684,10 @@
             "S04"
           ],
           "evidence_status": "unverified",
-          "source_locator": {}
+          "source_locator": {
+            "S03": "简短评说节仅列前后兵力快照，无全役分类伤亡表",
+            "S04": "开篇和各阻击片段，无完整死伤俘失踪分项总表"
+          }
         },
         {
           "side": "国民党军",
@@ -205,7 +701,180 @@
             "S04"
           ],
           "evidence_status": "unverified",
-          "source_locator": {}
+          "source_locator": {
+            "S03": "围堵部署与结尾损失叙述均无敌方同窗口伤亡表",
+            "S04": "全文回顾敌军围追及红军个案，未列敌方全役损失表"
+          }
+        },
+        {
+          "side": "红军",
+          "unit_id": "lm.red.regiment10",
+          "metric": "红10团伤亡（公开回顾）",
+          "value": 400,
+          "qualifier": "余人",
+          "scope": "光华铺29日夜至30日前后，完整起止未核",
+          "note": "400余为伤亡，不是阵亡；S29另称数百，不统一为精确计数，不平摊至上午每小时。",
+          "sources": [
+            "S30",
+            "S29"
+          ],
+          "evidence_status": "source_conflict",
+          "source_locator": {
+            "S30": "光华铺节引县志段：红10团400余伤亡",
+            "S29": "光华铺节末仅记红10团数百，与400余分列"
+          }
+        },
+        {
+          "side": "红军",
+          "unit_id": "lm.red.division5",
+          "metric": "红5师伤亡（新圩阶段）",
+          "value": 2000,
+          "qualifier": "余人",
+          "scope": "红5师新圩数日阻击，含多个团",
+          "note": "2000余为全师阶段伤亡，不能分给14/15团或视作28日必达损失；不是阵亡。",
+          "sources": [
+            "S30"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S30": "新圩叙述末的清点人数段：红5师损失2000余"
+          }
+        },
+        {
+          "side": "红军",
+          "unit_id": null,
+          "metric": "新圩相关部队伤亡（宽口径）",
+          "value": 3500,
+          "qualifier": "人左右",
+          "scope": "红5师、军委炮兵营及后续红18团合计",
+          "note": "约3500涵盖后续接防；与红5师2000余存在包含关系，不相加，也不强制成为单个回合损失。",
+          "sources": [
+            "S29"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S29": "新圩阻击段末：红5师、炮兵营和红18团合计约3500"
+          }
+        },
+        {
+          "side": "红军",
+          "metric": "红5师参战兵力（两团合计）",
+          "value": 3000,
+          "qualifier": "余人",
+          "scope": "S04对新圩阻击两团的合计回顾，未细分每天与各团",
+          "note": "不是全军或完整师编制；不分摊给14、15团，不据此给旧初态补人数。",
+          "sources": [
+            "S04"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S04": "新圩旧址回顾李天佑受令段：两团参战兵力"
+          }
+        },
+        {
+          "side": "国民党军",
+          "metric": "新圩对面兵力（报道口径）",
+          "value": 14000,
+          "qualifier": "余人",
+          "scope": "S04对新圩阻击的敌方合计回顾，非某日单师实到",
+          "note": "不同增援时点未拆分，不能平摊给各师或当每回合常量。",
+          "sources": [
+            "S04"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S04": "同一新圩回顾段的敌方总兵力表述"
+          }
+        },
+        {
+          "side": "红军",
+          "metric": "能够明确的部分减员（研究介绍）",
+          "value": 9400,
+          "qualifier": "人（约）",
+          "scope": "湘江战役期间能考部分，不是全役阵亡",
+          "note": "公开研究介绍，未阅原报告／档案；部分减员、总体减员、伤亡与阵亡不通约，不作为扣兵配额或开局人数。",
+          "sources": [
+            "XJ_PLA2026"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_PLA2026": "第12版褚银文章损失研究段"
+          }
+        },
+        {
+          "side": "红军",
+          "metric": "出发至战役后总体减员（研究介绍）",
+          "value": 51400,
+          "qualifier": "人（约）",
+          "scope": "1934年10月出发至湘江战役后，非单次战斗阵亡",
+          "note": "公开研究介绍，未阅原报告／档案；部分减员、总体减员、伤亡与阵亡不通约，不作为扣兵配额或开局人数。",
+          "sources": [
+            "XJ_PLA2026"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_PLA2026": "第12版褚银文章损失研究段"
+          }
+        },
+        {
+          "side": "红军",
+          "metric": "红一军团损失（研究介绍）",
+          "value": 6000,
+          "qualifier": "余人",
+          "scope": "湘江战役期间该军团，非脚山铺单点",
+          "note": "公开研究介绍，未阅原报告／档案；部分减员、总体减员、伤亡与阵亡不通约，不作为扣兵配额或开局人数。",
+          "sources": [
+            "XJ_PLA2026"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_PLA2026": "第12版褚银文章损失研究段"
+          }
+        },
+        {
+          "side": "红军",
+          "metric": "10月8日报列现有人数",
+          "value": 77159,
+          "qualifier": "人",
+          "scope": "1934-10-08公开统计表列七单位；含计划数与现有分项重叠，不是11月湘江开局",
+          "note": "限1934-10-08的表列对象；不是1934年11月湘江开局人数，不证明拟补充已入队或部队空间到场，不向师团摊配，不作为战斗减员。公开重排表已核读，原件影印、单位注记与统计是否覆盖全部附属人员仍待复核。 77159+9700=86859是该表列关系，不证明计划已经落实。",
+          "sources": [
+            "XJ_OCT8_SH2026"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_OCT8_SH2026": "图3人员栏合计列：现有／最后拟补充／小计"
+          }
+        },
+        {
+          "side": "红军",
+          "metric": "10月8日拟补充人数",
+          "value": 9700,
+          "qualifier": "人",
+          "scope": "1934-10-08公开统计表列七单位；含计划数与现有分项重叠，不是11月湘江开局",
+          "note": "限1934-10-08的表列对象；不是1934年11月湘江开局人数，不证明拟补充已入队或部队空间到场，不向师团摊配，不作为战斗减员。公开重排表已核读，原件影印、单位注记与统计是否覆盖全部附属人员仍待复核。 77159+9700=86859是该表列关系，不证明计划已经落实。",
+          "sources": [
+            "XJ_OCT8_SH2026"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_OCT8_SH2026": "图3人员栏合计列：现有／最后拟补充／小计"
+          }
+        },
+        {
+          "side": "红军",
+          "metric": "10月8日含计划人数合计",
+          "value": 86859,
+          "qualifier": "人",
+          "scope": "1934-10-08公开统计表列七单位；含计划数与现有分项重叠，不是11月湘江开局",
+          "note": "限1934-10-08的表列对象；不是1934年11月湘江开局人数，不证明拟补充已入队或部队空间到场，不向师团摊配，不作为战斗减员。公开重排表已核读，原件影印、单位注记与统计是否覆盖全部附属人员仍待复核。 77159+9700=86859是该表列关系，不证明计划已经落实。",
+          "sources": [
+            "XJ_OCT8_SH2026"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "XJ_OCT8_SH2026": "图3人员栏合计列：现有／最后拟补充／小计"
+          }
         }
       ],
       "outcome": "主力突破封锁，后卫及掩护部队损失严重；战略转移仍然延续。红34师建制遭毁不能写成每名成员均在同一时刻阵亡。",
@@ -215,13 +884,22 @@
       "uncertainties": [
         "不采纳“湘江一役阵亡5万余”的直接换算。",
         "S03的左右翼叙述及个别番号有不一致，具体部署只采用交叉可核的方向。",
-        "17时为回顾文章时间，尚未核对原始电报与各渡口日志。"
+        "17时为回顾文章时间，尚未核对原始电报与各渡口日志。",
+        "新圩与光华铺是并行方向；首日、接防和后续追击损失不能合并到同一局部初态。",
+        "光华铺接替有午后/当晚异文；杜宗美/杜中美姓名异文未据原件裁定，当前阶段只绑定部队ID。",
+        "红10团400余、红5师2000余与含红18团3500左右为不同包含范围，均不生成小时伤亡配额。",
+        "封锁围追师数在S03、S26、S29分别为16、25、26个师，统计范围未统一；不能合并为单一同日投入表。",
+        "S29将27日下午新圩遭遇与28日主攻区分；28日计算窗口不应称为所有战斗的第一接触日。",
+        "军委纵队逐日道路行程不能反推出精确驻地、出发钟点或各军团速度。",
+        "10月8日报列现有、最后拟补充与含计划小计分别保存；不将计划当到场，不与10月出发报道或11月战役实力混用。",
+        "1.2.0新增逐日单位地域关联及分时纵队，事件正文与原精度保留；可考部分与总体减员不能改作整场阵亡。"
       ],
       "points": [
         "quanzhou",
         "xingan",
         "jieshou",
-        "guanyang"
+        "guanyang",
+        "xinxu"
       ],
       "time_step": "1小时",
       "geometry": {
@@ -234,7 +912,8 @@
         "terrain_factor": 1.8
       },
       "preset_note": "只对所选日期内的局部部队运行几何检查；战略转场以独立快照接续。",
-      "parameter_status": "teaching_estimate"
+      "parameter_status": "teaching_estimate",
+      "checked": "2026-11-04"
     },
     {
       "id": "LM02",
@@ -249,7 +928,9 @@
       "sources": [
         "S05",
         "S01",
-        "S26"
+        "S26",
+        "S32",
+        "LM_GZ_MEETINGS"
       ],
       "forces": [
         {
@@ -260,7 +941,9 @@
             "S05"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S05": "回龙场红1团与江界河红4团两次渡河段"
+          }
         },
         {
           "side": "国民党军",
@@ -270,7 +953,9 @@
             "S05"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S05": "船只毁坏、江防与各渡口行动段；无全线同日实力表"
+          }
         },
         {
           "side": "红军",
@@ -280,7 +965,21 @@
             "S05"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S05": "1月2日上午泅渡和晚间18人竹筏行动段"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "红4团第3连夜渡分队（回忆记述）",
+          "description": "S32记连长、传令员与3名轻机枪兵共5人、机枪1挺；是临时分队，不是军委纵队或新增完整连，不与母团重复计数。",
+          "sources": [
+            "S32"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S32": "偷渡失败及毛连长节：连长、传令员与3名机枪兵；同文转载不算互证"
+          }
         }
       ],
       "events": [
@@ -288,13 +987,15 @@
           "date": "1934-12-31至1935-01-01",
           "time_label": "前置；晚间至凌晨",
           "precision": "时段",
-          "event": "猴场会议明确渡江后的行动方向，并要求军委就作战方针、时间与地点向政治局报告；命令关系变化先于渡口战斗。",
+          "event": "中共中央政治局在贵州瓮安猴场召开会议。会议决定要求军委将重大军事决策提交政治局报告。现存回顾记为跨日会议，实际起止钟点未核。",
           "sources": [
-            "S26"
+            "S26",
+            "LM_GZ_MEETINGS"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "S26": "第十二章；依条目日期检索相应段落"
+            "S26": "第十二章第一节：黎平至猴场会议段末及军委报告要求",
+            "LM_GZ_MEETINGS": "猴场会议一节，跨日日期段及其后的军委向政治局报告条款"
           }
         },
         {
@@ -306,7 +1007,9 @@
             "S05"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S05": "开篇1月1日猴场决策与分渡口行动段"
+          }
         },
         {
           "date": "1935-01-01",
@@ -317,7 +1020,22 @@
             "S05"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S05": "1月1日回龙场红1团8人竹筏遇难段"
+          }
+        },
+        {
+          "date": "1935-01-02",
+          "time_label": "约9时；回忆记述",
+          "precision": "时段",
+          "event": "S32记佯攻与火力掩护下的泅渡、竹筏尝试；约时不是原始命令确证。",
+          "source_locator": {
+            "S32": "水马过江节：2日九点钟光景；回忆约时"
+          },
+          "sources": [
+            "S32"
+          ],
+          "evidence_status": "published_account"
         },
         {
           "date": "1935-01-02",
@@ -328,7 +1046,9 @@
             "S05"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S05": "1月2日上午红4团行动段"
+          }
         },
         {
           "date": "1935-01-02",
@@ -339,7 +1059,22 @@
             "S05"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S05": "同段后半：晚间另组织18人乘筏"
+          }
+        },
+        {
+          "date": "1935-01-02",
+          "time_label": "夜间；钟点未载",
+          "precision": "时段",
+          "event": "S32记5人携轻机枪夜渡后隐蔽对岸；不把S05所记18人直接相加为全渡场实力。",
+          "source_locator": {
+            "S32": "偷渡失败及毛连长节：2日晚五人第二筏成功后失联"
+          },
+          "sources": [
+            "S32"
+          ],
+          "evidence_status": "published_account"
         },
         {
           "date": "1935-01-03",
@@ -350,7 +1085,11 @@
             "S05"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S05": "1月3日9时重新强渡段；记者回顾而非原始电令"
+          },
+          "variant_group": "WJ-Jan3-09-source-accounts",
+          "variant": "新华社回顾"
         },
         {
           "date": "1935-01-03",
@@ -361,7 +1100,25 @@
             "S05"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S05": "同段末：当日上午浮桥架成，不等于全部通过"
+          },
+          "event_key": "LM02-WJ-jiangjiehe-bridge-open-Jan3-morning"
+        },
+        {
+          "date": "1935-01-03",
+          "time_label": "9时；回忆记述",
+          "precision": "小时",
+          "event": "S32记3筏十余人强渡并由对岸分队接应；3筏是该批次，不是全渡口船数或各筏固定容量。",
+          "source_locator": {
+            "S32": "再强渡节：3日9时首批3筏及对岸接应"
+          },
+          "sources": [
+            "S32"
+          ],
+          "evidence_status": "published_account",
+          "variant_group": "WJ-Jan3-09-source-accounts",
+          "variant": "刘亚楼回忆"
         },
         {
           "date": "1935-01-06",
@@ -372,7 +1129,9 @@
             "S05"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S05": "其他渡口行动段末：至6日全军完成本阶段渡江"
+          }
         }
       ],
       "figures": [
@@ -387,7 +1146,9 @@
             "S05"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S05": "回龙场8人遭巨浪段，仅指该分队"
+          }
         },
         {
           "side": "红军",
@@ -400,7 +1161,9 @@
             "S05"
           ],
           "evidence_status": "unverified",
-          "source_locator": {}
+          "source_locator": {
+            "S05": "各渡口概述及回龙场个案；没有全部渡口同窗口伤亡合计"
+          }
         },
         {
           "side": "国民党军",
@@ -413,16 +1176,34 @@
             "S05"
           ],
           "evidence_status": "unverified",
-          "source_locator": {}
+          "source_locator": {
+            "S05": "江防被突破段，无守军同窗口完整伤亡合计"
+          }
+        },
+        {
+          "side": "红军",
+          "metric": "伤亡合计（限定阶段）",
+          "value": 0,
+          "qualifier": "；仅中流前",
+          "scope": "1935年1月3日首批3筏十余人至中流前",
+          "note": "回忆明确记载该片段无伤亡；不是全战役、全部强渡人员或完整小时窗的零伤亡。",
+          "sources": [
+            "S32"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S32": "再强渡节中流前叙述，仅该批次该段无伤亡"
+          }
         }
       ],
       "outcome": "红军突破乌江防线，获得向遵义发展的通道。其意义在渡场打开和主力通过，不能用“极少牺牲”替代工程和水文分析。",
       "geography": "江界河现代聚落坐标仅用于定位。新华社明确记载旧渡口已成为构皮滩库区、水位上升100多米；现代卫星图、水面宽度及公路桥均不能直接还原1935年地形。回龙场和茶山关精确渡口坐标暂空。",
-      "equipment": "突击步兵、机枪掩护、竹筏和架桥工兵分工显示。船筏可用数、单航次载员、回转耗时、水流、对岸控制与浮桥状态应分别建教学记录；没有证据时不提供自动渡运参数或把竹筏当现代舟桥。",
+      "equipment": "突击步兵、机枪掩护、竹筏和架桥工兵分工显示。船筏可用数、单航次载员、回转耗时、水流、对岸控制与浮桥状态应分别建教学记录；没有证据时不提供自动渡运参数或把竹筏当现代舟桥。 S32记夜渡分队1挺轻机枪，其他掩护火器数量未载；江宽约250米、流速1.8米/秒为回忆侦察估计，不能直接作精测参数。",
       "modeling": "目标是建立桥头位置、保障主力持续渡江。可对比单渡口集中与多点尝试，分别改变水文或敌军戒备，观察失败重试和工程延迟。渡河成功不必以消灭全部守军为前提。",
       "uncertainties": [
-        "1月3日9时采用S05公开报道，证据等级为published_account，非原始命令确证；12月31日22时、1月2日9时仍未取得对应依据。",
-        "8人死亡不是乌江作战总死亡；“全军约4万”亦不写成核定实到兵力。"
+        "1月3日9时见S05和S32，均非已核原始命令；S32的1月2日约9时保持约时，12月31日22时仍未取得对应依据。",
+        "8人死亡不是乌江作战总死亡；“全军约4万”亦不写成核定实到兵力。",
+        "S32写毛正华，S05写毛振华，姓名异文保留。S32的最先22人不是单筏容量；防空排长为回忆中的绰号，不据此增设防空装备。"
       ],
       "points": [
         "jiangjiehe"
@@ -438,7 +1219,8 @@
         "terrain_factor": 2.0
       },
       "preset_note": "只对所选日期内的局部部队运行几何检查；战略转场以独立快照接续。",
-      "parameter_status": "teaching_estimate"
+      "parameter_status": "teaching_estimate",
+      "checked": "2026-11-01"
     },
     {
       "id": "LM03",
@@ -455,7 +1237,12 @@
         "S06",
         "S07",
         "S11",
-        "S26"
+        "S26",
+        "LM_GZ_MEETINGS",
+        "LM_ZUNYI_PROVENANCE",
+        "LM_YN_ZHAXI",
+        "LM03_TUCHENG",
+        "LM03_PARTY_TIMELINE"
       ],
       "forces": [
         {
@@ -485,25 +1272,31 @@
           "date": "1935-01-15至1935-01-17",
           "time_label": "前置；会议期间",
           "precision": "日期范围",
-          "event": "遵义会议调整领导分工，取消原三人团；朱德、周恩来继续负责军事指挥，周恩来负军事最后决心责任。",
+          "event": "遵义会议增选毛泽东为政治局常委，决定常委另行分工，并指定张闻天起草决议。原三人团被撤销，朱德、周恩来继续负责军事指挥，周恩来负最后决心责任。传达提纲的成稿时间另存异议。",
           "sources": [
-            "S26"
+            "S26",
+            "LM_GZ_MEETINGS",
+            "LM_ZUNYI_PROVENANCE"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "S26": "第十二章；依条目日期检索相应段落"
+            "S26": "第十二章；依条目日期检索相应段落",
+            "LM_GZ_MEETINGS": "遵义会议一节，会议日期及增选、分工、撤销三人团和起草决议段",
+            "LM_ZUNYI_PROVENANCE": "认定经过及辨析第一、第二部分，引录组织决定并讨论手稿形成时间"
           }
         },
         {
           "date": "1935-01-20",
           "time_label": "未载钟点",
           "precision": "日",
-          "event": "军委下达渡江作战计划，拟由川南北渡长江；后来路线改变须与原计划区分。",
+          "event": "国防部回顾记1月20日下达《关于渡江的作战计划》。这是当时的北渡长江计划，后续行动按各自记载核对。",
           "sources": [
-            "S07"
+            "LM03_TUCHENG"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "LM03_TUCHENG": "正文1月20日段，计划标题和发布日期"
+          }
         },
         {
           "date": "1935-01-28",
@@ -516,7 +1309,8 @@
           "evidence_status": "published_account",
           "source_locator": {
             "S26": "第十二章；依条目日期检索相应段落"
-          }
+          },
+          "event_key": "LM03-CS-tucheng-contact-Jan28"
         },
         {
           "date": "1935-01-29",
@@ -527,19 +1321,39 @@
             "S07"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {},
+          "event_key": "LM03-CS-crossing-one-Jan29"
         },
         {
           "date": "1935-02-05",
-          "time_label": "未载钟点；S26记载",
+          "time_label": "未载钟点",
           "precision": "日",
-          "event": "政治局常委重新分工，张闻天代替博古负中央总责，毛泽东协助周恩来军事指挥；不是遵义会议当日已经完成的全部任命。",
+          "event": "政治局常委再分工，张闻天代替博古负中央总责，毛泽东协助周恩来工作。这是遵义会议后组织安排的落实。",
           "sources": [
-            "S26"
+            "S26",
+            "LM_GZ_MEETINGS",
+            "LM_YN_ZHAXI"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "S26": "第十二章；依条目日期检索相应段落"
+            "S26": "第十二章；依条目日期检索相应段落",
+            "LM_GZ_MEETINGS": "鸡鸣三省会议一节，2月5日及随后分工说明",
+            "LM_YN_ZHAXI": "扎西会议条目中2月5日常委分工段"
+          }
+        },
+        {
+          "date": "1935-02-08",
+          "time_label": "未载钟点",
+          "precision": "日",
+          "event": "云南党史资料记载，中央政治局在威信大河滩开会，通过张闻天起草的遵义会议决议。此处记录通过决议的日期，起草委托见1月遵义会议条目。",
+          "sources": [
+            "LM_YN_ZHAXI",
+            "LM_ZUNYI_PROVENANCE"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "LM_YN_ZHAXI": "扎西会议条目中2月8日大河滩审议并通过决议段",
+            "LM_ZUNYI_PROVENANCE": "辨析第一部分，区分遵义会议委托起草和扎西会议通过"
           }
         },
         {
@@ -551,19 +1365,23 @@
             "S07"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {},
+          "event_key": "LM03-CS-crossing-two-Feb18"
         },
         {
           "date": "1935-02-24至1935-02-28",
           "time_label": "多日",
           "precision": "日期范围",
-          "event": "进攻桐梓、娄山关和遵义，取得较大胜利；这一战果属于本阶段，不能重复累加。",
+          "event": "中央党史和文献研究院图集按2月24日至28日概述桐梓、娄山关至遵义阶段。",
           "sources": [
-            "S06",
-            "S11"
+            "LM03_PARTY_TIMELINE",
+            "S06"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "LM03_PARTY_TIMELINE": "中央红军部分，二渡赤水图注之后的娄山关图注",
+            "S06": "叙述二渡赤水后再占遵义及阶段结果的段落"
+          }
         },
         {
           "date": "1935-03-04",
@@ -600,7 +1418,8 @@
             "S07"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {},
+          "event_key": "LM03-CS-crossing-three-Mar16"
         },
         {
           "date": "1935-03-21至1935-03-22",
@@ -611,18 +1430,21 @@
             "S07"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {},
+          "event_key": "LM03-CS-crossing-four-Mar21-night"
         },
         {
           "date": "1935-03-22",
           "time_label": "15时；S06叙述的完成窗口",
           "precision": "小时",
-          "event": "S06将第四次渡赤水过程记至当日15时；这是该文所载的渡河收束窗口，并非所有后卫同刻到达。",
+          "event": "国防部刊载的军史回顾把主力第四次渡赤水记至22日15时。此时刻按该文主力记载的范围保留。",
           "sources": [
             "S06"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S06": "正文第四次渡赤水段，3月21日夜至22日15时的主力通过记述"
+          }
         }
       ],
       "figures": [
@@ -630,14 +1452,16 @@
           "side": "红军",
           "metric": "初期兵力",
           "value": 30000,
-          "qualifier": "余人",
+          "qualifier": "多人",
           "scope": "遵义地区阶段概数",
           "note": "不是四次渡河中每回合不变人数。",
           "sources": [
             "S07"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S07": "开头首段，1935年1月进入遵义地区时的兵力概述"
+          }
         },
         {
           "side": "国民党军",
@@ -645,12 +1469,14 @@
           "value": 3000,
           "qualifier": "余人",
           "scope": "娄山关遵义阶段；红军战果口径",
-          "note": "不要另与击溃、歼灭建制数换算相加。",
+          "note": "按该文所报娄山关—遵义阶段口径；与其全程俘获概数可能重叠，不能相加。",
           "sources": [
             "S06"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S06": "第二部分，二渡赤水后再打遵义段的俘获数"
+          }
         },
         {
           "side": "国民党军",
@@ -658,12 +1484,14 @@
           "value": 3600,
           "qualifier": "余人",
           "scope": "S06广义1月19至5月9日范围",
-          "note": "不直接归入本卡1至3月；仅作范围辨析。",
+          "note": "来源统计延至渡过金沙江，保留广义范围。不能与遵义阶段数字另行合计。",
           "sources": [
             "S06"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S06": "导言，1月19日至5月9日期间的全程战果概述"
+          }
         },
         {
           "side": "双方",
@@ -706,7 +1534,8 @@
         "terrain_factor": 1.8
       },
       "preset_note": "只对所选日期内的局部部队运行几何检查；战略转场以独立快照接续。",
-      "parameter_status": "teaching_estimate"
+      "parameter_status": "teaching_estimate",
+      "checked": "2026-11-24"
     },
     {
       "id": "LM04",
@@ -721,7 +1550,9 @@
       ],
       "sources": [
         "S08",
-        "S06"
+        "S06",
+        "JS35_YN2025",
+        "JS35_YN2016"
       ],
       "forces": [
         {
@@ -750,56 +1581,70 @@
           "date": "1935-04-29",
           "time_label": "前置；未载钟点",
           "precision": "日",
-          "event": "军委指示迅速渡金沙江，随后组织三路向北行动。",
+          "event": "中革军委发布速渡金沙江、拟在川西建立根据地的指示，为渡江前置文献节点。",
           "sources": [
-            "S08"
+            "JS35_YN2025"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "JS35_YN2025": "正文4月29日段，寻甸鲁口哨发布的指示及标题"
+          }
         },
         {
           "date": "1935-04-30",
           "time_label": "前置；未载钟点",
           "precision": "日",
-          "event": "三路纵队分别奔向目标渡口，渡场条件成为决定主力集中方向的信息。",
+          "event": "云南党史网的纪念馆采访将三路渡江安排记在4月29日指示后的次日。该条记安排的形成，各路实际到达和开始渡运另记。",
           "sources": [
-            "S08"
+            "JS35_YN2016"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "JS35_YN2016": "皎平渡纪念馆展板采访段，4月29日指示及次日三路安排"
+          }
         },
         {
           "date": "1935-05-03",
           "time_label": "未核钟点",
           "precision": "日",
-          "event": "皎平渡进入抢占与渡运阶段，先遣队在船工协助下取得渡江工具并控制对岸。",
+          "event": "皎平渡的先遣与渡运阶段开始。当地船工参与协助，日期仅用于这一渡口的开段。",
           "sources": [
-            "S08"
+            "JS35_YN2025"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "JS35_YN2025": "皎平渡先遣及5月3日晚开始渡运的叙述"
+          }
         },
         {
           "date": "1935-05-03至1935-05-09",
           "time_label": "连续多日；非固定每小时批次",
           "precision": "日期范围",
-          "event": "利用有限木船持续运送人员和物资，渡口警戒与主力通过并行。",
+          "event": "中央红军大部在当地船工协助下，由皎平渡连续多日过江。",
           "sources": [
-            "S08"
+            "JS35_YN2025",
+            "JS35_YN2016"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "JS35_YN2025": "正文5月3日晚至9日的统计范围与船工段",
+            "JS35_YN2016": "余红访谈段，5月3日至9日主力渡江与参加摆渡的船工"
+          }
         },
         {
           "date": "1935-05-09",
           "time_label": "截至当日",
           "precision": "日",
-          "event": "主要渡江阶段完成，中央红军进入川西方向。",
+          "event": "云南党史资料将中央红军大部经皎平渡的阶段记至5月9日。该日期按皎平渡主力叙述的范围收录。",
           "sources": [
-            "S08"
+            "JS35_YN2025",
+            "JS35_YN2016"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "JS35_YN2025": "正文5月3日晚至9日段末，中央红军大部完成皎平渡渡运",
+            "JS35_YN2016": "余红访谈段，主力在皎平渡过江的终日"
+          }
         }
       ],
       "figures": [
@@ -814,7 +1659,9 @@
             "S08"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S08": "皎平渡纪念设施工作人员说明，集中写所找到木船和其中破损船只的一段"
+          }
         },
         {
           "side": "船工",
@@ -827,7 +1674,9 @@
             "S08"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S08": "采访毛洪银的段落，提到参与运送红军的船工人数"
+          }
         },
         {
           "side": "双方",
@@ -849,7 +1698,8 @@
       "modeling": "目标：在追击部队抵近前持续完成主力和必要物资通过。可试验可用船由6减少到3时的排队变化，但须明确是教师设定的假设；不能把延迟自动等价于某人数死亡。",
       "uncertainties": [
         "6只可用木船与7只找到木船有统计关系，并非一定互相矛盾。",
-        "不采用未经核实的每船固定载员、每航次耗时或完全无守军说法。"
+        "不采用未经核实的每船固定载员、每航次耗时或完全无守军说法。",
+        "4月29日指示、4月30日公开回顾所记安排、5月2日和5日传录电报、5月9日主力渡毕分别阅读。计划时间及电报成文日期不能替代各部实际通过日期。"
       ],
       "points": [
         "jiaopingdu"
@@ -865,7 +1715,8 @@
         "terrain_factor": 1.8
       },
       "preset_note": "只对所选日期内的局部部队运行几何检查；战略转场以独立快照接续。",
-      "parameter_status": "teaching_estimate"
+      "parameter_status": "teaching_estimate",
+      "checked": "2026-11-24"
     },
     {
       "id": "LM05",
@@ -880,7 +1731,9 @@
       ],
       "sources": [
         "S09",
-        "S10"
+        "S10",
+        "LM05_XINHUA_2016",
+        "LM05_WAR_REPORT_186"
       ],
       "forces": [
         {
@@ -920,45 +1773,55 @@
           "date": "1935-05-24",
           "time_label": "未核钟点",
           "precision": "日",
-          "event": "先遣部队袭占安顺场渡口，缴得渡船，获得强渡条件。",
+          "event": "战史回顾记先遣部队于24日到安顺场并取得渡船，部分回顾称在晚间。",
           "sources": [
-            "S09"
+            "S09",
+            "LM05_XINHUA_2016"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S09": "战斗经过开头，24日先遣部队控制南岸渡口段",
+            "LM05_XINHUA_2016": "安顺场部分，24日晚先遣部队取得渡船段"
+          }
         },
         {
           "date": "1935-05-25",
           "time_label": "未核钟点",
           "precision": "日",
-          "event": "红1团突击队渡河并控制对岸；少数人员成功不表示主力可即时通过。",
+          "event": "战史回顾记25日红一团先遣人员在安顺场渡河。条目范围为先遣渡河。",
           "sources": [
             "S09"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S09": "安顺场部分，25日先遣突击队过河段"
+          }
         },
         {
           "date": "1935-05-26",
           "time_label": "中午",
           "precision": "时段",
-          "event": "军委领导到安顺场了解船渡瓶颈，决定两岸分路向泸定桥前进。",
+          "event": "战史回顾将军委领导到达安顺场记于26日中午，并叙述其后作出的安排。同日电报的成文和记载另列。",
           "sources": [
             "S09"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S09": "审时度势、临机决策段，26日中午到达及随后决定"
+          }
         },
         {
           "date": "1935-05-28",
           "time_label": "昼夜急行阶段",
           "precision": "时段",
-          "event": "红4团边战边进赶向泸定桥，资料以一昼夜240里概括行程。",
+          "event": "战史回顾记红四团28日向泸定桥前进，并将28日至29日清晨的行程作概括性回顾。",
           "sources": [
             "S09"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S09": "红四团向泸定桥前进段，28日及29日清晨的叙述"
+          }
         },
         {
           "date": "1935-05-29",
@@ -969,7 +1832,8 @@
             "S10"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {},
+          "event_key": "LM05-DD-luding-arrival-May29-06"
         },
         {
           "date": "1935-05-29",
@@ -980,7 +1844,8 @@
             "S09"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {},
+          "event_key": "LM05-DD-luding-assault-May29-16"
         }
       ],
       "figures": [
@@ -995,21 +1860,41 @@
             "S09"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S09": "文末回顾安顺场强渡时所称的勇士人数"
+          }
+        },
+        {
+          "side": "红军",
+          "metric": "《战士》刊本所载先行过桥人数",
+          "value": 21,
+          "qualifier": "人",
+          "scope": "1935-05-29；该刊第（3）节所述红4团第2连先行过桥人员",
+          "note": "1935年6月3日为刊发日期。现有资料未核清与22人突击梯队的逐员对应关系。",
+          "sources": [
+            "LM05_WAR_REPORT_186"
+          ],
+          "source_locator": {
+            "LM05_WAR_REPORT_186": "《建党以来重要文献选编》第十二册，印刷第179页第（3）节"
+          },
+          "evidence_status": "published_account"
         },
         {
           "side": "红军",
           "metric": "泸定桥突击队规模",
           "value": 22,
           "qualifier": "人",
-          "scope": "红4团突击梯队",
-          "note": "不是全部参战人员。",
+          "scope": "1935-05-29；唐进新回忆红4团编成的突击梯队",
+          "note": "记录梯队编成数。同期《战士》刊本另记21人先行过桥，两条记载各按原对象阅读。",
           "sources": [
             "S09",
             "S10"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S09": "叙述5月29日下午红4团所组成突击队的段落",
+            "S10": "唐进新关于廖大珠等22人组成突击梯队的回忆段"
+          }
         },
         {
           "side": "双方",
@@ -1032,7 +1917,8 @@
       "modeling": "关键转折是船渡容量不足后改用分路夺桥；目标同时考核通道打开、主力通过与疲劳。反事实分别改变船只可用量、行军休息或守桥增援到达时间；不能硬编码必须出现17或22人牺牲事件。",
       "uncertainties": [
         "草稿5月25日9时、29日17时全部完成未获本轮直接支持，未生成精确结束时刻。",
-        "17与18的计数边界、22人队伍的完整名单及全团伤亡须继续核对原始记录。"
+        "17与18的计数边界、22人队伍的完整名单及全团伤亡须继续核对原始记录。",
+        "5月26日电报只提供文书日期和当时的决定，安顺场到达时段及泸定桥战事日期分别据其他条目。"
       ],
       "points": [
         "anshun",
@@ -1049,7 +1935,8 @@
         "terrain_factor": 2.1
       },
       "preset_note": "只对所选日期内的局部部队运行几何检查；战略转场以独立快照接续。",
-      "parameter_status": "teaching_estimate"
+      "parameter_status": "teaching_estimate",
+      "checked": "2026-11-24"
     },
     {
       "id": "LM06",
@@ -1064,9 +1951,17 @@
       "sources": [
         "S01",
         "S02",
+        "S_MAOGONG_1935",
         "S12",
         "S13",
-        "S26"
+        "S26",
+        "LM06_JINGNING_GAZETTEER",
+        "LM06_LIANGHEKOU_1935",
+        "LM06_LIANGHEKOU_DATES",
+        "LM06_SUMMER_PLAN_DATE",
+        "LM06_SHAWO_HEADQUARTERS",
+        "LM06_SHAWO_RESOLUTION",
+        "LM06_GRASSLAND_DEPARTURE"
       ],
       "forces": [
         {
@@ -1120,23 +2015,29 @@
           "date": "1935-06-12",
           "time_label": "未载钟点",
           "precision": "日",
-          "event": "中央红军翻越夹金山后，先头部队在达维方向与红四方面军前出部队会合。",
+          "event": "红一、四方面军的先头部队在懋功东南的达维地区会师。",
           "sources": [
-            "S02"
+            "S_MAOGONG_1935"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S_MAOGONG_1935": "五月至六月段，六月段内 12 日达维前锋会师"
+          },
+          "event_key": "LM06-Jun12-dawei-reunion"
         },
         {
           "date": "1935-06-18",
           "time_label": "未载钟点",
           "precision": "日",
-          "event": "中央机关和主力到达懋功地区；会师完成范围区别于12日先头接触。",
+          "event": "中共中央、中革军委和红一方面军主力到达懋功地区。此前 6 月 12 日的达维会师记录只涉及双方先头部队。",
           "sources": [
-            "S02"
+            "S_MAOGONG_1935"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S_MAOGONG_1935": "五月至六月段，六月段内 18 日中央机关及红一方面军主力到达懋功"
+          },
+          "event_key": "LM06-Jun18-maogong-arrival"
         },
         {
           "date": "1935-06-26",
@@ -1144,24 +2045,26 @@
           "precision": "日",
           "event": "两河口政治局会议讨论会师后的战略方向，形成向北发展的意见；与会合事件分开。",
           "sources": [
-            "S26"
+            "LM06_LIANGHEKOU_DATES"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "S26": "第十二章；依条目日期检索相应段落"
+            "LM06_LIANGHEKOU_DATES": "1935年6月26日条，会议地点、议题及28日通过决定"
           }
         },
         {
           "date": "1935-06-28",
           "time_label": "未载钟点",
           "precision": "日",
-          "event": "政治局发布会师后战略方针决定，提出集中主力北上、创造川陕甘根据地。",
+          "event": "中共中央政治局通过关于一、四方面军会合后战略方针的决定。此条登记文书与通过日期，6月26日两河口会议另列。",
           "sources": [
-            "S26"
+            "LM06_LIANGHEKOU_1935",
+            "LM06_LIANGHEKOU_DATES"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "S26": "第十二章；依条目日期检索相应段落"
+            "LM06_LIANGHEKOU_1935": "文件选集目录及正文题名《中共中央政治局决定——关于一、四方面军会合后的战略方针》",
+            "LM06_LIANGHEKOU_DATES": "1935年6月26日条末，二十八日通过该决定"
           }
         },
         {
@@ -1209,25 +2112,29 @@
           "precision": "日",
           "event": "制定夏洮战役计划，混合编成左右路军；分别沿毛儿盖和卓克基等方向北进，预定会合并非已实现会合。",
           "sources": [
-            "S26"
+            "LM06_SUMMER_PLAN_DATE"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "S26": "第十二章；依条目日期检索相应段落"
-          }
+            "LM06_SUMMER_PLAN_DATE": "1935年8月3日条，计划制定、两路军的编成"
+          },
+          "event_key": "LM06-Aug3-right-plan"
         },
         {
           "date": "1935-08-04至1935-08-06",
           "time_label": "会议期间",
           "precision": "日期范围",
-          "event": "沙窝会议重申北上方针；恢复红一方面军总部，周恩来任司令员兼政治委员。",
+          "event": "8月4日至6日，中央政治局在沙窝召开会议。公开党史回顾把恢复红一方面军总部的决定记在5日，把正式恢复及周恩来任司令员兼政治委员记在8日。",
           "sources": [
-            "S26"
+            "LM06_SHAWO_RESOLUTION",
+            "LM06_SHAWO_HEADQUARTERS"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "S26": "第十二章；依条目日期检索相应段落"
-          }
+            "LM06_SHAWO_RESOLUTION": "选编说明，8月4—6日在毛儿盖附近沙窝召开会议",
+            "LM06_SHAWO_HEADQUARTERS": "1935年8月条，沙窝会议决定与8日正式恢复总部及周恩来任职"
+          },
+          "event_key": "LM06-Aug4-shawo-headquarters"
         },
         {
           "date": "1935-08-15",
@@ -1274,47 +2181,54 @@
           "precision": "日",
           "event": "右路军从毛儿盖出发，经草地向班佑、巴西、阿西地区转移；各部通过日期不同。",
           "sources": [
+            "LM06_GRASSLAND_DEPARTURE",
             "S26"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "S26": "第十二章；依条目日期检索相应段落"
-          }
+            "LM06_GRASSLAND_DEPARTURE": "正文载8月21日自毛儿盖出发，后续到达另有具体日期",
+            "S26": "第十二章有关右路军过草地的叙述"
+          },
+          "event_key": "LM06-Aug21-depart"
         },
         {
           "date": "1935-08-24至1935-08-26",
           "time_label": "分批到达",
           "precision": "日期范围",
-          "event": "地方遗址说明记录右路部队与中央机关陆续到班佑，部队通过草地不应写成同日齐到。",
+          "event": "地方遗址介绍记载，右路军 8 月 24 日到班佑，党中央、中央军委纵队和红三军在 8 月 26 日陆续到达。",
           "sources": [
             "S13"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S13": "草地第一村—班佑条目，1935 年 8 月 24 日与 26 日的分批到达记载"
+          }
         },
         {
           "date": "1935-08-29",
           "time_label": "未载钟点",
           "precision": "日",
-          "event": "巴西召开筹粮及相关会议，筹粮与后续道路选择相互影响。",
+          "event": "地方会址介绍记载，8 月 29 日先后召开巴西筹粮会议和中共中央政治局常委会议。",
           "sources": [
-            "S12",
             "S13"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S13": "巴西会议会址条目，8 月 29 日先后召开两次会议的记载"
+          }
         },
         {
           "date": "1935-09-02",
           "time_label": "未载钟点",
           "precision": "日",
-          "event": "巴西政治局会议讨论继续行动；北上与南下决策形成分途背景。",
+          "event": "地方会址介绍记载，中共中央 9 月 2 日在巴西召开政治局会议。具体议程和钟点待查会议文书。",
           "sources": [
-            "S12",
             "S13"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S13": "巴西会议会址条目，9 月 2 日中共中央召开政治局会议的记载"
+          }
         },
         {
           "date": "1935-09-09及随后",
@@ -1359,16 +2273,18 @@
       "figures": [
         {
           "side": "红军",
-          "metric": "双方会师总兵力",
+          "metric": "会师后红一、四方面军合计兵力",
           "value": 100000,
           "qualifier": "余人",
-          "scope": "S02会师概述",
-          "note": "不能与两军各自报告再累加，也不是每次过草地人数。",
+          "scope": "1935年6月会师之后，无点名确日与集合地点",
+          "note": "保留县志办回顾的概数，不能作为8月右路军或各下级的现有人数。",
           "sources": [
-            "S02"
+            "LM06_JINGNING_GAZETTEER"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "LM06_JINGNING_GAZETTEER": "叙述两军会师后总兵力和岷江两岸兵力分布的段落"
+          }
         },
         {
           "side": "红军",
@@ -1427,7 +2343,8 @@
         "S11",
         "S12",
         "S13",
-        "S27"
+        "S27",
+        "LM07_GRASSLAND_CHAPTER"
       ],
       "forces": [
         {
@@ -1470,12 +2387,17 @@
           "date": "1935-08-25",
           "time_label": "前置；未载钟点",
           "precision": "日",
-          "event": "胡宗南令第49师由漳腊方向增援包座、求吉，援军行程是围点打援的前置条件。",
+          "event": "若尔盖县遗址说明把第49师增援命令记在25日，人民网刊载的历史章节记于24日深夜。保留不同记载，尚无同一原电报可核。",
           "sources": [
-            "S12"
+            "S12",
+            "LM07_GRASSLAND_CHAPTER"
           ],
-          "evidence_status": "published_account",
-          "source_locator": {}
+          "evidence_status": "source_conflict",
+          "source_locator": {
+            "S12": "第17项上包座主战场遗址，25日增援的叙述",
+            "LM07_GRASSLAND_CHAPTER": "包座部分，8月24日深夜电令段"
+          },
+          "variant_group": "baozuo_reinforcement_date"
         },
         {
           "date": "1935-08-29",
@@ -1494,12 +2416,14 @@
           "date": "1935-08-30",
           "time_label": "未载钟点",
           "precision": "日",
-          "event": "胡宗南再令部队向包座增援；控制增援道路仍是关键。",
+          "event": "地方遗址说明记30日另有增援命令。该条记录命令叙述，尚缺到达时刻。",
           "sources": [
             "S12"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S12": "第17项上包座主战场遗址，30日再令增援一句"
+          }
         },
         {
           "date": "1935-08-31",
@@ -1518,14 +2442,18 @@
           "date": "1935-08-31",
           "time_label": "晚间",
           "precision": "时段",
-          "event": "S12记达金寺方向当晚结束战斗；与S27次日凌晨残敌投降属于收束时刻异文，不能同时作为唯一终点。",
+          "event": "地方遗址说明把达金寺相关收束记在31日晚；军网回顾另记次日凌晨残余守敌缴械。分别保留其叙述对象和时段。",
           "sources": [
-            "S12"
+            "S12",
+            "S27"
           ],
           "evidence_status": "source_conflict",
           "variant_group": "baozuo_end",
           "variant": "S12_evening",
-          "source_locator": {}
+          "source_locator": {
+            "S12": "第16项达金寺战斗遗址，8月31日晚及寺内收束叙述",
+            "S27": "正文末段，9月1日凌晨残余守敌缴械"
+          }
         },
         {
           "date": "1935-09-01",
@@ -1550,27 +2478,28 @@
           "value": 5000,
           "qualifier": "余人",
           "scope": "S11战役汇总",
-          "note": "不是死亡5000；不得与分项再相加。",
+          "note": "汇编作毙伤俘合计。与S27逐项概数口径并列，不据分项强求算术闭合。",
           "sources": [
             "S11"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S11": "包座战役条目，守敌及援敌损失合计的句段"
+          }
         },
         {
           "side": "国民党军",
           "metric": "毙伤",
           "value": 4000,
           "qualifier": "余人",
-          "scope": "S13地方打援战果口径",
-          "note": "与S11可能有范围和取整差异，不强行凑总数。",
+          "scope": "S27包座战斗全程毙伤",
+          "note": "公开军史回顾的毙伤概数，不是阵亡数。",
           "sources": [
-            "S13",
             "S27"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "S27": "包座战斗；文末战果段"
+            "S27": "战斗过程结束后的综合战果段，毙伤与俘获分列"
           }
         },
         {
@@ -1578,15 +2507,14 @@
           "metric": "被俘",
           "value": 800,
           "qualifier": "余人",
-          "scope": "S13口径",
-          "note": "与毙伤分项可辨，但不当作逐人核验数。",
+          "scope": "S27包座战斗全程俘获",
+          "note": "公开军史回顾的被俘概数，与其他来源合计不重复相加。",
           "sources": [
-            "S13",
             "S27"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "S27": "包座战斗；文末战果段"
+            "S27": "战斗过程结束后的综合战果段，毙伤与俘获分列"
           }
         },
         {
@@ -1613,7 +2541,8 @@
         "机枪缴获50余与70挺存在版本差异，未选其一拟合武器损失。",
         "900人不可未经查证写成红军阵亡总数。",
         "8月31日晚与9月1日凌晨收束分别登记baozuo_end异文，不能将两条相加成两次投降。",
-        "S27的第89师第264团隶属表述尚需军史核验，不据此扩写完整编制。"
+        "S27的第89师第264团隶属表述尚需军史核验，不据此扩写完整编制。",
+        "增援命令的24日深夜与25日记载并列。达金寺31日晚收束和次日凌晨缴械的原文对象与时段分别保留。"
       ],
       "points": [
         "baozuo",
@@ -1630,7 +2559,8 @@
         "terrain_factor": 2.0
       },
       "preset_note": "只对所选日期内的局部部队运行几何检查；战略转场以独立快照接续。",
-      "parameter_status": "teaching_estimate"
+      "parameter_status": "teaching_estimate",
+      "checked": "2026-11-24"
     },
     {
       "id": "LM08",
@@ -1681,7 +2611,8 @@
             "S14"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {},
+          "event_key": "LM08-LZ-front-contact-Sep16-evening"
         },
         {
           "date": "1935-09-16至1935-09-17",
@@ -1692,7 +2623,8 @@
             "S14"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {},
+          "event_key": "LM08-LZ-cliff-flank-Sep16-night"
         },
         {
           "date": "1935-09-16至1935-09-17",
@@ -1703,7 +2635,8 @@
             "S14"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {},
+          "event_key": "LM08-LZ-bridge-breakthrough-midnight"
         },
         {
           "date": "1935-09-16至1935-09-17",
@@ -1715,7 +2648,8 @@
             "S14"
           ],
           "evidence_status": "teaching_window",
-          "source_locator": {}
+          "source_locator": {},
+          "event_key": "LM08-LZ-follow-through-after-breakthrough"
         }
       ],
       "figures": [
@@ -1788,7 +2722,12 @@
         "S15",
         "S02",
         "S01",
-        "S26"
+        "S26",
+        "LM_RED25_HEJIA",
+        "LM_RED25_CHEN",
+        "LM_RED25_NY",
+        "LM_RED25_YJH",
+        "LM_RED25_PLA2026"
       ],
       "forces": [
         {
@@ -1822,43 +2761,55 @@
           "precision": "日",
           "event": "红25军从河南罗山何家冲出发，开始独立战略转移。",
           "sources": [
-            "S15"
+            "S15",
+            "LM_RED25_HEJIA",
+            "LM_RED25_CHEN"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S15": "大别山红旗不倒一节，11月16日从何家冲出发的段落",
+            "LM_RED25_HEJIA": "何家冲准备工作后，11月16日出发段",
+            "LM_RED25_CHEN": "三军会师回忆第一部分，11月16日从罗山出发段"
+          }
         },
         {
           "date": "1934-11-26",
-          "time_label": "13时许（回顾文章所载）",
+          "time_label": "约13时，地方资料记先头到达",
           "precision": "小时",
-          "event": "先头部队在独树镇七里岗附近遭堵截；吴焕先组织抵抗，后续部队跟进。",
+          "event": "地方史事回顾记13时红二十五军先头进至独树镇七里岗一带。该时刻属于到达记述，遭遇的具体钟点仍待核。",
           "sources": [
-            "S15"
+            "LM_RED25_NY"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "LM_RED25_NY": "11月26日13时段，前梯队到达独树镇附近"
+          }
         },
         {
           "date": "1934-11-26至1934-11-27",
           "time_label": "夜间至拂晓",
           "precision": "时段",
-          "event": "正面冲出受阻后改走隐蔽道路，跨越公路进入伏牛山方向。",
+          "event": "地方史事回顾将26日夜间转移和27日拂晓进入伏牛山东麓分列，未载这一阶段的逐时记录。",
           "sources": [
-            "S15"
+            "LM_RED25_NY"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "LM_RED25_NY": "独树镇战斗部分末段，26日夜间与27日拂晓"
+          }
         },
         {
           "date": "1934-12-10",
           "time_label": "上午",
           "precision": "时段",
-          "event": "庾家河会议期间遇敌，红军反击；程子华、徐海东负伤，指挥连续性成为关键。",
+          "event": "军史回顾记10日上午庾家河召开常委会议，会议期间发生战斗，程子华、徐海东负伤。",
           "sources": [
-            "S15"
+            "LM_RED25_YJH"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "LM_RED25_YJH": "庾家河叙事，10日上午召开常委会议及文末两人负伤段"
+          }
         },
         {
           "date": "1935-07-16",
@@ -1869,46 +2820,86 @@
             "S15"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S15": "挺进陕北策应中央红军一节，7月15日省委讨论与次日出发分列的段落"
+          }
         },
         {
           "date": "1935-08-21",
           "time_label": "未载钟点",
           "precision": "日",
-          "event": "四坡方向战斗中吴焕先牺牲；不得把该事件回填到独树镇。",
+          "event": "中国军网回顾记红二十五军行至甘肃泾川县四坡村时发生战斗，吴焕先牺牲。",
           "sources": [
-            "S15"
+            "LM_RED25_PLA2026"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "LM_RED25_PLA2026": "孤军北上建奇功部分，8月21日四坡村段"
+          }
         },
         {
           "date": "1935-09-15",
           "time_label": "未载钟点",
           "precision": "日",
-          "event": "红25军抵达永坪。",
+          "event": "红二十五军抵达陕西延川县永坪镇。逐日资料把三军会合记于16日，何氏祠回顾将抵达与会师合记在15日。",
           "sources": [
             "S15",
-            "S26"
+            "S26",
+            "LM_RED25_CHEN",
+            "LM_RED25_HEJIA"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "S26": "第十二章；依条目日期检索相应段落"
+            "S26": "第十二章；依条目日期检索相应段落",
+            "S15": "挺进陕北策应中央红军一节，十五日抵达及十六日会合段",
+            "LM_RED25_CHEN": "第一部分末，9月15日到永坪与16日刘志丹回永坪分列",
+            "LM_RED25_HEJIA": "末部叙述，合记9月15日抵达和会师"
           }
         },
         {
           "date": "1935-09-16",
           "time_label": "未载钟点",
           "precision": "日",
-          "event": "与红26、红27军会师，随后于18日合编红15军团。",
+          "event": "陈鹤桥回忆与战史回顾记载，红二十六、红二十七军回到永坪，与红二十五军会合。会合、联席会议和公开庆祝各自列档。",
           "sources": [
             "S15",
             "S02",
-            "S26"
+            "S26",
+            "LM_RED25_CHEN"
           ],
           "evidence_status": "published_account",
           "source_locator": {
-            "S26": "第十二章；依条目日期检索相应段落"
+            "S26": "第十二章；依条目日期检索相应段落",
+            "S15": "挺进陕北策应中央红军一节，9月16日三军会合段",
+            "LM_RED25_CHEN": "第一部分末，9月16日刘志丹率红二十六、二十七军返回永坪段"
+          }
+        },
+        {
+          "date": "1935-09-17",
+          "time_label": "会师后的组织决定；未载钟点",
+          "precision": "日",
+          "event": "陈鹤桥回忆称，中共西北工委与中共鄂豫陕省委召开联席会议，决定将红二十五、二十六、二十七军合编为红十五军团。回忆所记为组织决定的日期。",
+          "sources": [
+            "LM_RED25_CHEN"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "LM_RED25_CHEN": "第一部分末，9月17日联席会议和合编决定段"
+          }
+        },
+        {
+          "date": "1935-09-18",
+          "time_label": "会师后的庆祝事项；未载钟点",
+          "precision": "日",
+          "event": "陈鹤桥回忆记载，永坪举行军民联欢大会庆祝会合。人民政协报回顾把红十五军团合编记于同日。两份资料分别保留大会、决定与合编的记法。",
+          "sources": [
+            "LM_RED25_CHEN",
+            "S15"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "LM_RED25_CHEN": "第一部分末，9月18日永坪军民联欢大会段",
+            "S15": "挺进陕北策应中央红军一节，9月18日合编段"
           }
         }
       ],
@@ -1918,13 +2909,15 @@
           "metric": "出发兵力",
           "value": 2980,
           "qualifier": "余人",
-          "scope": "S15出发实有人数表述",
+          "scope": "1934年11月16日从何家冲出发时的全军人数",
           "note": "属于整军快照，不是独树镇投入数。",
           "sources": [
             "S15"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S15": "11月16日从罗山县何家冲出发段及紧随其后的全军实有人数段"
+          }
         },
         {
           "side": "红军",
@@ -1937,7 +2930,9 @@
             "S15"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S15": "庾家河战斗叙述的结尾，红二十五军伤亡的报告数"
+          }
         },
         {
           "side": "国民党军",
@@ -1950,7 +2945,9 @@
             "S15"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S15": "庾家河战斗叙述的结尾，战果及本方伤亡并列处"
+          }
         },
         {
           "side": "双方",
@@ -1973,8 +2970,9 @@
       "modeling": "分三次教学运行：独树镇突围、庾家河遭遇与重组、北上接续。反事实考察道路侦察、指挥员失能后的替代命令和根据地补给；全线评估用存续、组织、补充与联系建立，不能只比较歼敌。",
       "uncertainties": [
         "S15为后出的回顾，13时许、损失分项只作为单源记载，待原战报核对。",
-        "9月15、16、18分别对应抵达、会师、整编，不人为选一个覆盖全部。",
-        "不采纳文内未经交叉核实的极端气温及跨时段财政细节作为算法参数。"
+        "9月15日抵达、16日会合据逐日记载。个别回顾把到达与会合合记15日。程子华将17日联席会议作出决定、18日庆祝分列，另有回顾将合编记作18日。",
+        "不采纳文内未经交叉核实的极端气温及跨时段财政细节作为算法参数。",
+        "12月10日的庾家河会议是战史回顾记载，《什么是红军》传单同一天落款。两个来源分别收录，未合并为一项事件。"
       ],
       "points": [
         "dushu",
@@ -1992,7 +2990,8 @@
         "terrain_factor": 1.8
       },
       "preset_note": "只对所选日期内的局部部队运行几何检查；战略转场以独立快照接续。",
-      "parameter_status": "teaching_estimate"
+      "parameter_status": "teaching_estimate",
+      "checked": "2026-11-24"
     },
     {
       "id": "LM10",
@@ -2006,7 +3005,11 @@
       ],
       "sources": [
         "S16",
-        "S01"
+        "S01",
+        "JL2016",
+        "JL2021",
+        "JL2025",
+        "JLCNR2016"
       ],
       "forces": [
         {
@@ -2028,6 +3031,39 @@
           ],
           "evidence_status": "published_account",
           "source_locator": {}
+        },
+        {
+          "side": "红军",
+          "unit": "塔子山先遣与支援",
+          "description": "第263团两个营先遣与全团陆续渡江必须区分；另有总部教导营和塔子山炮兵支援。第88师后续两个团在29日拂晓进入另一阶段，不再与第263团重复计兵。",
+          "sources": [
+            "JL2016",
+            "JL2021",
+            "JL2025"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {}
+        },
+        {
+          "side": "国民党军",
+          "unit": "塔子山川军江防营",
+          "description": "2016年叙述为第20旅第40团第2营；未查原始名册。思依场增援一旅须另列时间，不能与开局守营合并为当时实力。",
+          "sources": [
+            "JL2016",
+            "JL2025"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {}
+        },
+        {
+          "side": "红军",
+          "unit": "剑门关攻击部队",
+          "description": "第88师、第93师和第91师一个团参战；274团第2营包含在第93师内。未核团号的一团不写为全师；不把上述各部同时放入3月28日一个渡口。",
+          "sources": [
+            "JL2025"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {}
         }
       ],
       "events": [
@@ -2040,7 +3076,9 @@
             "S16"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S16": "《中国国防报》2023年3月16日第4版，渡江发起段，3月28日晚各路渡江"
+          }
         },
         {
           "date": "1935-03-28至1935-04-02",
@@ -2051,7 +3089,9 @@
             "S16"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S16": "《中国国防报》2023年3月16日第4版，第一梯队占领沿江要点及第二梯队红4军续渡段"
+          }
         },
         {
           "date": "1935-04-02",
@@ -2062,7 +3102,9 @@
             "S16"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S16": "《中国国防报》2023年3月16日第4版，剑门关段，4月2日拂晓各部抵近"
+          }
         },
         {
           "date": "1935-04-02",
@@ -2073,7 +3115,9 @@
             "S16"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S16": "《中国国防报》2023年3月16日第4版，剑门关段，2日11时发起与随后战果"
+          }
         },
         {
           "date": "1935-04-10",
@@ -2084,7 +3128,9 @@
             "S16"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S16": "《中国国防报》2023年3月16日第4版，江油段，10日抵达涪江岸边及川军增援"
+          }
         },
         {
           "date": "1935-04-14至1935-04-15",
@@ -2095,7 +3141,9 @@
             "S16"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S16": "《中国国防报》2023年3月16日第4版，江油段，14日至15日江油以南战斗"
+          }
         },
         {
           "date": "1935-04-21",
@@ -2106,7 +3154,9 @@
             "S16"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S16": "《中国国防报》2023年3月16日第4版，江油段末，至21日占领地域及战役结束"
+          }
         }
       ],
       "figures": [
@@ -2121,7 +3171,9 @@
             "S16"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S16": "导言总结嘉陵江战役历时及整体战果的段落"
+          }
         },
         {
           "side": "国民党军",
@@ -2134,7 +3186,9 @@
             "S16"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S16": "叙述4月14日至15日江油以南战斗的段落，所载俘获数"
+          }
         },
         {
           "side": "红军",
@@ -2153,11 +3207,13 @@
       "outcome": "红四方面军突破嘉陵江防线并向纵深发展，为后续转移创造空间。不同文献将其列入长征起点或前奏的分期差异，不改变战役本身日期。",
       "geography": "苍溪县城是初始地域参考，塔子山、鸢溪口、剑门关及江油各节点需补充专门地理核验；没有精确点的阶段只做历史与教学分析，不让模型补造战术坐标。",
       "equipment": "相较仓促抢渡，此役包含事先训练、造船、竹桥构件与支援火力准备。工兵器材、侦察、登陆兵与后续梯队分别记录；“3座桥构件”并不保证3座桥同时建成。",
-      "modeling": "目标是渡江成功后保持后续兵力与保障通过，继而争取纵深节点。反事实比较多路突破或单点集中、保留预备队或立即投入；评估桥头容量、后续抵达和敌援军，而非以攻克县城数量替代战斗力。",
+      "modeling": "目标是渡江成功后保持后续兵力与保障通过，继而争取纵深节点。反事实比较多路突破或单点集中、保留预备队或立即投入；评估桥头容量、后续抵达和敌援军，而非以攻克县城数量替代战斗力。 当前版本化初态LM10-jialing/1.0.0提供塔子山先遣、鸳溪口、涧溪口—阆中及剑门关四个局部阶段。前三者须绑定显式渡运模型；剑门关采用局部攻坚目标。现有AFSIM每局仅支持一个登记渡点，尚未实现多渡点联动、共用预备队与跨阶段守恒继承，不能将分局运行称为完整战役。渡运目标达成不等于阆中已被攻克。",
       "uncertainties": [
         "宽大战线不能用单一0.5km接触半径代表整个战役，应按渡点和日期分局部快照。",
         "部分综述所称攻克8座或9座县城不一致，未用于胜负阈值。",
-        "本次未查到各梯队完整的实到兵员和装备名册。"
+        "本次未查到各梯队完整的实到兵员和装备名册。",
+        "2016年人民网叙述称28日午夜，央广军事姜廷玉文称夜9时许；时刻并列，不强行合并为一个确定整点。",
+        "新的初态档案只登记有出处的部队身份，人数、装备和战时阵地保持null；计算参数须另列估计依据。"
       ],
       "points": [
         "cangxi"
@@ -2173,7 +3229,8 @@
         "terrain_factor": 1.7
       },
       "preset_note": "只对所选日期内的局部部队运行几何检查；战略转场以独立快照接续。",
-      "parameter_status": "teaching_estimate"
+      "parameter_status": "teaching_estimate",
+      "checked": "2026-10-29"
     },
     {
       "id": "LM11",
@@ -2188,7 +3245,9 @@
       "sources": [
         "S17",
         "S18",
-        "S11"
+        "S11",
+        "BZ_CHAPTER_2016",
+        "BZ_JIN_MEMOIR"
       ],
       "forces": [
         {
@@ -2219,60 +3278,76 @@
           "date": "1935-11-13",
           "time_label": "未载钟点；S18时间线",
           "precision": "日",
-          "event": "红军攻击朱家场、太和场方向，形成向川西平原发展的攻势。",
+          "event": "红网回顾将红四方面军在朱家场、太和场方向的战事起点记于13日。",
           "sources": [
             "S18"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S18": "第2节战役经过，11月13日发起、14日进展段"
+          }
         },
         {
           "date": "1935-11-16",
           "time_label": "未载钟点；S18时间线",
           "precision": "日",
-          "event": "攻占百丈并向前发展，战线突出、预备队与补给承受更大压力。",
+          "event": "红网回顾记红军于16日占领百丈镇。",
           "sources": [
             "S18"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S18": "第2节战役经过，11月13日至16日叙述段"
+          }
         },
         {
           "date": "1935-11-19",
           "time_label": "拂晓；S18时间线",
           "precision": "时段",
-          "event": "川军在航空与炮火支援下多方向反扑，红军转入高强度防御。",
+          "event": "红网记19日拂晓发生反扑，红四方面军南下川康边章节以19日为百丈战斗进入高潮的日期。",
           "sources": [
-            "S18"
+            "S18",
+            "BZ_CHAPTER_2016"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S18": "第2节战役经过，19日拂晓段",
+            "BZ_CHAPTER_2016": "百丈战斗部分，19日总攻与战斗高潮段"
+          }
         },
         {
           "date": "1935-11-21",
           "time_label": "撤出记载；S18",
           "precision": "日",
-          "event": "一组资料记红军撤出百丈。此项与S11的结束日期存在异文，不能同时作为确定事实。",
+          "event": "红网称红军21日撤出百丈。金昭典回忆记同日黑竹关前锋部队后撤。另有回顾称战至21日百丈主要阵地仍守住，具体部队与时刻须分别核对。",
           "sources": [
-            "S18"
+            "S18",
+            "BZ_JIN_MEMOIR",
+            "BZ_CHAPTER_2016"
           ],
           "evidence_status": "source_conflict",
           "variant_group": "baizhang_end",
           "variant": "S18_21",
-          "source_locator": {}
+          "source_locator": {
+            "S18": "第2节战役经过末段，21日撤出百丈",
+            "BZ_JIN_MEMOIR": "百丈段，21日黑竹关前锋部队后撤",
+            "BZ_CHAPTER_2016": "百丈战斗部分，战至21日与主要阵地段"
+          }
         },
         {
           "date": "1935-11-19至1935-11-25",
           "time_label": "另一统计范围；S11",
           "precision": "日期范围",
-          "event": "军网汇编以此范围概述七昼夜激战，保留为日期异文，不生成两场重复战役。",
+          "event": "中国军网汇编把百丈地区激战时段记为11月19日至25日。此条保留地区性综述的范围。",
           "sources": [
             "S11"
           ],
           "evidence_status": "source_conflict",
           "variant_group": "baizhang_end",
           "variant": "S11_25",
-          "source_locator": {}
+          "source_locator": {
+            "S11": "红四方面军部分，百丈关项，11月19至25日及七昼夜"
+          }
         }
       ],
       "figures": [
@@ -2282,13 +3357,16 @@
           "value": 10000,
           "qualifier": "人左右",
           "scope": "S11、S18战役概述",
-          "note": "不是阵亡近万人；日期窗口有异文，不能拟合每日损失。",
+          "note": "两篇公开回顾均用“近万人”。战斗损失与后来南下全阶段的兵力减少分列。",
           "sources": [
             "S11",
             "S18"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S11": "百丈关战役条目，连续七昼夜交战及双方损失回顾段",
+            "S18": "百丈作战正文，连续七昼夜交战和红军因损失撤出的段落"
+          }
         },
         {
           "side": "国民党军",
@@ -2302,20 +3380,55 @@
             "S18"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S11": "百丈关战役条目，连续七昼夜交战及双方损失回顾段",
+            "S18": "百丈作战正文，连续七昼夜交战和红军因损失撤出的段落"
+          }
+        },
+        {
+          "side": "红军",
+          "metric": "秦忠所述交通队人数",
+          "value": 50,
+          "qualifier": "余人",
+          "scope": "百丈关战役期间；秦忠所述红31军第93师交通队",
+          "note": "受访者概述的分队规模。确切统计日期与逐员名册未载。",
+          "sources": [
+            "S17"
+          ],
+          "source_locator": {
+            "S17": "邓玉平《百丈关的红色追寻》正文，秦忠回忆段末句，分别列交通队规模、牺牲和负伤"
+          },
+          "evidence_status": "published_account"
         },
         {
           "side": "红军",
           "metric": "某交通队阵亡",
           "value": 17,
           "qualifier": "人",
-          "scope": "S17秦忠回忆的50余人交通队",
-          "note": "分队个案不能按比例外推整军。",
+          "scope": "秦忠回忆中的红四方面军第31军第93师交通队（50余人）",
+          "note": "报道转述个人回忆，原文称牺牲。具体起止日期未载，未核原始名册。仅用于该分队个案。",
           "sources": [
             "S17"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S17": "邓玉平《百丈关的红色追寻》正文，秦忠回忆段末句，分别列交通队规模、牺牲和负伤"
+          }
+        },
+        {
+          "side": "红军",
+          "metric": "某交通队负伤",
+          "value": 20,
+          "qualifier": "余人",
+          "scope": "秦忠回忆中的红四方面军第31军第93师交通队（50余人）",
+          "note": "报道转述个人回忆，原文称20多人。具体统计起止日期未载，未核原始名册。仅用于该分队个案。",
+          "sources": [
+            "S17"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S17": "邓玉平《百丈关的红色追寻》正文，秦忠回忆段末句，分别列交通队规模、牺牲和负伤"
+          }
         }
       ],
       "outcome": "红军进攻受挫并撤向川康地区。此役与此后整个南下过程的减员不是同一统计窗口，不能把8万至4万的全阶段变化全归为百丈阵亡。",
@@ -2325,7 +3438,8 @@
       "uncertainties": [
         "日期冲突未解决；本卡事件表包含异文，初始化必须选定一条来源时间线。",
         "S18后半评论不作为可验证战史事实；未据其评论构造人物心理参数。",
-        "人员伤亡近万人不是全部阵亡，团数也不是精确实力比。"
+        "人员伤亡近万人不是全部阵亡，团数也不是精确实力比。",
+        "21日撤出百丈、21日黑竹关前锋后撤、战至21日主要阵地仍守与19日至25日的地区综述，分别以所载范围阅读。各部撤离时刻缺载。"
       ],
       "points": [
         "baizhang"
@@ -2341,7 +3455,8 @@
         "terrain_factor": 1.9
       },
       "preset_note": "只对所选日期内的局部部队运行几何检查；战略转场以独立快照接续。",
-      "parameter_status": "teaching_estimate"
+      "parameter_status": "teaching_estimate",
+      "checked": "2026-11-24"
     },
     {
       "id": "LM12",
@@ -2356,7 +3471,11 @@
       "sources": [
         "S19",
         "S01",
-        "S02"
+        "S02",
+        "WUXH2016",
+        "WULPS",
+        "WUMCT2021",
+        "WUDSW2026"
       ],
       "forces": [
         {
@@ -2388,10 +3507,14 @@
           "precision": "日",
           "event": "红2、红6军团离开毕节，进入乌蒙山区寻求机动空间。",
           "sources": [
-            "S19"
+            "S19",
+            "WUXH2016"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S19": "正文前段，国民党军合围后两军团于2月27日撤离毕节",
+            "WUXH2016": "正文前段，2月27日离开毕节、进入乌蒙山区"
+          }
         },
         {
           "date": "1936-03-02",
@@ -2399,10 +3522,14 @@
           "precision": "日",
           "event": "野马川会议决定继续西进、寻机南行，目标仍包含建立根据地。",
           "sources": [
-            "S19"
+            "S19",
+            "WUXH2016"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S19": "正文野马川会议段，3月2日会议决定与建立根据地的设想",
+            "WUXH2016": "野马川会议段，3月2日继续西进、寻机南行"
+          }
         },
         {
           "date": "1936-03-04",
@@ -2410,10 +3537,12 @@
           "precision": "日",
           "event": "到妈姑、回水塘地区后发现南进道路被切断，调整为西北行动。",
           "sources": [
-            "S19"
+            "WUXH2016"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "WUXH2016": "妈姑、回水塘段及下一段，3月4日受阻和随后转向"
+          }
         },
         {
           "date": "1936-03-06",
@@ -2421,10 +3550,12 @@
           "precision": "日",
           "event": "进至奎香地区，利用地域转换摆脱追堵。",
           "sources": [
-            "S19"
+            "WUXH2016"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "WUXH2016": "妈姑、回水塘段之后，6日进至奎香地区"
+          }
         },
         {
           "date": "1936-03-08起",
@@ -2432,21 +3563,63 @@
           "precision": "日期范围",
           "event": "由奎香南返，在以则河方向伏击后再转回，继而北、东机动。",
           "sources": [
-            "S19"
+            "WUXH2016"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "WUXH2016": "3月8日由奎香折返及后续转移段"
+          }
         },
         {
           "date": "1936-03-28",
           "time_label": "截至当日",
           "precision": "日",
-          "event": "进入盘县、亦资孔地区，结束本轮回旋阶段。",
+          "event": "军史回顾以3月28日进入盘县、亦资孔地区作为回旋阶段收束。地方大事记和文旅专题在这一日具体记述红二军团进抵盘县。",
           "sources": [
-            "S19"
+            "S19",
+            "WULPS",
+            "WUMCT2021"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S19": "正文总结段，3月28日进至盘县、亦资孔地区",
+            "WULPS": "第49页，1936年3月28日条，红二军团主力进入盘县",
+            "WUMCT2021": "正文首段，分列28日红二军团与29日红六军团"
+          },
+          "variant_group": "收束日期与各军团到达"
+        },
+        {
+          "date": "1936-03-29",
+          "time_label": "未载钟点",
+          "precision": "日",
+          "event": "地方大事记记红六军团在29日进入盘县，文旅专题具体记为到达亦资孔。党史和文献研究院的展陈时间线也将回旋战记至29日。",
+          "sources": [
+            "WULPS",
+            "WUMCT2021",
+            "WUDSW2026"
+          ],
+          "evidence_status": "published_account",
+          "variant_group": "收束日期与各军团到达",
+          "source_locator": {
+            "WULPS": "第49页，1936年3月29日条",
+            "WUMCT2021": "正文首段，29日红六军团进入亦资孔",
+            "WUDSW2026": "专题图集红二、红六军团部分，乌蒙山区照片图注"
+          }
+        },
+        {
+          "date": "1936-03-30",
+          "time_label": "后续事件，未载钟点",
+          "precision": "日",
+          "event": "两军团领导人在盘县九间楼开会，作出渡江北上的决定。此条用于衔接此后的战略转移。",
+          "sources": [
+            "WULPS",
+            "WUMCT2021"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "WULPS": "第49页，1936年3月30日条，九间楼会议与北上决定",
+            "WUMCT2021": "正文第二段，九间楼会议与渡江北上决定"
+          }
         }
       ],
       "figures": [
@@ -2461,7 +3634,9 @@
             "S19"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S19": "战役背景中1936年2月27日红二、六军团撤离毕节的叙述，所列两军团概数"
+          }
         },
         {
           "side": "双方",
@@ -2483,7 +3658,9 @@
       "modeling": "目标是主力存续并获得通往新地域的通路。关键转折为3月4日受阻后的改向；反事实改变侦察延迟、敌方堵口速度或己方停留，比较可行通道数量和粮食余量，不能照抄四渡赤水的渡口规则。",
       "uncertainties": [
         "本轮资料主要到日级，没有完整小时日志。",
-        "不同概述的敌军师、旅、团数量涉及统计范围，不能互相换算为精确人数。"
+        "不同概述的敌军师、旅、团数量涉及统计范围，不能互相换算为精确人数。",
+        "档案名称沿用2月27日离开毕节至3月28日进抵盘县的口径。中央党史和文献研究院图集将回旋战时段列为3月2日至29日。两种起讫分别保留。",
+        "地方大事记与文旅专题将红二、红六军团分别记于28日和29日。3月30日的盘县会议属于后续事件。"
       ],
       "points": [
         "hezhang",
@@ -2500,7 +3677,8 @@
         "terrain_factor": 2.1
       },
       "preset_note": "只对所选日期内的局部部队运行几何检查；战略转场以独立快照接续。",
-      "parameter_status": "teaching_estimate"
+      "parameter_status": "teaching_estimate",
+      "checked": "2026-11-24"
     },
     {
       "id": "LM13",
@@ -2519,7 +3697,9 @@
         "S24",
         "S25",
         "S22",
-        "S02"
+        "S02",
+        "JS36_YN2021",
+        "JS36_WENLV_2021"
       ],
       "forces": [
         {
@@ -2549,52 +3729,68 @@
       "events": [
         {
           "date": "1936-04-25",
-          "time_label": "日内；凌晨、中午、下午有异文",
+          "time_label": "中午与下午有异文",
           "precision": "日",
-          "event": "前卫红4师到石鼓并寻找渡船；只保留日期，暂不选一个确切时段。",
+          "event": "红二军团前卫红4师抵达石鼓。文旅专题称下午，丽江纪念馆介绍称中午，云南网回顾仅列日期。",
           "sources": [
             "S23",
-            "S24",
-            "S25"
+            "S25",
+            "JS36_YN2021"
           ],
           "evidence_status": "source_conflict",
           "variant_group": "jinsha1936_timing",
-          "source_locator": {}
+          "source_locator": {
+            "S23": "正文先遣红4师抵石鼓段，记25日下午",
+            "S25": "正文丽江县境内活动概述，记25日中午红4师到石鼓",
+            "JS36_YN2021": "4月25日至28日综合段，25日前卫抵达石鼓"
+          }
         },
         {
           "date": "1936-04-26",
-          "time_label": "下午",
-          "precision": "时段",
-          "event": "主力开始从木瓜寨、木取独等处渡江，与先头渡运区别。",
+          "time_label": "主体渡运；未载钟点",
+          "precision": "日",
+          "event": "云南网回顾将两军团开始全面渡江记在26日，25日先遣活动单独阅读。",
           "sources": [
-            "S24"
+            "JS36_YN2021"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "JS36_YN2021": "4月25日至28日综合段，26日全面渡江"
+          }
         },
         {
           "date": "1936-04-27",
-          "time_label": "凌晨及随后",
-          "precision": "时段",
-          "event": "军团直属队与后续师分批过江，红6军团部及部分部队接续。",
+          "time_label": "主力与全部口径有异文；未载钟点",
+          "precision": "日",
+          "event": "云南网回顾记两军团主力已在27日渡过金沙江，后卫另有续渡记录。丽江纪念馆介绍则在27日条记两军团全部过江。",
           "sources": [
-            "S24"
+            "JS36_YN2021",
+            "S25"
           ],
-          "evidence_status": "published_account",
-          "source_locator": {}
+          "evidence_status": "source_conflict",
+          "source_locator": {
+            "JS36_YN2021": "4月25日至28日综合段，27日主力与28日后卫",
+            "S25": "渡江情况总结段，27日全部过江的表述"
+          },
+          "variant_group": "jinsha1936_timing"
         },
         {
           "date": "1936-04-28",
-          "time_label": "下午；一组叙述的结束窗口",
+          "time_label": "文旅专题载下午；其他来源为日级",
           "precision": "时段",
-          "event": "主体资料记渡运完成；另有27日全部完成的概述，暂不伪造各团精确终点。",
+          "event": "文旅专题将最后的渡运记至28日下午，云南网回顾在28日记后卫渡江。两条与纪念馆介绍的27日全部渡毕并列保留。",
           "sources": [
             "S23",
+            "JS36_YN2021",
             "S25"
           ],
           "evidence_status": "source_conflict",
           "variant_group": "jinsha1936_timing",
-          "source_locator": {}
+          "source_locator": {
+            "S23": "正文结尾，25日至28日渡运起讫的统计段",
+            "JS36_YN2021": "4月25日至28日综合段，28日后卫过江",
+            "S25": "渡江情况总结段，27日全部过江的另一记载"
+          }
         }
       ],
       "figures": [
@@ -2603,54 +3799,60 @@
           "metric": "渡江人数",
           "value": 18000,
           "qualifier": "人左右",
-          "scope": "S23、S25全阶段概述",
+          "scope": "石鼓各渡口四天三夜的累计完成人数",
           "note": "不表示某渡口或某小时的同时投入。",
           "sources": [
-            "S23",
-            "S25"
+            "JS36_WENLV_2021"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "JS36_WENLV_2021": "以4月25日占领丽江起述、叙述四天三夜后两军团全部渡完的段落"
+          }
         },
         {
           "side": "红军",
           "metric": "使用渡口数量",
           "value": 5,
           "qualifier": "处",
-          "scope": "石鼓至巨甸渡口群",
+          "scope": "文旅头条所述石鼓一带的全阶段汇总",
           "note": "各渡点能力、启用时刻仍需分别核对。",
           "sources": [
-            "S23",
-            "S24"
+            "JS36_WENLV_2021"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "JS36_WENLV_2021": "石鼓红军渡口报道中，以4月25日起述并汇总参与支援的段落"
+          }
         },
         {
           "side": "保障",
           "metric": "木船",
           "value": 7,
           "qualifier": "只",
-          "scope": "S23全阶段概述",
+          "scope": "文旅头条所述石鼓一带的全阶段汇总",
           "note": "与1935皎平渡7只找到、6只可用不是同一组船。",
           "sources": [
-            "S23"
+            "JS36_WENLV_2021"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "JS36_WENLV_2021": "石鼓红军渡口报道中，以4月25日起述并汇总参与支援的段落"
+          }
         },
         {
           "side": "保障",
           "metric": "船工",
           "value": 28,
           "qualifier": "人",
-          "scope": "S23统计口径",
+          "scope": "文旅头条所述石鼓一带的全阶段汇总",
           "note": "不能和人员伤亡或红军兵力混加。",
           "sources": [
-            "S23"
+            "JS36_WENLV_2021"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "JS36_WENLV_2021": "石鼓红军渡口报道中，以4月25日起述并汇总参与支援的段落"
+          }
         },
         {
           "side": "双方",
@@ -2675,7 +3877,8 @@
         "S23称25日下午、S24称25日凌晨、S25称25日中午到石鼓；保留日期，不任意选确切时段。",
         "S25在正文称27日全部渡完，而其他资料及其所述28日电报对应28日；等待原电报和分队日志核查。",
         "木筏有十几、几十、20多只等口径；不采用精确筏数或全阶段零伤亡。",
-        "S22源站全文抓取失败，仅作为索引旁证；本卡主要据S23、S24正文。"
+        "S22源站全文抓取失败，仅作为索引旁证；本卡主要据S23、S24正文。",
+        "1936年石鼓至巨甸按前卫到达、主力渡江、后卫到达分项阅读。1935年皎平渡的人员、船只和时间属于另一次渡江档案。"
       ],
       "points": [
         "shigu"
@@ -2691,7 +3894,8 @@
         "terrain_factor": 1.8
       },
       "preset_note": "只对所选日期内的局部部队运行几何检查；战略转场以独立快照接续。",
-      "parameter_status": "teaching_estimate"
+      "parameter_status": "teaching_estimate",
+      "checked": "2026-11-24"
     },
     {
       "id": "LM14",
@@ -2707,7 +3911,9 @@
         "S20",
         "S21",
         "S11",
-        "S02"
+        "S02",
+        "ZL_RANGE_2022",
+        "ZL_FOLLOWUP_MEMOIR"
       ],
       "forces": [
         {
@@ -2739,61 +3945,93 @@
           "date": "1935-11-20",
           "time_label": "未载钟点",
           "precision": "日",
-          "event": "第109师进至直罗镇，红军以部队迟滞并引入预设战场。",
+          "event": "中国青年网转载战史将第109师进至直罗镇记于20日。该日作为正式战斗前的记载。",
           "sources": [
-            "S20",
-            "S21"
+            "S21",
+            "S20"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S21": "正文11月20日开头段，第109师进至直罗镇",
+            "S20": "战役经过，11月20日第109师进至直罗镇"
+          }
         },
         {
           "date": "1935-11-21",
           "time_label": "拂晓",
           "precision": "时段",
-          "event": "红1与红15军团由各待机方向发起进攻，阻止敌军退却。",
+          "event": "公开战史记红一军团与红十五军团于21日拂晓开始作战。",
           "sources": [
-            "S20",
-            "S21"
+            "S21",
+            "S20"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S21": "正文11月20日开头段，21日子夜展开与拂晓发起",
+            "S20": "战役经过，21日拂晓开始进攻"
+          }
         },
         {
           "date": "1935-11-21",
           "time_label": "14时",
           "precision": "小时",
-          "event": "第109师大部被歼，残部退入东南土寨，红军转入围残部和打援并行。",
+          "event": "公开战史将第109师大部受损、余部退入土寨的节点记于21日14时。该钟点沿用原记。",
           "sources": [
-            "S20",
-            "S21"
+            "S21",
+            "S20"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S21": "正文11月20日开头段，21日激战至14时及土寨余部",
+            "S20": "战役经过，14时与土寨残部"
+          }
         },
         {
           "date": "1935-11-23",
           "time_label": "未载钟点",
           "precision": "日",
-          "event": "部分援军西撤，红军追击并在张家湾方向歼敌一部。",
+          "event": "战史在23日记援军西撤，随后记张家湾战斗。张家湾战斗的单独钟点缺载。",
           "sources": [
-            "S20",
-            "S21"
+            "S21",
+            "S20"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S21": "正文11月20日开头段，23日沿葫芦河西撤与随后张家湾战斗",
+            "S20": "战役经过，23日援军西撤与张家湾"
+          }
         },
         {
           "date": "1935-11-23至1935-11-24",
           "time_label": "午夜至上午",
           "precision": "时段",
-          "event": "土寨残部突围，至24日上午战役结束；不能将23日午夜按未说明的时区换成UTC。",
+          "event": "中国军网与转载战史将土寨余部的最后战事记为23日午夜至24日上午。此条保留原本地时段。",
           "sources": [
-            "S20",
-            "S21"
+            "S21",
+            "S20"
           ],
-          "evidence_status": "published_account",
-          "source_locator": {}
+          "evidence_status": "source_conflict",
+          "source_locator": {
+            "S21": "正文战役经过段末，23日午夜至24日上午",
+            "S20": "战役经过段末，23日午夜与24日上午"
+          },
+          "variant_group": "zhiluo_end_scope"
+        },
+        {
+          "date": "1935-11-21至1935-11-26",
+          "time_label": "较宽的战役综述范围",
+          "precision": "日期范围",
+          "event": "人民网专题的战役综述采用11月21日至26日。欧致富回忆刊本的编者说明另外叙及镇内作战后的行动，截止到26日。",
+          "sources": [
+            "ZL_RANGE_2022",
+            "ZL_FOLLOWUP_MEMOIR"
+          ],
+          "evidence_status": "source_conflict",
+          "variant_group": "zhiluo_end_scope",
+          "source_locator": {
+            "ZL_RANGE_2022": "正文开头，11月21日至26日的战役综述",
+            "ZL_FOLLOWUP_MEMOIR": "编者导语，镇内战事与随后至26日的行动"
+          }
         }
       ],
       "figures": [
@@ -2802,15 +4040,15 @@
           "metric": "被俘",
           "value": 5300,
           "qualifier": "余人",
-          "scope": "S11全战役战果口径",
-          "note": "S20、S21概述为5000余，不能作为两组独立样本求平均。",
+          "scope": "S11军史汇编所报直罗镇全战役俘获",
+          "note": "S20所载为5000余人，另列。两种表述可能覆盖同一俘获群体，不作为独立样本。",
           "sources": [
-            "S11",
-            "S20",
-            "S21"
+            "S11"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S11": "直罗镇战役条目，直罗镇战场遗址图片后的战果段"
+          }
         },
         {
           "side": "红军",
@@ -2839,6 +4077,21 @@
           ],
           "evidence_status": "unverified",
           "source_locator": {}
+        },
+        {
+          "side": "国民党军",
+          "metric": "被俘",
+          "value": 5000,
+          "qualifier": "余人",
+          "scope": "S20直罗镇战役简史所报全役俘获",
+          "note": "简史正文为“五千余”量级，按该来源精度登记。与S11的5300余人并列，不能相加或取均值。",
+          "sources": [
+            "S20"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "S20": "直罗镇战役正文末段，以战役结束起转的综合战果段"
+          }
         }
       ],
       "outcome": "红军巩固了陕甘根据地。先歼前出之敌、围困残部和阻击援军是不同决策阶段，不能把全战役浓缩为一次接触判定。",
@@ -2848,7 +4101,8 @@
       "uncertainties": [
         "结束日采用24日，与草稿23日修正。",
         "牛元峰死亡方式在S20、S21中有不同表述，保留“战役中死亡”，不设具体自杀或击毙动画。",
-        "S20背景中会师和整编日期有混写，采用S02及红25军专卡的事件区分。"
+        "S20背景中会师和整编日期有混写，采用S02及红25军专卡的事件区分。",
+        "本档名称覆盖20日先头进入至24日上午收束的主叙述，另保留21日至26日综述。30日的总结报告属于战后文书。"
       ],
       "points": [
         "zhiluo"
@@ -2864,7 +4118,8 @@
         "terrain_factor": 1.8
       },
       "preset_note": "只对所选日期内的局部部队运行几何检查；战略转场以独立快照接续。",
-      "parameter_status": "teaching_estimate"
+      "parameter_status": "teaching_estimate",
+      "checked": "2026-11-24"
     },
     {
       "id": "LM15",
@@ -2882,7 +4137,14 @@
         "S02",
         "S01",
         "S11",
-        "S26"
+        "S26",
+        "LM15_XH2016",
+        "LM15_PLA2026",
+        "LM15_GM2020",
+        "LM15_JN2017",
+        "LM15_GEOJT",
+        "LM15_JN_MINTAO",
+        "LM15_HADAPU_2016"
       ],
       "forces": [
         {
@@ -2893,17 +4155,21 @@
             "S02"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S02": "甘孜会师节：7月5日红2、6军团与红32军合编"
+          }
         },
         {
           "side": "红军",
-          "unit": "红四方面军与红一方面军接应部队",
-          "description": "按各路线分开行军、接应和集结。先头会合、总部到达与庆祝大会不能合为一个万能事件。",
+          "unit": "会宁接应与到达的本地部队",
+          "description": "《光芒》第23页记9日第4军、第31军陆续到会宁，由红一军团第1师、第2师一部及红15军团第73师接应。仅登记本地投入范围，人数装备部署未核；第4军所载第10师为8日活动参考，不证明9—10日实到。",
           "sources": [
-            "S02"
+            "LM15_GM2020"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "LM15_GM2020": "第23页左栏首段，9日到达及接应序列；8日第10师另句"
+          }
         },
         {
           "side": "国民党军",
@@ -2914,6 +4180,44 @@
           ],
           "evidence_status": "published_account",
           "source_locator": {}
+        },
+        {
+          "side": "红军",
+          "unit": "将台堡本地：红2军团与红一军团第2师",
+          "description": "10月22日本地会合；红二方面军总部为指挥参考，不生成额外步兵。不能把红32军领导人到场外推为全军同点。",
+          "sources": [
+            "LM15_PLA2026"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "LM15_PLA2026": "第三节：22日将台堡与23日兴隆镇分别记载"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "兴隆镇后续：红6军团与红一军团第1师",
+          "description": "10月23日会合，属于22日核心范围后的相邻参考，不与将台堡同日同地初始化；当地精确部署未核。",
+          "sources": [
+            "LM15_PLA2026",
+            "LM15_XH2016"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "LM15_PLA2026": "第三节末，23日兴隆镇会合",
+            "LM15_XH2016": "将台堡节，22日和23日分述"
+          }
+        },
+        {
+          "side": "红军",
+          "unit": "总部与方面军、军团指挥机关",
+          "description": "总部抵达、指挥联络、宣读贺电与部队实体分别处理；不以会师生成满编单位或复制库存。",
+          "sources": [
+            "LM15_XH2016"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "LM15_XH2016": "会宁节9日指挥部、10日大会；将台堡节20日出发、22日会合"
+          }
         }
       ],
       "events": [
@@ -2926,7 +4230,10 @@
             "S02"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S02": "甘孜会师节，7月1日集结、2日庆祝、5日整编分别叙述"
+          },
+          "event_key": "LM15-Jul1-assembly"
         },
         {
           "date": "1936-07-02",
@@ -2937,7 +4244,10 @@
             "S02"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S02": "甘孜会师节，7月1日集结、2日庆祝、5日整编分别叙述"
+          },
+          "event_key": "LM15-Jul2-celebration"
         },
         {
           "date": "1936-07-05",
@@ -2948,51 +4258,133 @@
             "S02"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S02": "甘孜会师节，7月1日集结、2日庆祝、5日整编分别叙述"
+          },
+          "event_key": "LM15-Jul5-organization"
         },
         {
           "date": "1936-08-05至1936-09-07",
           "time_label": "多日",
           "precision": "日期范围",
-          "event": "红四方面军在红二方面军策应下进行岷洮西固方向作战，创造北进条件。",
+          "event": "中国军网和静宁县地方回顾均以8月5日至9月7日记岷洮西战役。这段日期用于地区综述，哈达铺到达另行记录。",
           "sources": [
-            "S11"
+            "S11",
+            "LM15_JN_MINTAO"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "S11": "岷洮西战役一节，8月5日至9月7日总述",
+            "LM15_JN_MINTAO": "岷洮西战役段，8月5日起讫至9月7日"
+          }
+        },
+        {
+          "date": "1936-09-01",
+          "time_label": "未载钟点",
+          "precision": "日",
+          "event": "地方党史回顾记红二方面军总指挥部和红二军先头部队抵达哈达铺。该日期按所列部队范围阅读。",
+          "sources": [
+            "LM15_HADAPU_2016"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "LM15_HADAPU_2016": "9月1日红二方面军总指挥部和红二军先头部队到达哈达铺段"
+          }
+        },
+        {
+          "date": "1936-10-07至1936-10-08",
+          "time_label": "未载钟点",
+          "precision": "日期范围",
+          "event": "先头会合存在细节异文：《光芒》记7日会宁县城、8日青江驿；静宁县志办记7日青江驿、8日界石铺。保留两种叙述，不拼成唯一确证路线或钟点。",
+          "sources": [
+            "LM15_GM2020",
+            "LM15_JN2017"
+          ],
+          "evidence_status": "source_conflict",
+          "source_locator": {
+            "LM15_GM2020": "第23页左栏首段，7日和8日分别记载",
+            "LM15_JN2017": "三军会师部分，10月7日及8日接应段落"
+          },
+          "variant_group": "会宁先头会合地名与接应对象",
+          "variant": "并列，未强行统一"
         },
         {
           "date": "1936-10-09",
           "time_label": "未载钟点",
           "precision": "日",
-          "event": "红军总部、红四方面军总指挥部到会宁，与红一方面军部队会师。",
+          "event": "总部和红四方面军指挥部及第4军、第31军陆续到会宁，由第1师、第2师一部、第73师等接应；不代表整军全部在城内展开。",
           "sources": [
-            "S02"
+            "LM15_GM2020",
+            "LM15_XH2016"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "LM15_GM2020": "第23页左栏首段，9日各部到达",
+            "LM15_XH2016": "会宁节，9日指挥部进入"
+          },
+          "event_key": "LM15-Oct9-huining-arrival"
         },
         {
           "date": "1936-10-10",
-          "time_label": "未载钟点",
-          "precision": "日",
-          "event": "会宁举行庆祝活动；不把大会时间当作各部首次接触。",
+          "time_label": "黄昏／傍晚，未载起止钟点",
+          "precision": "时段",
+          "event": "会宁举行庆祝及宣读中央贺电；部分部队尚在途中，不将大会日期当全部首次到场。",
           "sources": [
-            "S02"
+            "LM15_GM2020",
+            "LM15_XH2016"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "LM15_GM2020": "第23页左栏，10日黄昏联欢",
+            "LM15_XH2016": "会宁节，10日傍晚及红二方面军尚在路上"
+          },
+          "event_key": "LM15-Oct10-huining-celebration"
         },
         {
           "date": "1936-10-22",
           "time_label": "未载钟点",
           "precision": "日",
-          "event": "红二方面军总指挥部及第2军团与红一方面军主力会师将台堡，系列核心范围收束。",
+          "event": "红二方面军总部及红2军团在将台堡同红一军团第2师会合；与次日兴隆镇红6军团的会合分开。",
           "sources": [
-            "S02"
+            "LM15_PLA2026",
+            "LM15_XH2016"
           ],
           "evidence_status": "published_account",
-          "source_locator": {}
+          "source_locator": {
+            "LM15_PLA2026": "第三节末，22日将台堡第2师",
+            "LM15_XH2016": "将台堡节，22日总部与2军团"
+          },
+          "event_key": "LM15-Oct22-jiangtai-meeting"
+        },
+        {
+          "date": "1936-10-22",
+          "time_label": "原文22日24时",
+          "precision": "小时",
+          "event": "报道转述当夜电报，报告领导与部分部队到达将台堡、硝河城，余部仍在途中。发报时刻不是全部到达时刻，未亲核电报原件。",
+          "sources": [
+            "LM15_PLA2026"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "LM15_PLA2026": "第三节博物馆电报转述，署22日24时"
+          },
+          "event_key": "LM15-Oct22-arrival-report"
+        },
+        {
+          "date": "1936-10-23",
+          "time_label": "未载钟点",
+          "precision": "日",
+          "event": "核心范围之后的相邻参考：红6军团在兴隆镇与红一军团第1师会合；不能反推为22日已在将台堡。",
+          "sources": [
+            "LM15_PLA2026",
+            "LM15_XH2016"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "LM15_PLA2026": "第三节末，23日兴隆镇第1师",
+            "LM15_XH2016": "将台堡节，23日兴隆镇"
+          },
+          "event_key": "LM15-Oct23-xinglong-meeting"
         }
       ],
       "figures": [
@@ -3022,16 +4414,35 @@
           ],
           "evidence_status": "unverified",
           "source_locator": {}
+        },
+        {
+          "side": "红军",
+          "metric": "抵达同心城时三军合计兵力",
+          "value": 30000,
+          "qualifier": "余人",
+          "scope": "新华社回顾所报抵达同心城时期，统计确日未载",
+          "note": "会宁、将台堡分别到场的人数仍缺载，不据出发兵力差额推算战斗伤亡。",
+          "sources": [
+            "LM15_XH2016"
+          ],
+          "evidence_status": "published_account",
+          "source_locator": {
+            "LM15_XH2016": "文章结尾，三支队伍出发和抵达同心城时兵力的概述段"
+          }
         }
       ],
       "outcome": "三大主力完成会师，标志系列核心叙事结束。红一、红四在会宁会师和红一、红二在将台堡会师应在地图与时间线中分开。",
-      "geography": "甘孜、会宁为参考聚落。将台堡位置尚未纳入可靠历史锚点，本卡明确留空，不能借用甘肃另一“将台”同名点；也不能把两地会师都放在会宁。",
+      "geography": "甘孜和会宁县城沿用现代聚落参考。将台堡镇公开地名页给出35.81754,105.83963，只用于新增1.1.0将台堡窗口的粗地域检索与估计边界，不是1936年部队部署、精确会师点或纪念碑坐标；不混用高德坐标系，也不复用会宁点。地名来源：https://zh.wikipedia.org/wiki/%E5%B0%86%E5%8F%B0%E5%A0%A1%E9%95%87 。",
       "equipment": "通信联络、先头接应、后续到达、粮食分配和整编是重点。人员、武器、伤病与携行物资按原单位保留后再做转隶，不能通过“会师”恢复为满编。",
-      "modeling": "目标是形成可持续协同和会合条件，记录联系建立、通道保障及到达批次。反事实可以改变联络延迟、路线通行和补给调拨，不能把政治会合变成“消灭指定敌师”式胜负目标。",
+      "modeling": "目标是形成可持续协同和会合条件，记录联系建立、通道保障及到达批次。反事实可以改变联络延迟、路线通行和补给调拨，不能把政治会合变成“消灭指定敌师”式胜负目标。 新资料1.1.0的甘孜、会宁、将台堡窗口独立绑定来源与身份；没有敌军不自动获胜。采用会合、保存和资源目标，历史兵额、装备、路线和库存缺载时须另外标为估计。",
       "uncertainties": [
         "不把1936年12月12日作为本系列长征结束日。",
         "各军不同地点的先头接触、本部会合及庆祝大会可能有不同日期，必须保留事件类型。",
-        "自动态势继承和多战线同步尚非本次数据新增所实现的功能。"
+        "自动态势继承和多战线同步尚非本次数据新增所实现的功能。",
+        "第10师只有8日活动记录，不提升为9—10日已到场；7—8日不同地名叙述保留异文。",
+        "22日24时是报道转述的发电署时，不是全军到场时刻，也不升级为原件确证。",
+        "23日兴隆镇仅作相邻后续参考，不改变本卡核心标题截至22日，也不强制红6军团在22日将台堡出现。",
+        "张子意日记记录个体接触到的过草地经历，哈达铺条目只记总指挥部和先头部队的到达。全阶段结束与各部到达仍须按来源分别判断。"
       ],
       "points": [
         "ganzi",
@@ -3048,7 +4459,8 @@
         "terrain_factor": 1.8
       },
       "preset_note": "只对所选日期内的局部部队运行几何检查；战略转场以独立快照接续。",
-      "parameter_status": "teaching_estimate"
+      "parameter_status": "teaching_estimate",
+      "checked": "2026-11-24"
     }
   ],
   "evidence_levels": {

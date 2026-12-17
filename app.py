@@ -10,6 +10,7 @@
 """
 
 import copy
+import inspect
 from pathlib import Path
 
 import streamlit as st
@@ -17,6 +18,31 @@ from streamlit_folium import st_folium
 
 from gentactix import (adjudication_lib, adjudicator, anchors, battlefield, engine, geo,
                        integrity, prompts, rag, state, viz)
+
+
+def _streamlit_version_tuple():
+    raw = str(getattr(st, '__version__', '0.0.0')).split('+')[0].split('-')[0]
+    parts = []
+    for item in raw.split('.')[:3]:
+        try:
+            parts.append(int(item))
+        except ValueError:
+            parts.append(0)
+    return tuple(parts + [0] * (3 - len(parts)))
+
+
+def _stretch_kwargs(widget):
+    """Choose the full-width option supported by this Streamlit widget."""
+    # Buttons accept a string width one release before images and tables do.
+    minimum = (1, 48, 0) if widget in (st.button, st.download_button) else (1, 49, 0)
+    if _streamlit_version_tuple() >= minimum:
+        return {'width': 'stretch'}
+    return {'use_container_width': True}
+
+
+def _render_full_width_dataframe(rows):
+    """Use Streamlit's current width API while keeping older 1.40 installs working."""
+    return st.dataframe(rows, hide_index=True, **_stretch_kwargs(st.dataframe))
 
 
 def _safe_adjudicate(state_data, time_step, turn, params, phase):
@@ -57,7 +83,7 @@ def _retrieve_briefing(query, enabled, top_k, max_chars, phase, battle=None):
 
     hits = rag.search(query, top_k=top_k, battle=battle, phase=phase, simulation_mode=st.session_state.get('simulation_mode' if phase == 'init' else 'active_simulation_mode', 'open'))
     if not hits:
-        meta["note"] = "未命中相关史料，本次为模型自由发挥"
+        meta["note"] = rag.empty_search_note(battle)
         return "", meta
 
     text, used = rag.build_briefing(hits, max_chars=max_chars)
@@ -87,7 +113,7 @@ st.title("🛡️ GenTactix: 现实地图全自动战略推演 (全 DeepSeek 版
 # --- 侧边栏：用户自定义输入 ---
 st.sidebar.image(
     "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop,q=95/1evUiS818YahKfZE/pythonlogo2-AfiMET3ydIQjjfId.png",
-    width="stretch"
+    **_stretch_kwargs(st.sidebar.image)
 )
 
 st.sidebar.title("Python历史战略实验室")
@@ -242,9 +268,10 @@ if btn_init:
 
         with st.spinner("DeepSeek正在侦察地形并部署单位..."):
             try:
-                # 1. 获取 AI 的初始阵型分布
+                # 1. 获取 AI 的初始阵型分布（Streamlit 叙事版无 AFSIM，replay 使用叙事回放口径）
+                _prompt_mode = "narrative_replay" if st.session_state.simulation_mode == "replay" else st.session_state.simulation_mode
                 init_state = engine.get_ai_response_with_retry(
-                    prompts.build_init_prompt(scenario_input, available_nodes, briefing, simulation_mode=st.session_state.simulation_mode),
+                    prompts.build_init_prompt(scenario_input, available_nodes, briefing, simulation_mode=_prompt_mode),
                     deepseek_api_key,
                 )
 
@@ -334,10 +361,12 @@ if btn_next:
 
         with st.spinner(f"DeepSeek正在推演未来 {time_step} 的战况..."):
             try:
+                _active_mode = st.session_state.get('active_simulation_mode', 'open')
+                _step_prompt_mode = "narrative_replay" if _active_mode == "replay" else _active_mode
                 result = engine.get_ai_response_with_retry(
                     prompts.build_step_prompt(
                         st.session_state.war_state, next_turn_num, time_step,
-                        use_live_intel, briefing, adjudication=pre_adj, simulation_mode=st.session_state.get('active_simulation_mode', 'open')),
+                        use_live_intel, briefing, adjudication=pre_adj, simulation_mode=_step_prompt_mode),
                     deepseek_api_key,
                 )
 
@@ -359,37 +388,33 @@ if btn_next:
                         updated_data["eliminated"] = _declared
                 updated_data, _roster = integrity.reconcile_roster(_prev_state, updated_data)
                 battlefield.carry_battlefield_state(_prev_state, updated_data)
-                st.session_state.roster_last = _roster
-                st.session_state.numeric_flags = integrity.check_numeric_integrity(
-                    _prev_state, updated_data)
-
-                # 继续走原有的渲染和日志更新逻辑
+                # ⚖️ 先完成所有可抛出异常的事后核对，再原子提交会话状态，避免 war_state 与 turn_count 失步
+                _post_adj = None
+                _post_violations = []
+                if use_adjudicator:
+                    _post_adj = _safe_adjudicate(
+                        updated_data, time_step, next_turn_num, _adj_params, "推演后")
+                    _post_violations = adjudicator.check_movement(
+                        _prev_state, updated_data, pre_adj)
+                _numeric_flags = integrity.check_numeric_integrity(_prev_state, updated_data)
                 report_text = result.get("report")
                 if not report_text and isinstance(updated_data, dict):
                     report_text = updated_data.get("report", f"【T+{next_turn_num}】系统未能成功生成文字战报，但战场态势已发生改变。")
-
-                st.session_state.last_war_state = copy.deepcopy(_prev_state)
-                st.session_state.war_state = updated_data
-
-                # ⚖️ 事后裁决 + 位移越界检查。注意 check_movement 只**报告**，
-                #    不把坐标拉回来 —— 硬拉可能把部队拖进河里，反而制造更难解释的错误。
-                if use_adjudicator:
-                    st.session_state.adj_last = _safe_adjudicate(
-                        updated_data, time_step, next_turn_num, _adj_params, "推演后")
-                    st.session_state.adj_violations = adjudicator.check_movement(
-                        _prev_state, updated_data, pre_adj)
-                else:
-                    st.session_state.adj_last = None
-                    st.session_state.adj_violations = []
-
+                _entry = None
                 if report_text:
-                    # 📚 考据注拼在正文之后、斜体压暗，与 T+0 的呈现保持一致
                     _note = result.get("source_note")
                     if not _note and isinstance(updated_data, dict):
                         _note = updated_data.get("source_note")
-                    st.session_state.history.insert(
-                        0, state.compose_report_entry(report_text, _note))
+                    _entry = state.compose_report_entry(report_text, _note)
 
+                st.session_state.roster_last = _roster
+                st.session_state.numeric_flags = _numeric_flags
+                st.session_state.last_war_state = copy.deepcopy(_prev_state)
+                st.session_state.war_state = updated_data
+                st.session_state.adj_last = _post_adj
+                st.session_state.adj_violations = _post_violations
+                if _entry is not None:
+                    st.session_state.history.insert(0, _entry)
                 st.session_state.turn_count = next_turn_num
 
             except Exception as e:
@@ -462,10 +487,10 @@ with col1:
             st.caption(f"地形：{_view['terrain']['label']} · 地形要素 {len(_view['terrain']['features'])} · "
                        f"火力范围 {len(_view['fire_ranges'])} · 已知射界 {len(_view['fields_of_fire'])} · "
                        f"补给路线 {len(_view['supply_lines'])}")
-            st.dataframe(loss_table_rows(_view), use_container_width=True, hide_index=True)
+            _render_full_width_dataframe(loss_table_rows(_view))
             _equipment_rows = equipment_table_rows(_view)
             if _equipment_rows:
-                st.dataframe(_equipment_rows, use_container_width=True, hide_index=True)
+                _render_full_width_dataframe(_equipment_rows)
             else:
                 st.caption("暂无装备数量记录；不以HP推算装备损失。")
             for _note in _view["notes"]:
@@ -573,14 +598,13 @@ with col1:
                 for r in _adj["units"]
             ]
             if _panel:
-                st.dataframe(_panel, hide_index=True, width="stretch")
+                _render_full_width_dataframe(_panel)
 
             # 📐 尺度明细放在结论表**之后**：先看「这局算出了什么」，再看「按什么尺度算的」。
             #    放前面会把真正的结论挤到下面，而且会改变「第一张表」的顺序语义。
             if _spec is not None:
                 with st.expander("📐 本局几何尺度明细"):
-                    st.dataframe(adjudication_lib.param_table(_spec),
-                                 hide_index=True, width="stretch")
+                    _render_full_width_dataframe(adjudication_lib.param_table(_spec))
                     if _spec.source is not None:
                         st.caption(f"来源：`{_spec.source}`")
                     else:
@@ -601,8 +625,8 @@ with col1:
                 st.markdown(
                     f"""
 - **机动上限** = 兵种战术速度 × 本回合时长 ÷ 地形系数（当前地形「{_adj['terrain'] or '未标注'}」×{_adj['terrain_factor']:g}）
-- **区域控制圈** = max({_adj['contact_km']:g} km, 攻击射程 × 1.2) —— 与地图上扇区半径同一口径
-- **补给源** = 己方最靠后的单位（离敌方重心最远者），粮道穿敌控区即判「已切断」
+- **区域控制圈** = max({_adj.get('control_radius_km', _adj['contact_km']):g} km, 攻击射程 × 1.2) —— 与地图上扇区半径同一口径
+- **补给源** = 优先按已登记补给线/补给节点核对，缺载时退回己方最靠后单位；粮道穿敌控区即判「已切断」
 - **包围** = 以单位为中心 24 个方向，被敌方控制圈封锁 ≥85% 判「被围」，≥50% 判「半包围」
 - **退路** = 背离敌军的 ±75° 扇区内，是否存在一条能跑出的通道
 - **可复现** = 同一战局 + 同一回合（当前第 {_adj['turn']} 回合）+ 同一跨度，指纹必然相同
@@ -679,7 +703,7 @@ with col1:
                 logo_path = Path(__file__).resolve().parent / "logo.png"
                 if not logo_path.exists():
                     raise FileNotFoundError(str(logo_path))
-                st.image(str(logo_path), width="stretch")
+                st.image(str(logo_path), **_stretch_kwargs(st.image))
             except Exception:
                 st.warning("⚠️ 待机 Logo 未找到，请确保已将图片重命名为 logo.png 并放入代码同级目录。")
 
@@ -776,8 +800,8 @@ with export_container:
             data=state.generate_json_export(),
             file_name=f"GenTactix_推演数据_T{st.session_state.turn_count}.json",
             mime="application/json",
-            width="stretch",
+            **_stretch_kwargs(st.download_button),
             help="将当前所有的底层战场坐标、单位状态与复盘记录导出为结构化 JSON 文件",
         )
     else:
-        st.button("📥 一键导出战局快照 (JSON)", disabled=True, width="stretch", help="请先进行沙盘推演再导出数据")
+        st.button("📥 一键导出战局快照 (JSON)", disabled=True, **_stretch_kwargs(st.button), help="请先进行沙盘推演再导出数据")

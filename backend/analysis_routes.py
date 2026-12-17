@@ -45,7 +45,7 @@ def verify_dsh_records(record, *, flush_timeout=2.0):
     for run in record.get('runs', []):
         sid = run.get('session_id', '')
         row = {'run_id': run['id'], 'session_id': sid, 'status': 'unavailable'}
-        if re.fullmatch(r'[A-Za-z0-9_.-]+', sid) and isinstance(run.get('last_seq'), int):
+        if re.fullmatch(r'[A-Za-z0-9_.-]+', sid) and '..' not in sid and sid not in ('.', '..') and isinstance(run.get('last_seq'), int):
             paths = list((Path(h.DSH_HOME) / 'sessions').glob(f'*/{sid}/session.v4.jsonl'))
             if len(paths) == 1:
                 wanted = {(e['seq'], e.get('type')) for e in run.get('events', []) if isinstance(e.get('seq'), int)}
@@ -102,7 +102,8 @@ def _branch_candidate(result, before, record):
 def _explanation_prompt(analysis):
     return (CAPABILITY_NOTE + '\n你是战局分析员。依据下面执行证据，给出简短、可核对的归因假说。'
             '状态变化不能直接证明意图或因果；不要输出内部思维链、胜率或因果贡献百分比。'
-            '每条假说必须引用提供的trace_id，并说明替代解释和局限。只返回JSON：'
+            '每条假说必须引用提供的trace_id，并说明替代解释和局限。'
+            '只返回严格合法的JSON；字符串正文内的中文引述请使用「」或“”，切勿使用未转义的英文双引号"：'
             '{"summary":"...","hypotheses":[{"claim":"...","evidence_ids":["..."],'
             '"alternative":"...","limitation":"..."}]}\n' + json.dumps(
                 causal.explanation_evidence(analysis), ensure_ascii=False, separators=(',', ':')))
@@ -136,6 +137,8 @@ def build_router(get_session, serialized):
     @serialized
     def analyze(session_id: str, req: AnalysisRequest):
         session = get_session(session_id)
+        if session.get('history_source_only'):
+            raise HTTPException(status_code=409, detail='纯史料浏览会话未启用因果分析或模型归因解读')
         if not session.get('trajectory'):
             raise HTTPException(status_code=409, detail='请先用新版后端初始化并提交至少一个回合')
         if req.explain and not any(r['turn'] > 0 for r in session['trajectory']):
@@ -146,9 +149,31 @@ def build_router(get_session, serialized):
         try:
             data = extensions.analyze(session['trajectory'])
             if req.explain:
-                response = h._run_brain(_explanation_prompt(data), None, observer=observer, role='causal')
-                answer = h.parse_json_object(response.final_response)
-                allowed = {r['id'] for r in session['trajectory']}
+                prompt_text = _explanation_prompt(data)
+                answer = None
+                for attempt in range(2):
+                    response = h._run_brain(prompt_text, None, observer=observer, role='causal')
+                    try:
+                        answer = h.parse_json_object(response.final_response)
+                        break
+                    except h.JSONOutputError as exc:
+                        if attempt or session.get('cancel_requested'):
+                            raise
+                        prompt_text = h.json_recovery_prompt(
+                            prompt_text, exc, observer,
+                            cancel_check=lambda: bool(session.get('cancel_requested')),
+                        )
+                allowed = {r['id'] for r in session['trajectory']} | {
+                    d['id']
+                    for row in (data.get('timeline') or [])
+                    for d in (row.get('decisions') or [])
+                    if isinstance(d, dict) and isinstance(d.get('id'), str)
+                } | {
+                    d['id']
+                    for r in session['trajectory']
+                    for d in (r.get('decisions') or [])
+                    if isinstance(d, dict) and isinstance(d.get('id'), str)
+                }
                 hypotheses = answer.get('hypotheses')
                 if not isinstance(answer.get('summary'), str) or not isinstance(hypotheses, list):
                     raise ValueError('因果解读缺少summary/hypotheses')
@@ -164,9 +189,15 @@ def build_router(get_session, serialized):
                 raise RuntimeError('已取消因果解读')
             extensions.persist_artifact(session, 'analyses', data)
             session['causal_analysis'] = data
+            session['engine_last_meta'] = observer.meta()
             return {**data, 'counterfactuals': session.get('counterfactuals', [])}
         except Exception as exc:
-            cancelled = bool(session.pop('cancel_requested', False))
+            try:
+                extensions.record_failure(session,observer,'analysis',exc)
+            except Exception:
+                pass
+            cancelled = bool(session.get('cancel_requested'))
+            session['cancel_requested']=False
             raise HTTPException(status_code=409 if cancelled else 502, detail=f'因果分析未提交：{exc}') from exc
         finally:
             session['active_observer'] = None
@@ -176,6 +207,8 @@ def build_router(get_session, serialized):
     @serialized
     def counterfactual(session_id: str, req: CounterfactualRequest):
         session = get_session(session_id)
+        if (session.get('war_state') or {}).get('history_replay'):
+            raise HTTPException(409, '史实事件回放不计算反事实；请创建可计算初态的开放教学想定')
         observer = h.RunObserver('反事实分支')
         session['active_observer'] = observer
         session['progress'] = observer.progress
@@ -184,11 +217,21 @@ def build_router(get_session, serialized):
             if req.mode == 'mission':
                 if not record.get('before', {}).get('mission'):
                     raise ValueError('该轨迹不是固定局部想定')
-                data = missions.counterfactual(record['before'], record['after'], req.orders, record['time_step'])
+                if session.get('execution_backend') == 'afsim':
+                    from . import afsim_comparison
+                    data = afsim_comparison.compare(session, record, req.orders,
+                        lambda: bool(session.get('cancel_requested')), observer.progress)
+                elif record['after'].get('dsh_execution'):
+                    from . import dsh_simulation
+                    data=dsh_simulation.compare(session,record,req.orders,observer)
+                else:
+                    data = missions.counterfactual(record['before'], record['after'], req.orders, record['time_step'])
                 data.update(turn=req.turn, source_trace_id=record['id'])
             elif req.mode == 'geometry':
                 data = causal.geometry_counterfactual(record, req.undo, req.changes)
             elif req.mode == 'model':
+                if session.get('execution_backend') == 'afsim':
+                    raise ValueError('AFSIM战局请使用单位指挥面板的只读命令对照；模型直接改写世界的成对分支不适用，不能冒充AFSIM执行')
                 if session.get('simulation_mode') == 'replay':
                     raise ValueError('历史回放用于讲解史实；请在开放推演会话中检验替代决策')
                 if record.get('before', {}).get('mission'):
@@ -240,11 +283,17 @@ def build_router(get_session, serialized):
             data['id'] = uuid.uuid4().hex
             extensions.persist_artifact(session, 'counterfactuals', data)
             session.setdefault('counterfactuals', []).append(data)
+            session['engine_last_meta'] = observer.meta()
             return data
         except ValueError as exc:
-            raise HTTPException(status_code=422, detail=str(exc)) from exc
+            extensions.record_failure(session,observer,'counterfactual',exc)
+            cancelled = bool(session.get('cancel_requested'))
+            session['cancel_requested']=False
+            raise HTTPException(status_code=409 if cancelled else 422, detail=str(exc)) from exc
         except Exception as exc:
-            cancelled = bool(session.pop('cancel_requested', False))
+            extensions.record_failure(session,observer,'counterfactual',exc)
+            cancelled = bool(session.get('cancel_requested'))
+            session['cancel_requested']=False
             raise HTTPException(status_code=409 if cancelled else 502, detail=f'反事实未提交：{exc}') from exc
         finally:
             session['active_observer'] = None

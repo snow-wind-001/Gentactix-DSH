@@ -1,0 +1,533 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "AJ12-ichigo",
+  "version": "1.1.1",
+  "battle": "抗日战争-豫湘桂战役总览-1944.04至1944.12",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "豫湘桂总览目前只绑定衡阳一段，与衡阳专场有重叠；不是新增一场独立会战，也未覆盖河南、桂柳。",
+      "仅提供有来源的具名参战框架。人数、分类装备、库存和逐单位阵地缺载，保持null；参数化配置须独立说明估计。",
+      "阶段时钟、区域半径和胜负阈值是计算假设；不代表已完成全会战复现、航空舰炮/后续增援或历史战损标定。",
+      "AJ12总览与AJ13专题不是可以相加的兵力或伤亡统计；同一历史行动可有不同教学观察范围。",
+      "1.1.0将衡阳方向1944年6月28日06—14时参战关系绑定到来源操作；张家山阵地和长期守城保持独立档案。",
+      "1.1.1 增加桂林民事疏散只读附录，保留领事报告与居民疏散命令的日期差异，并标明领事约数的覆盖范围。"
+    ]
+  },
+  "sources": {
+    "HY_ARCHIVE": {
+      "title": "衡阳保卫战（档案专题）",
+      "url": "https://www.saac.gov.cn/zt/2014-09/15/content_67066.htm",
+      "publisher": "国家档案局",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "HY_REVIEW": {
+      "title": "纪念衡阳抗战相关报道",
+      "url": "https://gdb.hunan.gov.cn/hnsgfb/gdb05xwzx01zxdt02jcdt/202506/t20250624_33719267.html",
+      "publisher": "湖南省国防动员办公室",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "ICHIGO_FRUS_76": {
+      "title": "美国驻桂林领事致驻华大使，1944年5月25日第116号报告（节录）",
+      "url": "https://history.state.gov/historicaldocuments/frus1944v06/d76",
+      "publisher": "美国国务院历史办公室《美国对外关系文件》1944年中国卷VI",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "刊本转录节录。5月18日为本报告提到的散发劝离通告日期。刊本脚注所记6月9日为美国国务院收到报告副本的日期。"
+    },
+    "ICHIGO_FRUS_124": {
+      "title": "美国驻昆明总领事致国务卿，1944年7月25日第55号报告",
+      "url": "https://history.state.gov/historicaldocuments/frus1944v06/d124",
+      "publisher": "美国国务院历史办公室《美国对外关系文件》1944年中国卷VI",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "刊本转录。编者注称未在国务院档案找到报告提及的5月12日通告。另见桂林领事报告所载5月18日。两份报告是否回指同一通告尚无原件可对照。"
+    },
+    "ICHIGO_GUILIN_YEARBOOK": {
+      "title": "1949年《桂林市年鉴》特载《桂林疏散特记》",
+      "url": "https://commons.wikimedia.org/wiki/File:NLC416-07jh009325-4427_桂林市年鑑.pdf",
+      "publisher": "桂林市政府，国家图书馆藏本公开数字复制件",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "战后汇编。据公开数字复制件可检索文字定位9月命令及期限，未核1944年原令。"
+    },
+    "ICHIGO_GUILIN_DAILY_2025": {
+      "title": "《桂林1944——苦难的大疏散》",
+      "url": "https://epaper.guilinlife.com/glrbh5/glrb/20250107/Articel08001NR.htm",
+      "publisher": "《桂林日报》2025年1月7日第08版",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "地方报道据回忆等资料追述，所载第三号令发布日期与年鉴相差一天。报道和年鉴均记载9月14日正午为规定期限。"
+    }
+  },
+  "phases": [
+    {
+      "id": "reference",
+      "label": "全战役参战参考（非同日部署）",
+      "date": {
+        "label": "1944.04至1944.12",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "HY_ARCHIVE",
+            "locator": "衡阳阶段第10军与68、116师团；非全一号作战编制"
+          }
+        ]
+      },
+      "scope": "保留累计参战身份；不宣称所有单位在战役开端同时到场。",
+      "evidence": [
+        {
+          "source_id": "HY_ARCHIVE",
+          "locator": "衡阳阶段第10军与68、116师团；非全一号作战编制"
+        }
+      ]
+    },
+    {
+      "id": "hengyang_june28",
+      "label": "豫湘桂中的衡阳首轮地面攻防",
+      "date": {
+        "label": "1944-06-28",
+        "precision": "day",
+        "evidence": [
+          {
+            "source_id": "HY_ARCHIVE",
+            "locator": "衡阳阶段第10军与68、116师团；非全一号作战编制"
+          }
+        ]
+      },
+      "scope": "豫湘桂总览目前只绑定衡阳一段，与衡阳专场有重叠；不是新增一场独立会战，也未覆盖河南、桂柳。",
+      "evidence": [
+        {
+          "source_id": "HY_ARCHIVE",
+          "locator": "衡阳阶段第10军与68、116师团；非全一号作战编制"
+        }
+      ],
+      "execution_window": {
+        "start": "1944-06-28T06:00",
+        "end": "1944-06-28T14:00",
+        "kind": "model_scope_limit",
+        "note": "本日局部计算假设窗口，钟点不作史实命令；超窗须另核后续部队与兵种，不能自动继承为全会战。",
+        "evidence": [
+          {
+            "source_id": "HY_ARCHIVE",
+            "locator": "衡阳阶段第10军与68、116师团；非全一号作战编制"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 26.88946,
+          "lng": 112.61888
+        },
+        "radius_km": 20,
+        "kind": "model_scope_limit",
+        "note": "地名附近的计算区域假设，以现代参考点或文字地域为中心；不是已测绘的历史阵地、战线或射界。",
+        "evidence": [
+          {
+            "source_id": "HY_ARCHIVE",
+            "locator": "衡阳阶段第10军与68、116师团；非全一号作战编制"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "AJ12-HENGYANG-opening-Jun28-0600",
+          "kind": "combat",
+          "date": {
+            "label": "1944-06-28 06时至14时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "ww2.cn.corps10",
+            "ww2.jp.division68",
+            "ww2.jp.division116"
+          ],
+          "unit_scopes": {
+            "ww2.cn.corps10": {
+              "extent": "elements",
+              "scope": "来源确认第10军在衡阳阶段承担防御；不把全豫湘桂战役中其他部队和城市守备平均分配。",
+              "evidence": [
+                {
+                  "source_id": "HY_ARCHIVE",
+                  "locator": "衡阳阶段第10军与68、116师团；非全一号作战编制"
+                }
+              ]
+            },
+            "ww2.jp.division68": {
+              "extent": "elements",
+              "scope": "来源确认日军第68师团参加衡阳方向作战；未核现员、装备和精确攻击部署。",
+              "evidence": [
+                {
+                  "source_id": "HY_ARCHIVE",
+                  "locator": "衡阳阶段第10军与68、116师团；非全一号作战编制"
+                }
+              ]
+            },
+            "ww2.jp.division116": {
+              "extent": "elements",
+              "scope": "来源确认日军第116师团参加衡阳方向作战；不把其他一号作战部队提前加入。",
+              "evidence": [
+                {
+                  "source_id": "HY_ARCHIVE",
+                  "locator": "衡阳阶段第10军与68、116师团；非全一号作战编制"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "衡阳方向",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "HY_ARCHIVE",
+                  "locator": "衡阳阶段第10军与68、116师团；非全一号作战编制"
+                }
+              ]
+            }
+          ],
+          "description": "1944年6月28日衡阳方向第10军与日军第68、116师团发生局部地面接战；本窗口表达战役级方向关系，不替代张家山阵地窗口或衡阳长期守城过程。",
+          "evidence": [
+            {
+              "source_id": "HY_ARCHIVE",
+              "locator": "衡阳阶段第10军与68、116师团；非全一号作战编制"
+            }
+          ],
+          "limitations": "仅绑定豫湘桂战役总览中的衡阳方向局部窗口；未纳入张家山具体阵地、炮兵航空、援军、现员装备或战损。"
+        }
+      ]
+    },
+    {
+      "id": "guilin_civilian_documents",
+      "label": "桂林民事疏散文书",
+      "archive_only": true,
+      "date": {
+        "label": "1944-05-25至1944-09-14",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "ICHIGO_FRUS_76",
+            "locator": "第76件第116号报告电头、刊本第83页正文首段及脚注1"
+          },
+          {
+            "source_id": "ICHIGO_GUILIN_YEARBOOK",
+            "locator": "特载《桂林疏散特记》，印刷第5页起，次页叙9月疏散命令及14日正午期限段"
+          },
+          {
+            "source_id": "ICHIGO_GUILIN_DAILY_2025",
+            "locator": "第08版“9月8日、12日：连发第二、三号疏散令”节首段"
+          }
+        ]
+      },
+      "scope": "查阅两份领事报告及桂林居民疏散期限。各资料所述对象和日期分别登记。",
+      "evidence": [
+        {
+          "source_id": "ICHIGO_FRUS_76",
+          "locator": "第76件第116号报告电头、刊本第83页正文首段及脚注1"
+        },
+        {
+          "source_id": "ICHIGO_FRUS_124",
+          "locator": "第124件第55号报告电头、刊本第133页正文第二段及脚注2"
+        },
+        {
+          "source_id": "ICHIGO_GUILIN_YEARBOOK",
+          "locator": "特载《桂林疏散特记》，印刷第5页起，次页叙9月疏散命令及14日正午期限段"
+        },
+        {
+          "source_id": "ICHIGO_GUILIN_DAILY_2025",
+          "locator": "第08版“9月8日、12日：连发第二、三号疏散令”节首段"
+        }
+      ],
+      "archive_document_ids": [
+        "ichigo-kweilin-report-may25",
+        "ichigo-kunming-report-july25",
+        "ichigo-guilin-evacuation-deadline"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ww2.cn.corps10",
+      "name": "第10军",
+      "team": "red",
+      "role": "formation",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "HY_ARCHIVE",
+          "locator": "第10军守衡阳；战役全军人数不填入本日计算事实"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "HY_ARCHIVE",
+              "locator": "第10军守衡阳；战役全军人数不填入本日计算事实"
+            }
+          ]
+        },
+        {
+          "phase_id": "hengyang_june28",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "HY_ARCHIVE",
+              "locator": "第10军守衡阳；战役全军人数不填入本日计算事实"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.division68",
+      "name": "日军第68师团",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "HY_REVIEW",
+          "locator": "68、116师团衡阳攻击序列；地面局部投入比例须另估计"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "HY_REVIEW",
+              "locator": "68、116师团衡阳攻击序列；地面局部投入比例须另估计"
+            }
+          ]
+        },
+        {
+          "phase_id": "hengyang_june28",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "HY_REVIEW",
+              "locator": "68、116师团衡阳攻击序列；地面局部投入比例须另估计"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.division116",
+      "name": "日军第116师团",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "HY_REVIEW",
+          "locator": "68、116师团衡阳攻击序列；地面局部投入比例须另估计"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "HY_REVIEW",
+              "locator": "68、116师团衡阳攻击序列；地面局部投入比例须另估计"
+            }
+          ]
+        },
+        {
+          "phase_id": "hengyang_june28",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "HY_REVIEW",
+              "locator": "68、116师团衡阳攻击序列；地面局部投入比例须另估计"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "ichigo-kweilin-report-may25",
+      "date": "1944-05-25",
+      "description": "美国驻桂林领事阿瑟·林沃尔特（Arthur R. Ringwalt）5月25日向驻华大使提交报告。节录提到5月18日向中国东南地区的美国公民发出离开当地的建议。刊本脚注记载美国国务院6月9日收到报告副本。",
+      "evidence": [
+        {
+          "source_id": "ICHIGO_FRUS_76",
+          "locator": "第76件第116号报告电头、刊本第83页正文首段及脚注1"
+        }
+      ]
+    },
+    {
+      "id": "ichigo-kunming-report-july25",
+      "date": "1944-07-25",
+      "description": "美国驻昆明总领事兰登7月25日报告称，截至发报前一周，约130名报告归为白人美国侨民的人经桂林抵达昆明。报告提到桂林领事5月12日发出的劝离通告，刊本编者注明未找到该通告。报告电头记美国国务院8月14日收件。",
+      "evidence": [
+        {
+          "source_id": "ICHIGO_FRUS_124",
+          "locator": "第124件第55号报告电头、刊本第133页正文第二段及脚注2"
+        }
+      ]
+    },
+    {
+      "id": "ichigo-guilin-evacuation-deadline",
+      "date": "1944-09-14",
+      "time": "12:00",
+      "description": "《桂林市年鉴》和《桂林日报》均记载，强制疏散要求居民在9月14日正午前离开桂林。年鉴将命令记在9月11日，地方回顾将第三号令记在9月12日，原令发布日期另待核对。正午是文献所载期限，实际疏散完成时刻与人数缺载。",
+      "evidence": [
+        {
+          "source_id": "ICHIGO_GUILIN_YEARBOOK",
+          "locator": "特载《桂林疏散特记》，印刷第5页起，次页叙9月疏散命令及14日正午期限段"
+        },
+        {
+          "source_id": "ICHIGO_GUILIN_DAILY_2025",
+          "locator": "第08版“9月8日、12日：连发第二、三号疏散令”节首段"
+        }
+      ]
+    }
+  ],
+  "archive_document_places": {
+    "ichigo-kweilin-report-may25": [
+      {
+        "name": "桂林",
+        "scope": "领事报告的发报地。",
+        "source_ids": [
+          "ICHIGO_FRUS_76"
+        ]
+      }
+    ],
+    "ichigo-kunming-report-july25": [
+      {
+        "name": "桂林",
+        "scope": "该报告所统计群体抵昆明前经过的地点。",
+        "source_ids": [
+          "ICHIGO_FRUS_124"
+        ]
+      },
+      {
+        "name": "昆明",
+        "scope": "该报告的发报地，也是所统计群体的到达地。",
+        "source_ids": [
+          "ICHIGO_FRUS_124"
+        ]
+      }
+    ],
+    "ichigo-guilin-evacuation-deadline": [
+      {
+        "name": "桂林",
+        "scope": "两份出版资料叙及居民撤离期限的城市。",
+        "source_ids": [
+          "ICHIGO_GUILIN_YEARBOOK",
+          "ICHIGO_GUILIN_DAILY_2025"
+        ]
+      }
+    ]
+  },
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "ichigo-kweilin-report-may25",
+        "ichigo-kunming-report-july25"
+      ],
+      "note": "第124件报告的编者注引向第76件。两份报告均提及向中国东南地区美国公民发出劝离通知，分别记作5月12日和18日。原通告待核。",
+      "evidence": [
+        {
+          "document_id": "ichigo-kweilin-report-may25",
+          "source_id": "ICHIGO_FRUS_76"
+        },
+        {
+          "document_id": "ichigo-kunming-report-july25",
+          "source_id": "ICHIGO_FRUS_124"
+        }
+      ]
+    }
+  ],
+  "archive_figures": [
+    {
+      "id": "ichigo-us-civilians-arrived",
+      "side": "桂林与昆明民事疏散",
+      "metric": "7月25日领事报告所述经桂林抵昆明的特定美国侨民",
+      "value": 130,
+      "qualifier": "约（人）",
+      "scope": "截至发报前一周，从中国东南地区撤出、经桂林到达昆明的白人美国侨民，沿用报告原有统计分类。",
+      "note": "领事报告约数，另列的英国侨民及其他民众未计在本数之内。报告未说明全市疏散总量及逐人到达日期。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "ICHIGO_FRUS_124",
+          "locator": "第124件第55号报告电头、刊本第133页正文第二段及脚注2"
+        }
+      ]
+    }
+  ],
+  "archive_figure_links": {
+    "ichigo-us-civilians-arrived": "ichigo-kunming-report-july25"
+  }
+}

@@ -149,7 +149,9 @@ def build_init_prompt(scenario_input, available_nodes, briefing="", simulation_m
 
 def mode_instruction(simulation_mode="open"):
     if simulation_mode == "replay":
-        return "【历史回放】按有出处的事件顺序讲解，未载细节标明推演；回放不是决策效果或因果检验，不得按历史总伤亡机械扣减本回合人员。"
+        return "【严格历史重现】只解释审订史料事件，禁止生成或修改战局。未载时间、部署和损失保持未知；不能用推测补齐。由AFSIM执行来源事件帧；回放不是决策效果或因果检验。"
+    if simulation_mode == "narrative_replay":
+        return "【历史回放（史料叙述沙盘）】严格沿史料脉络推演并输出完整合法的战局JSON与叙述，不编造与史料冲突的虚构结局；缺载细节保持审慎并在source_note交代出处与争议。"
     return "【开放推演】只以起点已知条件和本回合决策计算后果，允许偏离历史结果；历史结局不是必须发生的事件。禁止因抵达某个史实日期强制位移、伤亡或胜负；不得使用未来战果作为决策依据。"
 
 

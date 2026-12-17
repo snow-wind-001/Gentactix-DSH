@@ -1,10 +1,12 @@
 """Offline provenance and catalog contracts, not proof of historical truth."""
+from collections import Counter
 import copy
 import csv
 import io
 import json
 from pathlib import Path
 import unittest
+from tempfile import TemporaryDirectory
 
 from gentactix import adjudication_lib as lib, anchors, prompts, rag
 from gentactix.unit_types import modern_unit_instruction
@@ -18,6 +20,128 @@ BY_ID = {s["id"]: s for s in SCENARIOS}
 
 
 class AntiJapaneseWarTests(unittest.TestCase):
+    def test_missing_selected_card_cannot_return_another_battles_sources(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            name = BY_ID['AJ02']['name'] + '.md'
+            (root / name).write_bytes((ROOT / 'corpus' / name).read_bytes())
+            query = '忻口 发报日期 郝梦龄'
+            self.assertTrue(rag.search(query, corpus_dir=root))
+            self.assertEqual(rag.empty_search_note(BY_ID['AJ02']['name'], root), '未命中相关史料')
+            self.assertEqual(rag.empty_search_note(None, root), '未命中相关史料')
+            for battle in ('长平之战', BY_ID['AJ06']['name'], '未登记的档案'):
+                with self.subTest(battle=battle):
+                    self.assertEqual(rag.search(query, battle=battle, corpus_dir=root), [])
+                    self.assertIn('资料卡未载入', rag.empty_search_note(battle, root))
+
+    def test_reader_titles_are_exact_and_date_disambiguated(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            name = '红军长征-教学档案甲-1935.01'
+            (root / (name + '.md')).write_text('# 教学档案甲\n## 记载\n会议日期与出处。')
+            for label in ('教学档案甲', '红军长征-教学档案甲'):
+                hits = rag.search('会议出处', corpus_dir=root, battle=label)
+                self.assertEqual({h['source'] for h in hits}, {name + '.md'})
+            (root / '红军长征-教学档案甲-1936.01.md').write_text('# 会议\n## 记载\n会议日期。')
+            self.assertFalse(rag.search('会议日期', corpus_dir=root, battle='教学档案甲'))
+            self.assertIn('多个战役', rag.empty_search_note('教学档案甲', root))
+            self.assertFalse(rag.search('会议日期', corpus_dir=root, battle='档案甲'))
+            self.assertTrue(rag.search('会议日期', corpus_dir=root, battle=name))
+
+    def test_xinkou_date_note_stays_with_selected_archive(self):
+        query = '忻口10月17日发报日期与郝梦龄牺牲日期'
+        taiyuan = BY_ID['AJ02']['name']
+        hits = rag.search(query, battle=taiyuan, simulation_mode='replay')
+        self.assertTrue(any(hit['section'] == '争议与待考' and '10月17日' in hit['text']
+                            for hit in hits))
+        for phase in (None, 'init', 'step'):
+            hits = rag.search(query, battle='长平之战', phase=phase, simulation_mode='replay')
+            self.assertTrue(all(hit['source'] == '长平之战.md' for hit in hits))
+        self.assertTrue(rag.search('白起 长平', battle='长平之战'))
+
+    def test_reception_replay_distinguishes_broadcast_and_two_signing_records(self):
+        from gentactix import history_replay
+
+        data = history_replay.pin(BY_ID['AJ20']['name'], version='1.2.0')
+        events = data['pack']['events']
+        expected = {
+            '1945-08-15': ('AJ20_NDL_RESCRIPT', '广播'),
+            '1945-09-02': ('AJ20_UN_SURRENDER', '东京湾'),
+            '1945-09-09': ('AJ20_SAAC_NANJING', '南京'),
+        }
+        for day, (source_id, key_text) in expected.items():
+            with self.subTest(day=day):
+                event = next(row for row in events if row.get('date') == day)
+                self.assertIn(key_text, event['event'])
+                self.assertIn(source_id, [source['id'] for source in event['sources']])
+                self.assertTrue(event['source_locator'][source_id])
+                self.assertNotIn('historical_binding', event)
+        self.assertEqual(events[-1]['date'], '1945-09-09')
+        first_days = [row['date_label'][:10] for row in events]
+        self.assertEqual(first_days, sorted(first_days))
+
+    def test_reception_documents_are_versioned_separately_from_operations(self):
+        from gentactix import historical_initial, history_replay
+        from tools.qa.history_process_audit import event_association_summary
+
+        battle = BY_ID['AJ20']['name']
+        older = history_replay.pin(battle, version='1.2.0')
+        current = history_replay.pin(battle, version='1.3.0')
+        self.assertEqual(len(older['pack']['events']), 7)
+        events = current['pack']['events']
+        self.assertEqual([event for event in events if 'archive_entry_id' not in event],
+                         older['pack']['events'])
+        self.assertEqual(current['initial']['definition']['phases'], older['initial']['definition']['phases'])
+        self.assertEqual(current['initial']['definition']['units'], older['initial']['definition']['units'])
+        expected_days = ['1945-08-17', '1945-08-21', '1945-08-26', '1945-09-16', '1945-09-28']
+        documents = []
+        for index, event in enumerate(events):
+            if 'archive_entry_id' not in event:
+                continue
+            record = history_replay.preview_pinned(current, index)['replay']
+            self.assertEqual(record['event_binding_status']['binding'], 'archive_document')
+            self.assertNotIn('source_operation', record)
+            self.assertEqual(event['precision'], '日')
+            self.assertIn('未载钟点', event['date_label'])
+            self.assertTrue(all(citation['locator'] for citation in history_replay.event_citations(event)))
+            documents.append(event['date'])
+        self.assertEqual(documents, expected_days)
+        self.assertEqual(events[-1]['date'], expected_days[-1])
+        latest_version = max((row['version'] for row in historical_initial.versions(battle)),
+                             key=historical_initial.version_sort_key)
+        latest = history_replay.pin(battle, version=latest_version)
+        latest_events = latest['pack']['events']
+        bindings = Counter(history_replay.preview_pinned(latest, index)['replay']
+                           ['event_binding_status']['binding'] for index in range(len(latest_events)))
+        summary = event_association_summary(battle)
+        self.assertEqual(summary['latest_source_version'], latest_version)
+        self.assertEqual(summary['event_dataset_hash'], latest['pack']['dataset_hash'])
+        self.assertEqual(summary['source_archive_documents'], bindings['archive_document'])
+        self.assertEqual(summary['source_events_bound'], bindings['operation_bound'])
+        self.assertEqual(summary['source_events_unbound'], bindings['event_unbound'])
+        self.assertEqual(summary['source_events_unresolved_keys'], 0)
+
+        for illegal_day in ('1945-08-32', '19450821', '1945-08-21T13:00'):
+            definition = copy.deepcopy(current['initial']['definition'])
+            definition['archive_entries'][0]['date'] = illegal_day
+            with self.assertRaisesRegex(ValueError, '文书史料'):
+                historical_initial.validate_definition(definition)
+        definition = copy.deepcopy(current['initial']['definition'])
+        definition['archive_entries'][0]['evidence'][0]['locator'] = ''
+        with self.assertRaisesRegex(ValueError, '来源或定位依据'):
+            historical_initial.validate_definition(definition)
+
+    def test_reception_preview_checks_document_against_selected_archive_version(self):
+        from gentactix import history_replay
+
+        snapshot = history_replay.pin(BY_ID['AJ20']['name'], version='1.3.0')
+        pack = snapshot['pack']
+        index = next(i for i, event in enumerate(pack['events']) if event.get('archive_entry_id'))
+        pack['events'][index]['sources'][0]['locator'] = '与固定档案不一致的定位'
+        pack['dataset_hash'] = history_replay._digest({k: v for k, v in pack.items() if k != 'dataset_hash'})
+        with self.assertRaisesRegex(ValueError, '文书史料条目与固定档案不一致'):
+            history_replay.preview_pinned(snapshot, index)
+
     def test_every_record_has_provenance_and_qualified_unknowns(self):
         self.assertEqual(len(SCENARIOS), 20)
         self.assertEqual(len(BY_ID), 20)
@@ -96,7 +220,7 @@ class AntiJapaneseWarTests(unittest.TestCase):
 
     def test_place_identity_uncertainty_and_selection(self):
         dataset = anchors.ANTI_JAPANESE_WAR_ANCHORS
-        self.assertEqual(len(dataset["points"]), 28)
+        self.assertEqual(len(dataset["points"]), 36)
         # Homonymous places in other provinces must not leak into this series.
         for key, gid in {"changsha": 1815577, "cheqiao": 1815045, "huaian": 1797873, "hengshui": 1808392}.items():
             self.assertEqual(dataset["points"][key]["geoname_id"], gid)
@@ -108,12 +232,38 @@ class AntiJapaneseWarTests(unittest.TestCase):
                 self.assertIn("非战术阵地", meta["kind"])
                 self.assertGreater(meta["uncertainty_km"], 0)
                 self.assertTrue(21 < lat < 42 and 97 < lng < 123)
-                self.assertIn(str(meta["geoname_id"]), meta["source_url"])
+                if meta['source']=='osm-moxi-node':
+                    self.assertEqual(meta['osm_node_id'], 3182886774)
+                    self.assertIn(str(meta['osm_node_id']), meta['source_url'])
+                    self.assertEqual(meta['osm_node_version'], 4)
+                else:
+                    self.assertIn(str(meta["geoname_id"]), meta["source_url"])
                 self.assertTrue(set(meta["identity_sources"]) <= set(SOURCES))
             before = copy.deepcopy(nodes)
             next(iter(nodes.values()))[0] = 0
             self.assertEqual(anchors.collect_available_nodes("", battle=s["name"]), before)
         self.assertEqual(anchors.collect_available_nodes("抗日战争"), {})
+
+    def test_new_local_geography_uses_correct_modern_place_identities(self):
+        dataset = anchors.ANTI_JAPANESE_WAR_ANCHORS
+        for key, gid in {'xinkou':1788753, 'xinqiang':1788687, 'kunlun_guan':1804653,
+                         'gaogou':1810553, 'yangkou':1549881, 'songshan':9939748}.items():
+            with self.subTest(place=key):
+                point = dataset['points'][key]
+                self.assertEqual(point['geoname_id'], gid)
+                self.assertEqual(point['source'], 'geonames-cn-20261029')
+                self.assertGreater(point['uncertainty_km'], 0)
+                self.assertIn('非战术阵地', point['kind'])
+        # The town near Longling is neither the Henan mountain nor an exact bunker.
+        lat, lng = dataset['points']['songshan']['coordinates']
+        self.assertTrue(24.6 < lat < 24.9 and 98.7 < lng < 99)
+        self.assertIn('聚落', dataset['points']['songshan']['note'])
+
+    def test_roster_supplement_is_available_to_battle_scoped_retrieval(self):
+        for s in SCENARIOS:
+            text = render()[ROOT / 'corpus' / (s['name'] + '.md')]
+            self.assertIn('## 具名历史初态与局部配置', text)
+            self.assertIn('不是逐单位实到兵力', text)
 
     def test_retrieval_excludes_other_campaigns_and_other_series(self):
         for s in SCENARIOS:

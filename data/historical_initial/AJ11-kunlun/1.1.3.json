@@ -1,0 +1,936 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "AJ11-kunlun",
+  "version": "1.1.3",
+  "battle": "抗日战争-桂南会战与昆仑关攻坚-1939.11至1940.01",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "仅荣誉第1师正面方向与当地日军守备；五塘六塘阻援、增援及末期第159师另列参考。",
+      "仅提供有来源的具名参战框架。人数、分类装备、库存和逐单位阵地缺载，保持null；参数化配置须独立说明估计。",
+      "阶段时钟、区域半径和胜负阈值是计算假设；不代表已完成全会战复现、航空舰炮/后续增援或历史战损标定。",
+      "1.1.0将昆仑关1939年12月18日06—14时局部攻防绑定到来源操作；第5师团指挥系统和后续攻坚保持参考。",
+      "1.1.1登记1个上级节点的直属下级资料范围，按局部记载与完整范围待核标明。",
+      "1.1.2按所记日日期分组显示史料；保留同日顺序和原有日期精度。",
+      "1.1.3 增补桂南及昆仑关同期命令、要图、电报出处，原局部阶段保持其绑定范围。"
+    ]
+  },
+  "sources": {
+    "KL_ARCHIVE": {
+      "title": "昆仑关大捷（档案专题）",
+      "url": "https://www.saac.gov.cn/zt/2014-09/09/content_65801_2.htm",
+      "publisher": "国家档案局",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "KL_MEMOIR": {
+      "title": "忆抗战二事",
+      "url": "https://www.huangpu.org.cn/hpsy/201209/t20120921_3112111.html",
+      "publisher": "黄埔军校同学会",
+      "evidence_kind": "published_memoir",
+      "original_archive_examined": false,
+      "limitations": "参战者回忆，未逐页核战时日志；只取18日荣誉1师与战车支援身份，不据此确认库存、战损或全旅团覆灭。"
+    },
+    "KL_LATER": {
+      "title": "1939年12月4日 昆仑关失陷",
+      "url": "https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11737797.html",
+      "publisher": "盐田档案与史志信息网",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "KL_SAAC_GUILIN_ORDER_DEC15": {
+      "title": "桂林行营第一号作战命令（馆方题录）",
+      "url": "https://www.saac.gov.cn/zt/2014-09/09/content_65801.htm",
+      "publisher": "国家档案局专题，中国第二历史档案馆提供",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读馆方题录所列文种、命令编号和日期。该文书反映命令日期，执行记录另查。"
+    },
+    "KL_SAAC_HONOR_MAP": {
+      "title": "第五军荣誉第1师昆仑关附近战斗经过要图",
+      "url": "https://www.saac.gov.cn/zt/2014-09/09/content_65811.htm",
+      "publisher": "国家档案局专题，中国第二历史档案馆提供",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读题录及第1幅公开图像图题和印载日期，未复测比例尺或逐部队位置。",
+      "facsimile_review": "第1幅图像上沿。图题所列12月17日至26日与图下注记12月27日分别登记。"
+    },
+    "KL_SAAC_XU_DEC19": {
+      "title": "徐庭瑶等报告攻击昆仑关作战情形致徐永昌电",
+      "url": "https://www.saac.gov.cn/zt/2014-09/09/content_65802.htm",
+      "publisher": "国家档案局专题，中国第二历史档案馆提供",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读馆方12月19日题录及公开影像第1幅来电纸。第2幅正文及原始收发簿未核。",
+      "facsimile_review": "公开影像第1幅抬头、来电字第15559号及正文开头关于12月18日的一条记载。"
+    },
+    "KL_SAAC_DU_DEC31": {
+      "title": "杜聿明报告完全占领昆仑关等情致蒋介石电",
+      "url": "https://www.saac.gov.cn/zt/2014-09/09/content_65805.htm",
+      "publisher": "国家档案局专题，中国第二历史档案馆提供",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读两幅公开影像、馆方题录及档案汇编所收公开转录。电文所报钟点与电子展项的日期分别保存。",
+      "facsimile_review": "公开影像第1幅（页147）开头提及12月3日，第2幅（页148）正文报本日十一时三十分。"
+    },
+    "KL_SAAC_BAI_JAN24": {
+      "title": "白崇禧报告南宁战役概要经过致蒋介石代电",
+      "url": "https://www.saac.gov.cn/zt/2014-09/09/content_65809.htm",
+      "publisher": "国家档案局专题，中国第二历史档案馆提供",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读第1幅开头、第3幅末署及馆方题录。概要涉及桂南较广范围；中幅未校读。",
+      "facsimile_review": "公开影像第1幅行营抬头及概要开头，第3幅职白崇禧末署。"
+    },
+    "KL_TELEGRAMS_COMPILATION": {
+      "title": "白崇禧等关于反攻昆仑关高峰坳等地激战情形密电",
+      "url": "https://m.krzzjn.com/show-346-146084.html",
+      "publisher": "《中华民国史档案资料汇编》第5辑第2编军事（3），抗日战争纪念网转载",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读分件标题及12月29日公开转录。该段数字为发报时的估计，仍需核原件。"
+    }
+  },
+  "phases": [
+    {
+      "id": "reference",
+      "label": "全战役参战参考（非同日部署）",
+      "date": {
+        "label": "1939.11至1940.01",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "KL_ARCHIVE",
+            "locator": "18日第5军反攻；目录中荣誉1师17至26日经过要图"
+          }
+        ]
+      },
+      "scope": "保留累计参战身份；不宣称所有单位在战役开端同时到场。",
+      "evidence": [
+        {
+          "source_id": "KL_ARCHIVE",
+          "locator": "18日第5军反攻；目录中荣誉1师17至26日经过要图"
+        }
+      ]
+    },
+    {
+      "id": "kunlun_dec18",
+      "label": "12月18日昆仑关正面反攻",
+      "date": {
+        "label": "1939-12-18",
+        "precision": "day",
+        "evidence": [
+          {
+            "source_id": "KL_ARCHIVE",
+            "locator": "18日第5军反攻；目录中荣誉1师17至26日经过要图"
+          }
+        ]
+      },
+      "scope": "仅荣誉第1师正面方向与当地日军守备；五塘六塘阻援、增援及末期第159师另列参考。",
+      "evidence": [
+        {
+          "source_id": "KL_ARCHIVE",
+          "locator": "18日第5军反攻；目录中荣誉1师17至26日经过要图"
+        }
+      ],
+      "execution_window": {
+        "start": "1939-12-18T06:00",
+        "end": "1939-12-18T14:00",
+        "kind": "model_scope_limit",
+        "note": "本日局部计算假设窗口，钟点不作史实命令；超窗须另核后续部队与兵种，不能自动继承为全会战。",
+        "evidence": [
+          {
+            "source_id": "KL_ARCHIVE",
+            "locator": "18日第5军反攻；目录中荣誉1师17至26日经过要图"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 23.08333,
+          "lng": 108.7
+        },
+        "radius_km": 12,
+        "kind": "model_scope_limit",
+        "note": "地名附近的计算区域假设，以现代参考点或文字地域为中心；不是已测绘的历史阵地、战线或射界。",
+        "evidence": [
+          {
+            "source_id": "KL_ARCHIVE",
+            "locator": "18日第5军反攻；目录中荣誉1师17至26日经过要图"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "AJ11-KUNLUN-counterattack-Dec18-0600",
+          "kind": "combat",
+          "date": {
+            "label": "1939-12-18 06时至14时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "ww2.cn.honor_division1",
+            "ww2.jp.kunlun_garrison"
+          ],
+          "unit_scopes": {
+            "ww2.cn.honor_division1": {
+              "extent": "elements",
+              "scope": "来源确认荣誉第1师参加12月18日昆仑关方向反攻；不把第5军全军和后续第159师提前加入。",
+              "evidence": [
+                {
+                  "source_id": "KL_ARCHIVE",
+                  "locator": "18日第5军反攻；目录中荣誉1师17至26日经过要图"
+                }
+              ]
+            },
+            "ww2.jp.kunlun_garrison": {
+              "extent": "elements",
+              "scope": "来源确认昆仑关当面日军守备部队参加防御；下级番号未核，不把第5师团指挥系统重复计入。",
+              "evidence": [
+                {
+                  "source_id": "KL_ARCHIVE",
+                  "locator": "18日第5军反攻；目录中荣誉1师17至26日经过要图"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "昆仑关方向",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "KL_ARCHIVE",
+                  "locator": "18日第5军反攻；目录中荣誉1师17至26日经过要图"
+                }
+              ]
+            }
+          ],
+          "description": "1939年12月18日早间第5军荣誉第1师向昆仑关方向反攻，日军守备部队防御；本窗口只绑定局部地面攻坚，不提前生成后续多日攻坚、第159师或全昆仑关战役结果。",
+          "evidence": [
+            {
+              "source_id": "KL_ARCHIVE",
+              "locator": "18日第5军反攻；目录中荣誉1师17至26日经过要图"
+            }
+          ],
+          "limitations": "仅绑定昆仑关12月18日局部窗口；未纳入炮兵、装甲、航空、第5军其他部队、后续攻坚、现员装备或战损。"
+        }
+      ]
+    },
+    {
+      "id": "kunlun_guilin_telegrams_and_map",
+      "label": "桂南会战、昆仑关战斗与同期文书",
+      "archive_only": true,
+      "date": {
+        "label": "1939年11月至1940年1月",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "KL_ARCHIVE",
+            "locator": "专题导言第1段，1939年11月登陆及24日南宁条"
+          },
+          {
+            "source_id": "KL_SAAC_GUILIN_ORDER_DEC15",
+            "locator": "第2件第1页题录，1939年12月15日及第1号作战命令"
+          },
+          {
+            "source_id": "KL_SAAC_HONOR_MAP",
+            "locator": "第9件题录及第1幅图像图题、图下注记日期"
+          },
+          {
+            "source_id": "KL_SAAC_XU_DEC19",
+            "locator": "第3件题录及第1幅来电纸，字第15559号及正文首段"
+          },
+          {
+            "source_id": "KL_SAAC_DU_DEC31",
+            "locator": "第5件题录，第1、2幅影像（页147—148）的日期和报告正文"
+          },
+          {
+            "source_id": "KL_SAAC_BAI_JAN24",
+            "locator": "第8件题录，第1幅正文开头及第3幅末署"
+          },
+          {
+            "source_id": "KL_TELEGRAMS_COMPILATION",
+            "locator": "第7项第3件，12月29日密电，甲项昆仑关分段"
+          }
+        ]
+      },
+      "scope": "按文书分别查阅桂南及昆仑关的日期、具名单位与地域。",
+      "evidence": [
+        {
+          "source_id": "KL_ARCHIVE",
+          "locator": "专题导言第1段，1939年11月登陆及24日南宁条"
+        },
+        {
+          "source_id": "KL_SAAC_GUILIN_ORDER_DEC15",
+          "locator": "第2件第1页题录，1939年12月15日及第1号作战命令"
+        },
+        {
+          "source_id": "KL_SAAC_HONOR_MAP",
+          "locator": "第9件题录及第1幅图像图题、图下注记日期"
+        },
+        {
+          "source_id": "KL_SAAC_XU_DEC19",
+          "locator": "第3件题录及第1幅来电纸，字第15559号及正文首段"
+        },
+        {
+          "source_id": "KL_SAAC_DU_DEC31",
+          "locator": "第5件题录，第1、2幅影像（页147—148）的日期和报告正文"
+        },
+        {
+          "source_id": "KL_SAAC_BAI_JAN24",
+          "locator": "第8件题录，第1幅正文开头及第3幅末署"
+        },
+        {
+          "source_id": "KL_TELEGRAMS_COMPILATION",
+          "locator": "第7项第3件，12月29日密电，甲项昆仑关分段"
+        }
+      ],
+      "archive_document_ids": [
+        "kunlun-saac-nanning-nov24-overview",
+        "kunlun-guilin-dec15-order-catalogue",
+        "kunlun-honor1-dec17-26-map",
+        "kunlun-xu-dec19-telegram",
+        "kunlun-dec29-campaign-telegram-transcription",
+        "kunlun-du-dec31-telegram",
+        "kunlun-bai-jan24-nanning-summary"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ww2.cn.corps5",
+      "name": "第5军指挥部",
+      "team": "red",
+      "role": "command",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "KL_ARCHIVE",
+          "locator": "杜聿明第5军反攻"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "KL_ARCHIVE",
+              "locator": "杜聿明第5军反攻"
+            }
+          ]
+        },
+        {
+          "phase_id": "kunlun_dec18",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KL_ARCHIVE",
+              "locator": "杜聿明第5军反攻"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "本档在第5军下仅登记昆仑关相关回忆所述荣誉第1师，其他师、直属与配属待核。",
+        "evidence": [
+          {
+            "source_id": "KL_ARCHIVE",
+            "locator": "杜聿明第5军反攻"
+          },
+          {
+            "source_id": "KL_MEMOIR",
+            "locator": "18日荣誉1师在炮兵和战车掩护下向昆仑关攻击"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.honor_division1",
+      "name": "荣誉第1师",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": "ww2.cn.corps5",
+      "evidence": [
+        {
+          "source_id": "KL_MEMOIR",
+          "locator": "18日荣誉1师在炮兵和战车掩护下向昆仑关攻击"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "KL_MEMOIR",
+              "locator": "18日荣誉1师在炮兵和战车掩护下向昆仑关攻击"
+            }
+          ]
+        },
+        {
+          "phase_id": "kunlun_dec18",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KL_MEMOIR",
+              "locator": "18日荣誉1师在炮兵和战车掩护下向昆仑关攻击"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.kunlun_garrison",
+      "name": "日军昆仑关守备部队（下级番号未核）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "守备部队",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "KL_ARCHIVE",
+          "locator": "昆仑关守敌；介绍的第5师团不等于全师同时处于关口"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "KL_ARCHIVE",
+              "locator": "昆仑关守敌；介绍的第5师团不等于全师同时处于关口"
+            }
+          ]
+        },
+        {
+          "phase_id": "kunlun_dec18",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KL_ARCHIVE",
+              "locator": "昆仑关守敌；介绍的第5师团不等于全师同时处于关口"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.division5",
+      "name": "日军第5师团指挥系统",
+      "team": "blue",
+      "role": "command",
+      "echelon": "师团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "KL_ARCHIVE",
+          "locator": "昆仑关方向第5师团"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "KL_ARCHIVE",
+              "locator": "昆仑关方向第5师团"
+            }
+          ]
+        },
+        {
+          "phase_id": "kunlun_dec18",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "KL_ARCHIVE",
+              "locator": "昆仑关方向第5师团"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.division159",
+      "name": "第159师",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "KL_LATER",
+          "locator": "28日至31日反攻中出现159师，不能提前到18日"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "KL_LATER",
+              "locator": "28日至31日反攻中出现159师，不能提前到18日"
+            }
+          ]
+        },
+        {
+          "phase_id": "kunlun_dec18",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "KL_LATER",
+              "locator": "28日至31日反攻中出现159师，不能提前到18日"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "kunlun-saac-nanning-nov24-overview",
+      "date": "2014-09-12",
+      "description": "国家档案局展项导言记日军第5师团与驻台湾混成旅团参与桂南开端，11月24日南宁失守。展项发布时间与1939年战事日期分别登记。此处范围是桂南会战开端。",
+      "evidence": [
+        {
+          "source_id": "KL_ARCHIVE",
+          "locator": "专题导言第1段，1939年11月登陆及24日南宁条"
+        }
+      ]
+    },
+    {
+      "id": "kunlun-guilin-dec15-order-catalogue",
+      "date": "1939-12-15",
+      "description": "国家档案局第2件题录将桂林行营第一号作战命令系于12月15日。这是文书日期。17日晚的回忆叙述、18日的战事记载及荣誉第1师要图覆盖期分别查阅。",
+      "evidence": [
+        {
+          "source_id": "KL_SAAC_GUILIN_ORDER_DEC15",
+          "locator": "第2件第1页题录，1939年12月15日及第1号作战命令"
+        }
+      ]
+    },
+    {
+      "id": "kunlun-honor1-dec17-26-map",
+      "date": "1939-12-27",
+      "description": "荣誉第1师要图题名列12月17至26日，图下注记为民国二十八年12月27日。图名覆盖期、图下注记日期和同期来电所述行动分别登记。",
+      "evidence": [
+        {
+          "source_id": "KL_SAAC_HONOR_MAP",
+          "locator": "第9件题录及第1幅图像图题、图下注记日期"
+        }
+      ]
+    },
+    {
+      "id": "kunlun-xu-dec19-telegram",
+      "date": "1939-12-19",
+      "description": "馆方将徐庭瑶等致军令部部长徐永昌电系于12月19日。来电纸编号15559，正文首段报告12月18日的昆仑关附近事项，电文题录日期与所述日期分别展示。",
+      "evidence": [
+        {
+          "source_id": "KL_SAAC_XU_DEC19",
+          "locator": "第3件题录及第1幅来电纸，字第15559号及正文首段"
+        }
+      ]
+    },
+    {
+      "id": "kunlun-du-dec31-telegram",
+      "date": "1939-12-31",
+      "description": "馆方题录将杜聿明电系于12月31日，第2幅正文记本日11时30分完全占领昆仑关。第1幅将此前情况追溯至12月3日，档案专题导言则以12月4日记昆仑关失守。两处各保留原记述范围。11时30分为发报者报告的事件时刻，收发钟点待查。",
+      "evidence": [
+        {
+          "source_id": "KL_SAAC_DU_DEC31",
+          "locator": "第5件题录，第1、2幅影像（页147—148）的日期和报告正文"
+        }
+      ]
+    },
+    {
+      "id": "kunlun-dec29-campaign-telegram-transcription",
+      "date": "1939-12-29",
+      "description": "档案汇编第7项第3件列为白崇禧12月29日密电，分别记录昆仑关方向的阶段估计和当日电报所报事项。这是12月29日刊本所记的发文日期，12月28日对应后出的日级记述。",
+      "evidence": [
+        {
+          "source_id": "KL_TELEGRAMS_COMPILATION",
+          "locator": "第7项第3件，12月29日密电，甲项昆仑关分段"
+        }
+      ]
+    },
+    {
+      "id": "kunlun-bai-jan24-nanning-summary",
+      "date": "1940-01-24",
+      "description": "桂林行营主任白崇禧的南宁战役概要代电在展项题录中系于1940年1月24日。第1幅开列南宁战事概要，第3幅载末署。该文书题名涉及南宁战役较广时段，12月31日昆仑关电报另列。",
+      "evidence": [
+        {
+          "source_id": "KL_SAAC_BAI_JAN24",
+          "locator": "第8件题录，第1幅正文开头及第3幅末署"
+        }
+      ]
+    }
+  ],
+  "archive_document_places": {
+    "kunlun-saac-nanning-nov24-overview": [
+      {
+        "name": "南宁",
+        "scope": "档案专题所报11月24日城市事件。",
+        "source_ids": [
+          "KL_ARCHIVE"
+        ],
+        "unit_mentions": [
+          {
+            "name": "日军第5师团",
+            "scope": "专题记其与驻台湾混成旅团参与桂南开端，具体到场人数和阵位未载。",
+            "source_ids": [
+              "KL_ARCHIVE"
+            ]
+          }
+        ]
+      }
+    ],
+    "kunlun-honor1-dec17-26-map": [
+      {
+        "name": "昆仑关附近",
+        "scope": "图题所列范围。",
+        "source_ids": [
+          "KL_SAAC_HONOR_MAP"
+        ],
+        "unit_mentions": [
+          {
+            "name": "荣誉第1师",
+            "scope": "图题列明的单位及来源范围。",
+            "source_ids": [
+              "KL_SAAC_HONOR_MAP"
+            ],
+            "roster_unit_id": "ww2.cn.honor_division1"
+          },
+          {
+            "name": "第5军",
+            "scope": "图题列明的上级。",
+            "source_ids": [
+              "KL_SAAC_HONOR_MAP"
+            ]
+          }
+        ]
+      }
+    ],
+    "kunlun-xu-dec19-telegram": [
+      {
+        "name": "昆仑关附近",
+        "scope": "来电纸所报告的区域。",
+        "source_ids": [
+          "KL_SAAC_XU_DEC19"
+        ]
+      }
+    ],
+    "kunlun-du-dec31-telegram": [
+      {
+        "name": "昆仑关",
+        "scope": "第5军军长代电所报告的地点。",
+        "source_ids": [
+          "KL_SAAC_DU_DEC31"
+        ],
+        "unit_mentions": [
+          {
+            "name": "第5军指挥部",
+            "scope": "第5军军长发报所涉指挥机关，直接参战下级需按分项材料另核。",
+            "source_ids": [
+              "KL_SAAC_DU_DEC31"
+            ],
+            "roster_unit_id": "ww2.cn.corps5"
+          }
+        ]
+      }
+    ],
+    "kunlun-dec29-campaign-telegram-transcription": [
+      {
+        "name": "昆仑关方向",
+        "scope": "档案汇编该电甲项的历史范围。",
+        "source_ids": [
+          "KL_TELEGRAMS_COMPILATION"
+        ],
+        "unit_mentions": [
+          {
+            "name": "荣誉第1师",
+            "scope": "电文在12月29日甲项具名。",
+            "source_ids": [
+              "KL_TELEGRAMS_COMPILATION"
+            ],
+            "roster_unit_id": "ww2.cn.honor_division1"
+          }
+        ]
+      }
+    ],
+    "kunlun-bai-jan24-nanning-summary": [
+      {
+        "name": "南宁",
+        "scope": "代电题录与正文开头所涉战事范围。",
+        "source_ids": [
+          "KL_SAAC_BAI_JAN24"
+        ]
+      }
+    ]
+  },
+  "archive_context_links": [
+    {
+      "event_digest": "23ed83fde0f2b634b23d26186983f9d72684a3e5e147e116cd00162055d76648",
+      "document_id": "kunlun-saac-nanning-nov24-overview",
+      "source_id": "A17",
+      "document_source_id": "KL_ARCHIVE",
+      "note": "档案专题具记11月24日南宁失守。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "dd112af894b83ee1384c71e8c85cb24969081cf17532cbc95812af9d94ccf2be",
+      "document_id": "kunlun-du-dec31-telegram",
+      "source_id": "A16",
+      "document_source_id": "KL_SAAC_DU_DEC31",
+      "note": "第1幅电文追溯至12月3日。12月4日失守日期按档案专题导言及原条目查阅。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "2fab80eeae685f25e5948a7cc4726cfad291899154302339c0a980883d3c5154",
+      "document_id": "kunlun-guilin-dec15-order-catalogue",
+      "source_id": "A17",
+      "document_source_id": "KL_SAAC_GUILIN_ORDER_DEC15",
+      "note": "命令题录单列12月15日。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "2fab80eeae685f25e5948a7cc4726cfad291899154302339c0a980883d3c5154",
+      "document_id": "kunlun-honor1-dec17-26-map",
+      "source_id": "A17",
+      "document_source_id": "KL_SAAC_HONOR_MAP",
+      "note": "17日是要图覆盖的首日，图下注记为27日。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "91dc3d621ec1b01cfddfbfc9ac8f20e92976328e0d797a5a9cf6ea31cf11898d",
+      "document_id": "kunlun-xu-dec19-telegram",
+      "source_id": "A16",
+      "document_source_id": "KL_SAAC_XU_DEC19",
+      "note": "12月19日来电正文写及12月18日。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "511ffd066e9684557d38b22b3ea191c51a36b0a46f91bd0c2a501003ab85a197",
+      "document_id": "kunlun-dec29-campaign-telegram-transcription",
+      "source_id": "A16",
+      "document_source_id": "KL_TELEGRAMS_COMPILATION",
+      "note": "次日电报报告的阶段范围另列。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "0049cf5ae59da91e51f192fc9ce6ffd3d5c26453f5dc65b7ff3b146adf0a4c95",
+      "document_id": "kunlun-du-dec31-telegram",
+      "source_id": "A16",
+      "document_source_id": "KL_SAAC_DU_DEC31",
+      "note": "战时电报附自报钟点和明确的文书题录。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "0049cf5ae59da91e51f192fc9ce6ffd3d5c26453f5dc65b7ff3b146adf0a4c95",
+      "document_id": "kunlun-bai-jan24-nanning-summary",
+      "source_id": "A16",
+      "document_source_id": "KL_SAAC_BAI_JAN24",
+      "note": "后出的南宁战役概要保留其自身发文日期及地域范围。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "fab67dc96bdc79cc44dd1637c669daaf4f3cbeecb40e53253e64306b8dd4f79d",
+      "document_id": "kunlun-honor1-dec17-26-map",
+      "source_id": "KL_ARCHIVE",
+      "document_source_id": "KL_SAAC_HONOR_MAP",
+      "relation": "comparison",
+      "note": "图题明确记载荣誉第1师、昆仑关附近及其覆盖日期。"
+    },
+    {
+      "event_digest": "fab67dc96bdc79cc44dd1637c669daaf4f3cbeecb40e53253e64306b8dd4f79d",
+      "document_id": "kunlun-xu-dec19-telegram",
+      "source_id": "KL_ARCHIVE",
+      "document_source_id": "KL_SAAC_XU_DEC19",
+      "relation": "comparison",
+      "note": "12月19日来电回述18日，电文日期和教学窗口分别展示。"
+    }
+  ],
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "kunlun-guilin-dec15-order-catalogue",
+        "kunlun-honor1-dec17-26-map"
+      ],
+      "note": "命令日期和要图覆盖期是不同类型的日期。",
+      "evidence": [
+        {
+          "document_id": "kunlun-guilin-dec15-order-catalogue",
+          "source_id": "KL_SAAC_GUILIN_ORDER_DEC15"
+        },
+        {
+          "document_id": "kunlun-honor1-dec17-26-map",
+          "source_id": "KL_SAAC_HONOR_MAP"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kunlun-honor1-dec17-26-map",
+        "kunlun-xu-dec19-telegram"
+      ],
+      "note": "一份为覆盖多日的师级图件，一份为馆方题录系于12月19日的集团军来电。",
+      "evidence": [
+        {
+          "document_id": "kunlun-honor1-dec17-26-map",
+          "source_id": "KL_SAAC_HONOR_MAP"
+        },
+        {
+          "document_id": "kunlun-xu-dec19-telegram",
+          "source_id": "KL_SAAC_XU_DEC19"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kunlun-xu-dec19-telegram",
+        "kunlun-du-dec31-telegram"
+      ],
+      "note": "分别保留12月19日来电与12月31日电报，互相独立。",
+      "evidence": [
+        {
+          "document_id": "kunlun-xu-dec19-telegram",
+          "source_id": "KL_SAAC_XU_DEC19"
+        },
+        {
+          "document_id": "kunlun-du-dec31-telegram",
+          "source_id": "KL_SAAC_DU_DEC31"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kunlun-dec29-campaign-telegram-transcription",
+        "kunlun-du-dec31-telegram"
+      ],
+      "note": "29日阶段报告与31日克复报告的统计和事件范围分别查阅。",
+      "evidence": [
+        {
+          "document_id": "kunlun-dec29-campaign-telegram-transcription",
+          "source_id": "KL_TELEGRAMS_COMPILATION"
+        },
+        {
+          "document_id": "kunlun-du-dec31-telegram",
+          "source_id": "KL_SAAC_DU_DEC31"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "kunlun-du-dec31-telegram",
+        "kunlun-bai-jan24-nanning-summary"
+      ],
+      "note": "12月31日昆仑关电报与1月24日南宁战役概要分别显示。",
+      "evidence": [
+        {
+          "document_id": "kunlun-du-dec31-telegram",
+          "source_id": "KL_SAAC_DU_DEC31"
+        },
+        {
+          "document_id": "kunlun-bai-jan24-nanning-summary",
+          "source_id": "KL_SAAC_BAI_JAN24"
+        }
+      ]
+    }
+  ]
+}

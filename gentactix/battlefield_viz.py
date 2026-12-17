@@ -8,8 +8,8 @@ TERRAIN_COLORS = {"ridge": "#b87940", "river": "#39a9d1", "road": "#c6bb99",
 STATUS_LABELS = {"open": "几何未切断", "cut": "几何受阻", "threatened": "受威胁", "unknown": "通行未核实"}
 
 
-def _tooltip(text):
-    # Folium把提示内容放在JS模板字符串内，同时处理HTML和模板插值字符。
+def escape_map_text(text):
+    """Encode a text field embedded in a Folium HTML popup or tooltip."""
     return escape(text).replace("\\", "&#92;").replace("`", "&#96;").replace("${", "&#36;{")
 
 
@@ -20,7 +20,7 @@ def draw_overlays(m, view):
     supply = folium.FeatureGroup(name="补给节点与路线", show=True).add_to(m)
     for f in view["terrain"]["features"]:
         color = TERRAIN_COLORS.get(f["kind"], "#a8a8a8")
-        tip = _tooltip(f"{f['name']} · {f['source']}")
+        tip = escape_map_text(f"{f['name']} · {f['source']}")
         if f["elevation_m"] is not None:
             tip += f" · 标注高程 {f['elevation_m']:g} m"
         if f["geometry"] == "polygon":
@@ -30,7 +30,7 @@ def draw_overlays(m, view):
         else:
             folium.PolyLine(f["coordinates"], color=color, weight=3, tooltip=tip).add_to(terrain)
     for r in view["fire_ranges"]:
-        tip = _tooltip(f"{r['name']} · 射程 {r['min_range_m']:g}—{r['max_range_m']:g} m · {r['source']}；非杀伤半径")
+        tip = escape_map_text(f"{r['name']} · 射程 {r['min_range_m']:g}—{r['max_range_m']:g} m · {r['source']}；非杀伤半径")
         folium.Circle(r["position"], radius=r["max_range_m"], color="#da6c67" if r["team"] == "red" else "#629be8",
                       weight=1, fill=False, dash_array="6 5" if r["estimated"] else None, tooltip=tip).add_to(ranges)
         if r["min_range_m"]:
@@ -39,17 +39,17 @@ def draw_overlays(m, view):
     for s in view["fields_of_fire"]:
         folium.Polygon(s["coordinates"], color="#da6c67" if s["team"] == "red" else "#629be8",
                        weight=1, fill_opacity=.10,
-                       tooltip=_tooltip(f"{s['name']} · 射界 {s['bearing_deg']:g}° / {s['arc_deg']:g}° · 未计算高程遮挡")).add_to(sectors)
+                       tooltip=escape_map_text(f"{s['name']} · 射界 {s['bearing_deg']:g}° / {s['arc_deg']:g}° · 未计算高程遮挡")).add_to(sectors)
     for n in view["supply_nodes"]:
         folium.Marker(n["position"], icon=folium.DivIcon(html="<b style='background:#222;color:#f0c777;padding:3px'>▣</b>"),
-                      tooltip=_tooltip(f"{n['name']} · 补给节点 · {n['source']}")).add_to(supply)
+                      tooltip=escape_map_text(f"{n['name']} · 补给节点 · {n['source']}")).add_to(supply)
     for r in view["supply_lines"]:
         color = "#e05a4e" if r["status"] == "cut" else "#e0a83e" if r["estimated"] or r["status"] != "open" else "#4caf7d"
         tip = f"{r['name']} · {STATUS_LABELS.get(r['status'], '通行未核实')} · {r['source']}"
         if r["cut_by"]:
             tip += " · 几何截断单位：" + str(r["cut_by"])
         folium.PolyLine(r["coordinates"], color=color, weight=2, dash_array="7 6" if r["estimated"] else None,
-                       tooltip=_tooltip(tip)).add_to(supply)
+                       tooltip=escape_map_text(tip)).add_to(supply)
 
 
 def percent(value):

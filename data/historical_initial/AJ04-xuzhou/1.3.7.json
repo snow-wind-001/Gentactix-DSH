@@ -1,0 +1,1506 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "AJ04-xuzhou",
+  "version": "1.3.7",
+  "battle": "抗日战争-徐州会战总览-1938.01至1938.05",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "目前仅覆盖台儿庄阶段具名部队；南线等序列仍缺，非全徐州会战初态。",
+      "3月作战电报证明该阶段参战，不能推定所有部队1月已到场。",
+      "实际人数、分类装备、逐时部署及第20军团／第二集团军下属完整序列待核。",
+      "第31师在台儿庄抗敌已见目录；本条所读导言未展开其隶属，父级暂留空待核。",
+      "1.1.0按到场过程区分23—28日前期和31日至4月6日后期；29—30日转进暂不提供完整可计算片段。旧1.0.0仅供原快照恢复，不作为新局默认。",
+      "1.2.0补正台儿庄前期阶段的24—28日依据及计算边界；不用3月31日电报目录单独证明此前到场。旧1.1.0定义保持原样。",
+      "1.3.0将台儿庄3月24—28日城内前期攻防绑定到来源操作；第10师团为参考范围，坂本支队与外围合围保持后续状态。",
+      "1.3.1登记3个上级节点的直属下级资料范围，按局部记载与完整范围待核标明。",
+      "1.3.2按所记日日期分组显示史料；保留同日顺序和原有日期精度。",
+      "1.3.3 补录徐州会战初期和台儿庄外围的历史事件，另收3月31日电报题录。各地名仅供查阅。",
+      "1.3.4 为徐州五条原叙述增加分期对读，单列台儿庄告捷和徐州失守。",
+      "1.3.5 补两页公开电报影像的分项出处，署日、到件栏和报告范围分别留存。"
+    ]
+  },
+  "sources": {
+    "XZ_ARCHIVE": {
+      "title": "第十二集 台儿庄大捷：导言与作战电报目录",
+      "url": "https://www.saac.gov.cn/zt/2014-09/03/content_65289.htm",
+      "publisher": "国家档案局／中国第二历史档案馆",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "已读导言和电报目录，未辨读全部扫描原件；本档案覆盖徐州会战台儿庄片段，不能视为全徐州序列。"
+    },
+    "XZ_ARRIVAL": {
+      "title": "中国抗战正面战场主要战役（三）",
+      "url": "https://finance.sina.cn/sa/2005-08-18/detail-ikknscsi2596020.d.html",
+      "publisher": "新浪转载战史整理",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开二手叙述：3月29日夜南下、31日到向城爱曲；不能证明同日在台儿庄城内。"
+    },
+    "XZ_MUSEUM": {
+      "title": "台儿庄战役",
+      "url": "https://sdkrzzjng.com/wzdz/jdzy/201506/t20150613_12546767.htm",
+      "publisher": "山东抗日战争纪念馆／中共山东省委党史研究室",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "载4月1日坂本主力进入兰陵，地点和阶段与31日到向城爱曲分别保留；非同一点同一时刻。"
+    },
+    "TEZ_DAY": {
+      "title": "台儿庄战役",
+      "url": "https://www.bjwmb.gov.cn/kz2025/jdzy/10104689.html",
+      "publisher": "首都文明网转载新华网，2025-08-05",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开叙述提供24、27、28日第31师与濑谷支队交战；未核原始战报，报道中伤亡统计另有冲突，不反推实到量。"
+    },
+    "GEO": {
+      "title": "台儿庄现代地名参考",
+      "url": "https://www.geonames.org/1793694/",
+      "publisher": "GeoNames，项目既有地名参考",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "城市参考点，未配准1938年城墙、运河浮桥与街巷，边界半径为估计。"
+    },
+    "XZ_LUNAN_REVIEW": {
+      "title": "徐州会战（二）",
+      "url": "https://m.krzzjn.com/show-355-57482.html",
+      "publisher": "抗日战争纪念网收录公开战史",
+      "limitations": "使用“鲁南反击战”段的时间、具名身份和区域；未核转移实到或战区原令。",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false
+    },
+    "XZ_LANLING_GAZETTEER": {
+      "title": "山东抗战纪念设施和遗址名录·兰陵县",
+      "url": "https://shandong-chorography.org/database/f063/section/25/article/102/",
+      "publisher": "山东地情资料库，兰陵阻击战遗址条",
+      "limitations": "地方志所记地域与参与者仅作历史参照，未核一线单位位置和统计范围。",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false
+    },
+    "XZ_NATIONAL_ARCHIVE_MAR31": {
+      "title": "1938年3月31日李宗仁报告第31师在台儿庄抗敌情形致军令部电",
+      "url": "https://www.saac.gov.cn/zt/2014-09/03/content_65285.htm",
+      "publisher": "国家档案局网站，中国第二历史档案馆提供",
+      "limitations": "核读公开影像指定栏和题注。馆藏实体及正文个别难辨处待核。",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "facsimile_review": "核读公开影像第1页来处、到件月日栏及题注。"
+    },
+    "XZ_XH_REVIEW_JUL25": {
+      "title": "血战台儿庄 激战禹王山——徐州会战回眸",
+      "url": "https://www.news.cn/20250725/9b781853fb63446ba8d16083bc6a64a5/c.html",
+      "publisher": "新华社，赵久龙、丛佳鑫，2025-07-25",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "新华网同稿入口。按报道所述日期、人物与地点核读，转载同稿不作为独立互证。"
+    },
+    "XZ_TIMING_MA": {
+      "title": "关于徐州会战时间之我见",
+      "url": "https://www.krzzjn.com/uploadfile/2020/0426/20200426074722859.pdf",
+      "publisher": "马仲廉著，抗日战争纪念网公开刊本",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读印刷第170至172、179至180页。作者的会战界定与所列其他说法分存；未核其全部引据原件。"
+    },
+    "XZ_NATIONAL_ARCHIVE_MAR31_P2": {
+      "title": "1938年3月31日李宗仁报告第31师在台儿庄抗敌情形致军令部电（影像第2页）",
+      "url": "https://www.saac.gov.cn/zt/2014-09/03/content_65285_2.htm",
+      "publisher": "国家档案局网站，中国第二历史档案馆提供",
+      "limitations": "核读公开影像指定栏和题注。馆藏实体及正文个别难辨处待核。",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "facsimile_review": "核读公开影像第2页的军令部来电纸页眉与正文可辨范围；分项人数和日期尚未校读完毕。"
+    },
+    "XZ_SD_MEMORIAL_MAR_APR": {
+      "title": "台儿庄会战",
+      "publisher": "山东抗日战争纪念馆网站",
+      "url": "https://www.sdkrzzjng.com/kzlct/qlkrfh/201506/t20150624_12602305.htm",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "后出纪念馆综述，仅用于比对3月下旬台儿庄城内与4月1日兰陵两处记述。未核同期名册、到场和接替凭据。"
+    }
+  },
+  "phases": [
+    {
+      "id": "campaign_opening",
+      "label": "徐州会战初期",
+      "date": {
+        "label": "1938年初",
+        "precision": "period",
+        "evidence": [
+          {
+            "source_id": "XZ_ARCHIVE",
+            "locator": "导言：1937年12月南京、济南失守后南北夹击徐州"
+          }
+        ]
+      },
+      "scope": "本阶段参战与到场另行标注；不会把全战役累计名单视为同日到场",
+      "evidence": [
+        {
+          "source_id": "XZ_ARCHIVE",
+          "locator": "导言：1937年12月南京、济南失守后南北夹击徐州"
+        }
+      ],
+      "operations": [
+        {
+          "id": "XZ-Group22-January-Transfer",
+          "kind": "movement",
+          "date": {
+            "label": "1938年1月上旬",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "ww2.cn.group22"
+          ],
+          "places": [
+            {
+              "name": "滕县",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "XZ_LUNAN_REVIEW",
+                  "locator": "“鲁南反击战”段，第22集团军1月上旬由商丘、砀山转往滕县、临城"
+                }
+              ]
+            },
+            {
+              "name": "临城",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "XZ_LUNAN_REVIEW",
+                  "locator": "“鲁南反击战”段，第22集团军1月上旬由商丘、砀山转往滕县、临城"
+                }
+              ]
+            }
+          ],
+          "description": "公开战史记第22集团军相关部队在1月上旬由陇海路沿线转往滕县、临城地区。",
+          "limitations": "只保留旬级时间及地名，细分部队的日期、实际数量和位置未载。",
+          "evidence": [
+            {
+              "source_id": "XZ_LUNAN_REVIEW",
+              "locator": "“鲁南反击战”段，第22集团军1月上旬由商丘、砀山转往滕县、临城"
+            }
+          ],
+          "unit_scopes": {
+            "ww2.cn.group22": {
+              "extent": "elements",
+              "scope": "公开战史所列转移部队；不据此确认全集团军同日到场。",
+              "evidence": [
+                {
+                  "source_id": "XZ_LUNAN_REVIEW",
+                  "locator": "“鲁南反击战”段，第22集团军1月上旬由商丘、砀山转往滕县、临城"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "XZ-Warzone5-Feb06-Orders",
+          "kind": "command",
+          "date": {
+            "label": "1938-02-06",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "ww2.cn.warzone5",
+            "ww2.cn.group22",
+            "ww2.cn.corps3"
+          ],
+          "places": [
+            {
+              "name": "鲁南",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "XZ_LUNAN_REVIEW",
+                  "locator": "“鲁南反击战”首段，2月6日第五战区对具名各部的命令"
+                }
+              ]
+            }
+          ],
+          "description": "公开战史记第五战区2月6日向包括第22集团军和第3军团在内的各部布置各自任务。",
+          "limitations": "记录发令日和具名建制；不将领受任务表述为当日已经到场。",
+          "evidence": [
+            {
+              "source_id": "XZ_LUNAN_REVIEW",
+              "locator": "“鲁南反击战”首段，2月6日第五战区对具名各部的命令"
+            }
+          ],
+          "unit_scopes": {
+            "ww2.cn.warzone5": {
+              "extent": "reference",
+              "scope": "发布单位，命令不提供司令部战场位置。",
+              "evidence": [
+                {
+                  "source_id": "XZ_LUNAN_REVIEW",
+                  "locator": "“鲁南反击战”首段，2月6日第五战区对具名各部的命令"
+                }
+              ]
+            },
+            "ww2.cn.group22": {
+              "extent": "reference",
+              "scope": "命令中列名的受领单位，实际到场另核。",
+              "evidence": [
+                {
+                  "source_id": "XZ_LUNAN_REVIEW",
+                  "locator": "“鲁南反击战”首段，2月6日第五战区对具名各部的命令"
+                }
+              ]
+            },
+            "ww2.cn.corps3": {
+              "extent": "reference",
+              "scope": "命令中列名的受领单位，执行日期和实到另核。",
+              "evidence": [
+                {
+                  "source_id": "XZ_LUNAN_REVIEW",
+                  "locator": "“鲁南反击战”首段，2月6日第五战区对具名各部的命令"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "taierzhuang_opening",
+      "label": "台儿庄城内前期：坂本南援前",
+      "date": {
+        "label": "1938年3月24日至3月28日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "TEZ_DAY",
+            "locator": "3月24日至28日的31师与濑谷支队交战叙述"
+          }
+        ]
+      },
+      "scope": "只绑定31师与濑谷支队在城内及近郊的投入部；外围部队保留来源参考，不能当作全会战部署。",
+      "evidence": [
+        {
+          "source_id": "TEZ_DAY",
+          "locator": "3月24日至28日的31师与濑谷支队交战叙述"
+        }
+      ],
+      "geographic_scope": {
+        "center": {
+          "lat": 34.55528,
+          "lng": 117.73917
+        },
+        "radius_km": 12,
+        "kind": "model_scope_limit",
+        "note": "现代地名参考及局部计算边界假设，不是历史阵地、街道、河道或逐单位测量坐标。",
+        "evidence": [
+          {
+            "source_id": "GEO",
+            "locator": "项目既有GeoNames地名参考；区域大小为模型约束"
+          }
+        ]
+      },
+      "execution_window": {
+        "start": "1938-03-24T00:00",
+        "end": "1938-03-29T00:00",
+        "kind": "model_scope_limit",
+        "note": "按日级史料设置计算窗口的离散化假设；00时只界定计算日期，不表示此时发布命令或发起攻击，也不强制窗口内出现历史战果。",
+        "evidence": [
+          {
+            "source_id": "TEZ_DAY",
+            "locator": "3月24日至28日的31师与濑谷支队交战叙述"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "AJ04-XUZHOU-taierzhuang-opening-Mar24-28",
+          "kind": "combat",
+          "date": {
+            "label": "1938-03-24至1938-03-28",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "ww2.cn.division31",
+            "ww2.jp.division10",
+            "ww2.jp.seya_detachment"
+          ],
+          "unit_scopes": {
+            "ww2.cn.division31": {
+              "extent": "elements",
+              "scope": "来源确认第31师承担台儿庄城内前期防御；未核本窗口现员、装备、街巷部署和后续反攻。",
+              "evidence": [
+                {
+                  "source_id": "TEZ_DAY",
+                  "locator": "3月24日至28日第31师与濑谷支队交战叙述"
+                }
+              ]
+            },
+            "ww2.jp.division10": {
+              "extent": "reference",
+              "scope": "仅记录第10师团与濑谷支队的上级关系，不把师团全部兵力计入本窗口。",
+              "evidence": [
+                {
+                  "source_id": "TEZ_DAY",
+                  "locator": "濑谷支队所属第10师团方向"
+                }
+              ]
+            },
+            "ww2.jp.seya_detachment": {
+              "extent": "elements",
+              "scope": "来源确认濑谷支队在3月24—28日台儿庄城内及近郊交战；不加入29日后坂本支队侧翼过程。",
+              "evidence": [
+                {
+                  "source_id": "TEZ_DAY",
+                  "locator": "3月24日至28日第31师与濑谷支队交战叙述"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "台儿庄城内及近郊",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "TEZ_DAY",
+                  "locator": "3月24日至28日第31师与濑谷支队交战叙述"
+                }
+              ]
+            }
+          ],
+          "description": "第31师与日军濑谷支队于3月24—28日在台儿庄城内及近郊交战。本窗口用于徐州会战总览中的城内前期攻防，不提前生成坂本支队南下、外围合围或4月反攻结果。",
+          "evidence": [
+            {
+              "source_id": "TEZ_DAY",
+              "locator": "3月24日至28日第31师与濑谷支队交战叙述"
+            },
+            {
+              "source_id": "XZ_SD_MEMORIAL_MAR_APR",
+              "locator": "「台儿庄会战」正文中24日至28日城内事项，尤以27、28日两段"
+            }
+          ],
+          "limitations": "仅绑定台儿庄城内前期局部窗口；未纳入第5师团、坂本支队、外围集团军、炮兵装甲航空、浮桥道路、现员装备或战损。"
+        }
+      ]
+    },
+    {
+      "id": "taierzhuang",
+      "label": "台儿庄后期：含向城—兰陵侧翼",
+      "date": {
+        "label": "1938年3月31日至4月6日",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "XZ_ARRIVAL",
+            "locator": "增援过程：29日夜离临沂；31日进入向城、爱曲，牵动第52军侧背"
+          },
+          {
+            "source_id": "XZ_MUSEUM",
+            "locator": "31日关军合围后，4月1日坂本主力进入兰陵，主力再向台儿庄右翼推进"
+          }
+        ]
+      },
+      "scope": "3月31日至4月6日；坂本到向城爱曲及兰陵的侧翼过程，不表示全支队同日在庄内。不得把其部署到31师旁而冒充史实。",
+      "evidence": [
+        {
+          "source_id": "XZ_ARRIVAL",
+          "locator": "增援过程：29日夜离临沂；31日进入向城、爱曲，牵动第52军侧背"
+        },
+        {
+          "source_id": "XZ_MUSEUM",
+          "locator": "31日关军合围后，4月1日坂本主力进入兰陵，主力再向台儿庄右翼推进"
+        }
+      ],
+      "operations": [
+        {
+          "id": "XZ-Lanling-Apr01",
+          "kind": "combat",
+          "date": {
+            "label": "1938-04-01",
+            "precision": "day"
+          },
+          "unit_ids": [
+            "ww2.jp.sakamoto_detachment",
+            "ww2.cn.corps20"
+          ],
+          "places": [
+            {
+              "name": "兰陵",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "XZ_LANLING_GAZETTEER",
+                  "locator": "台儿庄战役兰陵阻击战遗址条，4月1日兰陵附近段"
+                }
+              ]
+            }
+          ],
+          "description": "山东地情资料记4月1日坂本支队相关部队在兰陵附近，与第二十军团所属第52军部分部队交战。",
+          "limitations": "地点是兰陵外围，原条目的局部时刻和兵力估计须各按对象解读，不移作台儿庄城内到场。",
+          "evidence": [
+            {
+              "source_id": "XZ_LANLING_GAZETTEER",
+              "locator": "台儿庄战役兰陵阻击战遗址条，4月1日兰陵附近段"
+            },
+            {
+              "source_id": "XZ_SD_MEMORIAL_MAR_APR",
+              "locator": "「台儿庄会战」正文中4月1日兰陵段，另与同日夜间城内段分列"
+            }
+          ],
+          "unit_scopes": {
+            "ww2.jp.sakamoto_detachment": {
+              "extent": "elements",
+              "scope": "地方志所记兰陵相关人员，实到建制范围未核。",
+              "evidence": [
+                {
+                  "source_id": "XZ_LANLING_GAZETTEER",
+                  "locator": "台儿庄战役兰陵阻击战遗址条，4月1日兰陵附近段"
+                }
+              ]
+            },
+            "ww2.cn.corps20": {
+              "extent": "reference",
+              "scope": "遗址条具名第二十军团所属第52军；上级身份仅供检索。",
+              "evidence": [
+                {
+                  "source_id": "XZ_LANLING_GAZETTEER",
+                  "locator": "台儿庄战役兰陵阻击战遗址条，4月1日兰陵附近段"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "xz_timeline_evidence_archive",
+      "label": "徐州会战分期与台儿庄范围",
+      "archive_only": true,
+      "date": {
+        "label": "1938-01-01至1938-06-06",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "XZ_XH_REVIEW_JUL25",
+            "locator": "台儿庄与禹王山分述"
+          },
+          {
+            "source_id": "XZ_TIMING_MA",
+            "locator": "印刷第170至172、179至180页"
+          }
+        ]
+      },
+      "scope": "按文献讨论的时段归档。档案所选会战总览范围、城市失守日和作者提出的终期各自保留。",
+      "evidence": [
+        {
+          "source_id": "XZ_XH_REVIEW_JUL25",
+          "locator": "台儿庄与禹王山分述"
+        },
+        {
+          "source_id": "XZ_TIMING_MA",
+          "locator": "印刷第170至172、179至180页"
+        }
+      ],
+      "archive_document_ids": [
+        "xz-taierzhuang-march-april-retrospective",
+        "xz-yuwangshan-later-period-retrospective",
+        "xz-may-city-and-withdrawal-study",
+        "xz-debated-campaign-periods"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ww2.cn.warzone5",
+      "name": "第五战区司令部",
+      "team": "red",
+      "role": "command",
+      "echelon": "战区",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "XZ_ARCHIVE",
+          "locator": "导言：李宗仁统筹"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_opening",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "导言：李宗仁统筹"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang_opening",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "导言：李宗仁统筹"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "导言：李宗仁统筹"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      },
+      "children_coverage": {
+        "status": "unknown",
+        "scope": "档案导言和不同日期、方向的战报列出四个下级关联。第五战区常设隶属与同日配属的完整名册待核。",
+        "evidence": [
+          {
+            "source_id": "XZ_ARCHIVE",
+            "locator": "导言：李宗仁统筹"
+          },
+          {
+            "source_id": "XZ_ARCHIVE",
+            "locator": "导言及1938年战斗详报目录"
+          },
+          {
+            "source_id": "XZ_ARCHIVE",
+            "locator": "3月20日汤恩伯报告津浦路北段战斗经过目录"
+          },
+          {
+            "source_id": "XZ_ARCHIVE",
+            "locator": "3月18日孙震等报告死守滕县电报目录"
+          },
+          {
+            "source_id": "XZ_ARCHIVE",
+            "locator": "3月22日庞炳勋报告板垣部战斗目录"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.group2",
+      "name": "第二集团军",
+      "team": "red",
+      "role": "command",
+      "echelon": "集团军",
+      "parent_id": "ww2.cn.warzone5",
+      "evidence": [
+        {
+          "source_id": "XZ_ARCHIVE",
+          "locator": "导言及1938年战斗详报目录"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_opening",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "导言及1938年战斗详报目录"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang_opening",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "导言及1938年战斗详报目录"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "导言及1938年战斗详报目录"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.division31",
+      "name": "第31师",
+      "team": "red",
+      "role": "formation",
+      "echelon": "师",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "XZ_ARCHIVE",
+          "locator": "3月31日第31师在台儿庄抗敌电报目录"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_opening",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "3月31日第31师在台儿庄抗敌电报目录"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang_opening",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "TEZ_DAY",
+              "locator": "3月24至28日31师与濑谷支队在台儿庄交战"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "3月31日第31师在台儿庄抗敌电报目录"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.corps20",
+      "name": "第二十军团",
+      "team": "red",
+      "role": "command",
+      "echelon": "军团",
+      "parent_id": "ww2.cn.warzone5",
+      "evidence": [
+        {
+          "source_id": "XZ_ARCHIVE",
+          "locator": "3月20日汤恩伯报告津浦路北段战斗经过目录"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_opening",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "3月20日汤恩伯报告津浦路北段战斗经过目录"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang_opening",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "3月20日汤恩伯报告津浦路北段战斗经过目录"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "3月20日汤恩伯报告津浦路北段战斗经过目录"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.group22",
+      "name": "第二十二集团军",
+      "team": "red",
+      "role": "command",
+      "echelon": "集团军",
+      "parent_id": "ww2.cn.warzone5",
+      "evidence": [
+        {
+          "source_id": "XZ_ARCHIVE",
+          "locator": "3月18日孙震等报告死守滕县电报目录"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_opening",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "3月18日孙震等报告死守滕县电报目录"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang_opening",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "3月18日孙震等报告死守滕县电报目录"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "3月18日孙震等报告死守滕县电报目录"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.cn.corps3",
+      "name": "第三军团",
+      "team": "red",
+      "role": "command",
+      "echelon": "军团",
+      "parent_id": "ww2.cn.warzone5",
+      "evidence": [
+        {
+          "source_id": "XZ_ARCHIVE",
+          "locator": "3月22日庞炳勋报告板垣部战斗目录"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_opening",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "3月22日庞炳勋报告板垣部战斗目录"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang_opening",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "3月22日庞炳勋报告板垣部战斗目录"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "3月22日庞炳勋报告板垣部战斗目录"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.division5",
+      "name": "日军第5师团",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "师团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "XZ_ARCHIVE",
+          "locator": "导言：3月第5师团进逼临沂"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_opening",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "导言：3月第5师团进逼临沂"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang_opening",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "XZ_ARRIVAL",
+              "locator": "增援过程：29日夜离临沂；31日进入向城、爱曲，牵动第52军侧背"
+            },
+            {
+              "source_id": "XZ_MUSEUM",
+              "locator": "31日关军合围后，4月1日坂本主力进入兰陵，主力再向台儿庄右翼推进"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "导言：3月第5师团进逼临沂"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "本档仅登记档案导言所载坂本支队一部的组织身份。支队其他部分及第5师团直属名册待核。",
+        "evidence": [
+          {
+            "source_id": "XZ_ARCHIVE",
+            "locator": "导言：3月第5师团进逼临沂"
+          },
+          {
+            "source_id": "XZ_ARCHIVE",
+            "locator": "导言：第5师团坂本支队一部；不能表示全支队全部在场"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.jp.division10",
+      "name": "日军第10师团",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "师团",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "XZ_ARCHIVE",
+          "locator": "导言：第10师团沿津浦路南下"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_opening",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "导言：第10师团沿津浦路南下"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang_opening",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "导言：第10师团沿津浦路南下"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "导言：第10师团沿津浦路南下"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "本档仅登记濑谷支队，其他下级与第10师团同期直属名册待核。",
+        "evidence": [
+          {
+            "source_id": "XZ_ARCHIVE",
+            "locator": "导言：第10师团沿津浦路南下"
+          },
+          {
+            "source_id": "XZ_ARCHIVE",
+            "locator": "导言：第10师团濑谷支队"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.jp.seya_detachment",
+      "name": "日军濑谷支队",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "支队",
+      "parent_id": "ww2.jp.division10",
+      "evidence": [
+        {
+          "source_id": "XZ_ARCHIVE",
+          "locator": "导言：第10师团濑谷支队"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_opening",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "导言：第10师团濑谷支队"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang_opening",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "TEZ_DAY",
+              "locator": "3月24至28日31师与濑谷支队在台儿庄交战"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "导言：第10师团濑谷支队"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.sakamoto_detachment",
+      "name": "日军坂本支队",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "支队",
+      "parent_id": "ww2.jp.division5",
+      "evidence": [
+        {
+          "source_id": "XZ_ARCHIVE",
+          "locator": "导言：第5师团坂本支队一部；不能表示全支队全部在场"
+        },
+        {
+          "source_id": "XZ_ARRIVAL",
+          "locator": "增援过程：29日夜离临沂；31日进入向城、爱曲，牵动第52军侧背"
+        },
+        {
+          "source_id": "XZ_MUSEUM",
+          "locator": "31日关军合围后，4月1日坂本主力进入兰陵，主力再向台儿庄右翼推进"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "campaign_opening",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "导言：第5师团坂本支队一部；不能表示全支队全部在场"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang_opening",
+          "status": "later_participant",
+          "evidence": [
+            {
+              "source_id": "XZ_ARRIVAL",
+              "locator": "增援过程：29日夜离临沂；31日进入向城、爱曲，牵动第52军侧背"
+            },
+            {
+              "source_id": "XZ_MUSEUM",
+              "locator": "31日关军合围后，4月1日坂本主力进入兰陵，主力再向台儿庄右翼推进"
+            }
+          ]
+        },
+        {
+          "phase_id": "taierzhuang",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "XZ_ARCHIVE",
+              "locator": "导言：第5师团坂本支队一部；不能表示全支队全部在场"
+            },
+            {
+              "source_id": "XZ_ARRIVAL",
+              "locator": "增援过程：29日夜离临沂；31日进入向城、爱曲，牵动第52军侧背"
+            },
+            {
+              "source_id": "XZ_MUSEUM",
+              "locator": "31日关军合围后，4月1日坂本主力进入兰陵，主力再向台儿庄右翼推进"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "本条来源未提供逐单位、同一时点的实到量或可核部署；保持未知"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "xz-mar31-31st-division-telegram",
+      "date": "1938-03-31",
+      "description": "第一页为收转摘要页，可见来处栏记铜山，到件月日栏为4月1日。第二页为军令部来电纸，与题录所指第31师台儿庄情况相对照。题录标注的1938年3月31日电报日期和4月1日到件分别登记。正文部分字迹与水印重叠，全电所涉各时段及人员数字仍待校读。",
+      "evidence": [
+        {
+          "source_id": "XZ_NATIONAL_ARCHIVE_MAR31",
+          "locator": "第4件题注与影像第1页右侧来处栏、到件月日栏"
+        },
+        {
+          "source_id": "XZ_NATIONAL_ARCHIVE_MAR31_P2",
+          "locator": "影像第2页，国民政府军事委员会军令部来电纸页眉及正文"
+        }
+      ]
+    },
+    {
+      "id": "xz-debated-campaign-periods",
+      "date": null,
+      "description": "马仲廉列举若干会战起讫界定，部分从1938年初的津浦线或鲁南活动计入。作者另提4月中旬开始至6月6日结束的论点。原档总览入口沿用所列阶段。",
+      "evidence": [
+        {
+          "source_id": "XZ_TIMING_MA",
+          "locator": "印刷第170至172页第一节不同界定，第180页作者结论"
+        }
+      ]
+    },
+    {
+      "id": "xz-taierzhuang-march-april-retrospective",
+      "date": "2025-07-25",
+      "description": "新华社回顾将3月23日第31师骑兵分队遭遇写作台儿庄战斗开端，又将4月7日列为台儿庄告捷日。档案日期为报道发布日期。",
+      "evidence": [
+        {
+          "source_id": "XZ_XH_REVIEW_JUL25",
+          "locator": "第31师骑兵分队段与4月7日台儿庄告捷段"
+        }
+      ]
+    },
+    {
+      "id": "xz-yuwangshan-later-period-retrospective",
+      "date": "2025-07-25",
+      "description": "新华社回顾分述台儿庄告捷后禹王山一带的后续战事。回顾以4月22日为第60军具名节点，未给逐日完整名册或统一结束钟点。档案日期为报道发布日期。",
+      "evidence": [
+        {
+          "source_id": "XZ_XH_REVIEW_JUL25",
+          "locator": "禹王山小节，第60军4月22日及后续转移段"
+        }
+      ]
+    },
+    {
+      "id": "xz-may-city-and-withdrawal-study",
+      "date": null,
+      "description": "马仲廉的公开刊本将5月15日放弃徐州决定、16日第五战区命令和19日徐州被占分列。文章另讨论19日之后的会战终期口径。",
+      "evidence": [
+        {
+          "source_id": "XZ_TIMING_MA",
+          "locator": "印刷第179页第四节前段，5月15、16、19日；第180页另列终期论点"
+        }
+      ]
+    }
+  ],
+  "archive_document_places": {
+    "xz-taierzhuang-march-april-retrospective": [
+      {
+        "name": "台儿庄一带",
+        "scope": "回顾所述台儿庄地方范围。",
+        "source_ids": [
+          "XZ_XH_REVIEW_JUL25"
+        ],
+        "unit_mentions": [
+          {
+            "name": "第31师",
+            "scope": "报道只具名先期事件中的该师骑兵分队。",
+            "source_ids": [
+              "XZ_XH_REVIEW_JUL25"
+            ],
+            "roster_unit_id": "ww2.cn.division31"
+          }
+        ]
+      }
+    ],
+    "xz-yuwangshan-later-period-retrospective": [
+      {
+        "name": "禹王山一带",
+        "scope": "新华社在徐州会战后续阶段所载地域。",
+        "source_ids": [
+          "XZ_XH_REVIEW_JUL25"
+        ],
+        "unit_mentions": [
+          {
+            "name": "第60军",
+            "scope": "报道所述后续阶段的具名单位，在本档仅登记文书所载名称。",
+            "source_ids": [
+              "XZ_XH_REVIEW_JUL25"
+            ]
+          }
+        ]
+      }
+    ],
+    "xz-may-city-and-withdrawal-study": [
+      {
+        "name": "徐州",
+        "scope": "刊本讨论的城市事件及会战后续时间边界。",
+        "source_ids": [
+          "XZ_TIMING_MA"
+        ]
+      }
+    ],
+    "xz-mar31-31st-division-telegram": [
+      {
+        "name": "台儿庄",
+        "scope": "题录记第31师在台儿庄的报告范围。",
+        "source_ids": [
+          "XZ_NATIONAL_ARCHIVE_MAR31"
+        ],
+        "unit_mentions": [
+          {
+            "name": "第31师",
+            "roster_unit_id": "ww2.cn.division31",
+            "scope": "国家档案局题录所列报告对象；部队当前人数与阵位仍缺载。",
+            "source_ids": [
+              "XZ_NATIONAL_ARCHIVE_MAR31"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "铜山",
+        "scope": "影像第1页所载来处栏。",
+        "source_ids": [
+          "XZ_NATIONAL_ARCHIVE_MAR31"
+        ]
+      }
+    ]
+  },
+  "archive_context_links": [
+    {
+      "event_digest": "4cdeb960cce6bf675ffd02f515566371e1f3664323cd90a022b573daabf073f5",
+      "document_id": "xz-debated-campaign-periods",
+      "source_id": "A36",
+      "document_source_id": "XZ_TIMING_MA",
+      "note": "论文第一节列出按年初计入的口径，保留年代范围和其他界定。"
+    },
+    {
+      "event_digest": "e5bebc78af23f980b7a4214681f2ad2c73112f9c59b10ba863994b952fa7ceaa",
+      "document_id": "xz-yuwangshan-later-period-retrospective",
+      "source_id": "A07",
+      "document_source_id": "XZ_XH_REVIEW_JUL25",
+      "note": "新华社同稿入口补充4月22日第60军和禹王山的记载，未列整个4—5月的完整过程。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "f4c90ca6d300f2b0299e1036efc6b8ee80f90dceefb7840a6f766a55435d7820",
+      "document_id": "xz-may-city-and-withdrawal-study",
+      "source_id": "A36",
+      "document_source_id": "XZ_TIMING_MA",
+      "note": "论文明列15日决定、16日命令、19日失城。三个日期用途各异，不能据此推出所有部队撤离钟点。"
+    },
+    {
+      "event_digest": "d736b64d603762f4ec3ddeeebd5dd6d3fecfbea88fb057919c75ed65c30d9bfd",
+      "document_id": "xz-taierzhuang-march-april-retrospective",
+      "source_id": "A07",
+      "document_source_id": "XZ_XH_REVIEW_JUL25",
+      "note": "新华社同稿所载日级开端，具名第31师骑兵分队。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "03d6906064fe8af7c9db505556ab786ed0c180ab883bdcdcf665dd87999be06c",
+      "document_id": "xz-taierzhuang-march-april-retrospective",
+      "source_id": "A07",
+      "document_source_id": "XZ_XH_REVIEW_JUL25",
+      "note": "新华社同稿所载为台儿庄告捷；徐州会战分期另列。",
+      "relation": "comparison"
+    }
+  ],
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "xz-taierzhuang-march-april-retrospective",
+        "xz-yuwangshan-later-period-retrospective"
+      ],
+      "note": "同一篇新华社回顾分述台儿庄和禹王山的不同阶段。",
+      "evidence": [
+        {
+          "document_id": "xz-taierzhuang-march-april-retrospective",
+          "source_id": "XZ_XH_REVIEW_JUL25"
+        },
+        {
+          "document_id": "xz-yuwangshan-later-period-retrospective",
+          "source_id": "XZ_XH_REVIEW_JUL25"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "xz-may-city-and-withdrawal-study",
+        "xz-debated-campaign-periods"
+      ],
+      "note": "同一论文分别记徐州失守与作者对会战起讫的研究意见。",
+      "evidence": [
+        {
+          "document_id": "xz-may-city-and-withdrawal-study",
+          "source_id": "XZ_TIMING_MA"
+        },
+        {
+          "document_id": "xz-debated-campaign-periods",
+          "source_id": "XZ_TIMING_MA"
+        }
+      ]
+    }
+  ],
+  "archive_document_reported_dates": {
+    "xz-taierzhuang-march-april-retrospective": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1938-03-23",
+          "1938-03-23"
+        ],
+        "scope": "新华社回顾所列台儿庄战役开端日期。",
+        "evidence": [
+          {
+            "source_id": "XZ_XH_REVIEW_JUL25",
+            "locator": "第31师骑兵分队段与4月7日台儿庄告捷段"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": [
+          "1938-04-07",
+          "1938-04-07"
+        ],
+        "scope": "新华社回顾所列台儿庄告捷日期。",
+        "evidence": [
+          {
+            "source_id": "XZ_XH_REVIEW_JUL25",
+            "locator": "第31师骑兵分队段与4月7日台儿庄告捷段"
+          }
+        ]
+      }
+    ],
+    "xz-yuwangshan-later-period-retrospective": [
+      {
+        "kind": "reported",
+        "bounds": [
+          "1938-04-22",
+          "1938-04-22"
+        ],
+        "scope": "禹王山段的4月22日是回顾具名的日期。",
+        "evidence": [
+          {
+            "source_id": "XZ_XH_REVIEW_JUL25",
+            "locator": "禹王山小节，第60军4月22日及后续转移段"
+          }
+        ]
+      },
+      {
+        "kind": "reported",
+        "bounds": null,
+        "scope": "回顾描述禹王山战事历时二十多天，结束日未给出。",
+        "evidence": [
+          {
+            "source_id": "XZ_XH_REVIEW_JUL25",
+            "locator": "禹王山小节，第60军4月22日及后续转移段"
+          }
+        ]
+      }
+    ]
+  },
+  "archive_phase_links": [
+    {
+      "earlier_event_id": "AJ04-XUZHOU-taierzhuang-opening-Mar24-28",
+      "later_event_id": "XZ-Lanling-Apr01",
+      "note": "纪念馆综述先记3月下旬台儿庄城内事项，再记4月1日兰陵，另段记同日夜间台儿庄城内事项。兰陵原帧不是城内守军接替的记录。日级先后不证明两处兵力、装备或库存连续，也不证明中间日期城内没有战事。",
+      "evidence": [
+        {
+          "source_id": "XZ_SD_MEMORIAL_MAR_APR",
+          "locator": "「台儿庄会战」正文27、28日城内段，以及4月1日兰陵段和同日夜间城内段"
+        }
+      ]
+    }
+  ]
+}

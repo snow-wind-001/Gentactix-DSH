@@ -1,0 +1,1003 @@
+{
+  "format": "gentactix-historical-initial-v1",
+  "id": "AJ13-hengyang",
+  "version": "1.1.3",
+  "battle": "抗日战争-衡阳保卫战-1944.06至1944.08.08",
+  "coverage": {
+    "order_of_battle_complete": false,
+    "opening_deployment_complete": false,
+    "strength_complete": false,
+    "notes": [
+      "仅张家山第30团防御片段；日军攻击分队下级番号未核，不用全师团充当一个山头实到兵力。",
+      "仅提供有来源的具名参战框架。人数、分类装备、库存和逐单位阵地缺载，保持null；参数化配置须独立说明估计。",
+      "阶段时钟、区域半径和胜负阈值是计算假设；不代表已完成全会战复现、航空舰炮/后续增援或历史战损标定。",
+      "1.1.0将张家山1944年6月28日06—14时局部攻防绑定到来源操作；衡阳长期守城和后续援军保持独立。",
+      "1.1.1登记2个上级节点的直属下级资料范围，按局部记载与完整范围待核标明。",
+      "1.1.2按所记日日期分组显示史料；保留同日顺序和原有日期精度。",
+      "1.1.3 增补衡阳日期异文、战中转送文书、战后要报和分范围统计。"
+    ]
+  },
+  "sources": {
+    "HY_LOCAL": {
+      "title": "衡阳保卫战纪念园启动规划建设",
+      "url": "https://www.hnrd.gov.cn/content/2014/12/09/7262373.html",
+      "publisher": "湖南日报／湖南人大网",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "HY_ARCHIVE": {
+      "title": "衡阳保卫战（档案专题）",
+      "url": "https://www.saac.gov.cn/zt/2014-09/15/content_67066.htm",
+      "publisher": "国家档案局",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "公开出版叙述，未逐页核验战时原始命令；不能由战役总数推导逐单位实到量、装备或阵地。"
+    },
+    "HY_SAAC_OVERVIEW": {
+      "title": "国家档案局专题导语：衡阳保卫战",
+      "url": "https://www.saac.gov.cn/zt/2014-09/15/content_67060.htm",
+      "publisher": "国家档案局",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读“第二十九集”专题导语，所列日期和数字为专题综述，统计底册及具体覆盖单位未核。"
+    },
+    "HY_WENSHI_ARTICLE": {
+      "title": "方先觉《中湘颂》与衡阳保卫战",
+      "url": "https://css.hunan.gov.cn/css/tslm/hxws/wssy/201404/sxrj_5/201609/t20160905_3253312.html",
+      "publisher": "甘建华，湖南省文史研究馆",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读“四十八天衡阳保卫战”一节的日期范围，未核战斗原始起讫时刻。"
+    },
+    "HY_WANG_STUDY": {
+      "title": "民国33年国军抗日战争衡阳保卫战研究",
+      "url": "https://www.mnd.gov.tw/NewUpload/202304/P45-66%E6%B0%91%E5%9C%8B33%E5%B9%B4_151786.pdf",
+      "publisher": "王怀庆，《陆军学术双月刊》第59卷第588期",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读印刷第53页战事分期及与相邻段的起算区别，作者采用6月23日至8月8日。"
+    },
+    "HY_MEMORIAL_2024": {
+      "title": "铭记历史！6月23日上午10:00，衡阳全市防空警报试鸣",
+      "url": "https://www.hengyang.gov.cn/xxgk/dtxx/bmdt/20240625/i3398500.html",
+      "publisher": "衡阳市国防动员办公室，衡阳市政府门户网站",
+      "evidence_kind": "published_secondary",
+      "original_archive_examined": false,
+      "limitations": "核读2024年纪念通告。通告内的试鸣时刻属于现代纪念活动。"
+    },
+    "HY_AIR_JUL20": {
+      "title": "航空委员会转送衡阳空投事项文书",
+      "url": "https://www.saac.gov.cn/zt/2014-09/15/content_67062.htm",
+      "publisher": "中国第二历史档案馆供图，国家档案局刊载",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "题录列7月20日，公开影像第1幅电文提及7月15日。未核实际接收、数量或后续账册。",
+      "facsimile_review": "核读第1幅正文所记日期和接济事项。"
+    },
+    "HY_CMH_CH11": {
+      "title": "Stilwell’s Command Problems，第十一章",
+      "url": "https://www.ibiblio.org/hyperwar/USA/USA-CBI-Command/USA-CBI-Command-11.html",
+      "publisher": "Romanus 与 Sunderland，美国陆军军史办公室编，HyperWar 公开转录",
+      "evidence_kind": "official_history",
+      "original_archive_examined": false,
+      "limitations": "核读印刷第400至401页、第405页及注8。注8转引 Japanese Study 78，原统计表及纳入单位未核。"
+    },
+    "HY_REPORT_COVER": {
+      "title": "第十军守备衡阳战斗要报，封面",
+      "url": "https://www.saac.gov.cn/zt/2014-09/15/content_67064.htm",
+      "publisher": "中国第二历史档案馆供图，国家档案局刊载",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开影像第1幅封面题名。",
+      "facsimile_review": "公开影像第1幅，封面左侧题签。"
+    },
+    "HY_REPORT_END": {
+      "title": "第十军守备衡阳战斗要报，末页署记",
+      "url": "https://www.saac.gov.cn/zt/2014-09/15/content_67064_17.htm",
+      "publisher": "中国第二历史档案馆供图，国家档案局刊载",
+      "evidence_kind": "archive_publication",
+      "original_archive_examined": false,
+      "limitations": "核读公开影像第17幅年月与署名。原档载体和确切日期日号仍待核。",
+      "facsimile_review": "公开影像第17幅，日期栏与军长、参谋长署名。"
+    }
+  },
+  "phases": [
+    {
+      "id": "reference",
+      "label": "全战役参战参考（非同日部署）",
+      "date": {
+        "label": "1944.06至1944.08.08",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "张家山：6月28日至7月14日预备10师30团防御"
+          }
+        ]
+      },
+      "scope": "保留累计参战身份；不宣称所有单位在战役开端同时到场。",
+      "evidence": [
+        {
+          "source_id": "HY_LOCAL",
+          "locator": "张家山：6月28日至7月14日预备10师30团防御"
+        }
+      ]
+    },
+    {
+      "id": "zhangjiashan_june28",
+      "label": "6月28日张家山局部防御",
+      "date": {
+        "label": "1944-06-28",
+        "precision": "day",
+        "evidence": [
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "张家山：6月28日至7月14日预备10师30团防御"
+          }
+        ]
+      },
+      "scope": "仅张家山第30团防御片段；日军攻击分队下级番号未核，不用全师团充当一个山头实到兵力。",
+      "evidence": [
+        {
+          "source_id": "HY_LOCAL",
+          "locator": "张家山：6月28日至7月14日预备10师30团防御"
+        }
+      ],
+      "execution_window": {
+        "start": "1944-06-28T06:00",
+        "end": "1944-06-28T14:00",
+        "kind": "model_scope_limit",
+        "note": "本日局部计算假设窗口，钟点不作史实命令；超窗须另核后续部队与兵种，不能自动继承为全会战。",
+        "evidence": [
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "张家山：6月28日至7月14日预备10师30团防御"
+          }
+        ]
+      },
+      "geographic_scope": {
+        "center": {
+          "lat": 26.88946,
+          "lng": 112.61888
+        },
+        "radius_km": 12,
+        "kind": "model_scope_limit",
+        "note": "地名附近的计算区域假设，以现代参考点或文字地域为中心；不是已测绘的历史阵地、战线或射界。",
+        "evidence": [
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "张家山：6月28日至7月14日预备10师30团防御"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "id": "AJ13-HENGYANG-ZHANGJIASHAN-Jun28-0600",
+          "kind": "combat",
+          "date": {
+            "label": "1944-06-28 06时至14时",
+            "precision": "period"
+          },
+          "unit_ids": [
+            "ww2.cn.regiment30",
+            "ww2.jp.zhangjiashan_attack"
+          ],
+          "unit_scopes": {
+            "ww2.cn.regiment30": {
+              "extent": "elements",
+              "scope": "来源确认预备第10师第30团在张家山方向防御；不把第10师指挥部或全衡阳守军并入。",
+              "evidence": [
+                {
+                  "source_id": "HY_LOCAL",
+                  "locator": "张家山：6月28日至7月14日预备10师30团防御"
+                }
+              ]
+            },
+            "ww2.jp.zhangjiashan_attack": {
+              "extent": "elements",
+              "scope": "来源确认日军张家山攻击部队参加局部攻防；下级番号未核，不把日军师团全建制物化。",
+              "evidence": [
+                {
+                  "source_id": "HY_LOCAL",
+                  "locator": "张家山：6月28日至7月14日预备10师30团防御"
+                }
+              ]
+            }
+          },
+          "places": [
+            {
+              "name": "张家山方向",
+              "position": null,
+              "evidence": [
+                {
+                  "source_id": "HY_LOCAL",
+                  "locator": "张家山：6月28日至7月14日预备10师30团防御"
+                }
+              ]
+            }
+          ],
+          "description": "1944年6月28日早间预备第10师第30团在张家山方向防御，日军攻击部队发起局部进攻；本窗口只绑定局部地面接战，不提前生成衡阳长期守城、援军或8月撤退。",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "张家山：6月28日至7月14日预备10师30团防御"
+            }
+          ],
+          "limitations": "仅绑定衡阳保卫战张家山开局局部窗口；未纳入炮兵、航空、衡阳城防全体系、援军、现员装备或战损。"
+        }
+      ]
+    },
+    {
+      "id": "hengyang_dates_and_document_scopes",
+      "label": "衡阳起讫、统计口径与同期文书",
+      "archive_only": true,
+      "date": {
+        "label": "1944年6月至11月及后世纪念资料",
+        "precision": "range",
+        "evidence": [
+          {
+            "source_id": "HY_SAAC_OVERVIEW",
+            "locator": "专题导语中起讫与人数两个相邻段落"
+          },
+          {
+            "source_id": "HY_WENSHI_ARTICLE",
+            "locator": "“四十八天衡阳保卫战”小节列6月22日与8月8日段"
+          },
+          {
+            "source_id": "HY_WANG_STUDY",
+            "locator": "印刷第53页，“作战经过概要”开头分期"
+          },
+          {
+            "source_id": "HY_MEMORIAL_2024",
+            "locator": "2024年6月25日发布信息，正文前三段关于6月23日纪念与试鸣"
+          },
+          {
+            "source_id": "HY_AIR_JUL20",
+            "locator": "图版第1幅正文所述7月15日，另参网页第4项日期"
+          },
+          {
+            "source_id": "HY_CMH_CH11",
+            "locator": "印刷第401页，段中截至7月20日数字及注8"
+          },
+          {
+            "source_id": "HY_CMH_CH11",
+            "locator": "印刷第405页，East China Crisis Grows 开首"
+          },
+          {
+            "source_id": "HY_REPORT_COVER",
+            "locator": "图版第1幅封面题签"
+          },
+          {
+            "source_id": "HY_REPORT_END",
+            "locator": "图版第17幅日期栏及署名"
+          }
+        ]
+      },
+      "scope": "按各文书区分战事日期、同期报告日期、历史研究与后世纪念资料。",
+      "evidence": [
+        {
+          "source_id": "HY_SAAC_OVERVIEW",
+          "locator": "专题导语中起讫与人数两个相邻段落"
+        },
+        {
+          "source_id": "HY_WENSHI_ARTICLE",
+          "locator": "“四十八天衡阳保卫战”小节列6月22日与8月8日段"
+        },
+        {
+          "source_id": "HY_WANG_STUDY",
+          "locator": "印刷第53页，“作战经过概要”开头分期"
+        },
+        {
+          "source_id": "HY_MEMORIAL_2024",
+          "locator": "2024年6月25日发布信息，正文前三段关于6月23日纪念与试鸣"
+        },
+        {
+          "source_id": "HY_AIR_JUL20",
+          "locator": "图版第1幅正文所述7月15日，另参网页第4项日期"
+        },
+        {
+          "source_id": "HY_CMH_CH11",
+          "locator": "印刷第401页，段中截至7月20日数字及注8"
+        },
+        {
+          "source_id": "HY_CMH_CH11",
+          "locator": "印刷第405页，East China Crisis Grows 开首"
+        },
+        {
+          "source_id": "HY_REPORT_COVER",
+          "locator": "图版第1幅封面题签"
+        },
+        {
+          "source_id": "HY_REPORT_END",
+          "locator": "图版第17幅日期栏及署名"
+        }
+      ],
+      "archive_document_ids": [
+        "hengyang-saac-overview-scope",
+        "hengyang-wenshi-june22-scope",
+        "hengyang-study-june23-47-days",
+        "hengyang-city-june23-commemoration",
+        "hengyang-jul20-relief-forwarding",
+        "hengyang-cmh-jul20-loss-cutoff",
+        "hengyang-cmh-aug8-fall-date",
+        "hengyang-ten-army-nov-report-signature"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ww2.cn.corps10",
+      "name": "第10军指挥部",
+      "team": "red",
+      "role": "command",
+      "echelon": "军",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "HY_LOCAL",
+          "locator": "第10军预备10师30团所属关系"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "第10军预备10师30团所属关系"
+            }
+          ]
+        },
+        {
+          "phase_id": "zhangjiashan_june28",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "第10军预备10师30团所属关系"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "张家山资料在第10军下只登记预备第10师，其他师与军直属未列全。",
+        "evidence": [
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "第10军预备10师30团所属关系"
+          },
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "葛先才预备第10师"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.reserve_division10",
+      "name": "预备第10师指挥部",
+      "team": "red",
+      "role": "command",
+      "echelon": "师",
+      "parent_id": "ww2.cn.corps10",
+      "evidence": [
+        {
+          "source_id": "HY_LOCAL",
+          "locator": "葛先才预备第10师"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "葛先才预备第10师"
+            }
+          ]
+        },
+        {
+          "phase_id": "zhangjiashan_june28",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "葛先才预备第10师"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      },
+      "children_coverage": {
+        "status": "partial",
+        "scope": "本档只登记张家山所载第30团；师直属、其他团和不同日期的参战部分待核。",
+        "evidence": [
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "葛先才预备第10师"
+          },
+          {
+            "source_id": "HY_LOCAL",
+            "locator": "6月28日至7月14日第30团守张家山"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ww2.cn.regiment30",
+      "name": "预备第10师第30团",
+      "team": "red",
+      "role": "formation",
+      "echelon": "团",
+      "parent_id": "ww2.cn.reserve_division10",
+      "evidence": [
+        {
+          "source_id": "HY_LOCAL",
+          "locator": "6月28日至7月14日第30团守张家山"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "6月28日至7月14日第30团守张家山"
+            }
+          ]
+        },
+        {
+          "phase_id": "zhangjiashan_june28",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "6月28日至7月14日第30团守张家山"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    },
+    {
+      "id": "ww2.jp.zhangjiashan_attack",
+      "name": "日军张家山攻击部队（下级番号未核）",
+      "team": "blue",
+      "role": "formation",
+      "echelon": "攻击部队",
+      "parent_id": null,
+      "evidence": [
+        {
+          "source_id": "HY_LOCAL",
+          "locator": "张家山连续遭日军攻击；材料未给该轴线逐日下级番号"
+        }
+      ],
+      "presence": [
+        {
+          "phase_id": "reference",
+          "status": "unverified",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "张家山连续遭日军攻击；材料未给该轴线逐日下级番号"
+            }
+          ]
+        },
+        {
+          "phase_id": "zhangjiashan_june28",
+          "status": "reported_present",
+          "evidence": [
+            {
+              "source_id": "HY_LOCAL",
+              "locator": "张家山连续遭日军攻击；材料未给该轴线逐日下级番号"
+            }
+          ]
+        }
+      ],
+      "facts": {
+        "personnel": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺本阶段本单位实到人数；不能摊分全军总数或累计减员。"
+        },
+        "equipment": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺分类可用量及库存；不能由师、军或海军陆战队名称自动配发装备。"
+        },
+        "position": {
+          "value": null,
+          "evidence": [],
+          "scope": "缺可配准历史阵地；计算层须另写明确部署估计，现代地名不是部队点位。"
+        }
+      }
+    }
+  ],
+  "event_order": "dated-events-1",
+  "archive_entries": [
+    {
+      "id": "hengyang-saac-overview-scope",
+      "date": null,
+      "description": "国家档案局专题导语以6月21日至8月8日概括战事，称48昼夜。后接一段同时给出中方伤亡、其中阵亡以及日方伤亡的综述数字。专题没有在此处逐项列统计单位和汇总日期，也没有提供被俘与后续归队人数的口径。导语独立撰写日期未载。",
+      "evidence": [
+        {
+          "source_id": "HY_SAAC_OVERVIEW",
+          "locator": "专题导语中起讫与人数两个相邻段落"
+        }
+      ]
+    },
+    {
+      "id": "hengyang-wenshi-june22-scope",
+      "date": "2015-07-08",
+      "description": "甘建华的文史文章以6月22日开始、8月8日结束记述衡阳保卫战，列为48天。条目日期为网页刊发日期。文章记述的起讫按日查读。",
+      "evidence": [
+        {
+          "source_id": "HY_WENSHI_ARTICLE",
+          "locator": "“四十八天衡阳保卫战”小节列6月22日与8月8日段"
+        }
+      ]
+    },
+    {
+      "id": "hengyang-study-june23-47-days",
+      "date": "2023-04",
+      "description": "王怀庆的研究以6月23日至8月8日作为衡阳保卫战分期，计47日。文中把6月23日至27日放在第一阶段。条目日期按该期刊的2023年4月出版月份，史事日期另见正文。",
+      "evidence": [
+        {
+          "source_id": "HY_WANG_STUDY",
+          "locator": "印刷第53页，“作战经过概要”开头分期"
+        }
+      ]
+    },
+    {
+      "id": "hengyang-city-june23-commemoration",
+      "date": "2024-06-25",
+      "description": "衡阳市国防动员办公室于2024年6月25日发布纪念报道，说明今后每年6月23日举行试鸣活动。报道正文采用48昼夜的纪念叙述。文中的上午10时是2024年试鸣时刻。",
+      "evidence": [
+        {
+          "source_id": "HY_MEMORIAL_2024",
+          "locator": "2024年6月25日发布信息，正文前三段关于6月23日纪念与试鸣"
+        }
+      ]
+    },
+    {
+      "id": "hengyang-jul20-relief-forwarding",
+      "date": "1944-07-20",
+      "description": "档案题录把航空委员会转送文书系于7月20日。公开影像正文提及7月15日接济衡阳守军事项。7月15日按电文所涉事项查读，7月20日按目录所列文书日期查读。图版未用于确认物品实际接收数量。",
+      "evidence": [
+        {
+          "source_id": "HY_AIR_JUL20",
+          "locator": "图版第1幅正文所述7月15日，另参网页第4项日期"
+        }
+      ]
+    },
+    {
+      "id": "hengyang-cmh-jul20-loss-cutoff",
+      "date": null,
+      "description": "美国陆军战史第十一章转引 Japanese Study 78，明确把所列日军死亡、负伤和患病三项截于7月20日。原统计底册和逐单位范围仍待核。分项时间早于8月8日，按不同类别查阅。",
+      "evidence": [
+        {
+          "source_id": "HY_CMH_CH11",
+          "locator": "印刷第401页，段中截至7月20日数字及注8"
+        }
+      ]
+    },
+    {
+      "id": "hengyang-cmh-aug8-fall-date",
+      "date": null,
+      "description": "美国陆军战史第十一章在东中国局势小节开首将衡阳失守系于8月8日。该段给出日级节点，守军个体伤亡、被俘与后续去向另核。",
+      "evidence": [
+        {
+          "source_id": "HY_CMH_CH11",
+          "locator": "印刷第405页，East China Crisis Grows 开首"
+        }
+      ]
+    },
+    {
+      "id": "hengyang-ten-army-nov-report-signature",
+      "date": "1944-11",
+      "description": "公开影像封面载第十军守备衡阳战斗要报。第17幅末页载军长方先觉、参谋长孙鸣玉及民国三十三年十一月，日号空白。条目按战后要报署记月份登记；本次核读范围为封面、末页和题录。",
+      "evidence": [
+        {
+          "source_id": "HY_REPORT_COVER",
+          "locator": "图版第1幅封面题签"
+        },
+        {
+          "source_id": "HY_REPORT_END",
+          "locator": "图版第17幅日期栏及署名"
+        }
+      ]
+    }
+  ],
+  "archive_document_places": {
+    "hengyang-saac-overview-scope": [
+      {
+        "name": "衡阳",
+        "scope": "专题导语叙述所涉城市。",
+        "source_ids": [
+          "HY_SAAC_OVERVIEW"
+        ]
+      }
+    ],
+    "hengyang-study-june23-47-days": [
+      {
+        "name": "衡阳",
+        "scope": "研究分期涉及的城市。",
+        "source_ids": [
+          "HY_WANG_STUDY"
+        ]
+      }
+    ],
+    "hengyang-city-june23-commemoration": [
+      {
+        "name": "衡阳",
+        "scope": "2024年纪念活动发生地。",
+        "source_ids": [
+          "HY_MEMORIAL_2024"
+        ]
+      }
+    ],
+    "hengyang-jul20-relief-forwarding": [
+      {
+        "name": "衡阳",
+        "scope": "影像所载接济对象所在城市。",
+        "source_ids": [
+          "HY_AIR_JUL20"
+        ]
+      }
+    ],
+    "hengyang-cmh-aug8-fall-date": [
+      {
+        "name": "衡阳",
+        "scope": "战史所列失守城市。",
+        "source_ids": [
+          "HY_CMH_CH11"
+        ]
+      }
+    ],
+    "hengyang-ten-army-nov-report-signature": [
+      {
+        "name": "衡阳",
+        "scope": "战斗要报标题所涉城市。",
+        "source_ids": [
+          "HY_REPORT_COVER"
+        ]
+      }
+    ]
+  },
+  "archive_context_links": [
+    {
+      "event_digest": "ff06c2e2e30494905f41105f3b4bc9c0a9e8ee731c3640e2df348e92ecc4b715",
+      "document_id": "hengyang-jul20-relief-forwarding",
+      "source_id": "A20",
+      "document_source_id": "HY_AIR_JUL20",
+      "note": "同一段守城期另有文书可读，分别登记接济所涉日期和转送日期。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "ff06c2e2e30494905f41105f3b4bc9c0a9e8ee731c3640e2df348e92ecc4b715",
+      "document_id": "hengyang-saac-overview-scope",
+      "source_id": "A20",
+      "document_source_id": "HY_SAAC_OVERVIEW",
+      "note": "概述的起讫和战损口径单列。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "ff06c2e2e30494905f41105f3b4bc9c0a9e8ee731c3640e2df348e92ecc4b715",
+      "document_id": "hengyang-cmh-jul20-loss-cutoff",
+      "source_id": "A20",
+      "document_source_id": "HY_CMH_CH11",
+      "note": "战中阶段统计截于7月20日，按类别查看。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "029e2e12707250da7f26ebd4302c8b13c303f3e834a814888e246412b4007e83",
+      "document_id": "hengyang-wenshi-june22-scope",
+      "source_id": "A20",
+      "document_source_id": "HY_WENSHI_ARTICLE",
+      "note": "文史文章记载的6月22日至8月8日口径。"
+    },
+    {
+      "event_digest": "029e2e12707250da7f26ebd4302c8b13c303f3e834a814888e246412b4007e83",
+      "document_id": "hengyang-saac-overview-scope",
+      "source_id": "A20",
+      "document_source_id": "HY_SAAC_OVERVIEW",
+      "note": "档案专题导语另取6月21日起点。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "0a4b79a1055a97b76e71de00d2fccdfb97a6a3eff5d814a305875242f0ac0755",
+      "document_id": "hengyang-city-june23-commemoration",
+      "source_id": "A21",
+      "document_source_id": "HY_MEMORIAL_2024",
+      "note": "6月23日为纪念活动采用日期，上午10时属于2024年试鸣。"
+    },
+    {
+      "event_digest": "0a4b79a1055a97b76e71de00d2fccdfb97a6a3eff5d814a305875242f0ac0755",
+      "document_id": "hengyang-study-june23-47-days",
+      "source_id": "A21",
+      "document_source_id": "HY_WANG_STUDY",
+      "note": "同日另见47日的历史研究分期，范围与纪念报道分别查阅。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "6e2c13c6233197fce020fef14e5927b371f3811bb2a22663ce34fc34085a365b",
+      "document_id": "hengyang-cmh-aug8-fall-date",
+      "source_id": "A20",
+      "document_source_id": "HY_CMH_CH11",
+      "note": "美方战史所载城市失守日，时刻及个体去向缺载。",
+      "relation": "comparison"
+    },
+    {
+      "event_digest": "6e2c13c6233197fce020fef14e5927b371f3811bb2a22663ce34fc34085a365b",
+      "document_id": "hengyang-ten-army-nov-report-signature",
+      "source_id": "A20",
+      "document_source_id": "HY_REPORT_END",
+      "note": "11月为战后要报署记月份。",
+      "relation": "comparison"
+    }
+  ],
+  "archive_document_links": [
+    {
+      "document_ids": [
+        "hengyang-saac-overview-scope",
+        "hengyang-wenshi-june22-scope"
+      ],
+      "note": "专题导语始于6月21日，文史文章始于6月22日，按原出处查阅。",
+      "evidence": [
+        {
+          "document_id": "hengyang-saac-overview-scope",
+          "source_id": "HY_SAAC_OVERVIEW"
+        },
+        {
+          "document_id": "hengyang-wenshi-june22-scope",
+          "source_id": "HY_WENSHI_ARTICLE"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "hengyang-wenshi-june22-scope",
+        "hengyang-study-june23-47-days"
+      ],
+      "note": "文史文章的48天与研究分期的47日分别保留。",
+      "evidence": [
+        {
+          "document_id": "hengyang-wenshi-june22-scope",
+          "source_id": "HY_WENSHI_ARTICLE"
+        },
+        {
+          "document_id": "hengyang-study-june23-47-days",
+          "source_id": "HY_WANG_STUDY"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "hengyang-study-june23-47-days",
+        "hengyang-city-june23-commemoration"
+      ],
+      "note": "研究分期与2024年纪念报道分别定位。",
+      "evidence": [
+        {
+          "document_id": "hengyang-study-june23-47-days",
+          "source_id": "HY_WANG_STUDY"
+        },
+        {
+          "document_id": "hengyang-city-june23-commemoration",
+          "source_id": "HY_MEMORIAL_2024"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "hengyang-jul20-relief-forwarding",
+        "hengyang-ten-army-nov-report-signature"
+      ],
+      "note": "同期转送文书与战后要报是不同资料。",
+      "evidence": [
+        {
+          "document_id": "hengyang-jul20-relief-forwarding",
+          "source_id": "HY_AIR_JUL20"
+        },
+        {
+          "document_id": "hengyang-ten-army-nov-report-signature",
+          "source_id": "HY_REPORT_COVER"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "hengyang-saac-overview-scope",
+        "hengyang-cmh-jul20-loss-cutoff"
+      ],
+      "note": "专题综述数字与截至7月20日的分项范围不同。",
+      "evidence": [
+        {
+          "document_id": "hengyang-saac-overview-scope",
+          "source_id": "HY_SAAC_OVERVIEW"
+        },
+        {
+          "document_id": "hengyang-cmh-jul20-loss-cutoff",
+          "source_id": "HY_CMH_CH11"
+        }
+      ]
+    },
+    {
+      "document_ids": [
+        "hengyang-cmh-aug8-fall-date",
+        "hengyang-ten-army-nov-report-signature"
+      ],
+      "note": "失守日期、战后报告署记月份分别阅读。",
+      "evidence": [
+        {
+          "document_id": "hengyang-cmh-aug8-fall-date",
+          "source_id": "HY_CMH_CH11"
+        },
+        {
+          "document_id": "hengyang-ten-army-nov-report-signature",
+          "source_id": "HY_REPORT_END"
+        }
+      ]
+    }
+  ],
+  "archive_figures": [
+    {
+      "id": "hy-saac-cn-casualties",
+      "side": "中国",
+      "metric": "专题所列伤亡",
+      "value": 15000,
+      "qualifier": "余人",
+      "scope": "国家档案局衡阳保卫战专题导语；未列逐单位统计起止。",
+      "note": "专题综述数字，底册待核；不能用来倒算其他类别。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "HY_SAAC_OVERVIEW",
+          "locator": "专题导语中起讫与人数两个相邻段落"
+        }
+      ]
+    },
+    {
+      "id": "hy-saac-cn-killed",
+      "side": "中国",
+      "metric": "专题所列伤亡中的阵亡",
+      "value": 7600,
+      "qualifier": "余人",
+      "scope": "国家档案局衡阳保卫战专题导语；与同段中国军队伤亡总述有包含关系。",
+      "note": "阵亡是专题所列伤亡中的一项，不能与伤亡合计相加。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "HY_SAAC_OVERVIEW",
+          "locator": "专题导语中起讫与人数两个相邻段落"
+        }
+      ]
+    },
+    {
+      "id": "hy-saac-jp-casualties",
+      "side": "日本",
+      "metric": "专题所列伤亡",
+      "value": 60000,
+      "qualifier": "约（人）",
+      "scope": "国家档案局衡阳保卫战专题导语；未列逐单位范围。",
+      "note": "专题综述所列数，不视为城内攻防、城外作战或某个建制的逐项核定结果。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "HY_SAAC_OVERVIEW",
+          "locator": "专题导语中起讫与人数两个相邻段落"
+        }
+      ]
+    },
+    {
+      "id": "hy-cmh-jp-dead-jul20",
+      "side": "日本",
+      "metric": "美军战史转引死亡",
+      "value": 3860,
+      "qualifier": "人",
+      "scope": "截至1944年7月20日；美国陆军战史转引 Japanese Study 78。",
+      "note": "只记该来源的阶段分项；起算日、逐单位范围和原表待核。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "HY_CMH_CH11",
+          "locator": "印刷第401页，段中截至7月20日数字及注8"
+        }
+      ]
+    },
+    {
+      "id": "hy-cmh-jp-wounded-jul20",
+      "side": "日本",
+      "metric": "美军战史转引负伤",
+      "value": 8327,
+      "qualifier": "人",
+      "scope": "截至1944年7月20日；美国陆军战史转引 Japanese Study 78。",
+      "note": "负伤按战史原项登记，不能用作8月8日全程数据。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "HY_CMH_CH11",
+          "locator": "印刷第401页，段中截至7月20日数字及注8"
+        }
+      ]
+    },
+    {
+      "id": "hy-cmh-jp-sick-jul20",
+      "side": "日本",
+      "metric": "美军战史转引患病",
+      "value": 7099,
+      "qualifier": "人",
+      "scope": "截至1944年7月20日；美国陆军战史转引 Japanese Study 78。",
+      "note": "患病单列；与死亡、负伤是否有交叉需查原统计表。",
+      "evidence_status": "published_account",
+      "evidence": [
+        {
+          "source_id": "HY_CMH_CH11",
+          "locator": "印刷第401页，段中截至7月20日数字及注8"
+        }
+      ]
+    }
+  ],
+  "archive_figure_links": {
+    "hy-saac-cn-casualties": "hengyang-saac-overview-scope",
+    "hy-saac-cn-killed": "hengyang-saac-overview-scope",
+    "hy-saac-jp-casualties": "hengyang-saac-overview-scope",
+    "hy-cmh-jp-dead-jul20": "hengyang-cmh-jul20-loss-cutoff",
+    "hy-cmh-jp-wounded-jul20": "hengyang-cmh-jul20-loss-cutoff",
+    "hy-cmh-jp-sick-jul20": "hengyang-cmh-jul20-loss-cutoff"
+  }
+}

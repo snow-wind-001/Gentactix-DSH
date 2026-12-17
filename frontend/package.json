@@ -1,9 +1,13 @@
 {
   "name": "gentactix-desktop",
-  "version": "3.3.0",
+  "version": "3.7.6-beta.1",
   "private": true,
   "description": "GenTactix · dsh harness 版桌面前端（Vue3 + Electron）",
   "homepage": "https://github.com/snow-wind-001/Gentactix-DSH",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/snow-wind-001/Gentactix-DSH.git"
+  },
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
@@ -11,6 +15,7 @@
     "build": "vite build",
     "typecheck": "vue-tsc --noEmit",
     "start": "npm run build && electron .",
+    "predist:linux": "\"${GENTACTIX_BUILD_PYTHON:-python3}\" ../tools/qa/packaged_history_data.py ../dist-backend/gentactix-backend/_internal/data --frozen-reader ../dist-backend/gentactix-backend/gentactix-backend",
     "dist:linux": "npm run typecheck && npm run build && electron-builder --linux AppImage tar.gz deb --publish never"
   },
   "dependencies": {
@@ -55,6 +60,10 @@
       {
         "from": "../dist-backend/gentactix-backend",
         "to": "backend"
+      },
+      {
+        "from": "../vendor/afsim/runtime",
+        "to": "vendor/afsim/runtime"
       },
       {
         "from": "../LICENSE",

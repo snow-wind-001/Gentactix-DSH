@@ -13,12 +13,11 @@ VIEW_VERSION = "battlefield-2"
 STATIC_FIELDS = ("terrain_features", "supply_nodes", "supply_routes")
 PERSONNEL_FIELDS = ("committed", "current", "casualties", "noncombat_losses")
 EQUIPMENT_FIELDS = ("committed", "operational", "damaged", "destroyed")
-CAPABILITY_NOTE = """【工程能力边界】涉及本系统如何计算时，以此为准：界面“战斗减员率”=casualties/committed，
-“非战斗减员率”=noncombat_losses/committed；装备“永久损失率”=destroyed/committed，“待修率”=damaged/committed，
-“可用率”=operational/committed。战斗与非战斗减员、装备待修与永久损失分别统计，不能相加后冒充其中任一比率。
-普通模型生成模式没有确定性伤亡或运输吞吐算法。仅mission固定局部教学模式按版本系数计算战损、库存、行动预算和目标；这些是合成教学假设，不是历史标定。所有模式均无工事毁伤、弹道命中或DEM视线遮挡算法。
-几何内核只近似计算机动、补给连通和包围；射程圈不是杀伤半径。战场影响可作推演分析，但须与已经执行的软件计算区分。
-未知计数不补成0或确数，模型给出的估计不是经核实的史实。"""
+CAPABILITY_NOTE = """【工程能力边界】涉及本系统如何计算时，以此为准：
+1) 统计口径：界面“战斗减员率”=casualties/committed，“非战斗减员率”=noncombat_losses/committed；装备“永久损失率”=destroyed/committed，“待修率”=damaged/committed，“可用率”=operational/committed。战斗与非战斗减员、装备待修与永久损失分别统计，不能相加后冒充其中任一比率；HP不是人员计数。未知计数不补成0或确数，模型给出的估计不是经核实的史实。
+2) AFSIM后台执行的是本项目版本化教学方程（WSF Script 聚合火力周期、人员/装备系数、工事防护、分类粮弹与油料/运输/定时补给、渡运/舟艇、航空架次与防空系数、指挥/组织/目标标记），不是AFSIM原生武器、雷达/传感器、通信、DEM/地形或气象模型；没有真实弹道、CEP、穿甲/引信、逐兵器射表、雷达/目视探测、无线电/中继/干扰、DEM高程/视线、道路寻路或历史效能标定。接敌比例、射速、命中概率、阵亡比例、装备易损与防空系数、周期时长等均为显式教学假设，不得当作历史武器效能或真实战损结论。
+3) 全知与简化：地图/观察是应用全知教学视图（仅情报时效/置信度标量影响效率，无传感器、FOW或侦察概率）；“补给未切断”是仓库—单位几何控制区检查，不代表真实通信、道路或运输队；“network/organization”是战役评分标量。直射、间瞄、航空与压制受射程/射界、登记有限地形障碍、压制、疲劳、情报、弹药与库存约束，但没有DEM视线遮挡、绕障寻路、桥梁拥堵或逐发弹道；工事完整性/防护为可选教学模型，不与真实工事毁伤物理等同。
+4) 执行模式区分：DSH独立推演/模型生成模式的未执行项为`dsh_model_estimate`（没有确定性伤亡或运输吞吐算法）；仅AFSIM教学模型按版本系数计算战损、库存、行动预算与目标，证据标记为`afsim_*`教学模型，不能与历史实绩或真实武器仿真混同。几何内核只近似机动、补给连通和包围；射程圈不是杀伤半径。战场影响可作推演分析，但须与已经执行的软件计算区分。"""
 
 
 def _objects(value):
@@ -275,7 +274,7 @@ def _operational_state(state, previous=None, trajectory=None):
         baseline, baseline_time = baselines.get(key, (None, None))
         decline = max(0, baseline - hp) if baseline is not None and hp is not None else None
         def score(field):
-            n = _number(u.get(field))
+            n = supply.index_value(u) if field == 'supply' else _number(u.get(field))
             return n if n is not None and 0 <= n <= 100 else None
         rows.append({'team': team, 'name': name, 'active': key in current,
                      'status': '已移出编组，结局未推定' if key not in current else '已失能（HP为0）' if hp == 0 else '当前编组',
@@ -303,7 +302,8 @@ def _operational_state(state, previous=None, trajectory=None):
                       'hp_change': sum(r['hp_change'] for r in changed) if changed else None,
                       'mean_morale': mean('morale'), 'mean_supply': mean('supply')})
     return {'units': rows, 'teams': teams,
-            'note': 'HP是抽象状态值，不是人数或装备数。下降按各单位首次已保存HP对比；补充可能抵消下降，不能解释为累计伤亡。已退场或缺值单位不推定全损。'}
+            'note': 'HP是抽象状态值，不是人数或装备数。下降按各单位首次已保存HP对比；补充可能抵消下降，不能解释为累计伤亡。已退场或缺值单位不推定全损。'
+                    '有分类粮弹账时，补给指数取粮食与弹药工作量较低值；缺项为未知。无分类账的旧局保留原独立指数；指数不表示线路通断或实际到货。'}
 
 
 def _data_quality(state, features, sectors, nodes, routes):
@@ -412,6 +412,12 @@ def build_battlefield_view(state, adjudication=None, *, previous=None, trajector
         else:
             paths, notices = supply.resolve_paths(state, team, u)
             warnings.extend(notices)
+        if state.get('combined_arms'):
+            native=next((r for r in state.get('mission',{}).get('ledger',[]) if r.get('unit')==u.get('name')),None)
+            if native:
+                status={'未切断':'open','已切断':'cut','未知':'unknown'}.get(native.get('supply_status'),'unknown')
+                paths=[{**p,'status':status,'status_source':'afsim_native_aggregate_model',
+                    'cut_by':None,'cut_at_km':None,'source':'AFSIM本轮线路/桥梁判定；运输量、油料与库存见保障账，不用几何估计替代实际到货'} for p in paths]
         routes.extend(paths)
     warnings.extend(issue['message'] for issue in fire_control.check(state))
     return {"version": VIEW_VERSION,

@@ -16,6 +16,30 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "long_march"
 
 
+def locator_metadata(scenario_id, kind, index, row):
+    """Validate location metadata without declaring that a claim is true."""
+    context = f'{scenario_id} {kind}[{index}] source_locator'
+    locations = row.get('source_locator', {})
+    if not isinstance(locations, dict):
+        raise ValueError(context+' must be a source-to-location mapping')
+    for source, location in locations.items():
+        if source not in row['sources']:
+            raise ValueError(context+' has unrelated source '+source)
+        if not isinstance(location, str) or not location.strip():
+            raise ValueError(context+' has an empty or invalid location for '+source)
+    missing = [source for source in row['sources'] if source not in locations]
+    status = 'complete' if not missing else 'partial' if locations else 'missing'
+    return dict(locations=locations, missing=missing, status=status)
+
+
+def _locator_columns(meta):
+    return [json.dumps(meta['locations'], ensure_ascii=False, sort_keys=True), meta['status']]
+
+
+def _table_cell(value):
+    return str(value).replace('|', '\\|').replace('\r\n', '\n').replace('\n', '<br>')
+
+
 def render(data_dir=DATA, anchor_file="long_march_anchors.json", series="红军长征",
            era="红军长征（1934—1936）", renderer="render_long_march.py",
            mechanics="渡船容量、架桥进度、疲劳、粮弹收支、指挥失联及跨场景继承",
@@ -28,43 +52,57 @@ def render(data_dir=DATA, anchor_file="long_march_anchors.json", series="红军�
     outputs = {}
     timeline = io.StringIO(newline="")
     writer = csv.writer(timeline)
-    writer.writerow(["scenario_id", "battle", "date", "time_label", "precision", "event", "source_ids", "evidence_status", "variant_group", "variant"])
+    writer.writerow(["scenario_id", "battle", "date", "time_label", "precision", "event", "source_ids", "evidence_status", "variant_group", "variant", "source_locator", "locator_status"])
     losses = io.StringIO(newline="")
     loss_writer = csv.writer(losses)
-    loss_writer.writerow(["scenario_id", "side", "metric", "value", "qualifier", "scope", "source_ids", "note", "evidence_status"])
+    loss_writer.writerow(["scenario_id", "side", "metric", "value", "qualifier", "scope", "source_ids", "note", "evidence_status", "source_locator", "locator_status"])
     forces = io.StringIO(newline="")
     force_writer = csv.writer(forces)
-    force_writer.writerow(["scenario_id", "side", "unit", "description", "source_ids", "evidence_status"])
+    force_writer.writerow(["scenario_id", "side", "unit", "description", "source_ids", "evidence_status", "source_locator", "locator_status"])
     gaps = io.StringIO(newline="")
     gap_writer = csv.writer(gaps)
     gap_writer.writerow(["scenario_id", "category", "scope", "required_evidence"])
     for s in records:
         name = s["name"]
+        bibliography = set(s['sources'])
+        locations = {}
+        for kind in ('forces', 'events', 'figures'):
+            locations[kind] = []
+            for index, row in enumerate(s[kind]):
+                missing = set(row['sources']) - bibliography
+                if missing:
+                    raise ValueError(f"{s['id']} {kind}[{index}] 的引用未列入场景资料与出处："
+                                     + ', '.join(sorted(missing)))
+                locations[kind].append(locator_metadata(s['id'], kind, index, row))
         def cite(ids):
             return "、".join(f'[{key}]({sources[key]["url"]})' for key in ids)
         parts = [f"# {name}", "", "## 时间与地点",
                  f'战线：{s["track"]}。类型：{s["kind"]}。{s["scope"]}',
-                 '本卡是史料参考与教学想定，历史结局不是推演必达结果。核读日期：2026-10-22。来源见各条目及文末。',
+                 f'本卡是史料参考与教学想定，历史结局不是推演必达结果。核读日期：{s.get("checked", "2026-10-22")}。来源见各条目及文末。',
                  "", "## 双方兵力与指挥"]
-        for u in s["forces"]:
+        force_group="双方兵力与指挥"
+        for u, meta in zip(s["forces"], locations['forces']):
+            group=u.get('detail_group',"双方兵力与指挥")
+            if group!=force_group:
+                parts.extend(["", "## "+group, ""]);force_group=group
             parts.append(f'- **{u["side"]}｜{u["unit"]}**：{u["description"]} {cite(u["sources"])}')
-            force_writer.writerow([s["id"], u["side"], u["unit"], u["description"], ";".join(u["sources"]), u["evidence_status"]])
+            force_writer.writerow([s["id"], u["side"], u["unit"], u["description"], ";".join(u["sources"]), u["evidence_status"]] + _locator_columns(meta))
         parts += ["", "## 作战过程与指挥时间线",
                   "时刻沿用原文当地钟点，未校准历史时区；‘夜间’不转换为整点。公开报道中的小时记载可收录，但不升级为原始命令确证。同一来源的转载不算独立印证。",
                   "", "| 日期 | 原文时间精度 | 事件与指挥动作 | 证据状态／异文组 | 依据 |", "|---|---|---|---|---|"]
-        for e in s["events"]:
+        for e, meta in zip(s["events"], locations['events']):
             status = evidence[e["evidence_status"]] + (f'；{e["variant_group"]}' if e.get("variant_group") else "")
             parts.append(f'| {e["date"]} | {e["time_label"]}（{e["precision"]}） | {e["event"]} | {status} | {cite(e["sources"])} |')
-            writer.writerow([s["id"], name, e["date"], e["time_label"], e["precision"], e["event"], ";".join(e["sources"]), e["evidence_status"], e.get("variant_group", ""), e.get("variant", "")])
+            writer.writerow([s["id"], name, e["date"], e["time_label"], e["precision"], e["event"], ";".join(e["sources"]), e["evidence_status"], e.get("variant_group", ""), e.get("variant", "")] + _locator_columns(meta))
         parts += ["", "## 伤亡、兵力快照与结果",
                   "未知数量记为 null／未核得，不按零伤亡处理。毙伤俘、战斗伤亡、总减员、现有兵力及缴获不能混加。",
                   "", "| 一方 | 指标与数值 | 统计范围、限制 | 依据 |", "|---|---|---|---|"]
-        for c in s["figures"]:
+        for c, meta in zip(s["figures"], locations['figures']):
             value = "未核得" if c["value"] is None else str(c["value"]) + c["qualifier"]
             if c["value"] is not None and quantity_formatter:
                 value = quantity_formatter(c["value"], c["qualifier"])
             parts.append(f'| {c["side"]} | {c["metric"]}：{value} | {c["scope"]}；{c["note"]}；{evidence[c["evidence_status"]]} | {cite(c["sources"])} |')
-            loss_writer.writerow([s["id"], c["side"], c["metric"], "null" if c["value"] is None else c["value"], c["qualifier"], c["scope"], ";".join(c["sources"]), c["note"], c["evidence_status"]])
+            loss_writer.writerow([s["id"], c["side"], c["metric"], "null" if c["value"] is None else c["value"], c["qualifier"], c["scope"], ";".join(c["sources"]), c["note"], c["evidence_status"]] + _locator_columns(meta))
             if c["value"] is None:
                 gap_writer.writerow([s["id"], "数量", f'{c["side"]}：{c["metric"]}；{c["scope"]}', "同一统计窗口的部队报告、名册或注明口径的军史"])
         parts += ["", s["outcome"], "", "## 地形、坐标与地图显示",
@@ -72,7 +110,8 @@ def render(data_dir=DATA, anchor_file="long_march_anchors.json", series="红军�
                   "", "| 参考点 | 纬度、经度 | 工作误差圈 km | 地名数据 |", "|---|---|---|---|"]
         for key in anchors["campaigns"][name]["points"]:
             p = anchors["points"][key]
-            parts.append(f'| {p["name"]} | {p["coordinates"][0]}, {p["coordinates"][1]} | {p["uncertainty_km"]} | [GeoNames {p["geoname_id"]}]({p["source_url"]}) |')
+            source_label = p.get('source_label') or f'GeoNames {p["geoname_id"]}'
+            parts.append(f'| {p["name"]} | {p["coordinates"][0]}, {p["coordinates"][1]} | {p["uncertainty_km"]} | [{source_label}]({p["source_url"]}) |')
         parts += ["", s["geography"], "", "## 兵种、装备与补给", s["equipment"],
                   "", "## 推演目标、关键决策与反事实", s["modeling"],
                   "", "## 争议与待考", *["- " + x for x in s["uncertainties"]],
@@ -82,6 +121,26 @@ def render(data_dir=DATA, anchor_file="long_march_anchors.json", series="红军�
             parts.append(f'- {key} [{src["title"]}]({src["url"]})，{src["publisher"]}；{src["evidence_type"]}。用途：{src["supports"]}')
             if src.get("caveat"):
                 parts.append(f'  适用限制：{src["caveat"]}')
+        # Keep detailed provenance in its own retrieval chunks. Do not inflate
+        # the mandatory initialization roster or treat a nonempty locator as
+        # verification of a historical claim.
+        for kind, title in [('forces','部队来源定位'), ('events','事件来源定位'), ('figures','数字来源定位')]:
+            parts += ['', '## '+title, '',
+                      '定位字段完整不等于史实已经核实；证据等级、异文与未知量仍按原条目。定位待补表示已有引用但缺逐项位置。',
+                      '', '| 对应记录 | 来源及定位 | 定位字段覆盖 |', '|---|---|---|']
+            for row, meta in zip(s[kind], locations[kind]):
+                if kind == 'figures':
+                    value = ('未核得' if row['value'] is None else quantity_formatter(row['value'], row['qualifier'])
+                             if quantity_formatter else str(row['value'])+row['qualifier'])
+                    label = row['metric']+'：'+value+'；'+row['scope']+'；'+row['note']
+                else:
+                    label = row['unit'] if kind == 'forces' else row['date']+'：'+row['event']
+                detail = '<br>'.join(f'{key}：'+_table_cell(meta['locations'].get(key,'定位待补')) for key in row['sources'])
+                status = {'complete':'齐全', 'partial':'部分缺载', 'missing':'待补'}[meta['status']]
+                parts.append('| '+_table_cell(label)+' | '+detail+' | '+status+'；'+evidence[row['evidence_status']]+' |')
+                if meta['missing']:
+                    gap_writer.writerow([s['id'], '来源定位', label+'；'+','.join(meta['missing']),
+                                         '核读对应来源，记录段落或页码及主张边界；非空字段不等于原始档案互证'])
         gap_writer.writerow([s["id"], "战术坐标", s["geography"], "历史地图配准、渡口/山道/工事身份核对；纪念设施和现代聚落坐标不能代替"])
         gap_writer.writerow([s["id"], "实力与装备", "逐日部队编制、实到人数、可用装备、粮弹与后送记录", "注明日期与建制边界的实力表；不能用团数乘满编人数"])
         parts += ["", f"编辑源：`{data_dir.relative_to(ROOT)}/scenarios.json`；执行 `python tools/{renderer}` 更新本卡及配套 CSV。"]
