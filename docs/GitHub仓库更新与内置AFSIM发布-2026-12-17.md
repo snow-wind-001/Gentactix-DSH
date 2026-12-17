@@ -50,6 +50,8 @@
 
 - 推送后核对：`git ls-remote dsh main` = `117990cd02d8a8b3a52ab262c94735bdab8fd7ad`；GitHub `main` 提交父节点为 `b5a38a5` 与 `d864d28`；`README.md` 含两处 Bilibili 链接与目标仓库/Release 链接；`vendor/afsim/runtime/afsim-2.9.0-linux-x86_64/bin/mission` 已在远端文件树中；`frontend/package.json` 的 `homepage` 与 `repository` 指向新仓库。
 - Release `v3.7.6-beta.1`：https://github.com/snow-wind-001/Gentactix-DSH/releases/tag/v3.7.6-beta.1 ；资产清单与哈希上传后核对（见最终交付消息与 `release/2026-12-17-native/SHA256SUMS`）。
+- Release 上传结果（13:14 +0800）：8 个资产全部 `uploaded`；7 个资产（AppImage、deb、tar.gz、Runtime、starter、两个 wheels）的 GitHub 摘要与本地 `SHA256SUMS` 逐项一致；`SHA256SUMS` 资产摘要 `sha256:2dce2ff4f1b9b7414844c8716746a9fc965b2429a5fa3debbf0504ab383c82a4`。Release 已设为 Latest（非 prerelease），标签 `v3.7.6-beta.1` 指向 `117990c`；`main` 后续文档提交为 `4212d61`（`117990c..4212d61`）。
+- 证据文件：`.cache/qa/github-update-20261217/logs/release-assets.tsv`、`release-upload.log`、`git-push.log`。
 - 本机最终证据：`final-standalone/`（AppImage 独立启动）、`final-installed/`（安装版复验）、`logs/build-final.log`、`logs/git-push.log`、`logs/release-upload.log`。
 
 ## 边界与回滚
